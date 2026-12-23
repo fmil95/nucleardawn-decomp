@@ -1,0 +1,25 @@
+# Original game data (copyrighted, never commit)
+*.bin
+*.cue
+/disks/
+SLUS_*
+
+# Generated
+/asm/
+/assets/
+/linker/
+/build/
+/build.ninja
+/.ninja_*
+/nonmatchings/
+*.pyc
+__pycache__/
+
+# PsyQ SDK: user-provided, copyrighted
+/include/psyq/
+
+# Local toolchain
+/.venv/
+/tools/gcc-*/
+.vscode/
+.claude/

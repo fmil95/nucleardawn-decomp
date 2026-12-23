@@ -1,0 +1,57 @@
+# GL.DPF entry 16 (overlay id 0x12)
+name: gl_16.bin
+sha1: 6638f866ec2bd93d3327242ffd4d709c1f39b7de
+options:
+  basename: gl_16
+  target_path: disks/us/overlays/gl_16.bin
+  elf_path: build/gl_16/gl_16.elf
+  base_path: ..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/gl_16
+  src_path: src
+  hasm_in_src_path: True
+  build_path: build/gl_16
+  asset_path: assets/gl_16
+
+  ld_script_path: linker/gl_16.ld
+  ld_dependencies: False
+  ld_bss_is_noload: True
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+
+  symbol_addrs_path:
+    - config/symbol_addrs.main.txt
+    - config/symbol_addrs.gl_16.txt
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.gl_16.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.gl_16.txt
+
+  find_file_boundaries: False
+  migrate_rodata_to_functions: True
+  gp_value: 0x800D0B60
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  generate_asm_macros_files: False
+  section_order: [".text", ".rodata", ".data", ".bss"]
+
+  subalign: 4
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: gl_16
+    type: code
+    start: 0x0
+    vram: 0x800D8BC8
+    align: 4
+    subsegments:
+      - [0x0, textbin, id]
+      - [0x4, cpp, gl_16/gl_16]
+      - [0xa3f0, rodata, rodata]
+
+  - [0xcf98]

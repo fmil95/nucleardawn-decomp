@@ -1,0 +1,57 @@
+# GL.DPF entry 17 (overlay id 0x13)
+name: gl_17.bin
+sha1: e6dcd91ffee4df66e1ca33ff0ba6ce3dd20068f8
+options:
+  basename: gl_17
+  target_path: disks/us/overlays/gl_17.bin
+  elf_path: build/gl_17/gl_17.elf
+  base_path: ..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/gl_17
+  src_path: src
+  hasm_in_src_path: True
+  build_path: build/gl_17
+  asset_path: assets/gl_17
+
+  ld_script_path: linker/gl_17.ld
+  ld_dependencies: False
+  ld_bss_is_noload: True
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+
+  symbol_addrs_path:
+    - config/symbol_addrs.main.txt
+    - config/symbol_addrs.gl_17.txt
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.gl_17.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.gl_17.txt
+
+  find_file_boundaries: False
+  migrate_rodata_to_functions: True
+  gp_value: 0x800D0B60
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  generate_asm_macros_files: False
+  section_order: [".text", ".rodata", ".data", ".bss"]
+
+  subalign: 4
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: gl_17
+    type: code
+    start: 0x0
+    vram: 0x800D8BC8
+    align: 4
+    subsegments:
+      - [0x0, textbin, id]
+      - [0x4, cpp, gl_17/gl_17]
+      - [0x4efc, rodata, rodata]
+
+  - [0x5718]

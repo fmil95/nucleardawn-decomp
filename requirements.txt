@@ -1,0 +1,7 @@
+splat64[mips]==0.50.1
+spimdisasm==1.42.5
+pycparser
+toml
+Levenshtein
+colorama
+pynacl

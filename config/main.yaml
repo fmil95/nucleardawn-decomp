@@ -1,0 +1,235 @@
+name: SLUS_011.51
+sha1: 0cb78c1e23bf6b754b226deb7fdc2a4307fd1b77
+options:
+  basename: main
+  target_path: disks/us/SLUS_011.51
+  elf_path: build/main/main.elf
+  base_path: ..
+  platform: psx
+  compiler: PSYQ
+
+  asm_path: asm/main
+  src_path: src
+  hasm_in_src_path: True
+  build_path: build/main
+  asset_path: assets/main
+
+  ld_script_path: linker/main.ld
+  ld_dependencies: False
+  ld_bss_is_noload: True
+  ld_align_segment_vram_end: False
+  ld_align_section_vram_end: False
+
+  symbol_addrs_path:
+    - config/symbol_addrs.main.txt
+  undefined_funcs_auto_path: linker/undefined_funcs_auto.main.txt
+  undefined_syms_auto_path: linker/undefined_syms_auto.main.txt
+
+  find_file_boundaries: False
+  migrate_rodata_to_functions: True
+  gp_value: 0x800D0B60
+
+  o_as_suffix: True
+  use_legacy_include_asm: False
+  include_asm_macro_style: maspsx_hack
+  generate_asm_macros_files: True
+  section_order: [".rodata", ".text", ".data", ".bss"]
+
+  subalign: 4
+  string_encoding: ASCII
+  data_string_encoding: ASCII
+  rodata_string_guesser_level: 2
+  data_string_guesser_level: 2
+
+segments:
+  - name: header
+    type: header
+    start: 0x0
+    align: 4
+
+  - name: main
+    type: code
+    start: 0x800
+    vram: 0x80012100
+    align: 4
+    bss_size: 0x8020
+    subsegments:
+      - [0x800, rodata, main]
+      # psyq/* are PsyQ library objects, identified with the 4.6/4.7 signatures.
+      # More library code is still inside the main/* files: the matches cover
+      # only objects whose signature is exact.
+      - [0xab84, cpp, main/main_8001C484]
+      - [0x10154, asm, psyq/libapi/i_heap3]
+      - [0x101b4, cpp, main/main_80021AB4]
+      - [0x19978, asm, psyq/libc/c21]
+      - [0x19988, cpp, main/main_8002B288]
+      - [0x19998, asm, psyq/libapi/malloc3]
+      - [0x19a48, asm, psyq/libetc/padstop]
+      - [0x19a68, cpp, main/main_8002B368]
+      - [0x19adc, asm, psyq/libmcrd/init]
+      - [0x19b2c, asm, psyq/libds/dssys_2]
+      - [0x1af1c, asm, psyq/libapi/c114]
+      - [0x1af3c, asm, psyq/libds/d4_002]
+      - [0x1afac, asm, psyq/libpad/pdmaiini]
+      - [0x1b0bc, asm, psyq/libapi/c113]
+      - [0x1b0cc, asm, psyq/libetc/vsync]
+      - [0x1b2dc, cpp, main/main_8002CBDC]
+      - [0x1b2ec, asm, psyq/libapi/free3]
+      - [0x1b43c, asm, psyq/libc/c63]
+      - [0x1b44c, asm, psyq/libapi/c73]
+      - [0x1b45c, asm, psyq/libc/c42]
+      - [0x1b46c, cpp, main/main_8002CD6C]
+      - [0x1b488, asm, psyq/libc/c19]
+      - [0x1b498, asm, psyq/libapi/a25]
+      - [0x1b4a8, asm, psyq/libetc/intr_vb]
+      - [0x1b5c8, asm, psyq/libetc/intr_dma]
+      - [0x1b868, asm, psyq/libapi/a23]
+      - [0x1b878, asm, psyq/libapi/a91]
+      - [0x1b888, asm, psyq/libapi/l10]
+      - [0x1b898, asm, psyq/libapi/a24]
+      - [0x1b8a8, cpp, main/main_8002D1A8]
+      - [0x20948, asm, psyq/libmcrd/userfunc]
+      - [0x20a58, cpp, main/main_80032358]
+      - [0x210b8, asm, psyq/libcard/c171]
+      - [0x210c8, asm, psyq/libcard/card]
+      - [0x21108, asm, psyq/libcard/c172]
+      - [0x21118, asm, psyq/libapi/a50]
+      - [0x21128, asm, psyq/libapi/a54]
+      - [0x21138, asm, psyq/libapi/a51]
+      - [0x21148, asm, psyq/libapi/a52]
+      - [0x21158, asm, psyq/libapi/a53]
+      - [0x21168, asm, psyq/libapi/first]
+      - [0x21408, asm, psyq/libapi/a67]
+      - [0x21418, asm, psyq/libmcrd/low]
+      - [0x21ea8, asm, psyq/libapi/a12]
+      - [0x21eb8, asm, psyq/libc/c43]
+      - [0x21ec8, asm, psyq/libapi/a08]
+      - [0x21ed8, asm, psyq/libapi/a13]
+      - [0x21ee8, asm, psyq/libapi/a09]
+      - [0x21ef8, asm, psyq/libapi/c57]
+      - [0x21f08, cpp, main/main_80033808]
+      - [0x2a46c, asm, psyq/libc2/bcmp]
+      - [0x2a4bc, cpp, main/main_8003BDBC]
+      - [0x2ae78, asm, psyq/libds/dsfile]
+      - [0x2b7d8, cpp, main/main_8003D0D8]
+      - [0x2ff8c, asm, psyq/libcard/init]
+      - [0x3008c, asm, psyq/libcard/c112]
+      - [0x3009c, asm, psyq/libds/dsready]
+      - [0x3063c, asm, psyq/libds/d3_006]
+      - [0x306bc, asm, psyq/libds/d1_001]
+      - [0x306ec, asm, psyq/libds/d1_002]
+      - [0x3071c, asm, psyq/libpad/pdresres]
+      - [0x3258c, asm, psyq/libapi/l03]
+      - [0x3259c, asm, psyq/libapi/l02]
+      - [0x325ac, asm, psyq/libc/a63]
+      - [0x325cc, cpp, main/main_80043ECC]
+      - [0x332a8, asm, psyq/libgte/msc00]
+      - [0x33338, asm, psyq/libpad/pddirini]
+      - [0x333e8, asm, psyq/libpad/pdent2]
+      - [0x334b8, asm, psyq/libpad/pdcmd2]
+      - [0x33628, asm, psyq/libpad/pdcmd1]
+      - [0x33668, asm, psyq/libapi/a11]
+      - [0x33678, cpp, main/main_80044F78]
+      - [0x33814, asm, psyq/libgpu/t00]
+      - [0x339a4, cpp, main/main_800452A4]
+      - [0x34b04, asm, psyq/libgte/fgo_00]
+      - [0x34b44, cpp, main/main_80046444]
+      - [0x46cb8, asm, psyq/libc/c24]
+      - [0x46cc8, asm, psyq/libds/dsread]
+      - [0x471d8, cpp, main/main_80058AD8]
+      - [0x5bb4c, asm, psyq/libcard/a74]
+      - [0x5bb5c, asm, psyq/libcard/patch]
+      - [0x5bd7c, asm, psyq/libcard/a75]
+      - [0x5bd8c, asm, psyq/libcard/a76]
+      - [0x5bd9c, asm, psyq/libcard/end]
+      - [0x5be1c, asm, psyq/libds/dscb_1]
+      - [0x5be3c, asm, psyq/libds/dscb_2]
+      - [0x5be5c, asm, psyq/libds/dscb_4]
+      - [0x5be8c, asm, psyq/libds/d3_002]
+      - [0x5beac, asm, psyq/libgpu/p33]
+      - [0x5bedc, asm, psyq/libgte/patchgte]
+      - [0x5bfbc, asm, psyq/libpad/pddirres]
+      - [0x5c9fc, asm, psyq/libgte/msc09]
+      - [0x5ca9c, asm, psyq/libgte/mtx_000]
+      - [0x5cbac, asm, psyq/libpress/build]
+      - [0x5cc9c, asm, psyq/libcd/c_011]
+      - [0x5d78c, cpp, main/main_8006F08C]
+      - [0x5dc98, asm, psyq/libcd/c_003]
+      - [0x5dd18, cpp, main/main_8006F618]
+      - [0x5e068, asm, psyq/libcd/c_005]
+      - [0x5e0f8, asm, psyq/libds/dsread2]
+      - [0x5e1f8, asm, psyq/libcd/cdrom]
+      - [0x5e228, asm, psyq/libcd/c_009]
+      - [0x5e2e8, asm, psyq/libcd/c_004]
+      - [0x5e3d8, asm, psyq/libds/d4_003]
+      - [0x5e448, cpp, main/main_8006FD48]
+      - [0x5e458, asm, psyq/libds/d2_005]
+      - [0x5e498, asm, psyq/libcd/c_007]
+      - [0x5e548, asm, psyq/libcd/s_020]
+      - [0x5e568, cpp, main/main_8006FE68]
+      - [0x5ea78, asm, psyq/libds/dstype]
+      - [0x5ed08, asm, psyq/libds/d2_002]
+      - [0x5ed28, asm, psyq/libds/d2_006]
+      - [0x5ed78, asm, psyq/libds/d3_007]
+      - [0x5ed98, cpp, main/main_80070698]
+      - [0x674e0, asm, psyq/libgte/msc01]
+      - [0x67570, asm, psyq/libgte/ratan]
+      - [0x676f0, asm, psyq/libc/c47]
+      - [0x67700, cpp, main/main_80079000]
+      - [0x6a138, asm, psyq/libds/d3_008]
+      - [0x6a198, asm, psyq/libds/d3_003]
+      - [0x6a1b8, cpp, main/main_8007BAB8]
+      - [0x847b4, asm, psyq/libmcrd/delete]
+      - [0x84ac4, cpp, main/main_800963C4]
+      - [0x8fee0, asm, psyq/libapi/c68]
+      - [0x8fef0, asm, psyq/libcd/bios_2]
+      - [0x8fff0, asm, psyq/libcd/s_008]
+      - [0x90010, asm, psyq/libcd/c_008]
+      - [0x90050, asm, psyq/libcd/s_023]
+      - [0x90080, asm, psyq/libcd/cdr_2]
+      - [0x900a0, asm, psyq/libcd/c_010]
+      - [0x900c0, asm, psyq/libcd/c_002]
+      - [0x90120, asm, psyq/libcd/sys]
+      - [0x901a0, asm, psyq/libcd/s_002]
+      - [0x902b0, asm, psyq/libgte/mtx_003]
+      - [0x90410, cpp, main/main_800A1D10]
+      - [0x92534, asm, psyq/libcd/bios_3]
+      - [0x92624, cpp, main/main_800A3F24]
+      - [0x9de84, asm, psyq/libgpu/p01]
+      - [0x9dea4, cpp, main/main_800AF7A4]
+      - [0xae558, asm, psyq/libc/sprintf]
+      - [0xaede8, cpp, main/main_800C06E8]
+      - [0xb079c, asm, psyq/libgte/geo_01]
+      - [0xb083c, cpp, main/main_800C213C]
+      - [0xb1914, asm, psyq/libgpu/p34]
+      - [0xb1974, cpp, main/main_800C3274]
+      - [0xb3c98, asm, psyq/libc/c46]
+      - [0xb3ca8, asm, psyq/libc/memmove]
+      - [0xB3D18, data, main]
+      - { start: 0xBF268, type: bss, name: main, vram: 0x800D0B68 }
+
+  # The original file stores main's .bss as zeros.
+  - name: bss_fill
+    type: pad
+    start: 0xBF268
+    align: 4
+
+  # Boot-time data and code, linked where the overlays are loaded later.
+  - name: boot_data
+    type: code
+    start: 0xC7288
+    vram: 0x800D8B88
+    align: 4
+    subsegments:
+      - [0xC7288, data, boot_data]
+
+  - name: boot
+    type: code
+    start: 0xD2398
+    vram: 0x800E3C98
+    align: 4
+    subsegments:
+      - [0xD2398, cpp, main/boot]
+      - [0xD2610, data, boot_end]
+
+  - [0xD2800]
