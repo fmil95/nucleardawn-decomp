@@ -51,7 +51,8 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_20/train]
+      - [0x4, cpp, gl_20/cars]
+      - [0x2700, cpp, gl_20/outside]
       - [0x5014, cpp, gl_20/scenery]
       - [0x5118, cpp, gl_20/fog]
       - [0x5748, cpp, gl_20/effects]
@@ -59,11 +60,14 @@ segments:
       - [0x6d48, cpp, gl_20/stage]
       - [0x71f8, cpp, gl_20/flash]
       - [0x781c, rodata, rodata]
+      - [0x7820, .rodata, gl_20/cars]
+      - [0x78a0, rodata, rodata3]
       - [0x80a8, .rodata, gl_20/effects]
       - [0x80c8, rodata, rodata2]
       - [0x81d0, .rodata, gl_20/stage]
       - [0x8200, .rodata, gl_20/flash]
-      - [0x8220, data, data]
+      - [0x8220, .data, gl_20/cars]
+      - [0x822c, data, data]
       - [0x8390, .data, gl_20/gl_20]
 
   - [0x83f0]

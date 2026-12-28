@@ -3,3 +3,4 @@ src/gl_29/helicopter.cpp: GetHeight__11TextureInfo GetWidth__11TextureInfo LoadV
 src/gl_29/panel.cpp: _._5Panel GetHeight__11TextureInfo GetWidth__11TextureInfo
 src/gl_26/glow.cpp: LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fii MoveView__FP4Vec3
 src/gl_20/flash.cpp: _._5Flash LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fii
+src/gl_20/cars.cpp: Find__8HitShapeP8HitTableUi Free__8HitShapeP8HitTable __7CarDoor __8LastCarsP4TaskiPP7CarInfoiP5Worldii FreeDoors__11PlayerTrain FreeAll__11PlayerTrain Reload__11PlayerTraini __11PlayerTrainP4TaskiPP7CarInfoiiP5Worldiii _._4Cars _._8LastCars _._10OtherTrain _._11PlayerTrain Add__t4List1Z4LinkP4Link Release__t6RefPtr1Z6RefObj

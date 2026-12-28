@@ -139,6 +139,7 @@ public:
     ~Link() { func_800450AC(); }
     Link* func_80044FE8(Link* link); /* insert */
     void func_800450AC();            /* unlink */
+    void Remove() { func_800450AC(); }
 };
 
 /* ---- reference counting ---- */
@@ -158,11 +159,25 @@ class RefPtr {
 public:
     T* ptr;
 
+    void* operator new[](size_t size) { return malloc3(size); }
+    void operator delete[](void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
     RefPtr() { ptr = NULL; }
     ~RefPtr() { Release(); }
 
     void Assign(T* p);
     void Release();
+    void Clear() {
+        if (ptr != NULL) {
+            if (--ptr->refCount == 0) {
+                delete ptr;
+            }
+            ptr = NULL;
+        }
+    }
 };
 
 template <class T>
@@ -188,6 +203,7 @@ public:
     }
 
     void operator=(const Ref<T>& other) { Assign(other.ptr); }
+    void Create() { *this = new T; }
 };
 
 /* ---- resources ---- */
@@ -213,6 +229,9 @@ public:
     Resource();
     ~Resource();
     s32 func_80031C04(ResourceTable* table, u32 id); /* load */
+    void func_80031BB4(ResourceTable* table);        /* free */
+    void Load(u32 id) { func_80031C04(D_800C7664, id); }
+    void Free() { func_80031BB4(D_800C7664); }
     ModelData* GetModel();
 };
 
@@ -246,6 +265,17 @@ public:
     virtual ~ModelNode();
 };
 
+class DrawObj;
+
+struct ObjList {
+    u8 unk00[8];
+    u16 unk08;
+    u8 unk0A[0x26];
+    Link link;
+
+    void func_80032024(DrawObj* obj); /* insert */
+};
+
 class DrawObj : public Link {
 public:
     Resource resource;
@@ -255,17 +285,19 @@ public:
     u32 flags; /* 1: visible */
 
     DrawObj();
+    void* operator new[](size_t size) { return malloc3(size); }
+    void operator delete[](void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
     void Show() { flags |= 1; }
     void Hide() { flags &= ~1; }
-};
-
-struct ObjList {
-    u8 unk00[8];
-    u16 unk08;
-    u8 unk0A[0x26];
-    Link link;
-
-    void func_80032024(DrawObj* obj); /* insert */
+    void AddTo(ObjList* list) { list->func_80032024(this); }
+    void SetModel(const Ref<Model>& m) { model = m; }
+    void SetModel(const Ref<Model>& m) { model = m; }
+    void ClearModel() { model.Clear(); }
+    void ClearNode() { node.Clear(); }
 };
 
 template <class T>
@@ -830,13 +862,14 @@ public:
     u8 unk38[0x18];
 
     void SetOwner(s32 n) { unk1A = n; }
+    void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
     s32 GetOwner() { return unk1A; }
     virtual ~ColliderBase();
     virtual s32 GetType();
     virtual void unkVirtual3();
     virtual void SetPos(Vec3* pos);
-    virtual void unkVirtual5();
+    virtual void unkVirtual5(Matrix* m);
     virtual Vec3& GetPos();
     virtual void SetRadius(s32 radius);
     virtual void unkVirtual8();
@@ -908,6 +941,7 @@ public:
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
     ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);
+    void func_80076D4C(ColliderBase* collider); /* add the one of an area */
     void func_80076B9C(Platform* platform); /* remove */
     void func_80076BBC(Platform* platform); /* add */
     void func_80076C08(Collider* collider); /* remove */
