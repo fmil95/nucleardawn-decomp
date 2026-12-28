@@ -2721,10 +2721,14 @@ gl_08/enemy
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-gl_08/gl_08
+gl_08/door_script
     0x398 func_800DD4A0
     0x37c func_800DD838
+
+gl_08/create
     0x1a4 func_800DDBB4
+
+gl_08/gl_08
     0x98c func_800DDD58
     0x28e0 func_800DE6E4
     0x218 func_800E0FC4
@@ -2765,12 +2769,16 @@ gl_08/gl_08
     0xd0 func_800E3F84
     0x78 func_800E4054
     0xc func_800E40CC
-    0x148 func_800E40D8
-    0x48 func_800E4220
-    0x64 func_800E4268
-    0xf4 func_800E42CC
+
+gl_08/obstacle
+    0x148 Update__8Obstacle
+    0x48 IsSet__8Obstacle
+    0x64 _._8Obstacle
+    0xf4 __8ObstacleP10SpawnParamP4Taski
     0x78 func_800E43C0
     0xc func_800E4438
+
+gl_08/scenery
     0x30c func_800E4444
     0x39c func_800E4750
     0x204 func_800E4AEC
