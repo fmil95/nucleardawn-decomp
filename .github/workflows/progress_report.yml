@@ -1,0 +1,80 @@
+name: Publish Progress Report
+
+# Needs no game data: tools/progress.py reads the sources and config/functions.txt.
+# The page is published only from main (Settings > Pages > Source: GitHub Actions).
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: progress-${{ github.ref }}
+  cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
+
+env:
+  SITE_URL: https://fmil95.github.io/nucleardawn-decomp
+
+jobs:
+  update_progress:
+    name: Update Progress
+    if: github.repository == 'fmil95/nucleardawn-decomp'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      # Missing files are normal before the first publication. Any other error stops here,
+      # because publishing without the old history would lose it.
+      - name: Fetch Published Progress
+        run: |
+          mkdir published
+          for name in progress history; do
+            status=$(curl -sSL --retry 3 -o "published/$name.json" -w '%{http_code}' "$SITE_URL/$name.json?run=$GITHUB_RUN_ID")
+            echo "$name.json: HTTP $status"
+            case $status in
+              200) ;;
+              404) rm "published/$name.json" ;;
+              *) exit 1 ;;
+            esac
+          done
+
+      - name: Write Job Summary
+        run: |
+          base=()
+          if [ -f published/progress.json ]; then base=(--base published/progress.json); fi
+          { echo "## Progress"; echo; python3 tools/progress.py summary "${base[@]}"; } >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Build Progress Site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        run: |
+          history=()
+          if [ -f published/history.json ]; then history=(--history published/history.json); fi
+          python3 tools/progress.py site site "${history[@]}" --commit "$GITHUB_SHA" --repo "$GITHUB_REPOSITORY"
+
+      - name: Upload Progress Site
+        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./site
+
+  deploy_progress:
+    name: Deploy Progress Site
+    needs: update_progress
+    if: github.repository == 'fmil95/nucleardawn-decomp' && github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

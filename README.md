@@ -4,6 +4,53 @@ Matching decompilation of **Covert Ops: Nuclear Dawn (USA)** for the PlayStation
 recreates the executable (`SLUS_011.51`, identical to disc 2's `SLUS_011.57`) and its
 30 code overlays byte-for-byte. No game data is included; you need your own disc images.
 
+## Progress
+
+[![Build Status]][actions] [![Code Progress]][progress] [![Function Progress]][progress]
+
+[Build Status]: https://github.com/fmil95/nucleardawn-decomp/actions/workflows/progress_report.yml/badge.svg?branch=main
+[actions]: https://github.com/fmil95/nucleardawn-decomp/actions/workflows/progress_report.yml
+[Code Progress]: https://fmil95.github.io/nucleardawn-decomp/badges/all_code.svg
+[Function Progress]: https://fmil95.github.io/nucleardawn-decomp/badges/all_functions.svg
+[progress]: https://fmil95.github.io/nucleardawn-decomp/
+
+| Name | Purpose | Status |
+| --- | --- | --- |
+| `SLUS_011.51` | Main executable | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/main_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/main_functions.svg) |
+| `gl_00` | Inventory, files and map | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_00_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_00_functions.svg) |
+| `gl_01` | Options menu | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_01_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_01_functions.svg) |
+| `gl_02` | Title menu | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_02_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_02_functions.svg) |
+| `gl_03` | Save data and disc change | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_03_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_03_functions.svg) |
+| `gl_04` | Car 1 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_04_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_04_functions.svg) |
+| `gl_05` | Car 2 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_05_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_05_functions.svg) |
+| `gl_06` | Car 3 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_06_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_06_functions.svg) |
+| `gl_07` | Car 4 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_07_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_07_functions.svg) |
+| `gl_08` | Car 5 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_08_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_08_functions.svg) |
+| `gl_09` | Car 6 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_09_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_09_functions.svg) |
+| `gl_10` | Car 7 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_10_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_10_functions.svg) |
+| `gl_11` | Car 8 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_11_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_11_functions.svg) |
+| `gl_12` | Car 9 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_12_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_12_functions.svg) |
+| `gl_13` | Car 10 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_13_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_13_functions.svg) |
+| `gl_14` | Car 11 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_14_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_14_functions.svg) |
+| `gl_15` | Car 12 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_15_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_15_functions.svg) |
+| `gl_16` | Car 13 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_16_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_16_functions.svg) |
+| `gl_17` | Car 15 | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_17_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_17_functions.svg) |
+| `gl_18` | Freight train | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_18_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_18_functions.svg) |
+| `gl_19` | Church | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_19_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_19_functions.svg) |
+| `gl_20` | Car 14 and outside the train | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_20_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_20_functions.svg) |
+| `gl_21` | Prisoner scene | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_21_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_21_functions.svg) |
+| `gl_22` | Missile stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_22_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_22_functions.svg) |
+| `gl_23` | Boss stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_23_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_23_functions.svg) |
+| `gl_24` | Flame thrower boss stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_24_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_24_functions.svg) |
+| `gl_25` | Enemy stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_25_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_25_functions.svg) |
+| `gl_26` | Falling ceiling boss stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_26_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_26_functions.svg) |
+| `gl_27` | Wire cutting stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_27_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_27_functions.svg) |
+| `gl_28` | News texts and movie test | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_28_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_28_functions.svg) |
+| `gl_29` | Helicopter stage | ![Code](https://fmil95.github.io/nucleardawn-decomp/badges/gl_29_code.svg) ![Functions](https://fmil95.github.io/nucleardawn-decomp/badges/gl_29_functions.svg) |
+
+The [progress page](https://fmil95.github.io/nucleardawn-decomp/) also has the history. Overlays are parts of the game code that the executable loads from
+`GL.DPF` when they are needed, mostly one per car of the train. PsyQ library objects and data are not counted.
+
 ## Setup
 
 Debian/Ubuntu packages: `binutils-mipsel-linux-gnu cpp-mipsel-linux-gnu ninja-build python3-venv curl`
@@ -60,6 +107,9 @@ splat only creates missing source files; it never overwrites existing ones.
    instructions. `NON_MATCHING=1 ninja <target>` (after deleting the object file) builds the C++ version instead.
    `tools/permuter.py --help` explains what the permuter needs.
 3. `tools/diff.py` compares a built function with the original.
+4. `tools/progress.py` prints the progress. A function counts once no source has an `INCLUDE_ASM` for it, so only push
+   code that `ninja` reports as matching. If functions that are still assembly were renamed or moved to another file, run
+   `tools/progress.py update` after `ninja` and commit `config/functions.txt`, which has the size of every function.
 
 Rules for matching: no `register`, `volatile` or inline assembly unless the original most likely had it. Only `goto`,
 static inlines and `do { } while (0)` may be used to steer the compiler.
