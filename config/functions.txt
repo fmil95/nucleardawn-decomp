@@ -3403,7 +3403,7 @@ gl_20/cars
     0x1b0 Update__11PlayerTrain
     0x330 AddDoors__11PlayerTrain
     0x330 AddDoors2__11PlayerTrain
-    0x1d4 __10OtherTrainP4TaskiPP7CarInfoiP5Worldii
+    0x1d4 __10OtherTrainP4TaskiPP7CarInfoiP5WorldP3Skyi
     0x128 Update__10OtherTrain
     0xd8 Update__8LastCars
     0x2fc Init__7CarDoorP3Cariiiiii
@@ -3412,11 +3412,11 @@ gl_20/cars
     0x84 Find__8HitShapeP8HitTableUi
     0x7c Free__8HitShapeP8HitTable
     0x5c __7CarDoor
-    0x1b0 __8LastCarsP4TaskiPP7CarInfoiP5Worldii
+    0x1b0 __8LastCarsP4TaskiPP7CarInfoiP5WorldP3Skyi
     0x64 FreeDoors__11PlayerTrain
     0x70 FreeAll__11PlayerTrain
     0xd0 Reload__11PlayerTraini
-    0x1f0 __11PlayerTrainP4TaskiPP7CarInfoiiP5Worldiii
+    0x1f0 __11PlayerTrainP4TaskiPP7CarInfoiiP5WorldP3Skyii
     0xe0 _._4Cars
     0x48 _._8LastCars
     0x48 _._10OtherTrain
@@ -3425,11 +3425,11 @@ gl_20/cars
     0x74 Release__t6RefPtr1Z6RefObj
 
 gl_20/outside
-    0x848 func_800DB2C8
-    0x18c func_800DBB10
-    0x74 func_800DBC9C
-    0xa0 func_800DBD10
-    0xc8 func_800DBDB0
+    0x848 __7OutsideP4TaskUi
+    0x18c Update__7Outside
+    0x74 AddLastCars__7Outside
+    0xa0 AddOtherTrain__7Outside
+    0xc8 _._7Outside
     0x134 func_800DBE78
     0x590 func_800DBFAC
     0x6cc func_800DC53C
@@ -3437,8 +3437,8 @@ gl_20/outside
     0xb4 func_800DCE6C
     0x48 func_800DCF20
     0x38 func_800DCF68
-    0x490 func_800DCFA0
-    0x7ac func_800DD430
+    0x490 Load__14SceneryTextureUiiiiiii
+    0x7ac Draw__14SceneryTextureP7ObjListP6Matrix
 
 gl_20/scenery
     0x4c Free__14SceneryTexture

@@ -26,6 +26,9 @@ public:
         }
     }
 
+    void Load(u32 id, s32 pri, s32 height, s32 width, s32 depth, s32 range, s32 speed);
+    void Draw(ObjList* objects, Matrix* view);
+    s32 IsLoaded() { return texture.info != NULL; }
     void Free();
 };
 

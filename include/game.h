@@ -512,6 +512,7 @@ public:
     s32 func_80063A78(s32);
     s32 func_80063BD0(Collider* collider);
     s32 func_80063C58();
+    s32 func_80064480();
     s32 func_80063D14();
     void func_80063D4C(s32);
     void func_80063D84(s32, s32);

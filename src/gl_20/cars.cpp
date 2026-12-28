@@ -224,8 +224,36 @@ void PlayerTrain::AddDoors2() {
     ADD_DOOR(10, 0, 0x66B, 0x08090036, 0x08090037, 0x08090038, 0)
 }
 
-OtherTrain::OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, s32 b, s32 firstArea)
-    : Cars(parent, id, infos, a, 0, world, b, firstArea, 0x08070000) {
+inline Car::Car() {
+    farCount = 0;
+    nearCount = 0;
+    nodes = NULL;
+    collider = NULL;
+}
+
+inline Car::~Car() { Free(); }
+
+inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Sky* sky, s32 firstArea, s32 bank)
+    : Task(parent, id, 2) {
+    s32 n = 0;
+
+    while (infos[n] != NULL) {
+        n++;
+    }
+    count = n;
+    cars = new Car[n];
+    while (n != 0) {
+        n--;
+        cars[n].Init(infos[n], firstArea + n, world, bank);
+    }
+    motion.func_800386CC(D_800C8008, a, sky);
+    motion.func_80038614(0);
+    kind = newKind;
+    speed = 400;
+}
+
+OtherTrain::OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea)
+    : Cars(parent, id, infos, a, 0, world, sky, firstArea, 0x08070000) {
     if (D_800C5640->func_8001CD64(0x6A0)) {
         motion.func_80038614(0);
     } else {
@@ -393,6 +421,23 @@ inline HitTable* HitShape::Free(HitTable* first) {
         }
     }
     return NULL;
+}
+
+inline LastCars::LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea)
+    : Cars(parent, id, infos, a, 0, world, sky, firstArea, 0x08080000) {
+    motion.func_80038614(0x60E0);
+    offset = 0;
+}
+
+inline PlayerTrain::PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Sky* sky, s32 newFirstArea, s32 bank)
+    : Cars(parent, id, newInfos, a, newKind, world, sky, newFirstArea, bank) {
+    infos = newInfos;
+    firstArea = newFirstArea;
+    if (bank == 0x08060000) {
+        AddDoors();
+    } else {
+        AddDoors2();
+    }
 }
 
 inline CarDoor::CarDoor() {}

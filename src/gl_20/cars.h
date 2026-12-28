@@ -101,13 +101,8 @@ public:
     u16 unk28;
     u16 unk2A;
 
-    Car() {
-        farCount = 0;
-        nearCount = 0;
-        nodes = NULL;
-        collider = NULL;
-    }
-    ~Car() { Free(); }
+    Car();
+    ~Car();
     void* operator new[](size_t size) { return malloc3(size); }
     void operator delete[](void* ptr) {
         if (ptr != NULL) {
@@ -121,6 +116,18 @@ public:
     void Free();
     void ShowParts(MATRIX* view);
     void MoveCollider(Matrix* m);
+};
+
+class Sky {
+public:
+    s32 unk00;
+    u8 unk04[8];
+
+    Sky();  /* func_800357C0 */
+    ~Sky(); /* func_80035774 */
+    s32 IsLoaded() { return unk00 != 0; }
+    void func_800356E0(ResourceTable* table, u32 id); /* load */
+    void func_80034888(ObjList* objects, Vec3* pos);  /* draw */
 };
 
 /* Door between two cars */
@@ -147,7 +154,7 @@ public:
     CarMotion();  /* func_800387FC */
     ~CarMotion(); /* func_800387A8 */
     void func_800372C8(s32 speed, Car* cars, s32 count);
-    void func_800386CC(void* unk, s32 a, s32 b);
+    void func_800386CC(void* unk, s32 a, Sky* sky);
     void func_80038614(s32 y);
 };
 
@@ -169,24 +176,7 @@ public:
     u16 speed;
     u16 kind;
 
-    Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, s32 b, s32 firstArea, s32 bank)
-        : Task(parent, id, 2) {
-        s32 n = 0;
-
-        while (infos[n] != NULL) {
-            n++;
-        }
-        count = n;
-        cars = new Car[n];
-        while (n != 0) {
-            n--;
-            cars[n].Init(infos[n], firstArea + n, world, bank);
-        }
-        motion.func_800386CC(D_800C8008, a, b);
-        motion.func_80038614(0);
-        kind = newKind;
-        speed = 400;
-    }
+    Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Sky* sky, s32 firstArea, s32 bank);
     virtual s32 Update() = 0;
     virtual ~Cars();
 
@@ -211,16 +201,7 @@ public:
     s32 firstArea;
     s32 time; /* until the train is gone */
 
-    PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, s32 b, s32 newFirstArea, s32 bank)
-        : Cars(parent, id, newInfos, a, newKind, world, b, newFirstArea, bank) {
-        infos = newInfos;
-        firstArea = newFirstArea;
-        if (bank == 0x08060000) {
-            AddDoors();
-        } else {
-            AddDoors2();
-        }
-    }
+    PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Sky* sky, s32 newFirstArea, s32 bank);
     virtual s32 Update();
 
     void AddDoors();
@@ -256,7 +237,7 @@ class OtherTrain : public Cars {
 public:
     s32 offset;
 
-    OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, s32 b, s32 firstArea);
+    OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea);
     virtual s32 Update();
 };
 
@@ -264,11 +245,7 @@ class LastCars : public Cars {
 public:
     s32 offset;
 
-    LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, s32 b, s32 firstArea)
-        : Cars(parent, id, infos, a, 0, world, b, firstArea, 0x08080000) {
-        motion.func_80038614(0x60E0);
-        offset = 0;
-    }
+    LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea);
     virtual s32 Update();
 };
 

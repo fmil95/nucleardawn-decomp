@@ -33,6 +33,7 @@ public:
 
     FogPalette(s32 start, u32 range, s32 x, s32 y, s32 colors, DepthTable* table);
     ~FogPalette();
+    void* operator new(size_t size) { return malloc3(size); }
     void operator delete(void* ptr) {
         if (ptr != NULL) {
             free3(ptr);
