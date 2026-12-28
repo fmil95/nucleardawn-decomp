@@ -1080,6 +1080,7 @@ public:
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
     ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);
+    void func_80076D2C(ColliderBase* collider); /* remove it */
     void func_80076D4C(ColliderBase* collider); /* add the one of an area */
     void func_80076B9C(Platform* platform); /* remove */
     void func_80076BBC(Platform* platform); /* add */

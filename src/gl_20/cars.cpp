@@ -373,30 +373,6 @@ void CarDoor::Update() {
     }
 }
 
-inline HitTable* GetBankTable(HitTable* first, u32 bank) {
-    HitTable* table = first;
-
-    do {
-        if (table->bank == bank) {
-            return table;
-        }
-        table = table->next;
-    } while (table != first);
-    return NULL;
-}
-
-inline HitTable* GetShapeTable(HitTable* first, void** shape) {
-    HitTable* table = first;
-
-    do {
-        if (shape >= table->shapes && shape < table->shapes + table->count) {
-            return table;
-        }
-        table = table->next;
-    } while (table != first);
-    return NULL;
-}
-
 /* Takes the shape with an id from its table */
 inline HitTable* HitShape::Find(HitTable* first, u32 id) {
     HitTable* table = GetBankTable(first, id & 0xFFFF0000);

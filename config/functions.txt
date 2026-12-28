@@ -2760,13 +2760,15 @@ gl_08/gl_08
     0x94 func_800E3610
     0x78 func_800E36A4
     0xc func_800E371C
-    0x24c func_800E3728
-    0x388 func_800E3974
-    0x140 func_800E3CFC
-    0x84 func_800E3E3C
-    0x7c func_800E3EC0
-    0x48 func_800E3F3C
-    0xd0 func_800E3F84
+
+gl_08/gate
+    0x24c __4GateP10SpawnParamP4Taski
+    0x388 Update__4Gate
+    0x140 MoveCollider__4GateP6Matrix
+    0x84 Find__8HitShapeP8HitTableUi
+    0x7c Free__8HitShapeP8HitTable
+    0x48 IsSet__4Gate
+    0xd0 _._4Gate
     0x78 func_800E4054
     0xc func_800E40CC
 

@@ -13,6 +13,31 @@ struct HitTable {
     void** shapes;
 };
 
+/* Finds a table by its bank, or by one of its shapes */
+inline HitTable* GetBankTable(HitTable* first, u32 bank) {
+    HitTable* table = first;
+
+    do {
+        if (table->bank == bank) {
+            return table;
+        }
+        table = table->next;
+    } while (table != first);
+    return NULL;
+}
+
+inline HitTable* GetShapeTable(HitTable* first, void** shape) {
+    HitTable* table = first;
+
+    do {
+        if (shape >= table->shapes && shape < table->shapes + table->count) {
+            return table;
+        }
+        table = table->next;
+    } while (table != first);
+    return NULL;
+}
+
 class HitShape {
 public:
     void** ptr;
