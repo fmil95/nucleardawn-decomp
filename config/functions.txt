@@ -3241,35 +3241,37 @@ gl_15/gl_15
     0xb74 func_800E6128
     0x6f0 func_800E6C9C
 
-gl_16/gl_16
+gl_16/enemy
     0x264 func_800D8BCC
-    0x184 func_800D8E30
-    0x254 func_800D8FB4
-    0x1c0 func_800D9208
-    0x244 func_800D93C8
-    0x1b8 func_800D960C
-    0x1f0 func_800D97C4
-    0x394 func_800D99B4
-    0x6cc func_800D9D48
-    0x2c0 func_800DA414
-    0x994 func_800DA6D4
-    0x1e8 func_800DB068
-    0x10e4 func_800DB250
-    0x598 func_800DC334
-    0x820 func_800DC8CC
-    0x64c func_800DD0EC
-    0x54 func_800DD738
-    0x54 func_800DD78C
-    0x54 func_800DD7E0
-    0x54 func_800DD834
-    0x54 func_800DD888
-    0x54 func_800DD8DC
-    0x58 func_800DD930
-    0x14 func_800DD988
-    0x10 func_800DD99C
-    0x18c func_800DD9AC
-    0x58 func_800DDB38
-    0x54 func_800DDB90
+    0x184 __7Ezako_APiPP9EnemyWorkP10EnemyParamii
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x1c0 __7Ezako_DPiPP9EnemyWorkP10EnemyParamii
+    0x244 __8Ezako_SSPiPP9EnemyWorkP10EnemyParamii
+    0x1b8 __9Ezako_SURPiPP9EnemyWorkP10EnemyParamii
+    0x1f0 __8Ezako_NtPiPP9EnemyWorkP10EnemyParamii
+    0x394 func_800A7314__8Ezako_NtiP7Command
+    0x6cc Think__8Ezako_NtiP7Command
+    0x2c0 func_800A7314__9Ezako_SURiP7Command
+    0x994 Think__9Ezako_SURiP7Command
+    0x1e8 CheckBox__8Ezako_SS
+    0x10e4 Think__8Ezako_SSiP7Command
+    0x598 Think__7Ezako_DiP7Command
+    0x820 Think__5EzakoiP7Command
+    0x64c Think__7Ezako_AiP7Command
+    0x54 _._7Ezako_A
+    0x54 _._5Ezako
+    0x54 _._7Ezako_D
+    0x54 _._8Ezako_SS
+    0x54 _._9Ezako_SUR
+    0x54 _._8Ezako_Nt
+    0x58 __9Ezako_RunPiPP9EnemyWorkP10EnemyParamii
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+    0x18c Think__9Ezako_RuniP7Command
+    0x58 func_800A7314__9Ezako_RuniP7Command
+    0x54 _._9Ezako_Run
+
+gl_16/gl_16
     0x49c func_800DDBE4
     0x1c4 func_800DE080
     0x54 func_800DE244
