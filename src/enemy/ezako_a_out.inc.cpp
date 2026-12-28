@@ -175,7 +175,7 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
                 no = 12;
                 cmd->no = 2;
                 cmd->state = 0;
-            } else if (cmd->state == 3 && collider.unk1A != D_800CA2E4->unk260->area) {
+            } else if (cmd->state == 3 && collider.unk1A != D_800CA2E4->unk260->collider.unk1A) {
                 no = 11;
                 wait = 2;
                 cmd->no = 0;

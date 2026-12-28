@@ -51,7 +51,7 @@ inline void Wait(Boss* boss) {
 /* The player is where the boss is going */
 inline s32 IsAtGoal(Boss* boss) {
     Player* player = D_800CA2E4->unk260;
-    return boss->collider.unk1A == player->area && player->sector == boss->goal;
+    return boss->collider.unk1A == player->collider.unk1A && player->sector == boss->goal;
 }
 
 s32 Boss::Shoot(Command* cmd) {

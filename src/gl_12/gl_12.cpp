@@ -476,8 +476,8 @@ s32 func_800DCDF0(void) {
                         Vec3 pos;
                         pos.Set(0, 0, 0);
                         D_800CA2E4->func_80065BCC(27, 0, &pos, 0, 0, 0);
-                        Vec3 playerPos = *(Vec3*)D_800CA2E4->unk260->pos;
-                        func_800787B8(&D_800CA2E4->unk260->hit, 53, Vec3(playerPos), 0, -1, 0, 0x100);
+                        Vec3 playerPos = *(Vec3*)&D_800CA2E4->unk260->pos.x;
+                        func_800787B8(&D_800CA2E4->unk260->collider.unk30, 53, Vec3(playerPos), 0, -1, 0, 0x100);
                         D_800C5640->func_8001CC90(FLAG(2), 1);
                         D_800C5640->func_8001CC90(FLAG(3), 1);
                         D_800C5640->func_8001CC90(FLAG(6), 1);

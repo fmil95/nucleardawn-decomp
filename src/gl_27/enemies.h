@@ -32,7 +32,6 @@ public:
     virtual s32 func_800A7314(s32 no, Command* cmd);
     virtual s32 Think(s32 no, Command* cmd);
 
-    void MakeBody();
 };
 
 extern EnemyInfo D_800E9E84[];

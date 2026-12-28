@@ -38,6 +38,8 @@ struct Vec3 {
         z = v->z;
     }
 
+    void Set(const struct ShortPos* v);
+
     void Sub(const Vec3* a, const Vec3* b) {
         x = a->x - b->x;
         y = a->y - b->y;
@@ -58,6 +60,12 @@ struct ShortPos {
     s16 GetY() const { return y; }
     s16 GetZ() const { return z; }
 };
+
+inline void Vec3::Set(const ShortPos* v) {
+    x = v->x;
+    y = v->y;
+    z = v->z;
+}
 
 struct LVec : public VECTOR {
     void Set(s32 nx, s32 ny, s32 nz) {
@@ -126,6 +134,11 @@ struct SVec2 {
 
 struct SVec : public SVECTOR {
     void Set(s16 nx, s16 ny, s16 nz) {
+        vx = nx;
+        vy = ny;
+        vz = nz;
+    }
+    void SetAngles(s32 nx, s32 ny, s32 nz) {
         vx = nx;
         vy = ny;
         vz = nz;
@@ -477,32 +490,103 @@ struct Voice {
     void* operator new(size_t size) { return malloc3(size); }
 };
 
+class ColliderBase {
+public:
+    u8 unk00[0x10];
+    s32 flags; /* 1: enabled */
+    s32 unk14;
+    s8 kind;
+    s8 unk19;
+    s16 unk1A;
+    s16 top;
+    s16 bottom;
+    Vec3 pos;
+    s32 unk2C;
+    HitInfo unk30;
+    u8 unk38[0x18];
+
+    void SetOwner(s32 n) { unk1A = n; }
+    void AddFlags(s32 n) { flags |= n; }
+    void SetKind(s32 n) { kind = n; }
+    void Enable() { flags |= 1; }
+    void Disable() { flags &= ~1; }
+    void DisableBody() { flags &= ~4; }
+    s32 GetOwner() { return unk1A; }
+    s32 GetBottom() { return bottom; }
+    virtual ~ColliderBase();
+    virtual s32 GetType();
+    virtual void unkVirtual3();
+    virtual void SetPos(Vec3* pos);
+    virtual void unkVirtual5(Matrix* m);
+    virtual Vec3& GetPos();
+    virtual void SetRadius(s32 radius);
+    virtual void unkVirtual8();
+    virtual void SetHeight(s32 height);
+    virtual void unkVirtual10();
+    virtual void SetAngle(s16 angle);
+};
+
+class Collider : public ColliderBase {
+public:
+    s32 unk54;
+
+    Collider();
+    virtual ~Collider();
+
+    void* operator new(size_t size) { return malloc3(size); }
+};
+
 struct Player {
     u8 unk00[0x24];
     s16 motion;
-    u8 unk26[0x1E];
+    u8 unk26[0x16];
+    s32 unk3C;
+    u8 unk40[4];
     class Skeleton* unk44;
     class Skeleton* unk48;
-    s32 pos[3];
+    Vec3 pos;
     u8 unk58[0xC];
     SVec rot;
-    u8 unk6C[0x26];
-    s16 area;
-    u8 unk94[0x14];
-    HitInfo hit;
-    u8 unkB0[0xE4];
+    u8 unk6C[0xC];
+    Collider collider;
+    u8 unkD0[0xB0];
+    struct {
+        u8 unk00[0xA];
+        s16 unk0A;
+    }* unk180;
+    u8 unk184[0x10];
     s16 sector; /* part of the area */
     u8 unk196[0x14];
     s16 height;
     u8 unk1AC[0x24];
     s32 unk1D0;
-    u8 unk1D4[0x2A];
+    s32 unk1D4; /* flags */
+    s32 action;
+    u8 unk1DC[4];
+    s32 unk1E0;
+    u8 unk1E4[8];
+    s32 time; /* in the step */
+    s32 step; /* of the action */
+    u8 unk1F4[0xA];
     s16 unk1FE;
     u8 unk200[4];
     s16 unk204;
     s16 unk206;
-    u8 unk208[0x40];
+    s16 nextArea;
+    s16 nextAngle;
+    Vec3 nextPos;
+    u8 unk218[0x30];
     s8 unk248;
+    u8 unk249[0x2B];
+    s16 unk274;
+    u8 unk276[0x24];
+    s16 routeIndex;
+    s16 routeStart; /* number of its first point */
+    u8 unk29E[2];
+    s16* route; /* points of the area; ends with -1 */
+    s16 unk2A4;
+    u8 unk2A6[6];
+    s32 unk2AC;
 
     void func_80087714(s16 area, s16 type, Vec3* pos, s16 angle);
 };
@@ -608,6 +692,7 @@ public:
     void func_80065334(s32, s32);
     void func_80065358(s32, s32);
     s32 func_800653E8(s32, s32, s32);
+    void func_800659D8();
     void func_800659EC(const char** lines, s32 duration);
     void func_80063B5C(s32, s32);
     void func_80065960();
@@ -633,6 +718,7 @@ public:
     void func_8006647C(s32);
     s32 func_8006676C(s32, s32, s32, s32);
     void func_8006697C(s32, s32, s32, s32);
+    void func_80066954(s32);
     void func_80066ADC(s32, s32);
     s32 func_80066840(); /* part of the area where the player is */
     void func_80066BD0(s32, s32);
@@ -651,6 +737,7 @@ public:
     void func_8006A6F8(s32 time);
     s32 func_8006771C(s32, s32, MATRIX* m, Resource* resources);
     s32 func_800677F0(s32, s32, MATRIX* m, Resource* resources, s32 count);
+    s32 func_800678A0(s32 area, s32, Vec3* pos, s32, s32, s32); /* priority of a point, <0: not visible */
     s16 func_80067920(s32, MATRIX* m);
     s32 func_800675A0();
     void func_800675E8(s32);
@@ -697,6 +784,7 @@ public:
         cameraArea = area;
         camera.Copy(m);
     }
+    Task* GetObjects() { return unk48; }
     void func_80063E08(Voice* voice);
     void func_80063FF8(s32 sound, Voice* voice);
     void func_8005A364(s32, Vec3* pos, s32, s16*, s16*, s32, s32);
@@ -705,13 +793,20 @@ public:
     s32 func_80064EB8(s32, s32, s32);
     void func_8006A614();
     void func_8006A650();
+    s32 func_8006A9D8(s32, s32);
+    void func_8006AAC8(s32);
     s32 func_8006BCE0(s32 type, s32 no);
     void func_8005AA1C(s32, s32);
     void func_8005E5F0();
     s32 func_80064DD0(s32, s32);
+    void func_800644F0(Vec3* pos, s32 area, Vec3* out, s32);
+    void func_8005A6C4(s32, s32, const s16*, s32);
+    void func_80066534(s32);
+    void func_80066580();
     s32 func_80064E08(s32 door, s32 area);
     s32 func_80064EF0(s32 door, s32 area, s32);
     s32 func_80067AD4(s32 area, s32); /* flags of the view of another area */
+    s32 func_80067B58(); /* the area stays loaded */
     s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */
     void func_80064580(MATRIX*, MATRIX*, s32);
     ShortPos* func_800646FC(s32 area, s32 sector); /* middle of a part of an area */
@@ -866,6 +961,7 @@ struct ScreenCopy {
     u8 unk00[0x44];
     World* world;
 
+    void func_8002ABE0(s32);
     void func_8002B064();
 };
 
@@ -964,51 +1060,6 @@ struct Cylinder {
     s16 height;
 };
 
-class ColliderBase {
-public:
-    u8 unk00[0x10];
-    s32 flags; /* 1: enabled */
-    s32 unk14;
-    s8 kind;
-    s8 unk19;
-    s16 unk1A;
-    s16 top;
-    s16 bottom;
-    Vec3 pos;
-    s32 unk2C;
-    HitInfo unk30;
-    u8 unk38[0x18];
-
-    void SetOwner(s32 n) { unk1A = n; }
-    void AddFlags(s32 n) { flags |= n; }
-    void SetKind(s32 n) { kind = n; }
-    void Enable() { flags |= 1; }
-    void Disable() { flags &= ~1; }
-    void DisableBody() { flags &= ~4; }
-    s32 GetOwner() { return unk1A; }
-    virtual ~ColliderBase();
-    virtual s32 GetType();
-    virtual void unkVirtual3();
-    virtual void SetPos(Vec3* pos);
-    virtual void unkVirtual5(Matrix* m);
-    virtual Vec3& GetPos();
-    virtual void SetRadius(s32 radius);
-    virtual void unkVirtual8();
-    virtual void SetHeight(s32 height);
-    virtual void unkVirtual10();
-    virtual void SetAngle(s16 angle);
-};
-
-class Collider : public ColliderBase {
-public:
-    s32 unk54;
-
-    Collider();
-    virtual ~Collider();
-
-    void* operator new(size_t size) { return malloc3(size); }
-};
-
 /* Collider with a top that can be stood on */
 class Platform : public ColliderBase {
 public:
@@ -1080,6 +1131,7 @@ public:
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
     ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);
+    ColliderBase* func_800769B0(s32 area, Vec3* pos, s16 range, LineHit* hit); /* floor under a point */
     void func_80076D2C(ColliderBase* collider); /* remove it */
     void func_80076D4C(ColliderBase* collider); /* add the one of an area */
     void func_80076B9C(Platform* platform); /* remove */

@@ -126,7 +126,7 @@ s32 Boss::Think(s32 no, Command* cmd) {
     } else if (unk230 < farRange) {
         newZone = 2;
     } else {
-        row = GetRow(D_800CA2E4->unk260->area, D_800CA2E4->unk260->sector);
+        row = GetRow(D_800CA2E4->unk260->collider.unk1A, D_800CA2E4->unk260->sector);
         newZone = 3;
         if (row == -1) {
             newZone = 4;
@@ -200,7 +200,7 @@ s32 Boss::Think(s32 no, Command* cmd) {
                 } else {
                     action = STAND;
                 }
-            } else if (GetSide(D_800CA2E4->unk260->area) == GetSide(collider.unk1A)) {
+            } else if (GetSide(D_800CA2E4->unk260->collider.unk1A) == GetSide(collider.unk1A)) {
                 turn = GetTurn();
                 if (turn == 0) {
                     action = FIREBALL;
@@ -306,10 +306,10 @@ s32 Boss::Think(s32 no, Command* cmd) {
         break;
     case APPROACH:
     case MOVE:
-        side = GetSide(D_800CA2E4->unk260->area);
-        row = GetRow(D_800CA2E4->unk260->area, D_800CA2E4->unk260->sector);
+        side = GetSide(D_800CA2E4->unk260->collider.unk1A);
+        row = GetRow(D_800CA2E4->unk260->collider.unk1A, D_800CA2E4->unk260->sector);
         if (row != -1) {
-            if (collider.GetOwner() == D_800CA2E4->unk260->area) {
+            if (collider.GetOwner() == D_800CA2E4->unk260->collider.unk1A) {
                 result = 9;
                 SetCommand(10, 0, 0, NULL);
             } else if (side == GetSide(collider.GetOwner())) {
@@ -324,7 +324,7 @@ s32 Boss::Think(s32 no, Command* cmd) {
                     SetCommand(1, way.sector, way.area, NULL);
                 }
             } else if (row == GetRow(collider.GetOwner(), sector)) {
-                if (IsBackArea(D_800CA2E4->unk260->area)) {
+                if (IsBackArea(D_800CA2E4->unk260->collider.unk1A)) {
                     row--;
                 } else {
                     row++;
@@ -354,7 +354,7 @@ s32 Boss::Think(s32 no, Command* cmd) {
                 result = 11;
                 SetCommand(1, D_800E9178[row][side].sector, D_800E9178[row][side].area, NULL);
             } else {
-                s32 back = IsBackArea(D_800CA2E4->unk260->area);
+                s32 back = IsBackArea(D_800CA2E4->unk260->collider.unk1A);
                 way = GetWay(D_800E9238[back][side].area, D_800E9238[back][side].sector);
                 if (way.area == collider.unk1A) {
                     result = 9;
@@ -378,13 +378,13 @@ s32 Boss::Think(s32 no, Command* cmd) {
         flame->SetOff();
         side = GetSide(collider.GetOwner());
         row = GetRow(collider.GetOwner(), sector);
-        if (D_800CA2E4->unk260->area == collider.GetOwner() && row != -1) {
+        if (D_800CA2E4->unk260->collider.unk1A == collider.GetOwner() && row != -1) {
             result = 11;
             side = side == 0;
             SetCommand(1, D_800E9178[row][side].sector, D_800E9178[row][side].area, NULL);
             mode &= ~1;
         } else {
-            row = IsBackArea(D_800CA2E4->unk260->area) == 0;
+            row = IsBackArea(D_800CA2E4->unk260->collider.unk1A) == 0;
             way = GetWay(D_800E9238[row][side].area, D_800E9238[row][side].sector);
             if (collider.unk1A == way.area) {
                 result = 9;
@@ -609,12 +609,12 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
             cmd->unk04--;
             Turn(this, turnSpeed);
             target = GetPlayerPos();
-            target = AimPoint(&collider.unk30, D_800CA2E4->unk260->area, target, collider.unk1A);
+            target = AimPoint(&collider.unk30, D_800CA2E4->unk260->collider.unk1A, target, collider.unk1A);
             p = Vec3(target);
             if (flame->IsHit(&p)) {
-                HitInfo* hit = &GetPlayer()->hit;
+                HitInfo* hit = &GetPlayer()->collider.unk30;
 
-                Hit(hit, 45, GetPlayerPos(), D_800CA2E4->unk260->area, unk24);
+                Hit(hit, 45, GetPlayerPos(), D_800CA2E4->unk260->collider.unk1A, unk24);
             }
             if (cmd->unk04 <= 0) {
                 func_8005423C(cmd->no >> 8, -1);

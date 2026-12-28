@@ -865,7 +865,7 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
             } else {
                 if (mWaitWork > 5) {
                     if (unk232 < 700 && unk232 != -1) {
-                        HitInfo* target = &D_800CA2E4->unk260->hit;
+                        HitInfo* target = &D_800CA2E4->unk260->collider.unk30;
 
                         func_800787B8(target, 40, GetPosition(this), 0, -1, 0, 0x100);
                     }

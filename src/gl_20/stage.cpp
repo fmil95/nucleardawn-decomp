@@ -70,7 +70,7 @@ void func_800DF910(void) {
 
         if (IsInside()) {
             if (D_800CA2E4->func_80063A78(0)) {
-                if (IsAtRear((Vec3*)D_800CA2E4->unk260->pos)) {
+                if (IsAtRear(&D_800CA2E4->unk260->pos)) {
                     D_800CA2E4->func_80066CC4(16, -1);
                 } else {
                     D_800CA2E4->func_80066CC4(20, -1);

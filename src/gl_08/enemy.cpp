@@ -1,3 +1,4 @@
+#include "talk.h"
 #include "enemy.h"
 
 s16 D_800E7900[] = { 0x7FFF, 0x7FFF };
@@ -20,16 +21,8 @@ s16 D_800E7948[] = { 0x7FFF, 21, 23, 0x7FFF, 0x7FFF };
 
 s16 D_800E7954[] = { 56, 0x7FFF, 0x7FFF };
 
-/* Paths of the enemy that runs away */
-extern "C" {
-extern const s16 D_800E72E8[];
-extern const s16 D_800E7300[];
-extern const s16 D_800E7318[];
-extern const s16 D_800E7330[];
-extern const s16 D_800E735C[];
-}
-
-const s16* D_800E795C[] = {
+/* What the enemies say */
+const char* D_800E795C[] = {
     D_800E7318, D_800E7330, NULL, D_800E72E8, D_800E7300, NULL, D_800E735C, NULL, NULL,
 };
 
@@ -161,7 +154,3 @@ s32 func_800D8E10(EnemyParam* param, s32 a, s32 b) {
 #include "../enemy/ezako_sur.inc.cpp"
 #include "../enemy/ezako_07.inc.cpp"
 #include "../enemy/ezako.inc.cpp"
-
-/* Not matching yet (tools/nonmatching.py) */
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/enemy", CheckSight__8Ezako_07);
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/enemy", Think__8Ezako_07iP7Command);

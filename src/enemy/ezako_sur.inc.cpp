@@ -112,7 +112,7 @@ s32 Ezako_SUR::Think(s32 no, Command* cmd) {
         break;
     }
     DebugPrintColor(64, 0xFF, "%d (Time %d)\n", sector, wait);
-    DebugPrintColor(64, 0xFF, "PlayerCar %d : EnemyCar  %d\n", D_800CA2E4->unk260->area, collider.unk1A);
+    DebugPrintColor(64, 0xFF, "PlayerCar %d : EnemyCar  %d\n", D_800CA2E4->unk260->collider.unk1A, collider.unk1A);
 
     switch (state) {
     case eZSUR_Default:

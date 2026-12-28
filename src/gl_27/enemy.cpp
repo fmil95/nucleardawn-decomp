@@ -158,25 +158,31 @@ s32 Hisyo::func_800A7314(s32 no, Command* cmd) {
     return no;
 }
 
-void Hisyo::MakeBody() {
-    body = new FadingBody(D_800C8004, 0x7FFF, 8);
-    body->func_800A8E68(&unk48->list.bones[1].model, 0);
-    body->func_800A8E68(&unk48->list.bones[4].model, 1);
-    body->func_800A8E68(&unk48->list.bones[5].model, 2);
-    body->func_800A8E68(&unk48->list.bones[6].model, 3);
-    body->func_800A8E68(&unk44->list.bones[1].model, 4);
-    body->func_800A8E68(&unk44->list.bones[4].model, 5);
-    body->func_800A8E68(&unk44->list.bones[3].model, 6);
-    body->func_800A8E68(&unk44->list.bones[5].model, 7);
-    body->brightness = 60;
-    s32 n = ((BodyInfo*)unk184)->unk30;
-    body->unk74 = n;
-}
+/* A template: its first use between the switches of Think shows in the code of the second one */
+template<class T> inline void ChangeState(T& state, s32 newState) { state = newState; }
 
 s32 Hisyo::Think(s32 no, Command* cmd) {
+    struct Body {
+        static void Make(Hisyo* e) {
+            e->body = new FadingBody(D_800C8004, 0x7FFF, 8);
+            e->body->func_800A8E68(&e->unk48->list.bones[1].model, 0);
+            e->body->func_800A8E68(&e->unk48->list.bones[4].model, 1);
+            e->body->func_800A8E68(&e->unk48->list.bones[5].model, 2);
+            e->body->func_800A8E68(&e->unk48->list.bones[6].model, 3);
+            e->body->func_800A8E68(&e->unk44->list.bones[1].model, 4);
+            e->body->func_800A8E68(&e->unk44->list.bones[4].model, 5);
+            e->body->func_800A8E68(&e->unk44->list.bones[3].model, 6);
+            e->body->func_800A8E68(&e->unk44->list.bones[5].model, 7);
+            e->body->brightness = 60;
+            s32 n = ((BodyInfo*)e->unk184)->unk30;
+            e->body->unk74 = n;
+        }
+    };
+
     if (bodyDelay < 3) {
         if (bodyDelay == 2) {
-            MakeBody();
+            void (*make)(Hisyo*) = Body::Make; /* called through a pointer, so it is not inlined */
+            make(this);
         }
         bodyDelay++;
     } else {
@@ -210,7 +216,7 @@ s32 Hisyo::Think(s32 no, Command* cmd) {
     DebugPrintColor(0x40, 0xFFFF, "mDispFire:%x\n", body);
     if (no == 1 && cmd->state == 1) {
         wasIdle = 1;
-        state = eZHisyo_Search;
+        ChangeState(state, eZHisyo_Search);
         no = 0;
         cmd->state = 0;
     }
@@ -371,6 +377,3 @@ s32 Hisyo::Think(s32 no, Command* cmd) {
 }
 
 Hisyo::~Hisyo() { delete body; }
-
-/* The compiled code differs in the order of a few instructions of the first jump table */
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/enemy", Think__5HisyoiP7Command);

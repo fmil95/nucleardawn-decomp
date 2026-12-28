@@ -76,6 +76,16 @@ struct SpawnParam {
         unk0E = 0;
         unk10 = n10;
     }
+    SpawnParam(s32 nflag, s16 n04, s16 ntype, s16 n0A, s16 n10, s16 n0C) {
+        flag = nflag;
+        unk04 = n04;
+        type = ntype;
+        unk08 = 0;
+        unk0A = n0A;
+        unk0C = n0C;
+        unk0E = 0;
+        unk10 = n10;
+    }
 };
 
 /* Placement of the parts of a stage */

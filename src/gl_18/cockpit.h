@@ -12,21 +12,21 @@ class CockpitScreen : public EventScreen {
 public:
     enum { PICTURES = 28, BACKS = 4, LINES = 3 };
 
-    s32 unk168;
-    s32 unk16C;
+    const char** question;
+    s32 result;
     s32 time; /* left, in frames */
     s32 frame;
     u16 arrows; /* 1: up, 2: down */
-    s16 needle;
-    s16 unk17C;
-    s16 unk17E;
-    s16 unk180;
+    u16 needle; /* speed */
+    s16 acceleration;
+    s16 slip; /* speed that is lost */
+    s16 steadyTime; /* left until the speed is accepted */
     s16 gear;
     s32 distance; /* to car 4 */
-    s32 unk188;
-    s32 unk18C;
-    s32 unk190;
-    s32 unk194;
+    s32 trainPos; /* end of car 4 */
+    s32 oldPos;
+    s32 trainZ;
+    s32 z;
     QuadPoly polys[PICTURES][2];
     FlatPoly needlePolys[2];
     GradPoly backs[BACKS][2];
@@ -37,14 +37,14 @@ public:
     TextLine** lines;
     s32 isNegative;
     s32 blink;
-    s32 unkD10;
-    s32 unkD14;
-    s32 unkD18;
+    s32 demoStep;
+    s32 demoTime;
+    s32 isBeside; /* car 4 is on the right */
     s32 angleX;
     s32 angleY;
     Vec3 cameraPos;
 
-    CockpitScreen(Task* parent, s32 id, s32* result);
+    CockpitScreen(s32 type, s32* resultPtr);
     virtual ~CockpitScreen();
     virtual void Step();
 
@@ -65,6 +65,7 @@ public:
 
 extern "C" {
 s32 func_8004E19C(MATRIX* view, s32 radius); /* on the screen */
+void func_8004D644(void* view, s32, s32, s32, s32);
 void func_80045694(MATRIX* m, s32 x, s32 y, s32 z);
 }
 

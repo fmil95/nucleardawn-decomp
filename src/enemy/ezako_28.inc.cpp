@@ -1,6 +1,6 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-inline s32 IsPlayerAway(Ezako_28* e) { return e->param->unk0A != 0 && e->homeArea != D_800CA2E4->unk260->area; }
+inline s32 IsPlayerAway(Ezako_28* e) { return e->param->unk0A != 0 && e->homeArea != D_800CA2E4->unk260->collider.unk1A; }
 
 s32 Ezako_28::Think(s32 no, Command* cmd) {
     s32 result = no;

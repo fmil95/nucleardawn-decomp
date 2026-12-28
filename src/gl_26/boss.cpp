@@ -100,9 +100,9 @@ inline s32 IsBetween(s32 n, s32 first, s32 end) { return first <= n && n < end; 
 inline s32 GetPlayerPlace() {
     Player* player = D_800CA2E4->unk260;
 
-    if (player->area == 8) {
+    if (player->collider.unk1A == 8) {
         return 0;
-    } else if (player->area == 9) {
+    } else if (player->collider.unk1A == 9) {
         if (IsBetween(player->sector, 0, 15)) {
             return 1;
         } else if (IsBetween(player->sector, 15, 30)) {
@@ -651,7 +651,7 @@ s32 Boss::ShootUp(s32 no, Command* cmd) {
 }
 
 inline Player* GetPlayer() { return D_800CA2E4->unk260; }
-inline s32 GetPlayerArea() { return D_800CA2E4->unk260->area; }
+inline s32 GetPlayerArea() { return D_800CA2E4->unk260->collider.unk1A; }
 
 s32 Boss::ShootBoth(s32 no, Command* cmd) {
     Vec3 p;
@@ -674,16 +674,16 @@ s32 Boss::ShootBoth(s32 no, Command* cmd) {
     case 2:
         if (func_80056CAC(0) == 1) {
             p = func_80056B2C(0, 31, 0);
-            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->area);
+            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[0].SetTrans(Vec3(p));
             func_80045694(&hands[0], 0x400, 0x800, 0);
-            new Shot(&hands[0], D_800CA2E4->unk260->area, &collider, 0, NULL, -1);
+            new Shot(&hands[0], D_800CA2E4->unk260->collider.unk1A, &collider, 0, NULL, -1);
             new Effect(GetParent(), 0x25, unk40, 0, GetPlayerArea(), &hands[1]);
             p = func_80056B2C(1, 31, 0);
-            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->area);
+            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[1].SetTrans(Vec3(p));
             func_80045694(&hands[1], 0x400, 0x800, 0);
-            new Shot(&hands[1], D_800CA2E4->unk260->area, &collider, 0, NULL, -1);
+            new Shot(&hands[1], D_800CA2E4->unk260->collider.unk1A, &collider, 0, NULL, -1);
             new Effect(GetParent(), 0x25, unk40, 0, GetPlayerArea(), &hands[0]);
         }
         if (func_80056DB8(1)) {
@@ -734,10 +734,10 @@ s32 Boss::ShootFan(s32 no, Command* cmd) {
     case 2:
         if (func_80056CAC(0) == 1) {
             p = func_80056B2C(hand, 31, 0);
-            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->area);
+            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[hand].SetTrans(Vec3(p));
             func_80045694(&hands[hand], 0x400, rot.GetY(), 0);
-            new Shot(&hands[hand], D_800CA2E4->unk260->area, &collider, 0, NULL, -1);
+            new Shot(&hands[hand], D_800CA2E4->unk260->collider.unk1A, &collider, 0, NULL, -1);
             new Effect(GetParent(), 0x25, unk40, 0, GetPlayerArea(), &hands[hand]);
             hand = hand == 0;
             if (pos.x >= 0) {
@@ -769,7 +769,7 @@ s32 Boss::ShootAt(s32 no, Command* cmd) {
     switch (unk294) {
     case 0:
         playerPos = GetPlayerPos();
-        playerArea = D_800CA2E4->unk260->area;
+        playerArea = D_800CA2E4->unk260->collider.unk1A;
         if (pos.x >= 0) {
             side = 0;
             hand = 0;
@@ -799,7 +799,7 @@ s32 Boss::ShootAt(s32 no, Command* cmd) {
     case 2:
         if (func_80056CAC(0) == 1) {
             p = func_80056B2C(hand, 31, 0);
-            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->area);
+            p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[hand].SetTrans(Vec3(p));
             func_80045694(&hands[hand], 0x400, rot.vy, 0);
             if (GetLevel() < 2) {
@@ -811,7 +811,7 @@ s32 Boss::ShootAt(s32 no, Command* cmd) {
                 goals[hand].y = GetPlayerPos().y;
                 goals[hand].z = GetPlayerPos().z;
             }
-            new Shot(&hands[hand], D_800CA2E4->unk260->area, &collider, 1, &goals[hand], -1);
+            new Shot(&hands[hand], D_800CA2E4->unk260->collider.unk1A, &collider, 1, &goals[hand], -1);
             new Effect(GetParent(), 0x25, unk40, 0, playerArea, &hands[hand]);
             hand = hand == 0;
         }
@@ -877,7 +877,7 @@ s32 Boss::Strike(s32 no, Command* cmd) {
         unk294 = 4;
     case 4:
         if (func_80056CAC(0) == 1 && unk230 < 201) {
-            func_800787B8(&D_800CA2E4->unk260->hit, 32, Vec3(pos), collider.unk1A, -1, 0, 0x100);
+            func_800787B8(&D_800CA2E4->unk260->collider.unk30, 32, Vec3(pos), collider.unk1A, -1, 0, 0x100);
         }
         if (func_80056DB8(1)) {
             unk294 = 0xFF;
@@ -949,7 +949,7 @@ void Boss::UpdateRocks() {
                 }
             }
             for (i = 0; i < 9; i++) {
-                new Rock(&p[i], GetPlayer()->area, rand() & 0xF, Rock::LOUD);
+                new Rock(&p[i], GetPlayer()->collider.unk1A, rand() & 0xF, Rock::LOUD);
             }
             rockTime = 0;
         }
@@ -980,7 +980,7 @@ void Boss::UpdateRocks() {
                 }
             }
             for (i = 0; i < 9; i++) {
-                new Rock(&p[i], GetPlayer()->area, rand() & 0x1E, Rock::LOUD);
+                new Rock(&p[i], GetPlayer()->collider.unk1A, rand() & 0x1E, Rock::LOUD);
             }
             rockTime = 0;
         }

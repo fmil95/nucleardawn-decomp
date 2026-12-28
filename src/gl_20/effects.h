@@ -66,6 +66,16 @@ public:
 
     /* gl_16 */
     s32 SmokeBox();
+
+    /* gl_14 */
+    s32 SmokeCorridor();
+    s32 ExplodeColumn();
+
+    /* gl_08 */
+    void Blaze();
+    s32 BurnWall();
+    s32 BurnFloor();
+    s32 BurstDoor();
 };
 
 #endif /* GL_20_EFFECTS_H */

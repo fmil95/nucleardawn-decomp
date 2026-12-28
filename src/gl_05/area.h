@@ -27,6 +27,8 @@ struct AreaInfo {
 class Lock {
 public:
     void func_8006958C();
+    u16 func_800694C0(s32 button); /* pressed */
+    u16 func_800694E4(s32 button); /* held */
 };
 
 extern s32 D_800C74CC;

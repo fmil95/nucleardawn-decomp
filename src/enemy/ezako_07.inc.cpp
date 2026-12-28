@@ -16,30 +16,35 @@ inline s32 IsTired(Ezako_07* e) {
     return ((rand() + 2) & 3) < shots;
 }
 
-s32 Ezako_07::CheckSight() {
-    Vec3 from = pos;
-    Vec3 to;
-
-    to = GetPlayerPos();
-    if (param->unk0A != 0) {
-        from.y = unk44->GetBone(0)->model->local.t[1] - 300;
-        to.y = GetPlayerMatrix().t[1];
-    } else {
-        from.y = unk44->GetBone(0)->model->local.t[1] - 600;
-        s32 height = D_800CA2E4->unk260->height;
-        to.y = GetPlayerMatrix().t[1] + height * 2 / 3;
-    }
-    to = AimPoint(&collider.unk30, D_800CA2E4->unk260->area, to, collider.GetOwner());
-    D_800CB61C->func_8007669C(collider.GetOwner(), &from, &to, &hit, &collider, 1);
-    return hit.GetKind();
-}
+inline void CopyPos(Vec3& to, const Vec3& from) { to = from; }
 
 s32 Ezako_07::Think(s32 no, Command* cmd) {
+    /* What stands between the enemy and the player */
+    struct Sight {
+        static s32 Check(Ezako_07* e) {
+            Vec3 from = e->pos;
+            Vec3 to;
+
+            CopyPos(to, GetPlayerPos());
+            if (e->param->unk0A != 0) {
+                from.y = e->unk44->GetBone(0)->model->local.t[1] - 300;
+                to.y = GetPlayerMatrix().t[1];
+            } else {
+                from.y = e->unk44->GetBone(0)->model->local.t[1] - 600;
+                s32 height = D_800CA2E4->unk260->height;
+                to.y = GetPlayerMatrix().t[1] + height * 2 / 3;
+            }
+            to = AimPoint(&e->collider.unk30, D_800CA2E4->unk260->collider.unk1A, to, e->collider.GetOwner());
+            D_800CB61C->func_8007669C(e->collider.GetOwner(), &from, &to, &e->hit, &e->collider, 1);
+            return e->hit.GetKind();
+        }
+    };
     s32 result = no;
 
     wait = CountDown(wait);
     if (checkTime == 0) {
-        sight = CheckSight();
+        s32 (*check)(Ezako_07*) = Sight::Check; /* called through a pointer, so it is not inlined */
+        sight = check(this);
         checkTime = 30;
     }
     checkTime--;
@@ -119,6 +124,7 @@ s32 Ezako_07::Think(s32 no, Command* cmd) {
         action = 2;
         unk26 = 0x900;
         unk2BC |= 2;
+        unk26 = 0x900;
         if (IsHiding(this)) {
             next = 2;
             shots = 0;

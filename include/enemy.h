@@ -53,7 +53,7 @@ Vec3 func_80078B7C(HitInfo* hit, s32 area, Vec3 pos, s32 owner);
 }
 
 inline Vec3 GetPlayerPos() {
-    return *(Vec3*)D_800CA2E4->unk260->pos;
+    return *(Vec3*)&D_800CA2E4->unk260->pos.x;
 }
 
 inline SVec GetPlayerRot() {

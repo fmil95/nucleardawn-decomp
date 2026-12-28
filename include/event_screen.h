@@ -51,6 +51,7 @@ public:
     virtual void Step();
     virtual s32 func_800BE4BC();
     OrderTable* func_800BE5F8();
+    MATRIX* GetView() { return &view; }
     void SetResult(s32 n) { *resultPtr = n; }
     void func_800BE164(s16 brightness);
     void func_800BE364(s32 file);

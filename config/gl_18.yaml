@@ -79,9 +79,8 @@ segments:
       - [0xe038, .data, gl_18/enemy3]
       - [0xe160, .data, gl_18/enemy4]
       - [0xe258, .data, gl_18/gl_18]
-      - [0xe308, data, data2]
-      - [0xe320, .data, gl_18/cockpit]
-      - [0xe328, data, data4]
+      - [0xe308, .data, gl_18/cockpit]
+      - [0xe338, data, data4]
       - [0xe350, .data, gl_18/boss]
       - [0xe480, data, data3]
       - { start: 0xe4c8, type: .bss, vram: 0x800E7090, name: gl_18/gl_18 }

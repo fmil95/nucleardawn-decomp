@@ -206,7 +206,3 @@ s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
 #include "../enemy/ezako_d.inc.cpp"
 #include "../enemy/ezako.inc.cpp"
 #include "../enemy/ezako_a.inc.cpp"
-
-/* Not matching yet (tools/nonmatching.py) */
-INCLUDE_ASM("../asm/gl_19/nonmatchings/gl_19/enemy", CheckSight__8Ezako_07);
-INCLUDE_ASM("../asm/gl_19/nonmatchings/gl_19/enemy", Think__8Ezako_07iP7Command);

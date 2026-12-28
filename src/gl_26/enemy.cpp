@@ -104,7 +104,3 @@ s32 func_800E1804(EnemyParam* param, s32 a, s32 b) {
 #include "../enemy/ezako_07.inc.cpp"
 #define EZAKO_E14_NO_TRACE
 #include "../enemy/ezako_e14.inc.cpp"
-
-/* Not matching yet (tools/nonmatching.py) */
-INCLUDE_ASM("../asm/gl_26/nonmatchings/gl_26/enemy", CheckSight__8Ezako_07);
-INCLUDE_ASM("../asm/gl_26/nonmatchings/gl_26/enemy", Think__8Ezako_07iP7Command);

@@ -1,7 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
 /* The player went to another area */
-inline s32 IsPlayerAway(Ezako* e) { return e->param->unk0A != 0 && e->homeArea != D_800CA2E4->unk260->area; }
+inline s32 IsPlayerAway(Ezako* e) { return e->param->unk0A != 0 && e->homeArea != D_800CA2E4->unk260->collider.unk1A; }
 inline s32 IsLucky(Ezako* e) { return (e->func_800A8500() & 1) && rand() < 0x800; }
 inline s32 IsJump(Ezako* e) { return !(e->unk2B6 & 1) && D_800CA2E4->func_80063BD0(&e->collider) > 0 && rand() < 0x2000; }
 

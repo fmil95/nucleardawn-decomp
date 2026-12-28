@@ -57,8 +57,9 @@ for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
                  ("gl_13", "talk"), ("gl_13", "screen_text"), ("gl_13", "message"), ("gl_13", "place"),
                  ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place"),
                  ("gl_19", "talk"), ("gl_19", "message"), ("gl_19", "place"),
-                 ("gl_16", "guard_talk"), ("gl_16", "mail"), ("gl_16", "message"), ("gl_16", "place"),
+                 ("gl_08", "talk"), ("gl_08", "message"), ("gl_16", "guard_talk"), ("gl_16", "mail"), ("gl_16", "message"), ("gl_16", "place"),
                  ("gl_11", "talk"), ("gl_11", "message"), ("gl_11", "place"),
+                 ("gl_14", "message"), ("gl_14", "place"), ("gl_09", "talk"), ("gl_09", "message"),
                  ("gl_18", "talk"), ("gl_18", "message"), ("gl_18", "place")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 
@@ -79,6 +80,21 @@ def wrap_new_sources(before: set[Path]) -> None:
     for path in set((ROOT / "src").rglob("*.cpp")) - before:
         include, body = path.read_text().split("\n", 1)
         path.write_text(f'{include}\n\nextern "C" {{\n{body.rstrip()}\n\n}} // extern "C"\n')
+
+
+# Sources whose .rodata the original linker put in the main executable
+MAIN_RODATA = {"gl_08/rope": 0x80017CA4}
+
+
+def move_main_rodata(t: Target) -> None:
+    """These sections are only there for the addresses: main has their contents."""
+    path = ROOT / "linker" / f"{t.name}.ld"
+    ld = path.read_text()
+    for source, address in MAIN_RODATA.items():
+        line = f"        build/{t.name}/src/{source}.o(.rodata);\n"
+        if source.startswith(t.name + "/") and f".main_rodata {address:#x}" not in ld:
+            ld = ld.replace(line, "").replace("    /DISCARD/ :", f"    .main_rodata {address:#x} (NOLOAD) : SUBALIGN(4)\n    {{\n{line}    }}\n\n    /DISCARD/ :")
+            path.write_text(ld)
 
 
 def patch_ld(t: Target) -> None:
@@ -235,6 +251,7 @@ def main() -> None:
     for t in TARGETS.values():
         patch_ld(t)
         align_data(t)
+        move_main_rodata(t)
     write_ninja(list(TARGETS.values()))
     print("configure: wrote build.ninja, now run `ninja`")
 

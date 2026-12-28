@@ -287,6 +287,12 @@ public:
         xy3.x = x3;
         xy3.y = y3;
     }
+    void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d) {
+        *(u32*)&xy0 = *(u32*)&a;
+        *(u32*)&xy1 = *(u32*)&b;
+        *(u32*)&xy2 = *(u32*)&c;
+        *(u32*)&xy3 = *(u32*)&d;
+    }
     void SetXY0(s32 x, s32 y) { xy0.Set(x, y); }
     void SetXY1(s32 x, s32 y) { xy1.Set(x, y); }
     void SetXY2(s32 x, s32 y) { xy2.Set(x, y); }

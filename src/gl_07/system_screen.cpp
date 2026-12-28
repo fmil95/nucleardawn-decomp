@@ -4,7 +4,7 @@ u32 D_800E4908[15] = {
     0x10090033, 0x10090034, 0x10090035, 0x10090036, 0x10090037, 0x10090038, 0x10090039, 0x1009003A,
     0x1009003B, 0x1009003C, 0x1009003D, 0x1009003E, 0x1009003F, 0x10090040, 0x10090041,
 };
-u32 D_800E4944 = 0x1009004C;
+u32 D_800E4944[1] = { 0x1009004C }; /* model of the cursor */
 s16 D_800E4948[3] = { -126, 110, 349 }; /* place of the cursor */
 PrimXY D_800E4950[3] = { { -53, 63 }, { 8, 63 }, { 69, 63 } };
 s32 D_800E495C = 255; /* color of the cursor */
@@ -260,10 +260,8 @@ void SystemScreen::Step() {
             }
         }
     }
-    do {
-        cursorPos.x = D_800E4948[cursor];
-    } while (0);
-    DrawPage(&cursorPos, D_800E4944);
+    cursorPos.x = D_800E4948[cursor];
+    DrawPage(&cursorPos, D_800E4944[0]);
     DrawCursor(D_800E4968);
     DrawSelected(D_800E496C);
     if (D_800E4970 >= 2) {
@@ -381,5 +379,3 @@ SystemScreen::~SystemScreen() {
 }
 
 ModelData* Resource::GetModel() { return (ModelData*)data; }
-
-INCLUDE_ASM("../asm/gl_07/nonmatchings/gl_07/system_screen", Step__12SystemScreen);

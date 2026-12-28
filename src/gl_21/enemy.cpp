@@ -198,5 +198,3 @@ s32 func_800E1804(EnemyParam* param, s32 a, s32 b) {
 
 /* Not matching yet (tools/nonmatching.py) */
 INCLUDE_ASM("../asm/gl_21/nonmatchings/gl_21/enemy", func_800A7314__8Ezako_26iP7Command);
-INCLUDE_ASM("../asm/gl_21/nonmatchings/gl_21/enemy", CheckSight__8Ezako_07);
-INCLUDE_ASM("../asm/gl_21/nonmatchings/gl_21/enemy", Think__8Ezako_07iP7Command);

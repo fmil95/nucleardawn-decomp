@@ -177,7 +177,7 @@ s32 Ezako_E_Out::Think(s32 no, Command* cmd) {
         }
         break;
     case eZEo_Debug:
-        DebugPrintColor(0x40, 0xFFFF, "GetCar [Pl]%d, [En]%d \n", D_800CA2E4->unk260->area, collider.unk1A);
+        DebugPrintColor(0x40, 0xFFFF, "GetCar [Pl]%d, [En]%d \n", D_800CA2E4->unk260->collider.unk1A, collider.unk1A);
         switch (no) {
         case 5:
             wait = 20;

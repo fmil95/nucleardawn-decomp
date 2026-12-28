@@ -32,7 +32,6 @@ public:
     Ezako_07(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b);
     virtual ~Ezako_07() {}
 
-    s32 CheckSight();
     virtual s32 Think(s32 no, Command* cmd);
 };
 

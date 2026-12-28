@@ -51,6 +51,6 @@ CheckArrows__13CockpitScreen = 0x800E1F58; // type:func
 SetCamera__13CockpitScreeni = 0x800E1F88; // type:func
 _._13CockpitScreen = 0x800E1FF4; // type:func
 _vt.13CockpitScreen = 0x800E5F68;
-__13CockpitScreenP4TaskiPi = 0x800DE244; // type:func
+__13CockpitScreeniPi = 0x800DE244; // type:func
 Step__13CockpitScreen = 0x800DE8E8; // type:func
 LoadVertex__Fii = 0x800E20F4; // type:func
