@@ -19,7 +19,7 @@ void FogPalette::MakeFades(s32 r, s32 g, s32 b, s32 strength) {
     FogColor* old = (FogColor*)malloc3(colors * sizeof(FogColor));
     RECT rect;
     s32 n;
-    s32 newR, newG, newB;
+    u32 newR, newG, newB;
 
     SetArea(&rect, x, y, colors, 1);
     StoreImage(&rect, (u_long*)clut);
@@ -46,9 +46,9 @@ void FogPalette::MakeFades(s32 r, s32 g, s32 b, s32 strength) {
                     newG = old[i].g;
                     newB = old[i].b;
                 } else {
-                    newR = old[i].r + (r - old[i].r) * n * strength / 24576;
-                    newG = old[i].g + (g - old[i].g) * n * strength / 24576;
-                    newB = old[i].b + (b - old[i].b) * n * strength / 24576;
+                    newR = old[i].r + ((r - old[i].r) * n * strength / 6 >> 12);
+                    newG = old[i].g + ((g - old[i].g) * n * strength / 6 >> 12);
+                    newB = old[i].b + ((b - old[i].b) * n * strength / 6 >> 12);
                 }
                 clut[i] = ((newR >> 3) & 0x1F) | ((newG << 2) & 0x3E0) | ((newB << 7) & 0x7C00) | (old[i].semiTrans << 15);
             }
@@ -108,7 +108,3 @@ FogPalette::FogPalette(s32 start, u32 range, s32 newX, s32 newY, s32 newColors, 
     }
     pri[6] = newTable->GetLast();
 }
-
-/* The compiled code uses other registers for the variables of these two */
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/fog", MakeFades__10FogPaletteiiii);
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/fog", __10FogPaletteiUiiiiP10DepthTable);

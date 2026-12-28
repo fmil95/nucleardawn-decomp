@@ -14,8 +14,13 @@ public:
 
     s32 GetLast() { return unk24 - 1; }
     s32 GetPri(s32 z) {
-        if (z < first || z >= end) {
-            return -1;
+        s32 pri = -1;
+
+        if (z < first) {
+            return pri;
+        }
+        if (z >= end) {
+            return pri;
         }
         return pris[(z - first) >> 2];
     }
