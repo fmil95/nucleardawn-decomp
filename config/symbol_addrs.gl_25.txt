@@ -1,1 +1,16 @@
 // GL.DPF entry 25, loaded at 0x800E1800
+__11Ezako_A_OutPiPP9EnemyWorkP10EnemyParamii = 0x800E19B8;
+__5EzakoPiPP9EnemyWorkP10EnemyParamii = 0x800E1B98;
+__8Ezako_SSPiPP9EnemyWorkP10EnemyParamii = 0x800E1DEC;
+CheckBox__8Ezako_SS = 0x800E2030;
+Think__8Ezako_SSiP7Command = 0x800E2218;
+Think__5EzakoiP7Command = 0x800E32FC;
+Think__11Ezako_A_OutiP7Command = 0x800E3B1C;
+_._11Ezako_A_Out = 0x800E43B8;
+_._5Ezako = 0x800E440C;
+_._8Ezako_SS = 0x800E4460;
+DebugPrint__FiPCce = 0x800E44B4;
+DebugPrintColor__FiiPCce = 0x800E44C8;
+_vt.8Ezako_SS = 0x800E4F70;
+_vt.5Ezako = 0x800E50F8;
+_vt.11Ezako_A_Out = 0x800E53B0;

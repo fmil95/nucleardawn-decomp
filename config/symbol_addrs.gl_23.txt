@@ -1,1 +1,25 @@
 // GL.DPF entry 23, loaded at 0x800E1800
+__14Ezako_A_OutSitPiPP9EnemyWorkP10EnemyParamii = 0x800E2258; // type:func
+Think__14Ezako_A_OutSitiP7Command = 0x800E2438; // type:func
+_._14Ezako_A_OutSit = 0x800E59C4; // type:func
+_vt.14Ezako_A_OutSit = 0x800E89F0;
+__8Ezako_SSPiPP9EnemyWorkP10EnemyParamii = 0x800E2014; // type:func
+Think__8Ezako_SSiP7Command = 0x800E2EDC; // type:func
+_._8Ezako_SS = 0x800E5970; // type:func
+_vt.8Ezako_SS = 0x800E8D98;
+__11Ezako_E_OutPiPP9EnemyWorkP10EnemyParamii = 0x800E1E54; // type:func
+Think__11Ezako_E_OutiP7Command = 0x800E3FC0; // type:func
+_._11Ezako_E_Out = 0x800E591C; // type:func
+_vt.11Ezako_E_Out = 0x800E9078;
+__5EzakoPiPP9EnemyWorkP10EnemyParamii = 0x800E1C00; // type:func
+Think__5EzakoiP7Command = 0x800E47B8; // type:func
+_._5Ezako = 0x800E58C8; // type:func
+_vt.5Ezako = 0x800E9200;
+__11Ezako_A_OutPiPP9EnemyWorkP10EnemyParamii = 0x800E1A20; // type:func
+Think__11Ezako_A_OutiP7Command = 0x800E4FD8; // type:func
+_._11Ezako_A_Out = 0x800E5874; // type:func
+_vt.11Ezako_A_Out = 0x800E9438;
+CheckBox__8Ezako_SS = 0x800E2CF4; // type:func
+DebugPrint__FiPCce = 0x800E5A18; // type:func
+DebugPrintColor__FiiPCce = 0x800E5A2C; // type:func
+__4BossPiPP9EnemyWorkP10EnemyParamii = 0x800E8354; // type:func

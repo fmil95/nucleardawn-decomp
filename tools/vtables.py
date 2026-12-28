@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+"""Move every vtable behind the code of its class.
+
+    cc1plus ... | tools/vtables.py | maspsx ...
+
+Our cc1plus 2.8.1 writes all the vtables at the end of the file. In the enemy sources of
+the game each one directly follows the last member function of its class, so its place in
+.rodata is behind the jump tables of that function. No option we tried makes the compiler do this;
+the original one was probably a slightly different build.
+"""
+
+import re
+import sys
+
+text = sys.stdin.read()
+# Inline functions that the source file defines behind their class; they come behind the vtable
+source = open(sys.argv[1]).read() if len(sys.argv) > 1 else ""
+inlines = {f"{name}__{len(cls)}{cls}" for cls, name in re.findall(r"^inline .*?(\w+)::(\w+)\(", source, flags=re.M)}
+VTABLE = re.compile(r"\t\.globl\t_vt\.(\w+)\n(?:\t\.rdata\n)?(?:\t\.align\t\d+\n)?_vt\.\1:\n(?:\t\.(?:half|word)\t.*\n)+")
+tables = list(VTABLE.finditer(text))
+for m in tables:
+    text = text.replace(m[0], "")
+for m in tables:
+    # Inline functions come last, starting with the destructors; they don't count
+    dtor = re.search(r"^\t\.ent\t_\._\w+\n", text, flags=re.M)
+    code = text[:dtor.start()] if dtor else text
+    ends = list(re.finditer(rf"^\t\.end\t(?:__maspsx_include_asm_hack_)?(?!__|_\._)\w+__{m[1]}\w*\n", code, flags=re.M))
+    ends = [e for e in ends if not any(i in e[0] for i in inlines)]
+    if not ends:
+        sys.exit(f"vtables.py: {m[1]} has no member function in this file")
+    end = ends[-1].end()
+    table = m[0].replace("\t.rdata\n", "")
+    text = text[:end] + "\t.rdata\n" + table + "\t.text\n" + text[end:]
+sys.stdout.write(text)

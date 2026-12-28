@@ -45,6 +45,12 @@ class Target:
 
 TARGETS = {"main": Target("main", "SLUS_011.51", expand_div=frozenset({"main/main_80021AB4"}))}
 TARGETS |= {n: Target(n, f"overlays/{n}.bin") for n in (f"gl_{i:02}" for i in range(30))}
+# Text tables: every string stays next to its table in .data, never merged
+for _n, _file in (("gl_04", "message"), ("gl_04", "place"), ("gl_28", "text"),
+                 ("gl_17", "item_message"), ("gl_17", "message"), ("gl_17", "place"),
+                 ("gl_10", "message"), ("gl_10", "place"),
+                 ("gl_06", "talk"), ("gl_06", "message"), ("gl_06", "place_name")):
+    TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings"]
 
 
 def run_splat(t: Target) -> str:
@@ -80,6 +86,26 @@ def patch_ld(t: Target) -> None:
         path.write_text(patched)
 
 
+def align_data(t: Target) -> None:
+    """The original linker aligned the data sections of every overlay source to
+    8 bytes (code to 4); splat only knows one alignment for a whole segment."""
+    if t.name == "main":
+        return
+    config = (ROOT / "config" / f"{t.name}.yaml").read_text()
+    owned = set(re.findall(r"^\s*- \[\w+, (\.(?:rodata|data)), (\S+)\]", config, flags=re.M))
+    path = ROOT / "linker" / f"{t.name}.ld"
+    ld = path.read_text()
+    align = "        . = ALIGN(8);\n"
+    patched = re.sub(r"^ *build/\S+?/src/(\S+)\.o\((\.(?:rodata|data))\);\n",
+                     lambda m: (align if (m[2], m[1]) in owned else "") + m[0],
+                     ld.replace(align, ""), flags=re.M)
+    if re.search(r"^\s*- .*\.bss\b", config, flags=re.M):
+        end = f"        {t.name}_DATA_END = .;\n"
+        patched = patched.replace(end, align + end)
+    if patched != ld:
+        path.write_text(patched)
+
+
 def objects_from_ld(t: Target) -> list[tuple[str, str]]:
     """(object, source) pairs referenced by splat's linker script."""
     prefix = f"build/{t.name}/"
@@ -106,14 +132,18 @@ rule as
   description = AS $in
 
 rule cc
-  command = PYTHON=$python MASPSX_FLAGS=$maspsx_flags tools/cc.sh $in $out $gccdir $aspsx $g -- $cflags
+  command = PYTHON=$python MASPSX_FLAGS=$maspsx_flags MOVE_VTABLES=$move_vtables tools/cc.sh $in $out $gccdir $aspsx $g -- $cflags
   depfile = $out.d
   deps = gcc
   description = CC $in
 
 rule ld
-  command = ${{cross}}ld -EL -nostdlib --no-check-sections -Map $out.map -T $ldscript -T $undef_syms -T $undef_funcs -o $out
+  command = ${{cross}}ld -EL -nostdlib --no-check-sections -Map $out.map -T $ldscript -T $syms -o $out
   description = LD $out
+
+rule link_syms
+  command = $python tools/link_syms.py $target $out $in
+  description = SYMS $out
 
 rule objcopy
   command = ${{cross}}objcopy -O binary --gap-fill 0x00 --pad-to $end $in $out
@@ -144,16 +174,18 @@ rule configure
             # INCLUDE_ASM pulls in .s files that the C preprocessor never sees
             inc = sorted(str(p.relative_to(ROOT)) for d in ("nonmatchings", "matchings")
                          for p in (ROOT / "asm" / t.name / d / rel).glob("*.s"))
-            w(f"build {obj}: cc {src} | tools/cc.sh tools/maspsx/maspsx.py {MACROS} {' '.join(inc)}\n"
+            w(f"build {obj}: cc {src} | tools/cc.sh tools/dmpsx.py tools/nonmatching.py tools/order.py config/inline_order.txt tools/vtables.py tools/maspsx/maspsx.py {MACROS} {' '.join(inc)}\n"
               f"  gccdir = tools/gcc-{t.gcc}\n  aspsx = {t.aspsx}\n  g = {t.g}\n"
               f"  cflags = {' '.join(t.cflags + (t.cxxflags if src.endswith('.cpp') else []) + t.file_cflags.get(str(rel), []))}\n"
-              + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else ""))
+              + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else "")
+              + ("  move_vtables = 1\n" if str(rel).endswith(("/enemy", "/boss")) else ""))
         ld = f"linker/{t.name}.ld"
-        us, uf = (f"linker/undefined_{k}_auto.{t.name}.txt" for k in ("syms", "funcs"))
         elf, binary = f"build/{t.name}/{t.name}.elf", f"build/{t.name}/{Path(t.original).name}"
         size = (ROOT / "disks/us" / t.original).stat().st_size
-        w(f"build {elf}: ld {' '.join(objs)} | {ld} {us} {uf}\n"
-          f"  ldscript = {ld}\n  undef_syms = {us}\n  undef_funcs = {uf}\n")
+        syms = f"build/{t.name}/syms.ld"
+        w(f"build {syms}: link_syms {' '.join(objs)} | tools/link_syms.py config/cxx_syms.txt "
+          f"{' '.join(sorted({f'config/symbol_addrs.{n}.txt' for n in ('main', t.name)}))}\n  target = {t.name}\n")
+        w(f"build {elf}: ld {' '.join(objs)} | {ld} {syms}\n  ldscript = {ld}\n  syms = {syms}\n")
         w(f"build {binary}: objcopy {elf}\n  end = {size:#x}\n")
         w(f"build check_{t.name}: check {binary} | config/{t.name}.sha1 tools/check.py\n  names = {t.name}\n")
         w(f"build {t.name}: phony check_{t.name}\n\n")
@@ -190,6 +222,7 @@ def main() -> None:
         sys.exit(f"configure: not split yet: {', '.join(missing)}")
     for t in TARGETS.values():
         patch_ld(t)
+        align_data(t)
     write_ninja(list(TARGETS.values()))
     print("configure: wrote build.ninja, now run `ninja`")
 

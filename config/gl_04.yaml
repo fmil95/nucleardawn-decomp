@@ -52,6 +52,17 @@ segments:
     subsegments:
       - [0x0, textbin, id]
       - [0x4, cpp, gl_04/gl_04]
-      - [0x2d58, rodata, rodata]
+      - [0x1140, cpp, gl_04/lever]
+      - [0x1734, cpp, gl_04/door]
+      - [0x2bfc, cpp, gl_04/start]
+      - [0x2d58, .rodata, gl_04/gl_04]
+      - [0x2db8, .rodata, gl_04/lever]
+      - [0x2df8, .rodata, gl_04/door]
+      - [0x2e78, .data, gl_04/message]
+      - [0x30a8, .data, gl_04/place]
+      - [0x30d0, .data, gl_04/gl_04]
+      - [0x3150, .data, gl_04/lever]
+      - [0x3190, .data, gl_04/door]
+      - { start: 0x31b8, type: .bss, vram: 0x800DBD80, name: gl_04/gl_04 }
 
   - [0x31c0]

@@ -51,6 +51,7 @@ segments:
     align: 4
     subsegments:
       - [0x0, cpp, gl_03/gl_03]
-      - [0x11e4, rodata, rodata]
+      - [0x11e4, .rodata, gl_03/gl_03]
+      - [0x1410, .data, gl_03/gl_03]
 
   - [0x1888]

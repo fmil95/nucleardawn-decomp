@@ -1,1 +1,20 @@
 // GL.DPF entry 3, loaded at 0x80133000
+Update__10DiscChange = 0x80133000;
+StartSave__10DiscChange = 0x80133210;
+Load__10DiscChange = 0x80133308;
+UpdateDisc__10DiscChange = 0x8013341C;
+DrawMessages__10DiscChangeii = 0x80133760;
+InitPrims__10DiscChange = 0x80133874;
+CheckKeys__10DiscChange = 0x80133BD4;
+ClearKeys__10DiscChange = 0x80133D68;
+DrawPrim__10DiscChangei = 0x80133D8C;
+FreePrims__10DiscChange = 0x80133DF8;
+FindDiscFile__10DiscChange = 0x80133E48;
+Unload__10DiscChange = 0x80133EA4;
+UpdateSave__10DiscChange = 0x80133F00;
+EndSave__10DiscChange = 0x80133F80;
+UpdateWindow__10DiscChange = 0x80133F88;
+CloseWindow__10DiscChange = 0x80133FC4;
+OpenWindow__10DiscChangePCc = 0x80134008;
+_._10DiscChange = 0x80134070;
+__10DiscChangeii = 0x80134104;

@@ -1,1 +1,16 @@
 // GL.DPF entry 4, loaded at 0x800D8BC8
+Step__11LeverScreen = 0x800D9D08;
+DrawLever__11LeverScreenP4Vec3T1 = 0x800DA024;
+_._11LeverScreen = 0x800DA1BC;
+__11LeverScreeniPi = 0x800DA210;
+__4DoorP10SpawnParamP4Taski = 0x800DA2FC;
+Update__4Door = 0x800DA8D8;
+DrawDoor__4Door = 0x800DADB0;
+ClearFlag__4Doori = 0x800DB48C;
+SetFlag__4Doori = 0x800DB4F8;
+IsHidden__4Door = 0x800DB560;
+TestFlag__4Doori = 0x800DB5A0;
+IsUnlocked__4Door = 0x800DB5F0;
+_._4Door = 0x800DB668;
+_vt.4Door = 0x800DBA20;
+_vt.11LeverScreen = 0x800DB980;

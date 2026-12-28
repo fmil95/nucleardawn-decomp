@@ -53,6 +53,7 @@ segments:
     subsegments:
       - [0x0, textbin, id]
       - [0x4, cpp, gl_22/gl_22]
-      - [0x14d0, rodata, rodata]
+      - [0x14d0, .rodata, gl_22/gl_22]
+      - [0x1560, .data, gl_22/gl_22]
 
   - [0x1600]

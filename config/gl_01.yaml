@@ -50,7 +50,19 @@ segments:
     vram: 0x80133000
     align: 4
     subsegments:
-      - [0x0, cpp, gl_01/gl_01]
-      - [0x3abc, rodata, rodata]
+      - [0x0, cpp, gl_01/option]
+      - [0x614, cpp, gl_01/vibration]
+      - [0xee8, cpp, gl_01/sound]
+      - [0x1b94, cpp, gl_01/page]
+      - [0x2128, cpp, gl_01/keyconfig]
+      - [0x3ac0, .rodata, gl_01/option]
+      - [0x3c58, .rodata, gl_01/vibration]
+      - [0x3da8, .rodata, gl_01/sound]
+      - [0x3fb0, .rodata, gl_01/page]
+      - [0x3ff8, .rodata, gl_01/keyconfig]
+      - [0x4568, .data, gl_01/option]
+      - [0x45a0, .data, gl_01/vibration]
+      - [0x45b8, .data, gl_01/sound]
+      - [0x45e0, .data, gl_01/keyconfig]
 
   - [0x45f8]

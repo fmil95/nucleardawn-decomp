@@ -1,1 +1,21 @@
 // GL.DPF entry 20, loaded at 0x800D8BC8
+__5FlashP4TaskiP4Vec3i = 0x800DFDC0; // type:func
+Draw3D__5Flash = 0x800DFF44; // type:func
+Update__5Flash = 0x800E0318; // type:func
+_._5Flash = 0x800E036C; // type:func
+LoadVertex2__Fii = 0x800E03B4; // type:func
+LoadVertex1__Fii = 0x800E03C4; // type:func
+LoadVertex0__Fii = 0x800E03D4; // type:func
+_vt.5Flash = 0x800E0DC8;
+Explode__11EffectPointi = 0x800DE310; // type:func
+Smoke__11EffectPoint = 0x800DE5B0; // type:func
+SparkCable__11EffectPoint = 0x800DE5F8; // type:func
+SparkRoof__11EffectPoint = 0x800DE7F8; // type:func
+SparkCoupling__11EffectPoint = 0x800DE9E4; // type:func
+MakeFades__10FogPaletteiiii = 0x800DDCE0; // type:func
+Add__10FogPalette = 0x800DE034; // type:func
+_._10FogPalette = 0x800DE0FC; // type:func
+__10FogPaletteiUiiiiP10DepthTable = 0x800DE178; // type:func
+Free__14SceneryTexture = 0x800DDBDC; // type:func
+_._14SceneryTexture = 0x800DDC28; // type:func
+__14SceneryTexture = 0x800DDC80; // type:func

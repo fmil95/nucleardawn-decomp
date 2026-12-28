@@ -1,1 +1,27 @@
 // GL.DPF entry 10, loaded at 0x800D8BC8
+__7Ezako_APiPP9EnemyWorkP10EnemyParamii = 0x800D8DFC; // type:func
+__7Ezako_EPiPP9EnemyWorkP10EnemyParamii = 0x800D8F80; // type:func
+__7Ezako_DPiPP9EnemyWorkP10EnemyParamii = 0x800D9118; // type:func
+__8Ezako_RPPiPP9EnemyWorkP10EnemyParamii = 0x800D92D8; // type:func
+func_800A6B14__8Ezako_RPiP7Command = 0x800D9430; // type:func
+AimAtPlayer__8Ezako_RP = 0x800D9650; // type:func
+func_800A6F30__8Ezako_RPiP7Command = 0x800D9718; // type:func
+func_800A7314__8Ezako_RPiP7Command = 0x800D9AD8; // type:func
+Think__8Ezako_RPiP7Command = 0x800D9DF8; // type:func
+func_800A7EC0__8Ezako_RPi = 0x800DA5E4; // type:func
+func_800A4F30__8Ezako_RPi = 0x800DA788; // type:func
+Think__7Ezako_DiP7Command = 0x800DA8B8; // type:func
+Think__7Ezako_EiP7Command = 0x800DAE50; // type:func
+Think__7Ezako_AiP7Command = 0x800DB348; // type:func
+_._7Ezako_A = 0x800DB994; // type:func
+_._7Ezako_E = 0x800DB9E8; // type:func
+_._7Ezako_D = 0x800DBA3C; // type:func
+func_800A8264__8Ezako_RPi = 0x800DBA90; // type:func
+_._8Ezako_RP = 0x800DBAE4; // type:func
+Get__8BoneListi = 0x800DBB8C; // type:func
+DebugPrint__FiPCce = 0x800DBBAC; // type:func
+DebugPrintColor__FiiPCce = 0x800DBBC0; // type:func
+_vt.8Ezako_RP = 0x800DD6B0;
+_vt.7Ezako_D = 0x800DD830;
+_vt.7Ezako_E = 0x800DD9F8;
+_vt.7Ezako_A = 0x800DDBA0;

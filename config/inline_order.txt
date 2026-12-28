@@ -1,0 +1,5 @@
+src/gl_29/tracer.cpp: _._6Tracer LoadVertex__Fii
+src/gl_29/helicopter.cpp: GetHeight__11TextureInfo GetWidth__11TextureInfo LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fii Add__t4List1Z4LinkP4Link Release__t6RefPtr1Z6RefObj
+src/gl_29/panel.cpp: _._5Panel GetHeight__11TextureInfo GetWidth__11TextureInfo
+src/gl_26/glow.cpp: LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fii MoveView__FP4Vec3
+src/gl_20/flash.cpp: _._5Flash LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fii

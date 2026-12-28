@@ -53,6 +53,19 @@ segments:
     subsegments:
       - [0x0, textbin, id]
       - [0x4, cpp, gl_28/gl_28]
-      - [0x2298, rodata, rodata]
+      - [0x128, cpp, gl_28/roll]
+      - [0xfec, cpp, gl_28/test]
+      - [0x2298, .rodata, gl_28/gl_28]
+      - [0x2308, .rodata, gl_28/roll]
+      - [0x2358, .rodata, gl_28/test]
+      - [0x24b8, .rodata, gl_28/stage1]
+      - [0x2590, .rodata, gl_28/stage2]
+      - [0x2b30, .rodata, gl_28/camera]
+      - [0x2c30, .data, gl_28/text]
+      - [0x3930, .data, gl_28/gl_28]
+      - [0x3968, .data, gl_28/test]
+      - [0x39a0, .data, gl_28/stage1]
+      - [0x39b0, .data, gl_28/stage2]
+      - { start: 0x3a00, type: .bss, vram: 0x800E5200, name: gl_28/test }
 
   - [0x3a30]

@@ -16,7 +16,7 @@ SLUS_*
 __pycache__/
 
 # PsyQ SDK: user-provided, copyrighted
-/include/psyq/
+/include/psyq
 
 # Local toolchain
 /.venv/

@@ -51,7 +51,19 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_10/gl_10]
-      - [0x48f0, rodata, rodata]
+      - [0x4, cpp, gl_10/enemy]
+      - [0x3008, cpp, gl_10/gl_10]
+      - [0x3f30, cpp, gl_10/missile]
+      - [0x4858, cpp, gl_10/start]
+      - [0x48f0, .rodata, gl_10/enemy]
+      - [0x5148, .rodata, gl_10/gl_10]
+      - [0x5208, .rodata, gl_10/area_table]
+      - [0x5268, .data, gl_10/message]
+      - [0x5540, .data, gl_10/place]
+      - [0x55b0, .data, gl_10/missile]
+      - [0x55c0, .data, gl_10/enemy]
+      - [0x57d8, .data, gl_10/gl_10]
+      - [0x5850, .data, gl_10/item_table]
+      - { start: 0x58b8, type: .bss, vram: 0x800DE480, name: gl_10/gl_10 }
 
   - [0x58c0]

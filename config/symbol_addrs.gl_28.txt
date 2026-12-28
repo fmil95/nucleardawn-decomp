@@ -1,1 +1,9 @@
 // GL.DPF entry 28, loaded at 0x800E1800
+__8TextRolliiPPCciP4Taski = 0x800E1928;
+Init__8TextRolliiPPCci = 0x800E1AE8;
+Scroll__8TextRoll = 0x800E2098;
+DrawFade__8TextRollss = 0x800E2328;
+Fade__8TextRolli = 0x800E2528;
+Update__8TextRoll = 0x800E2618;
+_._8TextRoll = 0x800E2710;
+_vt.8TextRoll = 0x800E3B10;

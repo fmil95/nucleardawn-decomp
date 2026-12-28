@@ -1,1 +1,7 @@
 // GL.DPF entry 22, loaded at 0x800E1800
+IsStarted__7Missile = 0x800E2A6C;
+_._7Missile = 0x800E2AB4;
+Update__7Missile = 0x800E24F8;
+__7MissileP10SpawnParamP4Taski = 0x800E22A8;
+Release__t6RefPtr1Z6RefObj = 0x800E2BEC;
+Add__t4List1Z4LinkP4Link = 0x800E2BCC;

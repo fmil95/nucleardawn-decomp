@@ -170,32 +170,4 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_80029A70);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_80029B04);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", _start);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_80029C14);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_80029C84);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002A0B8);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002A9E8);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002ABE0);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002AD34);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002AEF4);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002AFB8);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002B064);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002B110);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002B1F8);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002B21C);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80021AB4", func_8002B264);
-
 } // extern "C"
