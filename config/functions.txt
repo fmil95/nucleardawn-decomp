@@ -3754,13 +3754,13 @@ gl_27/enemy
 gl_27/gl_27
     0x11c0 func_800E25EC
     0x8 func_800E37AC
-    0x4fc func_800E37B4
-    0x994 func_800E3CB0
-    0x1d4 func_800E4644
-    0x584 func_800E4818
-    0x140 func_800E4D9C
-    0x64 func_800E4EDC
-    0xc func_800E4F40
+    0x4fc __10WireScreeniPi
+    0x994 Step__10WireScreen
+    0x1d4 DrawPart__10WireScreenUiP4Vec3T2ScSc
+    0x584 DrawReel__10WireScreens
+    0x140 DrawFade__10WireScreens
+    0x64 _._10WireScreen
+    0xc GetModel__8Resource
 
 gl_27/helicopter
     0x1ac __10HelicopterP4TaskiP10EnemyParamP10EnemyState
