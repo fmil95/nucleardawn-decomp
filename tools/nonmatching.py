@@ -64,7 +64,8 @@ def main() -> None:
             continue
         c, d = chunks[real]
         new = ["\t.text", *without_vtables(lines[a:b])]
-        if any(re.match(r"\s*\.align\s+3", line) for line in lines[c:d]):  # jump table
+        aligns = re.findall(r"\.rdata\s+\.align\s+(\d)", "\n".join(lines[c:d]))
+        if aligns[:1] == ["3"]:  # a jump table comes first
             new = ["\t.rdata", "\t.align\t3", *new]
         replace[c] = new
         skip.update(range(a, b), range(c, d))

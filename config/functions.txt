@@ -3741,15 +3741,17 @@ gl_26/burst
     0x64 _._5Burst
     0xc GetModel__8Resource
 
-gl_27/gl_27
+gl_27/enemy
     0x184 func_800E1804
-    0x194 func_800E1988
-    0x34c func_800E1B1C
-    0x128 func_800E1E68
-    0x5bc func_800E1F90
-    0x7c func_800E254C
-    0x14 func_800E25C8
-    0x10 func_800E25DC
+    0x194 __5HisyoPiPP9EnemyWorkP10EnemyParamii
+    0x34c func_800A7314__5HisyoiP7Command
+    0x128 MakeBody__5Hisyo
+    0x5bc Think__5HisyoiP7Command
+    0x7c _._5Hisyo
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+
+gl_27/gl_27
     0x11c0 func_800E25EC
     0x8 func_800E37AC
     0x4fc func_800E37B4

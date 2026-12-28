@@ -52,7 +52,9 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_27/gl_27]
-      - [0x7768, rodata, rodata]
+      - [0x4, cpp, gl_27/enemy]
+      - [0xdec, cpp, gl_27/gl_27]
+      - [0x7768, .rodata, gl_27/enemy]
+      - [0x7a30, rodata, rodata]
 
   - [0x8820]

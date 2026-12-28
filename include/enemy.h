@@ -227,7 +227,8 @@ public:
     u8 unk240[4];
     s16 unk244;
     s8 unk246; /* how well the player is seen */
-    u8 unk247[9];
+    s8 unk247;
+    u8 unk248[8];
     s32 unk250; /* blinking after the death */
     s32 unk254;
     s32 unk258;
@@ -284,6 +285,7 @@ public:
 
     s32 func_8005423C(s32 motion, s32); /* set motion */
     s32 func_80056DB8(s32);
+    s32 func_80056C38(s32 no, s32); /* leaves an item? */
     s32 func_80055D10(s32, s32 area, s32 sector); /* jump */
     s32 func_800A510C(s32);
     s32 func_800566C4(s32 sound, s32);
@@ -314,6 +316,7 @@ public:
     }
     s32 GetAwareness() { return unk246; }
     Vec3* GetPos() { return &pos; }
+    SVec* GetRot() { return &rot; }
     FastParam* GetFastParam() { return func_800A8470(1, 0); }
     void SetCommand(s16 no, s16 n02, s16 n04, void* data) {
         command.no = no;

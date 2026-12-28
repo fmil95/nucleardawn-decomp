@@ -2,22 +2,6 @@
 
 extern "C" {
 
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E1804);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E1988);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E1B1C);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E1E68);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E1F90);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E254C);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E25C8);
-
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E25DC);
-
 INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E25EC);
 
 INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", func_800E37AC);

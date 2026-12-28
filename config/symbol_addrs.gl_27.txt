@@ -1,1 +1,9 @@
 // GL.DPF entry 27, loaded at 0x800E1800
+__5HisyoPiPP9EnemyWorkP10EnemyParamii = 0x800E1988; // type:func
+func_800A7314__5HisyoiP7Command = 0x800E1B1C; // type:func
+MakeBody__5Hisyo = 0x800E1E68; // type:func
+Think__5HisyoiP7Command = 0x800E1F90; // type:func
+_._5Hisyo = 0x800E254C; // type:func
+DebugPrint__FiPCce = 0x800E25C8; // type:func
+DebugPrintColor__FiiPCce = 0x800E25DC; // type:func
+_vt.5Hisyo = 0x800E90F8;
