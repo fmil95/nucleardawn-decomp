@@ -3410,8 +3410,10 @@ gl_18/enemy4
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-gl_18/gl_18
+gl_18/create
     0x32c func_800DC32C
+
+gl_18/gl_18
     0x8f8 func_800DC658
     0x878 func_800DCF50
     0x410 func_800DD7C8
@@ -3447,11 +3449,15 @@ gl_18/gl_18
     0x110 func_800E4494
     0x54 func_800E45A4
     0x10 func_800E45F8
-    0x18c func_800E4608
-    0x224 func_800E4794
-    0x12c func_800E49B8
-    0x48 func_800E4AE4
-    0x10 func_800E4B2C
+
+gl_18/rails
+    0x18c __5RailsP4Taskii
+    0x224 Show__5Rails
+    0x12c Update__5Rails
+    0x48 _._5Rails
+    0x10 LoadVertex__Fii
+
+gl_18/start
     0xb0 func_800E4B3C
     0x2c func_800E4BEC
     0x2b4 func_800E4C18

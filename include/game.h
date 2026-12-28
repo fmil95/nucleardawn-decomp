@@ -836,9 +836,11 @@ struct World {
     Model* camera;
     ObjList objects;
     OrderTable table;
-    u8 unk84[0x28];
+    OrderTable back; /* drawn before the rest */
     List<Link> nodes;
-    u8 unkC4[0x94];
+    u8 unkC4[8];
+    Matrix view;
+    u8 unkEC[0x6C];
     s32 fade; /* object that fades the screen */
 };
 
