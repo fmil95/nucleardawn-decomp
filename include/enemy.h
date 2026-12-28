@@ -306,6 +306,7 @@ public:
     s32 func_800547B8();                        /* reaction to a hit */
     s32 func_800A8598(s32 angle);               /* angle within -0x800 to 0x800 */
     s32 func_80056CAC(s32);
+    void func_80056E34(s32);
     void func_80056644();
     void func_80056688(s32 sound);
 

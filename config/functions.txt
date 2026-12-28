@@ -3442,17 +3442,17 @@ gl_18/cockpit
 
 gl_18/boss
     0x1b0 __4BossPiPP9EnemyWorkP10EnemyParamii
-    0x350 func_800E22C0
-    0xa7c func_800E2610
-    0x1a8 func_800E308C
-    0x720 func_800E3234
-    0x2c8 func_800E3954
-    0x454 func_800E3C1C
-    0x2cc func_800E4070
-    0x158 func_800E433C
-    0x110 func_800E4494
-    0x54 func_800E45A4
-    0x10 func_800E45F8
+    0x350 Shoot__4BossP7Command
+    0xa7c Think__4BossiP7Command
+    0x1a8 CheckSideArea__4Boss
+    0x720 GetNextSector__4Boss
+    0x2c8 Fire__4Boss
+    0x454 func_800A6F30__4BossiP7Command
+    0x2cc func_800A7314__4BossiP7Command
+    0x158 func_800A770C__4BossiP7Command
+    0x110 func_800A6B14__4BossiP7Command
+    0x54 _._4Boss
+    0x10 DebugPrintColor__FiiPCce
 
 gl_18/rails
     0x18c __5RailsP4Taskii

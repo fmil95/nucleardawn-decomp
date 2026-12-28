@@ -21,3 +21,4 @@ src/gl_11/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D func_800A8264
 src/gl_18/enemy3.cpp: _._8Ezako_SS _._8Ezako_28 DebugPrint__FiPCce DebugPrintColor__FiiPCce
 src/gl_18/enemy4.cpp: func_800A8264__9Ezako_Dogi _._9Ezako_Dog _._9Ezako_Tnr DebugPrint__FiPCce DebugPrintColor__FiiPCce
 src/gl_18/rails.cpp: _._5Rails LoadVertex__Fii
+src/gl_18/boss.cpp: _._4Boss DebugPrintColor__FiiPCce
