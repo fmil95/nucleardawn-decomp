@@ -11,8 +11,8 @@ Point D_800E8D00 = { 68, -846, 888 }; /* angles of the pack */
 PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
     PrimXY xy[4];
 
-    packPos.x = 194;
     this->type = type;
+    packPos.x = 194;
     packPos.y = -24;
     this->resultPtr = resultPtr;
     result = 0;
@@ -22,7 +22,7 @@ PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     isRed = 0;
     unk168 = 0;
     packPos.z = 2752;
-    if (type == 0) {
+    if (this->type == 0) {
         packPos.x = 300;
     }
     if (this->type == 2 || this->type == 3) {
@@ -36,7 +36,10 @@ PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     xy[2].y = -66;
     xy[3].x = -65;
     xy[3].y = -66;
-    lamp[0].SetXY(xy);
+    lamp[0].xy0.Copy(&xy[0]);
+    lamp[0].xy1.Copy(&xy[1]);
+    lamp[0].xy2.Copy(&xy[2]);
+    lamp[0].xy3.Copy(&xy[3]);
     lamp[0].color.ClearSemiTrans();
     lamp[0].SetRGB(255, 0, 0);
     lamp[1] = lamp[0];
@@ -154,15 +157,13 @@ void PackScreen::DrawPack(Vec3* pos) {
     SetView(&view);
     func_8004DF6C(&view, *(Vec3*)m.t);
     func_8002FBF8(&m);
-    model.func_80031C04(D_800C7664, type == 0 ? 0x2AF80040 : 0x2AF80003);
+    if (type == 0) {
+        model.func_80031C04(D_800C7664, 0x2AF80040);
+    } else {
+        model.func_80031C04(D_800C7664, 0x2AF80003);
+    }
     DrawModel(ot, &model, 0);
 }
 
 PackScreen::~PackScreen() {
-}
-
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/pack_screen", __10PackScreeniPi);
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/pack_screen", DrawPack__10PackScreenP4Vec3);
 }

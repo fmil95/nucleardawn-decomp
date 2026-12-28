@@ -57,23 +57,33 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     xy[2].y = 4;
     xy[3].x = 40;
     xy[3].y = 4;
-    doneSign[0].SetXY(xy);
+    doneSign[0].xy0.Copy(&xy[0]);
+    doneSign[0].xy1.Copy(&xy[1]);
+    doneSign[0].xy2.Copy(&xy[2]);
+    doneSign[0].xy3.Copy(&xy[3]);
+    QuadPoly* sign = doneSign;
     texture.Load(0x100C000A);
-    s32 u0 = texture.info->u;
-    s32 v0 = texture.info->v;
-    s32 u1 = u0 + (texture.info->GetWidth() * 4 - 1);
+    s32 u = texture.info->u;
+    s32 u0 = u;
+    s32 v = texture.info->v;
+    s32 v0 = v;
+    s32 w = texture.info->GetWidth() * 4 - 1;
+    s32 u1 = u + w;
     if (u1 >= 256) {
         u1--;
     }
-    s32 v1 = v0 + (texture.info->GetHeight() - 1);
+    s32 h = texture.info->GetHeight() - 1;
+    s32 v1 = v + h;
     if (v1 >= 256) {
         v1--;
     }
-    doneSign[0].ClearSemiTrans();
-    doneSign[0].SetUV(u0, v0, u1, v0, u0, v1, u1, v1);
-    doneSign[0].SetRGB(128, 128, 128);
-    doneSign[0].SetTPage(texture.info->tpage);
-    doneSign[0].SetClut(texture.info->clut);
+    sign->ClearSemiTrans();
+    s32 u3 = u1;
+    s32 v3 = v1;
+    sign->SetUV(u0, v0, u3, v0, u0, v3, u3, v3);
+    sign->SetRGB(128, 128, 128);
+    sign->SetTPage(texture.info->tpage);
+    sign->SetClut(texture.info->clut);
     doneSign[1] = doneSign[0];
 
     s32 i;
@@ -84,7 +94,7 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
         }
         for (j = 0; j < 2; j++) {
             covers[i][j].SetRGB(128, 128, 128);
-            covers[i][j].SetXY(xy);
+            covers[i][j].SetXY(xy[0], xy[1], xy[2], xy[3]);
             covers[i][j].SetSemiTrans();
             SetDrawTPage(&coverModes[i][j], 0, 1, 64);
         }
@@ -102,7 +112,7 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
             } else {
                 buttons[i][j].SetRGB(180, 40, 60);
             }
-            buttons[i][j].SetXY(xy);
+            buttons[i][j].SetXY(xy[0], xy[1], xy[2], xy[3]);
             buttons[i][j].color.ClearSemiTrans();
         }
         isOn[i] = 0;
@@ -113,7 +123,7 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     xy[3].Set(-40, 70);
     for (j = 0; j < 2; j++) {
         bar[j].SetRGB(100, 150, 0);
-        bar[j].SetXY(xy);
+        bar[j].SetXY(xy[0], xy[1], xy[2], xy[3]);
         bar[j].color.ClearSemiTrans();
     }
 }
@@ -122,6 +132,9 @@ inline s32 IsPressed(PadManager* pad, s32 key) { return pad->pads[0].trigger & k
 
 void BloodScreen::Step() {
     s32 oldState = state;
+    s32 i;
+    s32 chosen;
+    PadManager* pad = D_800C7634;
 
     switch (state) {
     case 0:
@@ -151,16 +164,13 @@ void BloodScreen::Step() {
         }
         break;
     case 100: {
-        PadManager* pad = D_800C7634;
-
-        for (s32 i = 0; i < COVERS; i++) {
+        for (i = 0; i < COVERS; i++) {
             isCovered[i] = 1;
         }
         switch (column) {
         case 0:
             if (IsPressed(pad, 0x2000)) {
-                s32 chosen = 0;
-                for (s32 i = 0; i < TYPES; i++) {
+                for (i = 0, chosen = 0; i < TYPES; i++) {
                     if (isOn[i] != 0) {
                         chosen++;
                     }
@@ -182,7 +192,7 @@ void BloodScreen::Step() {
                     D_800C8000->func_80035C20(291);
                 }
             } else if (IsPressed(pad, 0x40)) {
-                for (s32 i = 0; i < TYPES; i++) {
+                for (i = 0; i < TYPES; i++) {
                     isOn[i] = 0;
                 }
                 isOn[typeRow] = 1;
@@ -195,8 +205,7 @@ void BloodScreen::Step() {
             break;
         case 1:
             if (IsPressed(pad, 0x2000)) {
-                s32 chosen = 0;
-                for (s32 i = 4; i < 6; i++) {
+                for (i = 4, chosen = 0; i < 6; i++) {
                     if (isOn[i] != 0) {
                         chosen++;
                     }
@@ -221,7 +230,7 @@ void BloodScreen::Step() {
                     D_800C8000->func_80035C20(291);
                 }
             } else if (IsPressed(pad, 0x40)) {
-                for (s32 i = 4; i < 6; i++) {
+                for (i = 4; i < 6; i++) {
                     isOn[i] = 0;
                 }
                 isOn[4 + factorRow] = 1;
@@ -282,10 +291,10 @@ void BloodScreen::Step() {
             } else if (IsPressed(pad, 0x40)) {
                 D_800C8000->func_80035C20(292);
                 if (choiceRow == 0) {
-                    for (s32 i = 0; i < COVERS; i++) {
+                    for (i = 0; i < COVERS; i++) {
                         isCovered[i] = 1;
                     }
-                    for (s32 i = 0; i < BUTTONS; i++) {
+                    for (i = 0; i < BUTTONS; i++) {
                         isOn[i] = 0;
                     }
                     column = 0;
@@ -294,7 +303,7 @@ void BloodScreen::Step() {
                     medicineRow = 0;
                     choiceRow = 0;
                 } else {
-                    if (isOn[1] != 0 && isOn[4] != 0 && isOn[6] == 0 && isOn[7] != 0 && isOn[8] == 0) {
+                    if (isOn[1] != 0 && isOn[4] != 0 && isOn[6] == 0 && isOn[7] != 0 && isOn[8] != 0) {
                         result = 1;
                     } else {
                         result = 2;
@@ -315,26 +324,20 @@ void BloodScreen::Step() {
         }
         if (oldColumn != column) {
             messageBox->func_800BF9D4();
-            switch (column) {
-            case 0:
+            if (column == 0) {
                 text = D_800E7934;
-                break;
-            case 1:
+            } else if (column == 1) {
                 text = D_800E7960;
-                break;
-            case 2:
+            } else if (column == 2) {
                 text = D_800E7988;
-                break;
-            case 3:
+            } else if (column == 3) {
                 if (choiceRow == 0) {
                     text = D_800E79B8;
                 } else {
                     text = D_800E79DC;
                 }
-                break;
-            case 4:
+            } else if (column == 4) {
                 text = D_800E7A38;
-                break;
             }
             MessageBox* box = messageBox;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -423,32 +426,42 @@ void BloodScreen::DrawCovers() {
     for (s32 i = 0; i < COVERS; i++) {
         if (isCovered[i] != 0) {
             covers[i][buffer].Add(ot->GetTag(5));
-            u32* tag = ot->GetTag(5);
-            addPrim(tag, &coverModes[i][buffer]);
+            coverModes[i][buffer].Add(ot->GetTag(5));
         }
     }
 }
 
+inline void DrawText(OrderTable* ot, s32 pri, s32 x, s32 y, s32 color, const char* text) {
+    func_8003EC38(D_800C81CC, ot, pri, x, y, color, text);
+}
+
 void BloodScreen::DrawBar() {
+    char* number; /* never set */
     s32 buffer = func_800BE5F8()->buffer & 1;
+    s32 max = 300;
 
     if (barState == 1) {
         PrimXY xy[4];
 
         xy[0].Set(-41, 62);
-        xy[1].Set(progress * 84 / 300 - 40, 62);
+        xy[1].Set(progress * 84 / max - 40, 62);
         xy[2].Set(-41, 70);
-        xy[3].Set(progress * 84 / 300 - 40, 70);
-        bar[0].SetXY(xy);
-        bar[1].SetXY(xy);
+        xy[3].Set(progress * 84 / max - 40, 70);
+        bar[0].xy0.Copy(&xy[0]);
+        bar[0].xy1.Copy(&xy[1]);
+        bar[0].xy2.Copy(&xy[2]);
+        bar[0].xy3.Copy(&xy[3]);
+        bar[1].xy0.Copy(&xy[0]);
+        bar[1].xy1.Copy(&xy[1]);
+        bar[1].xy2.Copy(&xy[2]);
+        bar[1].xy3.Copy(&xy[3]);
     } else if (barState == 2) {
         doneSign[buffer].Add(ot->GetTag(0));
     }
     bar[buffer].Add(ot->GetTag(5));
 
-    char number[8];
-    sprintf(number, "%3d", progress * 667 / (300 * 10));
-    func_8003EC38(D_800C81CC, ot, 10, 88, 62, 0x649600, number);
+    sprintf(number, "%3d", progress * 667 / (max * 10));
+    DrawText(ot, 10, 88, 62, 0x649600, number);
 }
 
 BloodScreen::~BloodScreen() {
@@ -461,7 +474,4 @@ inline s32 TextureInfo::GetHeight() { return h; }
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" {
 INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/blood_screen", __11BloodScreeniPi);
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/blood_screen", Step__11BloodScreen);
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/blood_screen", DrawCovers__11BloodScreen);
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/blood_screen", DrawBar__11BloodScreen);
 }

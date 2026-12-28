@@ -97,7 +97,8 @@ ItemScreen::ItemScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     itemRot[9].z = D_800E8CE8.z;
 }
 
-inline s32 IsAnswered(MessageBox* box) { return box->answer == 0 || box->answer == 1; }
+inline s32 GetAnswer(MessageBox* box) { return box->answer; }
+inline s32 IsAnswered(MessageBox* box) { return GetAnswer(box) == 0 || GetAnswer(box) == 1; }
 
 void ItemScreen::Step() {
     s16 freeSlots = 0;
@@ -126,31 +127,26 @@ void ItemScreen::Step() {
             D_800C8000->func_80035C20(275);
         }
         picture->func_800BE764(pictureAddr);
-        switch (type) {
-        case 0:
+        if (type == 0) {
             D_800E8CF8 = 100;
             text = D_800E7AA8;
             isVisible[0] = 1;
-            break;
-        case 1:
+        } else if (type == 1) {
             D_800E8CF8 = 100;
             text = D_800E7B08;
             isVisible[2] = 1;
             isVisible[1] = 1;
-            break;
-        case 2:
+        } else if (type == 2) {
             D_800E8CF8 = 100;
             text = D_800E7AD8;
             isVisible[1] = 1;
-            break;
-        case 3:
+        } else if (type == 3) {
             D_800E8CF8 = 100;
             text = D_800E7B5C;
             isVisible[3] = 1;
             isVisible[4] = 1;
             isVisible[5] = 1;
-            break;
-        case 4:
+        } else if (type == 4) {
             D_800E8CF8 = 100;
             text = D_800E7B5C;
             isVisible[3] = 1;
@@ -158,23 +154,19 @@ void ItemScreen::Step() {
             isVisible[5] = 1;
             isVisible[6] = 1;
             isVisible[7] = 1;
-            break;
-        case 5:
+        } else if (type == 5) {
             D_800E8CF8 = 100;
             text = D_800E7B34;
             isVisible[3] = 1;
-            break;
-        case 6:
+        } else if (type == 6) {
             D_800E8CF8 = 100;
             text = D_800E7B90;
             isVisible[8] = 1;
-            break;
-        case 7:
+        } else if (type == 7) {
             D_800E8CF8 = 100;
             text = D_800E7BE8;
             isVisible[9] = 1;
             isVisible[0] = 1;
-            break;
         }
         state++;
         /* fallthrough */
@@ -196,23 +188,22 @@ void ItemScreen::Step() {
             } else {
                 text = D_800E7BC0;
             }
-            state = 102;
             result = 0;
+            state = 102;
         } else if (type == 3 || type == 4 || type == 6) {
             if (type == 6) {
                 kind = 3;
             }
             if (freeSlots == 0) {
                 for (s32 i = 0; i < 8; i++) {
-                    u16 item = items[i];
-                    if (item >> 8 == kind && (item & 0xFF) < 225) {
+                    if ((u16)items[i] >> 8 == kind && (s32)((u16)items[i] & 0xFF) < 225) {
                         found++;
                     }
                 }
                 if (found == 0) {
                     text = D_800E7BC0;
-                    state = 102;
                     result = 0;
+                    state = 102;
                 } else {
                     state++;
                 }
@@ -221,8 +212,8 @@ void ItemScreen::Step() {
             }
         } else if (freeSlots == 0) {
             text = D_800E7BC0;
-            state = 102;
             result = 0;
+            state = 102;
         } else {
             state++;
         }
@@ -233,34 +224,24 @@ void ItemScreen::Step() {
     case 101:
         if (messageBox->answer == 0) {
             messageBox->func_800BF9D4();
-            switch (type) {
-            case 0:
+            if (type == 0) {
                 result = 1;
-                break;
-            case 1:
+            } else if (type == 1) {
                 result = 2;
-                break;
-            case 2:
+            } else if (type == 2) {
                 result = 3;
-                break;
-            case 3:
+            } else if (type == 3) {
                 result = 4;
-                break;
-            case 4:
+            } else if (type == 4) {
                 result = 5;
-                break;
-            case 5:
+            } else if (type == 5) {
                 result = 6;
-                break;
-            case 6:
+            } else if (type == 6) {
                 result = 7;
-                break;
-            case 7:
+            } else if (type == 7) {
                 result = 8;
-                break;
-            default:
+            } else {
                 result = 0;
-                break;
             }
             state = 900;
         } else if (messageBox->answer == 1) {
@@ -323,9 +304,4 @@ void ItemScreen::DrawItem(Vec3* pos, s32 modelId, s32 visible) {
 }
 
 ItemScreen::~ItemScreen() {
-}
-
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/item_screen", Step__10ItemScreen);
 }

@@ -51,7 +51,20 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_15/gl_15]
-      - [0xe7c4, rodata, rodata]
+      - [0x4, cpp, gl_15/enemy]
+      - [0x3e00, cpp, gl_15/create]
+      - [0x4414, cpp, gl_15/gl_15]
+      - [0x79f4, cpp, gl_15/terminal]
+      - [0x9dc4, cpp, gl_15/boss]
+      - [0xc95c, cpp, gl_15/generator]
+      - [0xcfd0, cpp, gl_15/slider]
+      - [0xd560, cpp, gl_15/start]
+      - [0xe7c4, .rodata, gl_15/enemy]
+      - [0xf120, rodata, rodata]
+      - [0xfc28, .rodata, gl_15/generator]
+      - [0xfc48, .rodata, gl_15/slider]
+      - [0xfc68, rodata, rodata2]
+      - [0x105a8, .data, gl_15/enemy]
+      - [0x10c74, data, data2]
 
   - [0x11380]

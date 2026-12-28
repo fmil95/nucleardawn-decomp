@@ -719,6 +719,10 @@ public:
     s32 func_8006676C(s32, s32, s32, s32);
     void func_8006697C(s32, s32, s32, s32);
     void func_80066954(s32);
+    void func_800668FC(s32 r, s32 g, s32 b); /* light of the objects */
+    void func_80064A20(s32);
+    void func_80064450(s32);
+    void func_800E1488(s32 n);
     void func_80066ADC(s32, s32);
     s32 func_80066840(); /* part of the area where the player is */
     void func_80066BD0(s32, s32);
@@ -1085,6 +1089,15 @@ public:
     BoxPlatform();
     virtual ~BoxPlatform();
     void func_800773DC(s16 width, s16 depth, s16 height); /* set the size */
+
+    void* operator new(size_t size) { return malloc3(size); }
+};
+
+/* One that the player can push */
+class PushBox : public BoxPlatform {
+public:
+    PushBox();
+    virtual ~PushBox();
 
     void* operator new(size_t size) { return malloc3(size); }
 };

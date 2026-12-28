@@ -57,6 +57,10 @@ public:
     s32 ExplodeWall();
     s32 SmokeHole();
 
+    /* gl_09 */
+    s32 LeakPipe();
+    s32 LeakValve();
+
     /* gl_05 */
     s32 Leak();
 

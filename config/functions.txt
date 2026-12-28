@@ -2842,7 +2842,7 @@ gl_09/enemy
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-gl_09/gl_09
+gl_09/create
     0x548 func_800DBF0C
 
 gl_09/endoscope_screen
@@ -2850,10 +2850,10 @@ gl_09/endoscope_screen
     0x54 _._15EndoscopeScreen
     0x60 __15EndoscopeScreeniPi
 
-gl_09/stage
+gl_09/gl_09
     0x334c func_800DC6F0
     0x1a4c func_800DFA3C
-    0x8 func_800E1488
+    0x8 func_800E1488__8Scenarioi
 
 gl_09/item_screen
     0x36c __10ItemScreeniPi
@@ -2884,30 +2884,38 @@ gl_09/blood_screen
     0xc GetHeight__11TextureInfo
     0xc GetWidth__11TextureInfo
 
-gl_09/props
-    0x128 func_800E43B8
-    0xf0 func_800E44E0
-    0x17c func_800E45D0
-    0x48 func_800E474C
-    0x64 func_800E4794
-    0x104 func_800E47F8
+gl_09/effects
+    0x128 LeakPipe__11EffectPoint
+    0xf0 LeakValve__11EffectPoint
+
+gl_09/lamp
+    0x17c Update__4Lamp
+    0x48 IsSet__4Lamp
+    0x64 _._4Lamp
+    0x104 __4LampP10SpawnParamP4Taski
     0x78 func_800E48FC
     0xc func_800E4974
-    0x160 func_800E4980
-    0x1bc func_800E4AE0
-    0x58 func_800E4C9C
-    0x20 func_800E4CF4
-    0x20 func_800E4D14
-    0x54 func_800E4D34
+
+gl_09/shade
+    0x160 __5ShadeP4Taskiii
+    0x1bc Update__5Shade
+    0x58 IsSet__5Shadei
+    0x20 IsShaded__5Shade
+    0x20 IsStopped__5Shade
+    0x54 _._5Shade
     0x64 func_800E4D88
-    0x314 func_800E4DEC
-    0x160 func_800E5100
-    0x140 func_800E5260
-    0x84 func_800E53A0
-    0x7c func_800E5424
-    0xc4 func_800E54A0
+
+gl_09/crate
+    0x314 __5CrateP10SpawnParamP4Taski
+    0x160 Update__5Crate
+    0x140 MoveCollider__5CrateP6Matrix
+    0x84 Find__8HitShapeP8HitTableUi
+    0x7c Free__8HitShapeP8HitTable
+    0xc4 _._5Crate
     0x78 func_800E5564
     0xc func_800E55DC
+
+gl_09/start
     0xbc0 func_800E55E8
     0x540 func_800E61A8
 
@@ -3254,32 +3262,38 @@ gl_14/start
     0xab8 func_800E549C
     0x900 func_800E5F54
 
-gl_15/gl_15
+gl_15/enemy
     0x238 func_800D8BCC
-    0x184 func_800D8E04
-    0x254 func_800D8F88
-    0x254 func_800D91DC
-    0x2e0 func_800D9430
-    0x24c func_800D9710
-    0x7cc func_800D995C
-    0x394 func_800DA128
-    0x7d4 func_800DA4BC
-    0x820 func_800DAC90
-    0x64c func_800DB4B0
-    0x54 func_800DBAFC
-    0x54 func_800DBB50
-    0x54 func_800DBBA4
-    0x54 func_800DBBF8
-    0x170 func_800DBC4C
-    0x20 func_800DBDBC
-    0x14 func_800DBDDC
-    0x10 func_800DBDF0
-    0xb74 func_800DBE00
-    0x54 func_800DC974
+    0x184 __7Ezako_APiPP9EnemyWorkP10EnemyParamii
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x254 __9Ezako_DNtPiPP9EnemyWorkP10EnemyParamii
+    0x2e0 __8Ezako_07PiPP9EnemyWorkP10EnemyParamii
+    0x24c Check__Q35Enemy28Think__8Ezako_07iP7Command.0_5SightP8Ezako_07
+    0x7cc Think__8Ezako_07iP7Command
+    0x394 func_800A7314__9Ezako_DNtiP7Command
+    0x7d4 Think__9Ezako_DNtiP7Command
+    0x820 Think__5EzakoiP7Command
+    0x64c Think__7Ezako_AiP7Command
+    0x54 _._7Ezako_A
+    0x54 _._5Ezako
+    0x54 _._9Ezako_DNt
+    0x54 _._8Ezako_07
+    0x170 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii
+    0x20 Get__8BoneListi
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+    0xb74 Think__7Ezako_MiP7Command
+    0x54 _._7Ezako_M
+
+gl_15/create
     0x614 func_800DC9C8
+
+gl_15/gl_15
     0x20f4 func_800DCFDC
     0x14e4 func_800DF0D0
     0x8 func_800E05B4
+
+gl_15/terminal
     0x29c func_800E05BC
     0xef4 func_800E0858
     0x244 func_800E174C
@@ -3297,7 +3311,9 @@ gl_15/gl_15
     0x54 func_800E2920
     0xc func_800E2974
     0xc func_800E2980
-    0x1ec func_800E298C
+
+gl_15/boss
+    0x1ec __4BossPiPP9EnemyWorkP10EnemyParamii
     0xd4 func_800E2B78
     0x770 func_800E2C4C
     0x1f4 func_800E33BC
@@ -3316,18 +3332,24 @@ gl_15/gl_15
     0x54 func_800E54A0
     0x20 func_800E54F4
     0x10 func_800E5514
-    0x218 func_800E5524
-    0x274 func_800E573C
-    0x74 func_800E59B0
-    0x48 func_800E5A24
-    0xa8 func_800E5A6C
+
+gl_15/generator
+    0x218 __9GeneratorP10SpawnParamP4Taski
+    0x274 Update__9Generator
+    0x74 Break__9Generator
+    0x48 IsBroken__9Generator
+    0xa8 _._9Generator
     0x78 func_800E5B14
     0xc func_800E5B8C
-    0x1d8 func_800E5B98
-    0x28c func_800E5D70
-    0xa8 func_800E5FFC
+
+gl_15/slider
+    0x1d8 __6SliderP10SpawnParamP4Taski
+    0x28c Update__6Slider
+    0xa8 _._6Slider
     0x78 func_800E60A4
     0xc func_800E611C
+
+gl_15/start
     0xb74 func_800E6128
     0x6f0 func_800E6C9C
 

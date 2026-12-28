@@ -4,6 +4,7 @@
 #include "event_screen.h"
 #include "sound.h"
 #include "prim.h"
+#include "poly.h"
 #include "message.h"
 
 /* Machine that makes artificial blood: the blood type, the rhesus factor and the medicines are chosen */
@@ -17,7 +18,7 @@ public:
     FlatPoly bar[2];
     FlatPoly buttons[BUTTONS][2];
     FlatPoly covers[COVERS][2];
-    DR_TPAGE coverModes[COVERS][2];
+    ModePrim coverModes[COVERS][2];
     s16 isOn[BUTTONS];
     s16 isCovered[COVERS]; /* 4 columns, 4 types, 2 factors, 3 medicines, 2 choices */
     s32 progress;

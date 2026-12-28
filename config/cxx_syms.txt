@@ -44,6 +44,7 @@ __5GaugePC8GaugeDefi = 0x800A1364;
 __10AnimSpriteP4Taski = 0x800BFDAC;
 __8Platform = 0x80077578;
 __11BoxPlatform = 0x800C3880;
+__7PushBox = 0x800C37FC;
 __6EffectP4TaskiiiiiG4Vec3 = 0x8008EB2C;
 __11MuzzleFlashiiiP6MATRIX = 0x8008E91C;
 __6CorpseG6MATRIXi = 0x800A9B20;

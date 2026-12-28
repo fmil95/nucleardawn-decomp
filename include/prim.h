@@ -180,6 +180,12 @@ public:
         color.code = newCode;
     }
     FlatPoly() { Init(0x28, 5); }
+    void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d) {
+        *(u32*)&xy0 = *(u32*)&a;
+        *(u32*)&xy1 = *(u32*)&b;
+        *(u32*)&xy2 = *(u32*)&c;
+        *(u32*)&xy3 = *(u32*)&d;
+    }
     /* Everything but the tag */
     void operator=(const FlatPoly& p) {
         color.Copy(p.color);
