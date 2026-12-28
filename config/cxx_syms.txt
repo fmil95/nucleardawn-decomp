@@ -61,3 +61,4 @@ __6Shadow = 0x80079000;
 _._6Shadow = 0x800794E4;
 func_800794B8__6ShadowP4Vec3iiii = 0x800794B8;
 __6EffectP4TaskiiiiP6MATRIX = 0x8008EA24;
+__10SpreadShotP6MatrixiiP8Colliderii = 0x800C0DA0;

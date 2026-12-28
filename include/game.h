@@ -29,6 +29,8 @@ struct Vec3 {
     }
 
     void AddY(s32 n) { y += n; }
+    void SetX(const s32& n) { x = n; }
+    void SetZ(const s32& n) { z = n; }
 
     void Set(const Vec3* v) {
         x = v->x;
@@ -119,6 +121,7 @@ struct SVec : public SVECTOR {
         *(s32*)&vx = (u16)v->x | (v->y << 16);
     }
     s16 GetY() { return vy; }
+    void SetY(s16 n) { vy = n; }
     void AddY(const s16& n) { vy += n; }
     void SubY(const s16& n) { vy -= n; }
     void WrapY() { vy %= 4095; }
@@ -336,6 +339,7 @@ void func_8004602C(MATRIX* m, s32 angle); /* rotate x */
 void func_80045F84(MATRIX* m, s32 x, s32 y, s32 z); /* turn */
 void func_800460CC(MATRIX* m, s32 x, s32 y, s32 z); /* scale */
 void func_80045694(MATRIX* m, s32 x, s32 y, s32 z);  /* rotation matrix from angles */
+void func_800452A4(MATRIX* m, s32 x, s32 y, s32 z);
 void func_80045E88(MATRIX* m, s32 x, s32 y, s32 z);  /* translate */
 void func_8004607C(MATRIX* m, s32 angle); /* rotate y */
 VECTOR* func_80070270(VECTOR* in, MATRIX* m, VECTOR* out);
@@ -471,6 +475,7 @@ public:
     void func_8005F018(s32);
     void func_8005FAD0(s32, s32);
     s32 func_800638D4(s32);
+    s32 func_80063910(s32);
     s32 func_8006393C(s32, s32, s32);
     void func_80063A48(s32, s32);
     s32 func_80063A78(s32);
@@ -583,6 +588,7 @@ public:
     void func_8005A364(s32, Vec3* pos, s32, s16*, s16*, s32, s32);
     s32 func_80064424();
     s32 func_80062204();
+    s32 func_80064DD0(s32, s32);
     s32 func_80064E08(s32 door, s32 area);
     s32 func_80064EF0(s32 door, s32 area, s32);
     s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */

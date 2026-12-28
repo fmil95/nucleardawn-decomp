@@ -3542,20 +3542,24 @@ gl_23/enemy
 
 gl_23/gl_23
     0xfd8 func_800E5A3C
-    0xa8 func_800E6A14
-    0x614 func_800E6ABC
-    0x144 func_800E70D0
-    0x46c func_800E7214
-    0x47c func_800E7680
-    0x2e0 func_800E7AFC
-    0x158 func_800E7DDC
-    0xac func_800E7F34
-    0xfc func_800E7FE0
-    0xcc func_800E80DC
-    0x158 func_800E81A8
-    0x54 func_800E8300
+
+gl_23/boss
+    0xa8 Shoot__4BossP7Command
+    0x614 Think__4BossiP7Command
+    0x144 ThinkDamage__4BossiP7Command
+    0x46c GetNextSector__4Boss
+    0x47c Fire__4Boss
+    0x2e0 func_800A7314__4BossiP7Command
+    0x158 func_800A770C__4BossiP7Command
+    0xac IsStuck__4Boss
+    0xfc func_800A6A10__4BossiP7Command
+    0xcc func_800A6B14__4BossiP7Command
+    0x158 func_800A6F30__4BossiP7Command
+    0x54 _._4Boss
     0x120 __4BossPiPP9EnemyWorkP10EnemyParamii
-    0x10 func_800E8474
+    0x10 DebugPrintColor__FiiPCce
+
+gl_23/start
     0x360 func_800E8484
 
 gl_24/enemy

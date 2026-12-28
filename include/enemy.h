@@ -56,6 +56,10 @@ inline Vec3 GetPlayerPos() {
     return *(Vec3*)D_800CA2E4->unk260->pos;
 }
 
+inline SVec GetPlayerRot() {
+    return *(SVec*)&D_800CA2E4->unk260->rot;
+}
+
 inline void FireAt(HitInfo* target, s32 weapon, const Vec3& pos, s32 area, s32 b, s32 miss) {
     func_800787B8(target, weapon, pos, area, b, miss, 0x100);
 }
@@ -72,6 +76,13 @@ struct Command {
     s16 unk04;
     s16 state; /* 0: not finished */
     void* data;
+
+    void Set(s32 newNo, s32 n02, s32 n04) {
+        no = newNo;
+        unk04 = n04;
+        state = 0;
+        unk02 = n02;
+    }
 };
 
 struct WeaponInfo {
@@ -140,7 +151,9 @@ public:
     u8 unk1C[8];
     s16 unk24;
     s16 unk26;
-    u8 unk28[0x14];
+    u8 unk28[0x10];
+    s16 unk38;
+    s16 unk3A;
     s32 unk3C;
     s32 unk40;
     Skeleton* unk44;
@@ -252,7 +265,7 @@ public:
     virtual s32 func_800A5A2C();
     virtual s32 func_800A5BC8();
     virtual s32 func_800A682C();
-    virtual s32 func_800A6A10();
+    virtual s32 func_800A6A10(s32 no, Command* cmd);
     virtual s32 func_800A6B14(s32 no, Command* cmd);
     virtual s32 func_800A8390();
     virtual s32 func_800A6CB0();
@@ -271,6 +284,7 @@ public:
 
     s32 func_8005423C(s32 motion, s32); /* set motion */
     s32 func_80056DB8(s32);
+    s32 func_80055D10(s32, s32 area, s32 sector); /* jump */
     s32 func_800A510C(s32);
     s32 func_800566C4(s32 sound, s32);
     s32 func_800A493C(HitInfo* hit);
@@ -279,7 +293,7 @@ public:
     s32 func_800A8500();
     void func_80056724(const MotionSet* sets);
     void func_80056624(const s16* sounds);
-    MATRIX func_80054530(s32, s32 weapon, s32); /* matrix of the muzzle */
+    Matrix func_80054530(s32, s32 weapon, s32); /* matrix of the muzzle */
     Vec3 func_80056B2C(s32, s32 weapon, s32);   /* its position */
     s32 func_800547B8();                        /* reaction to a hit */
     s32 func_800A8598(s32 angle);               /* angle within -0x800 to 0x800 */

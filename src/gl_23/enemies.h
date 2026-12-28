@@ -6,16 +6,7 @@
 #include "ezako_e_out.h"
 #include "ezako.h"
 #include "ezako_a_out.h"
-
-class Boss : public Enemy {
-public:
-    u8 unk2A0[0x4C];
-
-    Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b);
-    virtual ~Boss();
-
-    virtual s32 Think(s32 no, Command* cmd);
-};
+#include "boss.h"
 
 extern EnemyInfo D_800E9C50[];
 
