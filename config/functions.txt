@@ -3430,17 +3430,21 @@ gl_20/outside
     0x74 AddLastCars__7Outside
     0xa0 AddOtherTrain__7Outside
     0xc8 _._7Outside
+
+gl_20/create
     0x134 func_800DBE78
-    0x590 func_800DBFAC
-    0x6cc func_800DC53C
-    0x264 func_800DCC08
-    0xb4 func_800DCE6C
-    0x48 func_800DCF20
-    0x38 func_800DCF68
-    0x490 Load__14SceneryTextureUiiiiiii
-    0x7ac Draw__14SceneryTextureP7ObjListP6Matrix
+
+gl_20/flare
+    0x590 __9LensFlareP4TaskiP4Vec3UcUcPs
+    0x6cc Step__9LensFlare
+    0x264 DrawPart__9LensFlareP4Vec3P4SVecRP8QuadPolyi
+    0xb4 Update__9LensFlare
+    0x48 _._9LensFlare
+    0x38 MoveView__FP4Vec3
 
 gl_20/scenery
+    0x490 Load__14SceneryTextureUiUiiiiii
+    0x7ac Draw__14SceneryTextureP7ObjListP6Matrix
     0x4c Free__14SceneryTexture
     0x58 _._14SceneryTexture
     0x60 __14SceneryTexture

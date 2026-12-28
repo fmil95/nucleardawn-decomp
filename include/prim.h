@@ -11,6 +11,7 @@ struct PrimColor {
 
     void SetSemiTrans() { code |= 2; }
     void ClearSemiTrans() { code &= ~2; }
+    void SetPlain() { code |= 1; } /* texture without the color */
     void Copy(const PrimColor& c) { *(u32*)this = *(u32*)&c; }
 };
 

@@ -38,6 +38,12 @@ struct Vec3 {
         z = v->z;
     }
 
+    void Sub(const Vec3* a, const Vec3* b) {
+        x = a->x - b->x;
+        y = a->y - b->y;
+        z = a->z - b->z;
+    }
+
     void Copy(const long* v) {
         x = v[0];
         y = v[1];
@@ -101,6 +107,8 @@ struct Matrix : public MATRIX {
 /* MATRIX without the translation */
 struct Matrix33 {
     s16 m[3][3];
+
+    void SetRot(SVec* rot);
 };
 
 struct SVec2 {
@@ -119,6 +127,10 @@ struct SVec : public SVECTOR {
     void Set(Vec3* v) {
         vz = v->z;
         *(s32*)&vx = (u16)v->x | (v->y << 16);
+    }
+    void Copy(const SVec* v) {
+        vz = v->vz;
+        *(s32*)&vx = *(s32*)&v->vx;
     }
     s16 GetY() { return vy; }
     void SetY(s16 n) { vy = n; }
@@ -315,7 +327,8 @@ void List<T>::Add(T* node) {
 struct View {
     u8 unk00[0x10];
     MATRIX matrix;
-    u8 unk30[0x1A];
+    SVec angles;
+    u8 unk38[0x12];
     s16 unk4A;
 
     void GetPos(Vec3* out) {
@@ -323,6 +336,7 @@ struct View {
         out->y = matrix.t[1];
         out->z = matrix.t[2];
     }
+    void GetAngles(SVec* out) { out->Copy(&angles); }
     void func_8007ACD0();
     void func_8007AD4C();
     void func_8007AF44(s32);
@@ -376,6 +390,7 @@ void func_8004607C(MATRIX* m, s32 angle); /* rotate y */
 VECTOR* func_80070270(VECTOR* in, MATRIX* m, VECTOR* out);
 }
 
+inline void Matrix33::SetRot(SVec* rot) { func_80045694((MATRIX*)this, rot->vx, rot->vy, rot->vz); }
 inline void Matrix::SetRot(SVec* rot) { func_80045694(this, rot->vx, rot->vy, rot->vz); }
 
 /* Sine table, 0 to 90 degrees */
@@ -933,7 +948,7 @@ struct LineHit {
 class CollisionManager {
 public:
     u8 unk00[0x30];
-    Model* models[7]; /* of the areas */
+    Ref<Model> models[7]; /* of the areas */
     Model* root; /* all models hang on it */
 
     Model* GetModel(s32 no) { return models[no]; }

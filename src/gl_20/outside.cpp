@@ -336,25 +336,3 @@ Outside::~Outside() {
     delete palettes[2];
     delete palettes[3];
 }
-
-extern "C" {
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DBE78);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DBFAC);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DC53C);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DCC08);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DCE6C);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DCF20);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", func_800DCF68);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", Load__14SceneryTextureUiiiiiii);
-
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/outside", Draw__14SceneryTextureP7ObjListP6Matrix);
-
-} // extern "C"
