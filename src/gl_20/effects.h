@@ -63,6 +63,9 @@ public:
     /* gl_19 */
     s32 BurnColumn();
     s32 BreakWall();
+
+    /* gl_16 */
+    s32 SmokeBox();
 };
 
 #endif /* GL_20_EFFECTS_H */

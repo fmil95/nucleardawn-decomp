@@ -497,7 +497,10 @@ struct Player {
     s32 unk1D0;
     u8 unk1D4[0x2A];
     s16 unk1FE;
-    u8 unk200[0x48];
+    u8 unk200[4];
+    s16 unk204;
+    s16 unk206;
+    u8 unk208[0x40];
     s8 unk248;
 };
 
@@ -664,6 +667,8 @@ public:
     void func_800661D8(s32 file);
     void func_8006622C(s32, const char* const* text, s32, s32, s32);
     void func_800669C0(s32, s32, s32, s32, s32);
+    void func_800668D4(s32); /* of the camera */
+    void func_800668E4(s32, s32 n);
     void func_80067688(s32, s32, s32, s32);
     void func_800654F0();
     s32 func_80064AE0();

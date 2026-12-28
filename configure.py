@@ -57,7 +57,7 @@ for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
                  ("gl_13", "talk"), ("gl_13", "screen_text"), ("gl_13", "message"), ("gl_13", "place"),
                  ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place"),
                  ("gl_19", "talk"), ("gl_19", "message"), ("gl_19", "place"),
-                 ("gl_16", "guard_talk")):
+                 ("gl_16", "guard_talk"), ("gl_16", "mail"), ("gl_16", "message"), ("gl_16", "place")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 
 

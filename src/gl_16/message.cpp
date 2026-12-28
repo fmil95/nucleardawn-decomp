@@ -1,0 +1,31 @@
+#include "message.h"
+
+const char* D_800E45C8[] = { "Standard military bunk.", "Probably an NCO's room.", NULL };
+const char* D_800E45EC[] = { "He needed a doctor...", NULL };
+const char* D_800E4624[] = { "Standard military bunk.", "Probably an NCO's room.", NULL };
+const char* D_800E4664[] = { "A box for field operations.", "Nothing useful here.", NULL };
+const char* D_800E46A0[] = { "Standard military bunk.", "Probably an NCO's room.", NULL };
+const char* D_800E46C4[] = { "Nothing unusual here.", NULL };
+const char* D_800E46F8[] = { "Hmmm... One close", "range shotgun blast.", NULL };
+const char* D_800E4730[] = { "Bloodstains... ", "They go to the next room.", NULL };
+const char* D_800E4764[] = { "Just a locker.", "Nothing unusual here.", NULL };
+const char* D_800E4780[] = { "Door unlocked.", NULL };
+const char* D_800E4798[] = { "It's locked.", NULL };
+const char* D_800E47D8[] = { "First I should link with ", "the rescue team in Car 14.", NULL };
+const char* D_800E480C[] = { "I've gotta find those nukes", "right away.", NULL };
+const char* D_800E4840[] = { "It's too dangerous to go ", "out now.", NULL };
+const char* D_800E48AC[] = { "Military diaries, ", "international treaties...", "Lots of material, but", "nothing useful here.", NULL };
+const char* D_800E48E8[] = { "Just a locker.", "Looks like its empty.", NULL };
+const char* D_800E4924[] = { "Fancy bed... Must be a ", "senior officer's room.", NULL };
+const char* D_800E4958[] = { "Just a sink...", "Nothing unusual here.", NULL };
+const char* D_800E4988[] = { "Must've been a ", "senior officer...", NULL };
+const char* D_800E49B8[] = { "Books and maps...", "Nothing useful.", NULL };
+const char* D_800E49DC[] = { "Just a white board...", NULL };
+const char* D_800E4A00[] = { "It's a projection screen.\n", NULL };
+const char* D_800E4A4C[] = { "Seems to be a senior ", "officer's desk.", "Nothing here looks useful.", NULL };
+const char* D_800E4A98[] = { "It's the light switch.", "Should I hit the switch?", "/yesno", NULL };
+const char* D_800E4AC0[] = { "The light is turned on.", NULL };
+const char* D_800E4B20[] = { "The bath water is dark with ", "blood. Should I reach in ", "and pull the plug?", "/yesno", NULL };
+const char* D_800E4B6C[] = { "Huh? There's something in", "the tub. Grab it?", "/yesno", NULL };
+const char* D_800E4B94[] = { "It's too dark to see.", NULL };
+const char* D_800E4BAC[] = { "It's locked.", NULL };

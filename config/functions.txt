@@ -3271,19 +3271,29 @@ gl_16/enemy
     0x58 func_800A7314__9Ezako_RuniP7Command
     0x54 _._9Ezako_Run
 
-gl_16/gl_16
+gl_16/create
     0x49c func_800DDBE4
-    0x1c4 func_800DE080
-    0x54 func_800DE244
-    0x60 func_800DE298
+
+gl_16/mail_screen
+    0x1c4 Step__10MailScreen
+    0x54 _._10MailScreen
+    0x60 __10MailScreeniPi
+
+gl_16/gl_16
     0x1aa4 func_800DE2F8
     0x1480 func_800DFD9C
-    0x1a8 func_800E121C
-    0x2dc func_800E13C4
-    0x48 func_800E16A0
-    0x7c func_800E16E8
-    0x144 func_800E1764
+
+gl_16/smoke
+    0x1a8 SmokeBox__11EffectPoint
+
+gl_16/bath_water
+    0x2dc Update__9BathWater
+    0x48 IsPulled__9BathWater
+    0x7c _._9BathWater
+    0x144 __9BathWaterP10SpawnParamP4Taski
     0x68 func_800E18A8
+
+gl_16/start
     0xe34 func_800E1910
     0x874 func_800E2744
 
