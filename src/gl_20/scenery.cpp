@@ -1,5 +1,7 @@
 #include "scenery.h"
 #include "outside.h"
+#include "gte_ext.h"
+#include <inline_c.h>
 #include <libetc.h>
 
 inline u32 ToColor(u32 c) { return (c & 0x1F) << 3 | (c << 6 & 0xF800) | (c >> 10 & 0x1F) << 19; }
@@ -62,11 +64,135 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
     topColor.SetPlain();
 }
 
-extern "C" {
+/* The first memory of the scratchpad has the slices, the end a matrix */
+#define SLICES ((ScenerySlice*)0x1F800000)
+#define SLICE_MATRIX ((Matrix33*)0x1F8003DC)
 
-INCLUDE_ASM("../asm/gl_20/nonmatchings/gl_20/scenery", Draw__14SceneryTextureP7ObjListP6Matrix);
+inline void Rotate(s32 x, s32 y, s32 z, SVec* out) {
+    gte_ldIR(x, y, z);
+    gte_rtir();
+    gte_stsv(out);
+}
 
-} // extern "C"
+void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
+    Matrix33 m;
+    Vec3 middle;
+    s32 h;
+
+    gte_SetRotMatrix(view);
+    gte_SetTransMatrix(view);
+    gte_ldtr(0, 0, 0);
+    gte_ReadRot(&m);
+    func_80030C58(m.m[2][0] << 4, (m.m[2][1] << 4) - view->unk68 + unk1C, m.m[2][2] * 0xFFFF >> 12, &middle);
+    gte_getH(h);
+    s32 x = middle.x * h;
+    gte_getH(h);
+    s32 y = middle.y * h;
+    if (middle.z != 0) {
+        x /= middle.z;
+        y /= middle.z;
+    }
+    s32 length = (m.m[2][0] * m.m[2][0] + m.m[2][2] * m.m[2][2]) >> 12;
+    if (length == 0) {
+        return;
+    }
+    gte_getH(h);
+    y -= m.m[2][1] * h / length;
+    length = (m.m[0][0] * m.m[0][0] + m.m[0][2] * m.m[0][2]) >> 12;
+    gte_ldIdentity();
+    func_80030AC0((-m.m[0][0] << 12) / length, (m.m[0][2] << 12) / length, SLICE_MATRIX);
+    gte_SetRotMatrix(SLICE_MATRIX);
+
+    ScenerySlice* slice = SLICES;
+    s32 n = count;
+    while (n != 0) {
+        n--;
+        Rotate(data[n].x, unk1A, data[n].z, &slice->corners[0]);
+        Rotate(data[n].x, 0, data[n].z, &slice->corners[1]);
+        Rotate(data[n].x, unk0E, data[n].z, &slice->corners[2]);
+        Rotate(data[n].x, unk18, data[n].z, &slice->corners[3]);
+        slice->corners[0].vx += x;
+        slice->corners[0].vy += y;
+        slice->corners[1].vx += x;
+        slice->corners[1].vy += y;
+        slice->corners[2].vx += x;
+        slice->corners[2].vy += y;
+        slice->corners[3].vx += x;
+        slice->corners[3].vy += y;
+        slice++;
+    }
+    slice--;
+
+    s32 part = parts - 1;
+    s32 u = texture.info->u;
+    s32 v = texture.info->v;
+    s32 width = texture.info->w << (2 - texture.info->mode);
+    s32 left = u + width;
+    s32 last = texture.info->h - 1;
+    s32 bottom = v + last;
+    ScenerySlice* first = SLICES;
+    while (slice > first) {
+        s32 right = left;
+
+        slice--;
+        left = u + width * part / parts;
+        if (slice[0].corners[0].vz > 0 && slice[0].corners[3].vz > 0 && slice[1].corners[0].vz > 0 &&
+            slice[1].corners[3].vz > 0) {
+            u32 back = *(u32*)&D_800C7654->back;
+            s32 r;
+            s32 g;
+            s32 b;
+
+            gte_getFC(r, g, b);
+            u32 fog = r >> 4 | g >> 4 << 8 | b >> 4 << 16;
+
+            GradPoly* ground = new (table) GradPoly;
+            ground->Add(table->GetTag(table->unk24 - 1));
+            u32 color = *(u32*)&bottomColor;
+            ground->color0.SetKeepCode(fog | 0x38000000);
+            ground->color1.SetWord(color);
+            ground->color2.SetWord(fog);
+            ground->color3.SetWord(color);
+            ground->xy0.Copy(&slice[0].corners[0]);
+            ground->xy1.Copy(&slice[0].corners[1]);
+            ground->xy2.Copy(&slice[1].corners[0]);
+            ground->xy3.Copy(&slice[1].corners[1]);
+
+            GradPoly* sky = new (table) GradPoly;
+            sky->Add(table->GetTag(table->unk24 - 1));
+            u32 top = *(u32*)&topColor;
+            sky->color0.SetKeepCode(top | 0x38000000);
+            sky->color1.SetWord(back);
+            sky->color2.SetWord(top);
+            sky->color3.SetWord(back);
+            sky->xy0.Copy(&slice[0].corners[2]);
+            sky->xy1.Copy(&slice[0].corners[3]);
+            sky->xy2.Copy(&slice[1].corners[2]);
+            sky->xy3.Copy(&slice[1].corners[3]);
+
+            QuadPoly* quad = new (table) QuadPoly;
+            u32 white = 0x2C808080;
+            quad->Add(table->GetTag(table->unk24 - 1));
+            quad->color.SetWord(white);
+            quad->xy0.Copy(&slice[0].corners[1]);
+            quad->xy1.Copy(&slice[0].corners[2]);
+            quad->xy2.Copy(&slice[1].corners[1]);
+            quad->xy3.Copy(&slice[1].corners[2]);
+            quad->SetTPage(texture.info->tpage);
+            quad->SetClut(texture.info->clut);
+            quad->SetUV1(left, v);
+            quad->SetUV0(left, bottom);
+            quad->SetUV3(right - 1, v);
+            quad->SetUV2(right - 1, bottom);
+        }
+        if (part > 0) {
+            part--;
+        } else {
+            left = u + width;
+            part = parts - 1;
+        }
+    }
+}
 
 void SceneryTexture::Free() {
     if (count) {

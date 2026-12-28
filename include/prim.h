@@ -13,6 +13,8 @@ struct PrimColor {
     void ClearSemiTrans() { code &= ~2; }
     void SetPlain() { code |= 1; } /* texture without the color */
     void Copy(const PrimColor& c) { *(u32*)this = *(u32*)&c; }
+    void SetWord(u32 c) { *(u32*)this = c; }
+    void SetKeepCode(u32 c) { *(u32*)this = (c & 0xFFFFFF) | (code << 24); }
 };
 
 struct PrimXY {
@@ -22,6 +24,7 @@ struct PrimXY {
         x = nx;
         y = ny;
     }
+    void Copy(const void* p) { *(u32*)this = *(const u32*)p; }
 };
 
 struct PrimUV {
@@ -142,6 +145,33 @@ public:
         *(u32*)&xy2 = *(u32*)&xy[2];
         *(u32*)&xy3 = *(u32*)&xy[3];
     }
+};
+
+/* Quad with a color at each corner */
+class GradPoly {
+public:
+    u32 tag;
+    PrimColor color0;
+    PrimXY xy0;
+    PrimColor color1;
+    PrimXY xy1;
+    PrimColor color2;
+    PrimXY xy2;
+    PrimColor color3;
+    PrimXY xy3;
+
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        color0.code = newCode;
+    }
+    GradPoly() { Init(0x38, 8); }
+    /* Takes the memory of the frame's primitives */
+    void* operator new(size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
+    void Add(u32* ot) { addPrim(ot, this); }
 };
 
 inline OrderTable* GetPrimTable() { return (OrderTable*)&D_800C8004->objects; }

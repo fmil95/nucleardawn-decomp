@@ -23,6 +23,22 @@ struct SceneryPoint {
     }
 };
 
+/* Matrix of the camera */
+struct SceneryView : public Matrix {
+    u8 unk20[0x48];
+    s32 unk68;
+};
+
+/* Corners of the scenery at one angle, from the bottom to the top */
+struct ScenerySlice {
+    SVec corners[4];
+};
+
+extern "C" {
+void func_80030C58(s32 x, s32 y, s32 z, Vec3* out);      /* multiply a long vector with the GTE matrix */
+void func_80030AC0(s32 sin, s32 cos, Matrix33* out); /* turn the GTE matrix */
+}
+
 /* Texture that is repeated along the ground beside the train */
 class SceneryTexture {
 public:
@@ -34,8 +50,8 @@ public:
     SceneryPoint* data;
     u16 count;
     u16 parts; /* how often the picture is repeated */
-    s16 unk18;
-    s16 unk1A;
+    u16 unk18;
+    u16 unk1A;
     s16 unk1C;
 
     SceneryTexture();
@@ -47,7 +63,7 @@ public:
     }
 
     void Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s32 range, s32 speed);
-    void Draw(ObjList* objects, Matrix* view);
+    void Draw(OrderTable* table, SceneryView* view);
     s32 IsLoaded() { return texture.info != NULL; }
     void Free();
 };

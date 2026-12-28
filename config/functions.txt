@@ -3444,7 +3444,7 @@ gl_20/flare
 
 gl_20/scenery
     0x490 Load__14SceneryTextureUiUiiiiii
-    0x7ac Draw__14SceneryTextureP7ObjListP6Matrix
+    0x7ac Draw__14SceneryTextureP10OrderTableP11SceneryView
     0x4c Free__14SceneryTexture
     0x58 _._14SceneryTexture
     0x60 __14SceneryTexture

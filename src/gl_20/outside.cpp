@@ -299,7 +299,7 @@ s32 Outside::Update() {
     }
     if (scenery.IsLoaded()) {
         SetView((MATRIX*)&D_800C8004->unkC4[8]);
-        scenery.Draw(&D_800C8004->objects, (Matrix*)&D_800C8004->unkC4[8]);
+        scenery.Draw(GetPrimTable(), (SceneryView*)&D_800C8004->unkC4[8]);
     }
     if (palettes[0] != NULL) {
         palettes[0]->Add();
