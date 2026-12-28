@@ -15,3 +15,4 @@ src/gl_02/load_menu.cpp: SetStep__8LoadMenuii _._8LoadMenu __8LoadMenuP4TaskiP10
 src/gl_05/enemy.cpp: _._5Ezako func_800A8264__8Ezako_RAi _._8Ezako_RA __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
 src/gl_13/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D _._10Ezako_Dead _._8Ezako_13 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
 src/gl_07/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_Nt __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
+src/gl_19/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_SS func_800A8264__9Ezako_Dogi _._9Ezako_Dog _._9Ezako_Tnr _._8Ezako_07 Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce

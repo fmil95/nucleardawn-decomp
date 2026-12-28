@@ -960,6 +960,7 @@ public:
     u8 unk38[0x18];
 
     void SetOwner(s32 n) { unk1A = n; }
+    void AddFlags(s32 n) { flags |= n; }
     void SetKind(s32 n) { kind = n; }
     void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
