@@ -7,7 +7,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     s32 width = 0;
     s32 depth = 0;
     s32 trainKind = 0;
-    u32 range = D_800C7654->fogRange;
+    u32 range = D_800C7654->width;
     s32 speed = 0x80;
     s32 skyId;
     s32 trainId;
@@ -34,7 +34,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0;
         backG = 0xB;
         backB = 0x2C;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 1:
         sceneryId = 0x14020000;
@@ -50,7 +50,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0xA4;
         backG = 0xA9;
         backB = 0xC8;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 2:
         sceneryId = 0x14030005;
@@ -66,7 +66,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0x9E;
         backG = 0xA7;
         backB = 0xFA;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 3:
         sceneryId = 0x14040000;
@@ -82,7 +82,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0xBD;
         backG = 0xD3;
         backB = 0xFF;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 4:
         sceneryId = 0x14050012;
@@ -98,7 +98,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0x24;
         backG = 0x2A;
         backB = 0x37;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 5:
         height = -0x2000;
@@ -113,7 +113,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0;
         backG = 0;
         backB = 0;
-        range = D_800C7654->fogRange;
+        range = D_800C7654->width;
         break;
     case 6:
         trainKind = 1;
@@ -141,7 +141,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0;
         backG = 0x23;
         backB = 0x3C;
-        range = D_800C7654->fogRange * 2;
+        range = D_800C7654->width * 2;
         break;
     case 7:
         sceneryId = 0x14090003;
@@ -157,7 +157,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0x32;
         backG = 0x41;
         backB = 0x5A;
-        range = D_800C7654->fogRange * 2;
+        range = D_800C7654->width * 2;
         break;
     case 8:
         sceneryId = 0x140A000E;
@@ -173,7 +173,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0;
         backG = 0x14;
         backB = 0x2D;
-        range = D_800C7654->fogRange * 2;
+        range = D_800C7654->width * 2;
         break;
     case 9:
         sceneryId = 0x140B0000;
@@ -189,7 +189,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0xC2;
         backG = 0xCD;
         backB = 0xFA;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     case 10:
         sceneryId = 0x140C0000;
@@ -205,7 +205,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0x27;
         backG = 0x33;
         backB = 0x67;
-        range = D_800C7654->fogRange * 6U / 5;
+        range = D_800C7654->width * 6U / 5;
         break;
     case 11:
         sceneryId = 0x140D0000;
@@ -221,7 +221,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         backR = 0x72;
         backG = 0x8F;
         backB = 0xFF;
-        range = D_800C7654->fogRange * 6U / 4;
+        range = D_800C7654->width * 6U / 4;
         break;
     }
     D_800C7654->SetBack(backR, backG, backB);

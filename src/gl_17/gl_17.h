@@ -24,8 +24,6 @@ extern void* D_800DE0D8;
 
 extern "C" {
 void func_8008C564(void);
-s32 func_80037130(World* world);
-void func_8004EBD0(void* fade, s32 from, s32 to, s32 frames, s32, s32, s32, s32);
 s32 func_800D90E0(void);
 void func_800DB274(Scenario* scenario, s16 n);
 }

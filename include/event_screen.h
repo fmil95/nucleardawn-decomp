@@ -7,10 +7,13 @@
 #include "sound.h"
 #include <inline_c.h>
 
-class MessageBox {
+class MessageBox : public Task {
 public:
-    u8 unk00[0x3A];
+    u8 unk1C[0x1E];
     s16 answer;
+    u8 unk3C[0x208];
+
+    MessageBox(s32, OrderTable* ot, Task* parent, s32);
 
     void func_800BEC2C(s32 x, s32 y, s32, s32, const char* const* text, s32);
     void func_800BF9D4();

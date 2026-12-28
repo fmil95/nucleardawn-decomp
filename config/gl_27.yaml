@@ -54,11 +54,13 @@ segments:
       - [0x0, textbin, id]
       - [0x4, cpp, gl_27/enemy]
       - [0xdec, cpp, gl_27/gl_27]
+      - [0x1fb4, cpp, gl_27/wire]
       - [0x374c, cpp, gl_27/helicopter]
       - [0x7090, cpp, gl_27/effects]
       - [0x746c, cpp, gl_27/stage]
       - [0x7768, .rodata, gl_27/enemy]
       - [0x7a30, .rodata, gl_27/gl_27]
+      - [0x7a48, .rodata, gl_27/wire]
       - [0x7aa8, .rodata, gl_27/helicopter]
       - [0x7ba8, rodata, rodata2]
 

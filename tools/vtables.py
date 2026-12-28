@@ -24,7 +24,9 @@ for m in tables:
     # Inline functions come last, starting with the destructors; they don't count
     dtor = re.search(r"^\t\.ent\t_\._\w+\n", text, flags=re.M)
     code = text[:dtor.start()] if dtor else text
-    ends = list(re.finditer(rf"^\t\.end\t(?:__maspsx_include_asm_hack_)?(?!__|_\._)\w+__{m[1]}\w*\n", code, flags=re.M))
+    member = re.compile(rf"^\t\.end\t(?:__maspsx_include_asm_hack_)?(?!__|_\._)\w+__{m[1]}\w*\n", flags=re.M)
+    # A class can also be behind the destructors of the others
+    ends = list(member.finditer(code)) or list(member.finditer(text))
     ends = [e for e in ends if not any(i in e[0] for i in inlines)]
     if not ends:
         sys.exit(f"vtables.py: {m[1]} has no member function in this file")

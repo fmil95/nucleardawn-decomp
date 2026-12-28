@@ -80,14 +80,9 @@ public:
     Smoke(Task* parent, s32 kind, s32, u16 id, s32, s32, Vec3 pos);
 };
 
-struct SoundTable {
-    void func_80040210(s32 id); /* play */
-};
-
 
 extern MissileStart D_800E2D98[];
 extern EnemyInfo D_800E2D64[];
-extern SoundTable* D_800C8978;
 extern s8 D_800CA388;
 extern Vec3 D_800CA38C;
 

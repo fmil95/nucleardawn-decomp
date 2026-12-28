@@ -6,3 +6,12 @@ src/gl_20/flash.cpp: _._5Flash LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fi
 src/gl_20/cars.cpp: Find__8HitShapeP8HitTableUi Free__8HitShapeP8HitTable __7CarDoor __8LastCarsP4TaskiPP7CarInfoiP5WorldP3Skyi FreeDoors__11PlayerTrain FreeAll__11PlayerTrain Reload__11PlayerTraini __11PlayerTrainP4TaskiPP7CarInfoiiP5WorldP3Skyii _._4Cars _._8LastCars _._10OtherTrain _._11PlayerTrain Add__t4List1Z4LinkP4Link Release__t6RefPtr1Z6RefObj
 src/gl_20/flare.cpp: _._9LensFlare MoveView__FP4Vec3
 src/gl_27/helicopter.cpp: !__6MoveToP6Motions __6AttackP6Motion __5CrashP6Motions __3HitP6Motions __6MoveToP6MotionP6FlyVecT2i __5EvadeP6Motionss __6PatrolP6MotionP6FlyVecT2i _._6Motion _._7Missile _._6Attack _._5Crash _._3Hit _._3Gun _._6MoveTo _._5Evade _._6Patrol Add__t4List1Z4LinkP4Link AddGlow__t4List1Z4LinkP4Link Release__t6RefPtr1Z6RefObj
+src/gl_02/picture_show.cpp: !__dl__11PictureShowPv GetHeight__11TextureInfo GetWidth__11TextureInfo
+src/gl_02/load_task.cpp: GetHeight__11TextureInfo GetWidth__11TextureInfo
+src/gl_02/staff_roll.cpp: AddNext__9StaffRoll _._9StaffRoll !IsLoaded__9StaffRoll !IsSecondLoaded__9StaffRoll
+src/gl_02/rank.cpp: !__dl__10RankScreenPv
+src/gl_02/title.cpp: !__nw__11TitleScreenUi GetHeight__11TextureInfo GetWidth__11TextureInfo
+src/gl_02/load_menu.cpp: SetStep__8LoadMenuii _._8LoadMenu __8LoadMenuP4TaskiP10OrderTablePi !__nw__8LoadMenuUi
+src/gl_05/enemy.cpp: _._5Ezako func_800A8264__8Ezako_RAi _._8Ezako_RA __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
+src/gl_13/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D _._10Ezako_Dead _._8Ezako_13 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
+src/gl_07/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_Nt __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M

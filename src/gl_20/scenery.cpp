@@ -18,7 +18,7 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
     }
     parts = 1 << parts;
 
-    s32 fogRange = D_800C7654->fogRange;
+    s32 fogRange = D_800C7654->width;
     s32 length = (fogRange << 12) / angle;
     s32 sin = Sin(angle / 2);
     s32 last = length / size;

@@ -12,7 +12,7 @@ import sys
 HACK = "__maspsx_include_asm_hack_"
 
 
-CONSTANT = re.compile(r"\s*(\.(rdata|align|ascii|byte|space|text)\b|\$LC\d+:|$)")
+CONSTANT = re.compile(r"\s*(\.(rdata|align|ascii|byte|space|text|file)\b|\$LC\d+:|$)")
 
 
 def find(lines: list[str]) -> dict[str, tuple[int, int]]:
@@ -68,6 +68,7 @@ def main() -> None:
         if aligns[:1] == ["3"]:  # a jump table comes first
             new = ["\t.rdata", "\t.align\t3", *new]
         replace[c] = new
+        replace[a] = ["\t.text"]
         skip.update(range(a, b), range(c, d))
     for i, line in enumerate(lines):
         for new in replace.get(i, ()):

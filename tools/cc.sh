@@ -4,9 +4,13 @@
 # MASPSX_FLAGS: extra maspsx options, e.g. --expand-div for checked divisions.
 # MOVE_VTABLES=1: put every vtable behind the code of its class (tools/vtables.py).
 # NON_MATCHING=1: keep the compiled code of functions that also have an INCLUDE_ASM (tools/nonmatching.py).
+# The flag -mtext-rodata (removed here) moves .data to .rodata: text tables that were linked among the read-only data.
 # With PREPROCESSED=1 the input is already preprocessed (used by the permuter).
 set -euo pipefail
 in=$1 out=$2 gcc=$3 aspsx=$4 g=$5; shift 5; [[ ${1-} == -- ]] && shift
+text_rodata= flags=()
+for flag; do if [[ $flag == -mtext-rodata ]]; then text_rodata=1; else flags+=("$flag"); fi; done
+set -- "${flags[@]}"
 here=$(cd "$(dirname "$0")" && pwd)
 
 if [[ $in == *.cpp ]]; then
@@ -24,6 +28,7 @@ preprocess() {
 
 preprocess \
   | "$cc1" -quiet -mcpu=3000 -mgas -msoft-float -fgnu-linker -G"$g" "$@" \
+  | if [[ -n $text_rodata ]]; then sed 's/^\t\.data$/\t.rdata/'; else cat; fi \
   | "${PYTHON:-python3}" "$here/dmpsx.py" \
   | "${PYTHON:-python3}" "$here/nonmatching.py" \
   | "${PYTHON:-python3}" "$here/order.py" "$in" \

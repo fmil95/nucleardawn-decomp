@@ -232,15 +232,19 @@ public:
     s32 unk250; /* blinking after the death */
     s32 unk254;
     s32 unk258;
-    u8 unk25C[8];
+    s32 unk25C;
+    u8 unk260[4];
     s32 unk264; /* step of the damage action */
     u8 unk268[4];
     s32 unk26C; /* step of the death action */
     s32 unk270;
     s32 unk274; /* step of the event action */
-    u8 unk278[0x1C];
+    u8 unk278[0xC];
+    s32 unk284;
+    u8 unk288[0xC];
     s32 unk294; /* step of the attack action */
-    u8 unk298[4];
+    s16 unk298;
+    u8 unk29A[2];
     u16 unk29C;
     u8 unk29E[2];
 
@@ -285,7 +289,9 @@ public:
 
     s32 func_8005423C(s32 motion, s32); /* set motion */
     s32 func_80056DB8(s32);
+    void func_80056A6C(s32 sector, s32 target); /* route to a sector */
     s32 func_80056C38(s32 no, s32); /* leaves an item? */
+    void func_80056BE8(s32 no, s32, s32);
     s32 func_80055D10(s32, s32 area, s32 sector); /* jump */
     s32 func_800A510C(s32);
     s32 func_800566C4(s32 sound, s32);

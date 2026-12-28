@@ -289,8 +289,12 @@ class DrawObj;
 struct ObjList {
     u8 unk00[8];
     u16 unk08;
-    u8 unk0A[0x26];
+    u16 flags;
+    u8 unk0C[0x24];
     Link link;
+
+    void Hide() { flags |= 8; flags &= ~2; }
+    void Show() { flags |= 2; flags &= ~8; }
 
     void func_80032024(DrawObj* obj); /* insert */
 };
@@ -353,6 +357,8 @@ struct View {
     void func_8007ACD0();
     void func_8007AD4C();
     void func_8007AF44(s32);
+    void func_8007AF8C(s32);
+    void func_8007A30C(void*, void*, s32);
     void func_8007AED4(s32, s32, s32, s32); /* shake */
 };
 
@@ -393,6 +399,7 @@ public:
 
 extern "C" {
 void func_8002FBF8(MATRIX* m); /* multiply to the GTE matrix */
+void func_80045F20(MATRIX* m); /* store the GTE matrix */
 void func_80045FDC(MATRIX* m, s32 angle); /* rotate z */
 void func_8004602C(MATRIX* m, s32 angle); /* rotate x */
 void func_80045F84(MATRIX* m, s32 x, s32 y, s32 z); /* turn */
@@ -487,7 +494,8 @@ struct Player {
     s16 height;
     u8 unk1AC[0x24];
     s32 unk1D0;
-
+    u8 unk1D4[0x74];
+    s8 unk248;
 };
 
 /* Runs the script of a stage; its error messages call it "Scenario" */
@@ -511,9 +519,12 @@ public:
     s16 cameraArea;
     Matrix camera;
     s8 unk74;
-    u8 unk75;
+    s8 unk75;
     s8 unk76;
-    u8 unk77[0x105];
+    u8 unk77[0xE1];
+    s32 unk158;
+    s32 unk15C;
+    u8 unk160[0x1C];
     s32 unk17C;
     s32 unk180;
     u8 unk184[0xDC];
@@ -532,6 +543,9 @@ public:
             }* unk30;
         }* unk58;
     }* unk2A8;
+    u8 unk2AC[0xE4];
+    s32 unk390;
+    s32 unk394;
 
     void func_8005F018(s32);
     void func_8005FAD0(s32, s32);
@@ -571,7 +585,7 @@ public:
     s32 func_80064A50();
     s32 func_80064A68(s32);
     void func_80064CD0(s32, s32, s32, s32, s32, s32, s32);
-    void func_80064D8C(void*);
+    void func_80064D8C(const void*);
     s32 func_80064D94(s32, s32, s32);
     s32 func_80064E64(s32, s32);
     s32 func_80064F28(s32, s32);
@@ -583,6 +597,13 @@ public:
     void func_80065358(s32, s32);
     s32 func_800653E8(s32, s32, s32);
     void func_800659EC(const char** lines, s32 duration);
+    void func_80063B5C(s32, s32);
+    void func_80065960();
+    void func_80065BCC(s32, s32, Vec3* pos, s32, s32, s32);
+    void func_80066174(s32);
+    s32 func_80066194(s32);
+    void func_800661B4(s32, const char* const* text);
+    void func_80066F7C(s32, s32);
     void func_80065AD4(const char* const* text, s32);
     void func_80065C70(s32, s32, s32);
     s32 func_80065E14(s32);
@@ -614,12 +635,23 @@ public:
     void func_8006A168(s32, s32);
     void func_8006A574();
     void func_8006A5A0();
+    void func_8006A5CC(s32 time);
+    void func_8006A6F8(s32 time);
     s32 func_8006771C(s32, s32, MATRIX* m, Resource* resources);
     s32 func_800677F0(s32, s32, MATRIX* m, Resource* resources, s32 count);
     s16 func_80067920(s32, MATRIX* m);
     s32 func_800675A0();
     void func_800675E8(s32);
     s32 func_8006AD3C();
+    s32 func_8006376C(s32);
+    s32 func_80063C2C();
+    void func_8006A7A4(s32, s32);
+    s32 func_800658A8();
+    void func_8005EDE8();
+    void func_8005EB9C(const void* from, const void* to, s32);
+    void func_80065DC8(s32 flag);
+    void func_80065D78(s32 flag);
+    void func_80066A9C(s32 x, s32 y, s32 z, s32, s32, s32);
     void func_8006B218(s32, s32, s32, s32);
     void func_8006B230(s32, s32, s32, s32);
     void func_8006B23C(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -653,6 +685,12 @@ public:
     void func_8005A364(s32, Vec3* pos, s32, s16*, s16*, s32, s32);
     s32 func_80064424();
     s32 func_80062204();
+    s32 func_80064EB8(s32, s32, s32);
+    void func_8006A614();
+    void func_8006A650();
+    s32 func_8006BCE0(s32 type, s32 no);
+    void func_8005AA1C(s32, s32);
+    void func_8005E5F0();
     s32 func_80064DD0(s32, s32);
     s32 func_80064E08(s32 door, s32 area);
     s32 func_80064EF0(s32 door, s32 area, s32);
@@ -679,6 +717,7 @@ inline s32 IsAction(s32 n) { return D_800CA2E4->func_8006676C(n, -1, -1, -1); }
 class FlagTable {
 public:
     s32 func_8001CBD8(u32 id, s32 bit);  /* the bit is clear */
+    void func_8001CB1C(u32 id, s32 bit);
     s32 func_8001CB9C(u32 id, s32 bit);  /* test bit */
     s32 func_8001CB64(s32 id, s32 size);
     void func_8001CC54(u32 id, s32 bit); /* set bit */
@@ -686,9 +725,11 @@ public:
     s16 func_8001CD34(u32 id);           /* get half */
     s8 func_8001CD64(u32 id);            /* get byte */
     void func_8001CC90(u32 id, s32 bit); /* clear bit */
+    void func_8001CDC0(u32 id, s32 val); /* set word */
     void func_8001CDEC(u32 id, s16 val); /* set half */
-    void func_8001CE18(u32 id, s32 val); /* set byte */
+    void func_8001CE18(u32 id, s8 val); /* set byte */
     void* func_8001CE44(u32 id);         /* get address */
+    void func_8001CE6C(void* save);      /* load */
 };
 
 extern FlagTable* D_800C5640;
@@ -704,12 +745,15 @@ struct TextureInfo {
 
     s32 GetWidth();
     s32 GetHeight();
+    /* Place in the video memory */
+    s32 GetX() { return (u >> (2 - mode)) + ((tpage << 6) & 0x3FF); }
+    s32 GetY() { return v + ((tpage << 4) & 0x100); }
 };
 
 class TextureTable {
 public:
     void func_8002F164(s32 id);           /* unload */
-    void func_8002F1A4(s32 id, s32 addr); /* load */
+    s32 func_8002F1A4(s32 id, s32 addr);  /* load, returns the id */
 };
 
 extern TextureTable* D_800C765C;
@@ -768,6 +812,7 @@ public:
 
     OrderTable(s32 pri, s32 len, s32);
     s32 func_80046ACC(s32 z); /* <0: too far */
+    u32* func_80046B18(s32 z); /* tag of the depth, NULL: too far */
     u32* GetTag(s32 pri) { return &ot[buffer & 1][pri]; }
     virtual ~OrderTable();
     void func_80046990(s32, u32 addr);
@@ -785,7 +830,17 @@ struct World {
     s32 fade; /* object that fades the screen */
 };
 
+/* Vibration of the pad */
+struct Vibrator {
+    void func_80040210(s32);
+};
+
+extern Vibrator* D_800C8978;
+
 extern World* D_800C8004;
+
+extern "C" s32 func_80037130(World* world);
+extern "C" void func_8004EBD0(void* fade, s32 from, s32 to, s32 frames, s32, s32, s32, s32);
 
 struct ScreenCopy {
     u8 unk00[0x44];
@@ -811,6 +866,8 @@ public:
     s32 func_8003B5A4(s32 slot, s32);
     s32 func_8003B760(s32 slot); /* state, 7: loaded */
     void func_8003B848(s32 slot);
+    void func_8003BAD4(); /* close */
+    s32 func_8003BB30(s32 slot);
     s32 func_8003BB94();
     s32 func_8003BC08(s32 file); /* open */
 };
@@ -830,7 +887,7 @@ extern DiscDrive* D_800C9430;
 
 class DebugPrinter {
 public:
-    void func_80038BC8(s32 mask, s32, const char* text);
+    void func_80038BC8(s32 mask, s32, const char* format, ...);
     void func_8003899C(s32 mask, s32 x, s32 y, u32 color, const char* format, ...);
     void func_80038DF4(s32 mask, const char* format, ...);
 };
@@ -847,11 +904,15 @@ struct Pad {
     u8 unk34[9];
     u8 unk3D;
     u8 unk3E[2];
+
+    s32 IsTriggered(s32 mask) { return trigger & mask; }
 };
 
 struct PadManager {
     u8 unk00[0x1C];
     Pad* pads;
+
+    void func_8002E2C4();
 };
 
 extern PadManager* D_800C7634;
@@ -902,6 +963,7 @@ public:
     void SetKind(s32 n) { kind = n; }
     void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
+    void DisableBody() { flags &= ~4; }
     s32 GetOwner() { return unk1A; }
     virtual ~ColliderBase();
     virtual s32 GetType();

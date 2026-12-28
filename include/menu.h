@@ -103,6 +103,8 @@ public:
     SpriteSet(const SpriteDef* defs);
     ~SpriteSet();
     void func_800A0944(OrderTable* ot); /* draw */
+    void func_800A0AF8(OrderTable* ot, s32 n); /* draw sprite n */
+    void* operator new(size_t size) { return malloc3(size); }
 };
 
 /* Sprite with several frames */
@@ -147,6 +149,7 @@ public:
     }
     void SetGray(u8 n) { polys->SetRGB(n, n, n); }
     s32 GetText() { return texts[frame]; }
+    s32 GetFrame() { return frame; }
     void func_800A0C54(OrderTable* ot); /* draw */
 };
 
@@ -287,10 +290,5 @@ inline void SetEffectVolume(s16 volume) {
 
 extern "C" void func_80040630(s32 text, OrderTable* ot, s32);
 
-struct Vibrator {
-    void func_80040210(s32);
-};
-
-extern Vibrator* D_800C8978;
 
 #endif /* MENU_H */

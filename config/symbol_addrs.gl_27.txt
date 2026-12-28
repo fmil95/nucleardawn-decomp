@@ -61,3 +61,4 @@ DrawReel__10WireScreens = 0x800E4818; // type:func
 DrawFade__10WireScreens = 0x800E4D9C; // type:func
 _._10WireScreen = 0x800E4EDC; // type:func
 GetModel__8Resource = 0x800E4F40; // type:func
+SetPhase__FP8Scenarioi = 0x800E37AC; // type:func

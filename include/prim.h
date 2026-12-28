@@ -36,6 +36,30 @@ struct PrimUV {
     }
 };
 
+/* Sets the blending mode of the primitives that follow */
+class TPagePrim {
+public:
+    u32 tag;
+    u32 code;
+
+    TPagePrim(u32 mode) {
+        tag = 0x1FFFFFF;
+        code = 0xE1000000 | mode;
+    }
+    void* operator new[](size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
+    /* Takes the memory of the frame's primitives */
+    void* operator new(size_t size, OrderTable* table) {
+        u8* prim = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(prim + size);
+        return prim;
+    }
+    void Add(u32* ot) { addPrim(ot, this); }
+};
+
 /* Textured quad */
 class QuadPoly {
 public:
@@ -59,6 +83,13 @@ public:
         color.code = newCode;
     }
     QuadPoly() { Init(0x2C, 9); }
+    void* operator new[](size_t size) { return malloc3(size); }
+    void operator delete[](void* ptr) { free3(ptr); }
+    void* operator new[](size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
     /* Takes the memory of the frame's primitives */
     void* operator new(size_t size, OrderTable* table) {
         u8* poly = (u8*)table->unk10[0];
@@ -91,6 +122,26 @@ public:
     void ClearSemiTrans() { color.ClearSemiTrans(); }
     void SetTPage(s32 n) { tpage = n; }
     void SetClut(s32 n) { clut = n; }
+    void SetXY(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3) {
+        xy0.x = x0;
+        xy0.y = y0;
+        xy1.x = x1;
+        xy1.y = y1;
+        xy2.x = x2;
+        xy2.y = y2;
+        xy3.x = x3;
+        xy3.y = y3;
+    }
+    void SetUV(s32 u0, s32 v0, s32 u1, s32 v1, s32 u2, s32 v2, s32 u3, s32 v3) {
+        uv0.u = u0;
+        uv0.v = v0;
+        uv1.u = u1;
+        uv1.v = v1;
+        uv2.u = u2;
+        uv2.v = v2;
+        uv3.u = u3;
+        uv3.v = v3;
+    }
     void SetUV0(s32 u, s32 v) { uv0.Set(u, v); }
     void SetUV1(s32 u, s32 v) { uv1.Set(u, v); }
     void SetUV2(s32 u, s32 v) { uv2.Set(u, v); }
@@ -147,6 +198,46 @@ public:
     }
 };
 
+/* Line of one color */
+class LinePrim {
+public:
+    u32 tag;
+    PrimColor color;
+    PrimXY xy0;
+    PrimXY xy1;
+
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        color.code = newCode;
+    }
+    LinePrim() { Init(0x40, 3); }
+    void* operator new[](size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
+    /* Everything but the tag */
+    void operator=(const LinePrim& p) {
+        color.Copy(p.color);
+        xy0 = p.xy0;
+        xy1 = p.xy1;
+    }
+    void SetRGB(s32 r, s32 g, s32 b) {
+        color.r = r;
+        color.g = g;
+        color.b = b;
+    }
+    void SetXY(s32 x0, s32 y0, s32 x1, s32 y1) {
+        xy0.Set(x0, y0);
+        xy1.Set(x1, y1);
+    }
+    void SetXY(PrimXY* xy) {
+        *(u32*)&xy0 = *(u32*)&xy[0];
+        *(u32*)&xy1 = *(u32*)&xy[1];
+    }
+    void Add(u32* ot) { addPrim(ot, this); }
+};
+
 /* Quad with a color at each corner */
 class GradPoly {
 public:
@@ -165,6 +256,52 @@ public:
         color0.code = newCode;
     }
     GradPoly() { Init(0x38, 8); }
+    /* Everything but the tag */
+    void operator=(const GradPoly& p) {
+        color0.Copy(p.color0);
+        xy0 = p.xy0;
+        color1.Copy(p.color1);
+        xy1 = p.xy1;
+        color2.Copy(p.color2);
+        xy2 = p.xy2;
+        color3.Copy(p.color3);
+        xy3 = p.xy3;
+    }
+    void SetXY(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3) {
+        xy0.x = x0;
+        xy0.y = y0;
+        xy1.x = x1;
+        xy1.y = y1;
+        xy2.x = x2;
+        xy2.y = y2;
+        xy3.x = x3;
+        xy3.y = y3;
+    }
+    void SetXY0(s32 x, s32 y) { xy0.Set(x, y); }
+    void SetXY1(s32 x, s32 y) { xy1.Set(x, y); }
+    void SetXY2(s32 x, s32 y) { xy2.Set(x, y); }
+    void SetXY3(s32 x, s32 y) { xy3.Set(x, y); }
+    void SetColor0(s32 r, s32 g, s32 b) {
+        color0.r = r;
+        color0.g = g;
+        color0.b = b;
+    }
+    void SetColor1(s32 r, s32 g, s32 b) {
+        color1.r = r;
+        color1.g = g;
+        color1.b = b;
+    }
+    void SetColor2(s32 r, s32 g, s32 b) {
+        color2.r = r;
+        color2.g = g;
+        color2.b = b;
+    }
+    void SetColor3(s32 r, s32 g, s32 b) {
+        color3.r = r;
+        color3.g = g;
+        color3.b = b;
+    }
+    void SetSemiTrans() { color0.SetSemiTrans(); }
     /* Takes the memory of the frame's primitives */
     void* operator new(size_t size, OrderTable* table) {
         u8* poly = (u8*)table->unk10[0];

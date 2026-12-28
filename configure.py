@@ -49,8 +49,14 @@ TARGETS |= {n: Target(n, f"overlays/{n}.bin") for n in (f"gl_{i:02}" for i in ra
 for _n, _file in (("gl_04", "message"), ("gl_04", "place"), ("gl_28", "text"),
                  ("gl_17", "item_message"), ("gl_17", "message"), ("gl_17", "place"),
                  ("gl_10", "message"), ("gl_10", "place"),
-                 ("gl_06", "talk"), ("gl_06", "message"), ("gl_06", "place_name")):
+                 ("gl_06", "talk"), ("gl_06", "message"), ("gl_06", "place_name"),
+                 ("gl_12", "timer_text"), ("gl_12", "message"), ("gl_12", "place")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings"]
+# The same, but linked among the read-only data
+for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
+                 ("gl_13", "talk"), ("gl_13", "screen_text"), ("gl_13", "message"), ("gl_13", "place"),
+                 ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place")):
+    TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 
 
 def run_splat(t: Target) -> str:
@@ -80,6 +86,8 @@ def patch_ld(t: Target) -> None:
     path = ROOT / "linker" / f"{t.name}.ld"
     ld = path.read_text()
     patched = re.sub(r"^(\s*)\.(\w+)_bss \(NOLOAD\)", r"\1.\2_bss ADDR(.\2) + SIZEOF(.\2) (NOLOAD)", ld, flags=re.M)
+    # The .bss of each source file starts at a multiple of 8
+    patched = re.sub(r"(\.gl_\w+_bss .*SUBALIGN\()4\)", r"\g<1>8)", patched)
     # splat leaves the pad segment empty; SLUS_011.51 stores main's bss as zeros
     patched = patched.replace("__romPos += SIZEOF(.bss_fill);", "__romPos += SIZEOF(.main_bss);")
     if patched != ld:

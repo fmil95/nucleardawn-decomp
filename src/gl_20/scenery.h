@@ -1,6 +1,7 @@
 #ifndef GL_20_SCENERY_H
 #define GL_20_SCENERY_H
 
+#include "draw_screen.h"
 #include "game.h"
 #include "prim.h"
 

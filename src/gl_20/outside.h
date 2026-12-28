@@ -3,43 +3,12 @@
 
 #include "cars.h"
 #include "fog.h"
+#include "draw_screen.h"
 #include "game.h"
 #include "scenery.h"
 
-/* Color behind everything */
-struct BackColor {
-    u8 r;
-    u8 g;
-    u8 b;
 
-    void Set(s32 nr, s32 ng, s32 nb) {
-        r = nr;
-        g = ng;
-        b = nb;
-    }
-};
 
-struct DrawScreen {
-    u8 unk00[0xA];
-    u16 flags;
-    u8 unk0C[0xC];
-    s16 fogRange;
-    u8 unk1A[2];
-    BackColor back;
-    u8 unk1F[6];
-    u8 unk25;
-
-    void SetBack(s32 r, s32 g, s32 b) {
-        back.Set(r, g, b);
-        unk25 = 2;
-    }
-    void Enable() {
-        unk25 = 2;
-        flags |= 4;
-    }
-};
-
-extern DrawScreen* D_800C7654;
 extern ResourceTable* D_800C7FF8;
 extern s32 D_800C800C;
 
