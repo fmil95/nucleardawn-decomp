@@ -81,11 +81,17 @@ inline s32 IsOpening() { return D_800CA2E4->func_800643C8() == 43 && GET_FLAG(5)
 inline s32 IsAtStatue() { return (IsAction(4) || IsAction(7) || IsAction(16)) && D_800C5640->func_8001CD64(ALARM_FLAG) == 2; }
 inline s32 IsClosetFull() { return GET_FLAG(13) == 0 && D_800C5640->func_8001CB9C(0x698, 11) == 0; }
 inline s32 IsCommandIn(s32 from, s32 to) { return D_800CA2E4->func_800643C8() >= from && D_800CA2E4->func_800643C8() < to; }
-inline s32 IsLate() { return IsCommandIn(50, 52) && D_800CA2E4->func_8006ADEC() < 3; }
+inline s32 IsLate() { return D_800CA2E4->func_800643C8() >= 50 && D_800CA2E4->func_800643C8() < 52 && D_800CA2E4->func_8006ADEC() < 3; }
 inline s32 IsRescued() { return D_800CA2E4->func_800643C8() >= 52 || D_800CA2E4->func_8006ADEC() >= 3; }
 inline s32 IsAtSystem() { return IsAction(37) || IsAction(38) || IsAction(29) || IsAction(30); }
 inline s32 IsCoatFull() { return GET_FLAG(0) == 0 && GET_FLAG(11) == 0; }
 inline s32 IsMusic() { return D_800CA2E4->func_800675A0() == 23 && D_800CA2E4->func_800643C8() >= 51; }
+
+struct ShortVec3 {
+    s16 x;
+    s16 y;
+    s16 z;
+};
 
 inline void Fade(s32 from, s32 to, s32 frames, s32 n) {
     World* world = D_800C8004;
@@ -105,6 +111,7 @@ s32 func_800DC740(void) {
         { 9, 9, 9, 6, 0 },
         { 10, 10, 10, 3, 0 },
     };
+    static const Vec3 doorPos = { 0, -640, 4560 };
     s32 result = -1;
     s32 i;
 
@@ -120,7 +127,7 @@ s32 func_800DC740(void) {
         if (D_800CA2E4->func_80064424() < 3) {
             D_800CA2E4->func_8006B23C(12, 24, 26, -1, -1, -1, -1, -1);
         } else {
-            D_800CA2E4->func_8006B23C(3, 12, 24, -1, -1, -1, -1, -1);
+            D_800CA2E4->func_8006B23C(3, 12, 24, 26, -1, -1, -1, -1);
         }
         return 0;
     }
@@ -166,9 +173,12 @@ s32 func_800DC740(void) {
     func_8009E6A0(D_800E4800);
     func_800E2B74();
 
+    s32 choice = -1;
     SetStep(4);
     if (IsStep()) {
         if (D_800CA2E4->func_800643C8() >= 42) {
+            s32 type1 = 96;
+            s32 type2 = 18;
             s32 flag1 = FLAG(3);
             s32 flag2 = FLAG(6);
 
@@ -176,22 +186,22 @@ s32 func_800DC740(void) {
                 if (D_800C5640->func_8001CD64(flag1) == 0) {
                     Vec3 p;
                     p.Set(-192, -432, 1184);
-                    D_800CA2E4->func_80066038(96, 1, &p, 0, flag1, 4);
+                    D_800CA2E4->func_80066038(type1, 1, &p, 0, flag1, 4);
                 }
                 if (D_800C5640->func_8001CD64(flag2) == 0) {
                     Vec3 p;
                     p.Set(-192, -432, 1184);
-                    D_800CA2E4->func_80066038(18, 1, &p, 0, flag2, 4);
+                    D_800CA2E4->func_80066038(type2, 1, &p, 0, flag2, 4);
                 }
             }
             if (IsStepMain()) {
                 if (D_800CA2E4->func_8006515C(5, 0)) {
                     if (GET_FLAG(3) == 0) {
-                        if (D_800CA2E4->func_800653E8(96, 1, 0)) {
+                        if (D_800CA2E4->func_800653E8(type1, 1, 0)) {
                             SET_FLAG(3, 1);
                         }
                     } else if (GET_FLAG(6) == 0) {
-                        if (D_800CA2E4->func_800653E8(18, 1, 0)) {
+                        if (D_800CA2E4->func_800653E8(type2, 1, 0)) {
                             SET_FLAG(6, 1);
                         }
                     }
@@ -229,6 +239,8 @@ s32 func_800DC740(void) {
         if (IsStepMain()) {
             Vec3 p;
             SVec rot;
+            Vec3 pos;
+            Vec3 pos2;
 
             if (IsOpening()) {
                 switch (D_800CA2E4->func_8006ADEC()) {
@@ -255,10 +267,8 @@ s32 func_800DC740(void) {
                         }
                     }
                     if (GET_FLAG(7) == 3) {
-                        Vec3 pos = { 0, -640, 4560 };
-                        p.x = pos.x;
-                        p.y = pos.y;
-                        p.z = pos.z;
+                        pos = doorPos;
+                        p.Set(pos.x, pos.y, pos.z);
                         rot.vx = 990;
                         rot.vy = 0;
                         rot.vz = 0;
@@ -278,10 +288,8 @@ s32 func_800DC740(void) {
                         D_800CA2E4->func_80065334(53, 0);
                         D_800C5640->func_8001CC90(FLAG(7), 0);
                         D_800C5640->func_8001CC90(FLAG(7), 1);
-                        Vec3 pos = { 0, -640, 4560 };
-                        p.x = pos.x;
-                        p.y = pos.y;
-                        p.z = pos.z;
+                        pos2 = doorPos;
+                        p.Set(pos2.x, pos2.y, pos2.z);
                         rot.vx = 990;
                         rot.vy = 0;
                         rot.vz = 0;
@@ -289,13 +297,15 @@ s32 func_800DC740(void) {
                         SET_FLAG(5, 1);
                     }
                     break;
+                case 5:
+                    break;
                 }
             }
         }
     }
 
     SetStep(-1);
-    if (IsStepMain()) {
+    if (IsStepMain() && choice == -1) {
         if (D_800C5640->func_8001CBD8(FLAG(7), 0) == 0) {
             s32 answer = -1;
 
@@ -405,7 +415,7 @@ s32 func_800DC740(void) {
         }
     }
 
-    SetStep(-1);
+    D_800CA2E4->step = -1;
     {
         s32 flag = FLAG(8);
         Vec3 pos = { 552, -244, -776 };
@@ -494,11 +504,11 @@ s32 func_800DE0E8(void) {
         D_800CA2E4->func_8006B27C(-1);
         D_800CA2E4->func_8006B274(0);
         if (D_800CA2E4->func_80064424() < 3) {
-            D_800CA2E4->func_8006B23C(12, 24, 22, -1, -1, -1, -1, -1);
+            D_800CA2E4->func_8006B23C(12, 24, 22, 26, -1, -1, -1, -1);
         } else if (D_800CA2E4->func_80064424() == 6) {
             D_800CA2E4->func_8006B23C(1, 3, 8, -1, -1, -1, -1, -1);
         } else {
-            D_800CA2E4->func_8006B23C(3, 12, 24, -1, -1, -1, -1, -1);
+            D_800CA2E4->func_8006B23C(3, 12, 24, 26, -1, -1, -1, -1);
         }
         return 0;
     }
@@ -559,7 +569,7 @@ s32 func_800DE0E8(void) {
                 D_800CA2E4->func_8006A574();
             }
             if (D_800CA2E4->func_800643C8() == 35) {
-                if (++D_800E4D8C > 60) {
+                if (D_800E4D8C++ > 60) {
                     D_800CA2E4->func_800673E8(-1);
                     D_800CA2E4->func_800643F4(36);
                 }
@@ -596,7 +606,9 @@ s32 func_800DE0E8(void) {
         if (IsStepStart()) {
             if (D_800CA2E4->func_800643C8() >= 50) {
                 switch (D_800CA2E4->func_8006ADEC()) {
-                default:
+                case 0:
+                case 1:
+                case 2:
                     D_800CA2E4->func_8006622C(1, D_800E48B8, 0, 0, 0);
                     /* fallthrough */
                 case 3:
@@ -620,18 +632,15 @@ s32 func_800DE0E8(void) {
 
                     D_800C5640->func_8001CE18(D_800CA2E4->func_800647BC(7), 1);
                     switch (D_800CA2E4->func_8006ADEC()) {
-                    case 0:
-                    case 1:
-                    case 2:
-                    default:
-                        scene = 61;
-                        next = 51;
-                        break;
                     case 3:
                     case 4:
                     case 5:
                         scene = 62;
                         next = 52;
+                        break;
+                    default:
+                        scene = 61;
+                        next = 51;
                         break;
                     }
                     D_800CA2E4->func_8006A5A0();
@@ -676,14 +685,14 @@ s32 func_800DE0E8(void) {
     }
 
     s32 type = 113;
-    SetStep(-1);
+    D_800CA2E4->step = -1;
     {
         s32 flag = FLAG(7);
         Vec3 pos = { 936, -216, -1939 };
 
         if (IsStepStart()) {
             if (D_800C5640->func_8001CD64(flag) == 0) {
-                PLACE_ITEM(113, pos, flag);
+                PLACE_ITEM(type, pos, flag);
             }
         }
         if (IsStepMain()) {
@@ -702,18 +711,24 @@ s32 func_800DE0E8(void) {
     {
         s32 flag = FLAG(10);
         Vec3 pos = { 720, -560, 3564 };
-        SVECTOR angle = { -1024, 0, 0 };
+        ShortVec3 angle = { -1024, 0, 0 };
 
         if (IsStepStart()) {
             if (D_800C5640->func_8001CD64(flag) == 0) {
+                s32 x = pos.x;
+                s32 y = pos.y;
+                s32 z = pos.z;
+                s32 angleX = angle.x;
+                s32 angleY = angle.y;
+                s32 angleZ = angle.z;
                 Vec3 p;
-                p.x = pos.x;
-                p.y = pos.y;
-                p.z = pos.z;
+                p.x = x;
+                p.y = y;
+                p.z = z;
                 SVec rot;
-                rot.vx = angle.vx;
-                rot.vy = angle.vy;
-                rot.vz = angle.vz;
+                rot.vx = angleX;
+                rot.vy = angleY;
+                rot.vz = angleZ;
                 D_800CA2E4->func_800660DC(120, 1, &p, &rot, 0, flag, 4);
             }
         }
@@ -809,8 +824,7 @@ s32 func_800DE0E8(void) {
             if (D_800E4D90 == 180) {
                 D_800CA2E4->func_8006A7A4(124, 60);
             }
-            D_800E4D90++;
-            if (D_800E4D90 >= 240) {
+            if (D_800E4D90++ >= 240) {
                 SET_FLAG(8, 0);
                 if (D_800CA2E4->func_800643C8() == 30) {
                     D_800CA2E4->func_800643F4(31);
@@ -829,5 +843,3 @@ void func_800DF96C(Scenario* scenario, s16 n) {
     scenario->unk10 = n;
 }
 
-INCLUDE_ASM("../asm/gl_07/nonmatchings/gl_07/gl_07", func_800DC740);
-INCLUDE_ASM("../asm/gl_07/nonmatchings/gl_07/gl_07", func_800DE0E8);
