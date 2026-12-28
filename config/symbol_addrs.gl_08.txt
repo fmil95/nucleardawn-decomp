@@ -50,3 +50,7 @@ Update__5Fence = 0x800E30EC; // type:func
 IsSet__5Fence = 0x800E35C8; // type:func
 _._5Fence = 0x800E3610; // type:func
 _vt.5Fence = 0x800E73C8;
+Update__11ModelEffect = 0x800E4CF0; // type:func
+__11ModelEffectP4TaskiPC6MatrixSciSc = 0x800E4EA4; // type:func
+_._11ModelEffect = 0x800E4FAC; // type:func
+_vt.11ModelEffect = 0x800E78A0;

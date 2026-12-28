@@ -2786,9 +2786,13 @@ gl_08/scenery
     0x30c func_800E4444
     0x39c func_800E4750
     0x204 func_800E4AEC
-    0x1b4 func_800E4CF0
-    0x108 func_800E4EA4
-    0x58 func_800E4FAC
+
+gl_08/model_effect
+    0x1b4 Update__11ModelEffect
+    0x108 __11ModelEffectP4TaskiPC6MatrixSciSc
+    0x58 _._11ModelEffect
+
+gl_08/gl_08_800E5004
     0x3f8 func_800E5004
     0xec func_800E53FC
     0x68 func_800E54E8
