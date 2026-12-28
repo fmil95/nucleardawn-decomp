@@ -2355,72 +2355,88 @@ gl_01/keyconfig
     0x100 _._13KeyConfigMenu
     0x20 GetPoly__6Sprite
 
-gl_02/gl_02
+gl_02/picture_show
     0x1a4 func_800D8BCC
-    0xd8 func_800D8D70
-    0x94c func_800D8E48
-    0xa8 func_800D9794
-    0xc func_800D983C
-    0xc func_800D9848
-    0x1f8 func_800D9854
-    0x80 func_800D9A4C
-    0x90 func_800D9ACC
-    0x1a4 func_800D9B5C
-    0x68 func_800D9D00
-    0x54 func_800D9D68
-    0x30 func_800D9DBC
-    0x14 func_800D9DEC
-    0xb8 func_800D9E00
-    0xc func_800D9EB8
-    0xc func_800D9EC4
-    0x19c func_800D9ED0
-    0x830 func_800DA06C
-    0x21c func_800DA89C
-    0x38c func_800DAAB8
-    0x8c func_800DAE44
-    0x4a0 func_800DAED0
-    0x284 func_800DB370
-    0xf4 func_800DB5F4
-    0x64 func_800DB6E8
-    0x134 func_800DB74C
-    0x128 func_800DB880
-    0x220 func_800DB9A8
-    0x3f4 func_800DBBC8
-    0x158 func_800DBFBC
-    0x32c func_800DC114
-    0x338 func_800DC440
-    0x1bc func_800DC778
-    0x1b4 func_800DC934
-    0x98 func_800DCAE8
-    0x94 func_800DCB80
-    0x9c func_800DCC14
-    0x14 func_800DCCB0
-    0x10 func_800DCCC4
-    0x240 func_800DCCD4
-    0x51c func_800DCF14
-    0x9c func_800DD430
-    0x380 func_800DD4CC
-    0x840 func_800DD84C
-    0x580 func_800DE08C
-    0x2e4 func_800DE60C
-    0x13c func_800DE8F0
+    0xd8 __11PictureShowP4Task
+    0x94c Update__11PictureShow
+    0xa8 _._11PictureShow
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_02/load_task
+    0x1f8 Update__8LoadTask
+    0x80 _._8LoadTask
+    0x90 __8LoadTaskP4TaskiPiii
+    0x1a4 SetTexture__11PictureBaseP8QuadPolyiii
+    0x68 Restore__11PictureBase
+    0x54 Save__11PictureBase
+    0x30 _._11PictureBase
+    0x14 __11PictureBase
+    0xb8 SetPicturePoly
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_02/route_map
+    0x19c __8RouteMapP4TaskiiPi
+    0x830 MakePrims__8RouteMap
+    0x21c Update__8RouteMap
+    0x38c Show__8RouteMap
+    0x8c _._8RouteMap
+
+gl_02/picture_page
+    0x4a0 MakePolys__11PicturePage
+    0x284 Update__11PicturePage
+    0xf4 Show__11PicturePage
+    0x64 _._11PicturePage
+    0x134 __11PicturePageP4TaskisPi
+
+gl_02/staff_roll
+    0x128 __9StaffRollP4TaskiPi
+    0x220 Setup__9StaffRolli
+    0x3f4 Update__9StaffRoll
+    0x158 Roll__9StaffRoll
+    0x32c AddLine__9StaffRolli
+    0x338 AddShadow__9StaffRolli
+    0x1bc Step__9StaffRoll
+    0x1b4 ShowLine__9StaffRolli
+    0x98 ShowBack__9StaffRoll
+    0x94 AddNext__9StaffRoll
+    0x9c _._9StaffRoll
+
+gl_02/retry
+    0x14 func_800DCCB0__FiPCce
+    0x10 func_800DCCC4__FiiPCce
+    0x240 __11RetryScreenP4TaskiPi
+    0x51c Update__11RetryScreen
+    0x9c _._11RetryScreen
+
+gl_02/rank
+    0x380 __10RankScreenP4Task
+    0x840 Update__10RankScreen
+    0x580 MakeTime__10RankScreenP10RankNumberiii
+    0x2e4 MakeNumber__10RankScreenP10RankNumberiii
+    0x13c _._10RankScreen
     0x14 func_800DEA2C
-    0x184 func_800DEA40
-    0x468 func_800DEBC4
-    0x14c func_800DF02C
-    0x100 func_800DF178
-    0x5d8 func_800DF278
-    0x3f4 func_800DF850
-    0x630 func_800DFC44
-    0x94 func_800E0274
-    0xc func_800E0308
-    0xc func_800E0314
-    0x230 func_800E0320
-    0x1ec func_800E0550
-    0x294 func_800E073C
-    0xec func_800E09D0
-    0x64 func_800E0ABC
-    0x80 func_800E0B20
+
+gl_02/title
+    0x184 __11TitleScreenP4Taskii
+    0x468 SelectItem__11TitleScreen
+    0x14c SelectLevel__11TitleScreen
+    0x100 DrawLevel__11TitleScreen
+    0x5d8 Update__11TitleScreen
+    0x3f4 MakeGlobe__11TitleScreen
+    0x630 DrawGlobe__11TitleScreen
+    0x94 _._11TitleScreen
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_02/load_menu
+    0x230 Update__8LoadMenu
+    0x1ec OnEvent__8LoadMenuii
+    0x294 DrawParts__8LoadMenu
+    0xec SetStep__8LoadMenuii
+    0x64 _._8LoadMenu
+    0x80 __8LoadMenuP4TaskiP10OrderTablePi
 
 gl_03/gl_03
     0x210 Update__10DiscChange
@@ -2472,67 +2488,85 @@ gl_04/door
 gl_04/start
     0x15c func_800DB7C4
 
-gl_05/gl_05
+gl_05/area
     0x31c func_800D8BCC
+
+gl_05/enemy
     0x1b4 func_800D8EE8
-    0x254 func_800D909C
-    0x20c func_800D92F0
-    0x51c func_800D94FC
-    0xa70 func_800D9A18
-    0x1a4 func_800DA488
-    0x130 func_800DA62C
-    0x820 func_800DA75C
-    0x54 func_800DAF7C
-    0x54 func_800DAFD0
-    0x88 func_800DB024
-    0x170 func_800DB0AC
-    0x20 func_800DB21C
-    0x14 func_800DB23C
-    0x10 func_800DB250
-    0xb74 func_800DB260
-    0x54 func_800DBDD4
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x20c __8Ezako_RAPiPP9EnemyWorkP10EnemyParamii
+    0x51c func_800A7314__8Ezako_RAiP7Command
+    0xa70 Think__8Ezako_RAiP7Command
+    0x1a4 func_800A7EC0__8Ezako_RAi
+    0x130 func_800A4F30__8Ezako_RAi
+    0x820 Think__5EzakoiP7Command
+    0x54 _._5Ezako
+    0x54 func_800A8264__8Ezako_RAi
+    0x88 _._8Ezako_RA
+    0x170 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii
+    0x20 Get__8BoneListi
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+    0xb74 Think__7Ezako_MiP7Command
+    0x54 _._7Ezako_M
+
+gl_05/create
     0x190 func_800DBE28
-    0x410 func_800DBFB8
-    0x1ac func_800DC3C8
-    0xb10 func_800DC574
-    0x1b8 func_800DD084
-    0x348 func_800DD23C
-    0x3b4 func_800DD584
-    0x318 func_800DD938
-    0x488 func_800DDC50
-    0x1e0 func_800DE0D8
-    0x174 func_800DE2B8
-    0xfc func_800DE42C
-    0x2bc func_800DE528
-    0x26c func_800DE7E4
-    0xc func_800DEA50
-    0xc func_800DEA5C
-    0xc func_800DEA68
+
+gl_05/bomb_screen
+    0x410 __10BombScreeniPiP10FileLoader
+    0x1ac _._10BombScreen
+    0xb10 Step__10BombScreen
+    0x1b8 DrawPart__10BombScreenUiP4Vec3T2Sc
+    0x348 MakeParts__10BombScreen
+    0x3b4 DrawPanel__10BombScreens
+    0x318 DrawMarks__10BombScreeni
+    0x488 DrawClock__10BombScreeni
+    0x1e0 DrawCutter__10BombScreenSc
+    0x174 MakeShade__10BombScreen
+    0xfc DrawShade__10BombScreensi
+    0x2bc Aim__10BombScreen
+    0x26c Cut__10BombScreen
+    0xc GetModel__8Resource
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_05/gl_05
     0x420 func_800DEA74
     0x199c func_800DEE94
     0x8 func_800E0830
-    0x248 func_800E0838
-    0x45c func_800E0A80
-    0x1ec func_800E0EDC
-    0x140 func_800E10C8
-    0x54 func_800E1208
-    0x35c func_800E125C
-    0x2e0 func_800E15B8
-    0x270 func_800E1898
-    0x20c func_800E1B08
-    0x48 func_800E1D14
-    0xd8 func_800E1D5C
+
+gl_05/device_screen
+    0x248 __12DeviceScreeniPi
+    0x45c Step__12DeviceScreen
+    0x1ec DrawPart__12DeviceScreenUiP4Vec3T2i
+    0x140 DrawMark__12DeviceScreens
+    0x54 _._12DeviceScreen
+
+gl_05/effects
+    0x35c Leak__11EffectPoint
+    0x2e0 Drift__6Debris
+
+gl_05/hatch
+    0x270 __5HatchP10SpawnParamP4Taski
+    0x20c Update__5Hatch
+    0x48 IsOpen__5Hatch
+    0xd8 _._5Hatch
     0x78 func_800E1E34
     0xc func_800E1EAC
-    0x24c func_800E1EB8
-    0xfc func_800E2104
-    0xf0 func_800E2200
-    0x13c func_800E22F0
-    0x11c func_800E242C
-    0x8 func_800E2548
-    0xc8 func_800E2550
-    0x8 func_800E2618
-    0x74 func_800E2620
+
+gl_05/pan_screen
+    0x24c __9PanScreeniPiP10FileLoader
+    0xfc _._9PanScreen
+    0xf0 Update__9PanScreen
+    0x13c MakeFade__9PanScreen
+    0x11c DrawFade__9PanScreens
+    0x8 Step__9PanScreen
+    0xc8 Load__9PanScreenii
+    0x8 func_800E2618__9PanScreen
+    0x74 Release__t6RefPtr1Z6RefObj
+
+gl_05/start
     0x64 func_800E2694
     0x14c func_800E26F8
 
@@ -2571,66 +2605,86 @@ gl_06/start
 gl_06/place
     0x184 func_800DF0FC
 
-gl_07/gl_07
+gl_07/enemy
     0x20c func_800D8BCC
-    0x184 func_800D8DD8
-    0x254 func_800D8F5C
-    0x1c0 func_800D91B0
-    0x1f0 func_800D9370
-    0x394 func_800D9560
-    0x6cc func_800D98F4
-    0x598 func_800D9FC0
-    0x820 func_800DA558
-    0x64c func_800DAD78
-    0x54 func_800DB3C4
-    0x54 func_800DB418
-    0x54 func_800DB46C
-    0x54 func_800DB4C0
-    0x170 func_800DB514
-    0x14 func_800DB684
-    0x10 func_800DB698
-    0xb74 func_800DB6A8
-    0x54 func_800DC21C
+    0x184 __7Ezako_APiPP9EnemyWorkP10EnemyParamii
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x1c0 __7Ezako_DPiPP9EnemyWorkP10EnemyParamii
+    0x1f0 __8Ezako_NtPiPP9EnemyWorkP10EnemyParamii
+    0x394 func_800A7314__8Ezako_NtiP7Command
+    0x6cc Think__8Ezako_NtiP7Command
+    0x598 Think__7Ezako_DiP7Command
+    0x820 Think__5EzakoiP7Command
+    0x64c Think__7Ezako_AiP7Command
+    0x54 _._7Ezako_A
+    0x54 _._5Ezako
+    0x54 _._7Ezako_D
+    0x54 _._8Ezako_Nt
+    0x170 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+    0xb74 Think__7Ezako_MiP7Command
+    0x54 _._7Ezako_M
+
+gl_07/create
     0x4d0 func_800DC270
+
+gl_07/gl_07
     0x19a8 func_800DC740
     0x1884 func_800DE0E8
     0x8 func_800DF96C
-    0x37c func_800DF974
-    0x54 func_800DFCF0
-    0x54 func_800DFD44
-    0x32c func_800DFD98
-    0x194 func_800E00C4
-    0x54 func_800E0258
-    0x114 func_800E02AC
-    0x284 func_800E03C0
-    0x54 func_800E0644
-    0x64 func_800E0698
-    0x2a4 func_800E06FC
-    0x964 func_800E09A0
-    0xf4 func_800E1304
-    0x120 func_800E13F8
-    0x140 func_800E1518
-    0x1f0 func_800E1658
-    0x54 func_800E1848
-    0x54 func_800E189C
-    0xc func_800E18F0
-    0x154 func_800E18FC
-    0x58 func_800E1A50
-    0x94 func_800E1AA8
-    0x110 func_800E1B3C
+
+gl_07/slot_screen
+    0x37c Step__10SlotScreen
+    0x54 _._10SlotScreen
+    0x54 __10SlotScreeniPi
+
+gl_07/safe_screen
+    0x32c Step__10SafeScreen
+    0x194 DrawDisk__10SafeScreenP4Vec3Sc
+    0x54 _._10SafeScreen
+    0x114 __10SafeScreeniPi
+
+gl_07/coat_screen
+    0x284 Step__10CoatScreen
+    0x54 _._10CoatScreen
+    0x64 __10CoatScreeniPi
+
+gl_07/system_screen
+    0x2a4 __12SystemScreeniPi
+    0x964 Step__12SystemScreen
+    0xf4 DrawCursor__12SystemScreeni
+    0x120 DrawSelected__12SystemScreeni
+    0x140 DrawFade__12SystemScreens
+    0x1f0 DrawPage__12SystemScreenP4Vec3Ui
+    0x54 FadeIn__12SystemScreen
+    0x54 _._12SystemScreen
+    0xc GetModel__8Resource
+
+gl_07/safe
+    0x154 Update__4Safe
+    0x58 IsFlagSet__4Safei
+    0x94 _._4Safe
+    0x110 __4SafeP10SpawnParamP4Taski
     0x78 func_800E1C4C
     0xc func_800E1CC4
-    0x148 func_800E1CD0
-    0x94 func_800E1E18
-    0x114 func_800E1EAC
+
+gl_07/console
+    0x148 Update__7Console
+    0x94 _._7Console
+    0x114 __7ConsoleP10SpawnParamP4Taski
     0x78 func_800E1FC0
     0xc func_800E2038
-    0x1d4 func_800E2044
-    0x48 func_800E2218
-    0x64 func_800E2260
-    0xf8 func_800E22C4
+
+gl_07/shutter
+    0x1d4 Update__7Shutter
+    0x48 IsClosed__7Shutter
+    0x64 _._7Shutter
+    0xf8 __7ShutterP10SpawnParamP4Taski
     0x78 func_800E23BC
     0xc func_800E2434
+
+gl_07/start
     0x734 func_800E2440
     0x314 func_800E2B74
 
@@ -2914,88 +2968,120 @@ gl_11/gl_11
     0xd0 func_800E3B70
     0xc func_800E3C40
 
-gl_12/gl_12
+gl_12/enemy
     0x1b4 func_800D8BCC
-    0x184 func_800D8D80
-    0x198 func_800D8F04
-    0x20c func_800D909C
-    0x51c func_800D92A8
-    0xa70 func_800D97C4
-    0x1a4 func_800DA234
-    0x130 func_800DA3D8
-    0x4f8 func_800DA508
-    0x64c func_800DAA00
-    0x54 func_800DB04C
-    0x54 func_800DB0A0
-    0x54 func_800DB0F4
-    0x88 func_800DB148
-    0x20 func_800DB1D0
-    0x14 func_800DB1F0
-    0x10 func_800DB204
+    0x184 __7Ezako_APiPP9EnemyWorkP10EnemyParamii
+    0x198 __7Ezako_EPiPP9EnemyWorkP10EnemyParamii
+    0x20c __8Ezako_RAPiPP9EnemyWorkP10EnemyParamii
+    0x51c func_800A7314__8Ezako_RAiP7Command
+    0xa70 Think__8Ezako_RAiP7Command
+    0x1a4 func_800A7EC0__8Ezako_RAi
+    0x130 func_800A4F30__8Ezako_RAi
+    0x4f8 Think__7Ezako_EiP7Command
+    0x64c Think__7Ezako_AiP7Command
+    0x54 _._7Ezako_A
+    0x54 _._7Ezako_E
+    0x54 func_800A8264__8Ezako_RAi
+    0x88 _._8Ezako_RA
+    0x20 Get__8BoneListi
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+
+gl_12/create
     0x2a0 func_800DB214
-    0xf0 func_800DB4B4
-    0x1d8 func_800DB5A4
-    0x25c func_800DB77C
-    0x54 func_800DB9D8
-    0x200 func_800DBA2C
-    0x3f8 func_800DBC2C
-    0x1a0 func_800DC024
-    0x7c func_800DC1C4
-    0xc func_800DC240
-    0xc func_800DC24C
+
+gl_12/missile_screen
+    0xf0 __13MissileScreeniPi
+    0x1d8 Step__13MissileScreen
+    0x25c DrawPart__13MissileScreenP4Vec3T1
+    0x54 _._13MissileScreen
+
+gl_12/timer_screen
+    0x200 __11TimerScreeniPi
+    0x3f8 Step__11TimerScreen
+    0x1a0 DrawLamp__11TimerScreenSc
+    0x7c _._11TimerScreen
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_12/gl_12
     0xb98 func_800DC258
     0x1c30 func_800DCDF0
-    0x2cc func_800DEA20
-    0x224 func_800DECEC
-    0x1f4 func_800DEF10
-    0x8c func_800DF104
-    0x54 func_800DF190
-    0x218 func_800DF1E4
+
+gl_12/explosion
+    0x2cc ExplodeWall__11EffectPoint
+
+gl_12/spark
+    0x224 __5SparkP4Taski
+    0x1f4 DrawSpark__5Spark
+    0x8c Update__5Spark
+    0x54 _._5Spark
+
+gl_12/smoke
+    0x218 SmokeHole__11EffectPoint
+
+gl_12/guards2
     0xae4 func_800DF3FC
+
+gl_12/guards1
     0x18c func_800DFEE0
-    0x1d0 func_800E006C
-    0x2ac func_800E023C
+
+gl_12/debris
+    0x1d0 Rise__6Debris
+    0x2ac Fall__6Debris
+
+gl_13/enemy
+    0x264 func_800D8BCC
+    0x184 __7Ezako_APiPP9EnemyWorkP10EnemyParamii
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x19c __7Ezako_CPiPP9EnemyWorkP10EnemyParamii
+    0x1c0 __7Ezako_DPiPP9EnemyWorkP10EnemyParamii
+    0x194 __10Ezako_DeadPiPP9EnemyWorkP10EnemyParamii
+    0x1e0 __8Ezako_13PiPP9EnemyWorkP10EnemyParamii
+    0x768 Think__8Ezako_13iP7Command
+    0x60c Think__10Ezako_DeadiP7Command
+    0x598 Think__7Ezako_DiP7Command
+    0x89c Think__7Ezako_CiP7Command
+    0x820 Think__5EzakoiP7Command
+    0x64c Think__7Ezako_AiP7Command
+    0x54 _._7Ezako_A
+    0x54 _._5Ezako
+    0x54 _._7Ezako_C
+    0x54 _._7Ezako_D
+    0x54 _._10Ezako_Dead
+    0x54 _._8Ezako_13
+    0x170 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+    0xb74 Think__7Ezako_MiP7Command
+    0x54 _._7Ezako_M
+
+gl_13/create
+    0x3ac func_800DD240
 
 gl_13/gl_13
-    0x264 func_800D8BCC
-    0x184 func_800D8E30
-    0x254 func_800D8FB4
-    0x19c func_800D9208
-    0x1c0 func_800D93A4
-    0x194 func_800D9564
-    0x1e0 func_800D96F8
-    0x768 func_800D98D8
-    0x60c func_800DA040
-    0x598 func_800DA64C
-    0x89c func_800DABE4
-    0x820 func_800DB480
-    0x64c func_800DBCA0
-    0x54 func_800DC2EC
-    0x54 func_800DC340
-    0x54 func_800DC394
-    0x54 func_800DC3E8
-    0x54 func_800DC43C
-    0x54 func_800DC490
-    0x170 func_800DC4E4
-    0x14 func_800DC654
-    0x10 func_800DC668
-    0xb74 func_800DC678
-    0x54 func_800DD1EC
-    0x3ac func_800DD240
     0x20ec func_800DD5EC
     0xeb0 func_800DF6D8
-    0x33c func_800E0588
-    0x6c func_800E08C4
-    0x60 func_800E0930
-    0x2c4 func_800E0990
-    0x194 func_800E0C54
-    0x54 func_800E0DE8
-    0x78 func_800E0E3C
-    0x234 func_800E0EB4
-    0x344 func_800E10E8
-    0x48 func_800E142C
-    0xd8 func_800E1474
+
+gl_13/photo_screen
+    0x33c Step__11PhotoScreen
+    0x6c _._11PhotoScreen
+    0x60 __11PhotoScreeniPi
+
+gl_13/plate_screen
+    0x2c4 Step__11PlateScreen
+    0x194 DrawPlate__11PlateScreenP4Vec3Sc
+    0x54 _._11PlateScreen
+    0x78 __11PlateScreeniPi
+
+gl_13/book_door
+    0x234 __8BookDoorP10SpawnParamP4Taski
+    0x344 Update__8BookDoor
+    0x48 IsOpen__8BookDoor
+    0xd8 _._8BookDoor
     0x78 func_800E154C
+
+gl_13/start
     0xa8c func_800E15C4
     0x614 func_800E2050
 
@@ -3753,7 +3839,9 @@ gl_27/enemy
 
 gl_27/gl_27
     0x11c0 func_800E25EC
-    0x8 func_800E37AC
+    0x8 SetPhase__FP8Scenarioi
+
+gl_27/wire
     0x4fc __10WireScreeniPi
     0x994 Step__10WireScreen
     0x1d4 DrawPart__10WireScreenUiP4Vec3T2ScSc
