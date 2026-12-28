@@ -51,7 +51,12 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_08/gl_08]
-      - [0xdabc, rodata, rodata]
+      - [0x4, cpp, gl_08/move_player]
+      - [0x248, cpp, gl_08/enemy]
+      - [0x48d8, cpp, gl_08/gl_08]
+      - [0xdabc, .rodata, gl_08/enemy]
+      - [0xe51c, rodata, rodata]
+      - [0xed38, .data, gl_08/enemy]
+      - [0xf004, data, data2]
 
   - [0xf528]

@@ -2688,36 +2688,40 @@ gl_07/start
     0x734 func_800E2440
     0x314 func_800E2B74
 
-gl_08/gl_08
-    0x244 func_800D8BCC
+gl_08/move_player
+    0x244 MovePlayer__FP8ScenariossP4Vec3s
+
+gl_08/enemy
     0x230 func_800D8E10
-    0x254 func_800D9040
-    0x2e0 func_800D9294
-    0x1b8 func_800D9574
-    0x158 func_800D972C
-    0x1a0 func_800D9884
-    0x4d8 func_800D9A24
-    0x220 func_800D9EFC
-    0xc8 func_800DA11C
-    0x3c0 func_800DA1E4
-    0x320 func_800DA5A4
-    0x7ec func_800DA8C4
-    0x1a4 func_800DB0B0
-    0x130 func_800DB254
-    0x2c0 func_800DB384
-    0x994 func_800DB644
-    0x24c func_800DBFD8
-    0x7cc func_800DC224
-    0x820 func_800DC9F0
-    0x54 func_800DD210
-    0x54 func_800DD264
-    0x54 func_800DD2B8
-    0x54 func_800DD30C
-    0xa8 func_800DD360
-    0x54 func_800DD408
-    0x20 func_800DD45C
-    0x14 func_800DD47C
-    0x10 func_800DD490
+    0x254 __5EzakoPiPP9EnemyWorkP10EnemyParamii
+    0x2e0 __8Ezako_07PiPP9EnemyWorkP10EnemyParamii
+    0x1b8 __9Ezako_SURPiPP9EnemyWorkP10EnemyParamii
+    0x158 __8Ezako_RPPiPP9EnemyWorkP10EnemyParamii
+    0x1a0 __8Ezako_EbPiPP9EnemyWorkP10EnemyParamii
+    0x4d8 Think__8Ezako_EbiP7Command
+    0x220 func_800A6B14__8Ezako_RPiP7Command
+    0xc8 AimAtPlayer__8Ezako_RP
+    0x3c0 func_800A6F30__8Ezako_RPiP7Command
+    0x320 func_800A7314__8Ezako_RPiP7Command
+    0x7ec Think__8Ezako_RPiP7Command
+    0x1a4 func_800A7EC0__8Ezako_RPi
+    0x130 func_800A4F30__8Ezako_RPi
+    0x2c0 func_800A7314__9Ezako_SURiP7Command
+    0x994 Think__9Ezako_SURiP7Command
+    0x24c CheckSight__8Ezako_07
+    0x7cc Think__8Ezako_07iP7Command
+    0x820 Think__5EzakoiP7Command
+    0x54 _._5Ezako
+    0x54 _._8Ezako_07
+    0x54 _._9Ezako_SUR
+    0x54 func_800A8264__8Ezako_RPi
+    0xa8 _._8Ezako_RP
+    0x54 _._8Ezako_Eb
+    0x20 Get__8BoneListi
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+
+gl_08/gl_08
     0x398 func_800DD4A0
     0x37c func_800DD838
     0x1a4 func_800DDBB4

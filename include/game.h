@@ -503,6 +503,8 @@ struct Player {
     s16 unk206;
     u8 unk208[0x40];
     s8 unk248;
+
+    void func_80087714(s16 area, s16 type, Vec3* pos, s16 angle);
 };
 
 /* Runs the script of a stage; its error messages call it "Scenario" */
@@ -564,6 +566,9 @@ public:
     s32 func_80063BD0(class ColliderBase* collider);
     s32 func_80063C58();
     s32 func_80064480();
+    void func_80061600(s32);
+    void func_80061690(s32);
+    void func_8005F2AC(s32);
     s32 func_80063D14();
     void func_80063D4C(s32);
     void func_80063D84(s32, s32);

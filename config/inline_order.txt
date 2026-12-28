@@ -23,3 +23,4 @@ src/gl_18/enemy4.cpp: func_800A8264__9Ezako_Dogi _._9Ezako_Dog _._9Ezako_Tnr Deb
 src/gl_18/rails.cpp: _._5Rails LoadVertex__Fii
 src/gl_18/boss.cpp: _._4Boss DebugPrintColor__FiiPCce
 src/gl_18/cockpit.cpp: _._13CockpitScreen LoadVertex__Fii GetModel__8Resource
+src/gl_08/enemy.cpp: _._5Ezako _._8Ezako_07 _._9Ezako_SUR func_800A8264__8Ezako_RPi _._8Ezako_RP _._8Ezako_Eb Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce
