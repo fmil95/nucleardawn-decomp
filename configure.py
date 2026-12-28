@@ -55,7 +55,9 @@ for _n, _file in (("gl_04", "message"), ("gl_04", "place"), ("gl_28", "text"),
 # The same, but linked among the read-only data
 for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
                  ("gl_13", "talk"), ("gl_13", "screen_text"), ("gl_13", "message"), ("gl_13", "place"),
-                 ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place")):
+                 ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place"),
+                 ("gl_19", "talk"), ("gl_19", "message"), ("gl_19", "place"),
+                 ("gl_16", "guard_talk")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 
 
