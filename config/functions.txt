@@ -3376,33 +3376,41 @@ gl_17/block
 gl_17/start
     0x1b8 func_800DD90C
 
-gl_18/gl_18
+gl_18/enemy1
     0x110 func_800D8BCC
-    0x14 func_800D8CDC
+    0x14 DebugPrint__FiPCce
+
+gl_18/enemy2
     0x15c func_800D8CF0
-    0x14 func_800D8E4C
+    0x14 DebugPrint__FiPCce
+
+gl_18/enemy3
     0x188 func_800D8E60
-    0x244 func_800D8FE8
-    0x1f0 func_800D922C
-    0x6b8 func_800D941C
-    0x1e8 func_800D9AD4
-    0x10e4 func_800D9CBC
-    0x54 func_800DADA0
-    0x54 func_800DADF4
-    0x14 func_800DAE48
-    0x10 func_800DAE5C
+    0x244 __8Ezako_SSPiPP9EnemyWorkP10EnemyParamii
+    0x1f0 __8Ezako_28PiPP9EnemyWorkP10EnemyParamii
+    0x6b8 Think__8Ezako_28iP7Command
+    0x1e8 CheckBox__8Ezako_SS
+    0x10e4 Think__8Ezako_SSiP7Command
+    0x54 _._8Ezako_SS
+    0x54 _._8Ezako_28
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+
+gl_18/enemy4
     0x188 func_800DAE6C
-    0x124 func_800DAFF4
-    0x1bc func_800DB118
-    0x570 func_800DB2D4
-    0x2cc func_800DB844
-    0x100 func_800DBB10
-    0x5b4 func_800DBC10
-    0x68 func_800DC1C4
-    0x88 func_800DC22C
-    0x54 func_800DC2B4
-    0x14 func_800DC308
-    0x10 func_800DC31C
+    0x124 __9Ezako_DogPiPP9EnemyWorkP10EnemyParamii
+    0x1bc __9Ezako_TnrPiPP9EnemyWorkP10EnemyParamii
+    0x570 Think__9Ezako_TnriP7Command
+    0x2cc func_800A7314__9Ezako_DogiP7Command
+    0x100 StartMove__9Ezako_DogP7Command
+    0x5b4 Think__9Ezako_DogiP7Command
+    0x68 func_800A8264__9Ezako_Dogi
+    0x88 _._9Ezako_Dog
+    0x54 _._9Ezako_Tnr
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
+
+gl_18/gl_18
     0x32c func_800DC32C
     0x8f8 func_800DC658
     0x878 func_800DCF50
@@ -3427,7 +3435,7 @@ gl_18/gl_18
     0x100 func_800E1FF4
     0x10 func_800E20F4
     0xc func_800E2104
-    0x1b0 func_800E2110
+    0x1b0 __4BossPiPP9EnemyWorkP10EnemyParamii
     0x350 func_800E22C0
     0xa7c func_800E2610
     0x1a8 func_800E308C

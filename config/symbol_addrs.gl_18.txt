@@ -1,1 +1,22 @@
 // GL.DPF entry 18, loaded at 0x800D8BC8
+__8Ezako_SSPiPP9EnemyWorkP10EnemyParamii = 0x800D8FE8; // type:func
+__8Ezako_28PiPP9EnemyWorkP10EnemyParamii = 0x800D922C; // type:func
+Think__8Ezako_28iP7Command = 0x800D941C; // type:func
+CheckBox__8Ezako_SS = 0x800D9AD4; // type:func
+Think__8Ezako_SSiP7Command = 0x800D9CBC; // type:func
+_._8Ezako_SS = 0x800DADA0; // type:func
+_._8Ezako_28 = 0x800DADF4; // type:func
+__9Ezako_DogPiPP9EnemyWorkP10EnemyParamii = 0x800DAFF4; // type:func
+__9Ezako_TnrPiPP9EnemyWorkP10EnemyParamii = 0x800DB118; // type:func
+Think__9Ezako_TnriP7Command = 0x800DB2D4; // type:func
+func_800A7314__9Ezako_DogiP7Command = 0x800DB844; // type:func
+StartMove__9Ezako_DogP7Command = 0x800DBB10; // type:func
+Think__9Ezako_DogiP7Command = 0x800DBC10; // type:func
+func_800A8264__9Ezako_Dogi = 0x800DC1C4; // type:func
+_._9Ezako_Dog = 0x800DC22C; // type:func
+_._9Ezako_Tnr = 0x800DC2B4; // type:func
+_vt.8Ezako_28 = 0x800E5298;
+_vt.8Ezako_SS = 0x800E5640;
+_vt.9Ezako_Tnr = 0x800E58A0;
+_vt.9Ezako_Dog = 0x800E5A30;
+__4BossPiPP9EnemyWorkP10EnemyParamii = 0x800E2110; // type:func

@@ -51,7 +51,20 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_18/gl_18]
-      - [0xc4fc, rodata, rodata]
+      - [0x4, cpp, gl_18/enemy1]
+      - [0x128, cpp, gl_18/enemy2]
+      - [0x298, cpp, gl_18/enemy3]
+      - [0x22a4, cpp, gl_18/enemy4]
+      - [0x3764, cpp, gl_18/gl_18]
+      - [0xc500, .rodata, gl_18/enemy1]
+      - [0xc570, .rodata, gl_18/enemy2]
+      - [0xc5e0, .rodata, gl_18/enemy3]
+      - [0xcbb0, .rodata, gl_18/enemy4]
+      - [0xcff0, rodata, rodata]
+      - [0xdfc8, .data, gl_18/enemy1]
+      - [0xe000, .data, gl_18/enemy2]
+      - [0xe038, .data, gl_18/enemy3]
+      - [0xe160, .data, gl_18/enemy4]
+      - [0xe254, data, data2]
 
   - [0xe4d8]

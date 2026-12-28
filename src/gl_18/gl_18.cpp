@@ -2,58 +2,6 @@
 
 extern "C" {
 
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8BCC);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8CDC);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8CF0);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8E4C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8E60);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D8FE8);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D922C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D941C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D9AD4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800D9CBC);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DADA0);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DADF4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DAE48);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DAE5C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DAE6C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DAFF4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DB118);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DB2D4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DB844);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DBB10);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DBC10);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC1C4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC22C);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC2B4);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC308);
-
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC31C);
-
 INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC32C);
 
 INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800DC658);
@@ -102,7 +50,7 @@ INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800E20F4);
 
 INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800E2104);
 
-INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800E2110);
+INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", __4BossPiPP9EnemyWorkP10EnemyParamii);
 
 INCLUDE_ASM("../asm/gl_18/nonmatchings/gl_18/gl_18", func_800E22C0);
 

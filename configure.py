@@ -189,7 +189,7 @@ rule configure
               f"  gccdir = tools/gcc-{t.gcc}\n  aspsx = {t.aspsx}\n  g = {t.g}\n"
               f"  cflags = {' '.join(t.cflags + (t.cxxflags if src.endswith('.cpp') else []) + t.file_cflags.get(str(rel), []))}\n"
               + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else "")
-              + ("  move_vtables = 1\n" if str(rel).endswith(("/enemy", "/boss")) else ""))
+              + ("  move_vtables = 1\n" if str(rel).endswith(("/enemy", "/enemy1", "/enemy2", "/enemy3", "/enemy4", "/boss")) else ""))
         ld = f"linker/{t.name}.ld"
         elf, binary = f"build/{t.name}/{t.name}.elf", f"build/{t.name}/{Path(t.original).name}"
         size = (ROOT / "disks/us" / t.original).stat().st_size
