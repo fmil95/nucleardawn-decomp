@@ -295,7 +295,6 @@ public:
     void Hide() { flags &= ~1; }
     void AddTo(ObjList* list) { list->func_80032024(this); }
     void SetModel(const Ref<Model>& m) { model = m; }
-    void SetModel(const Ref<Model>& m) { model = m; }
     void ClearModel() { model.Clear(); }
     void ClearNode() { node.Clear(); }
 };

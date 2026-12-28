@@ -3395,34 +3395,36 @@ gl_19/gl_19
     0x30c func_800E3060
     0xac func_800E336C
 
-gl_20/train
-    0x5f4 func_800D8BCC
-    0x30c func_800D91C0
-    0x1b8 func_800D94CC
-    0x140 func_800D9684
-    0x1b0 func_800D97C4
-    0x330 func_800D9974
-    0x330 func_800D9CA4
-    0x1d4 func_800D9FD4
-    0x128 func_800DA1A8
-    0xd8 func_800DA2D0
-    0x2fc func_800DA3A8
-    0x12c func_800DA6A4
-    0x170 func_800DA7D0
-    0x84 func_800DA940
-    0x7c func_800DA9C4
-    0x5c func_800DAA40
-    0x1b0 func_800DAA9C
-    0x64 func_800DAC4C
-    0x70 func_800DACB0
-    0xd0 func_800DAD20
-    0x1f0 func_800DADF0
-    0xe0 func_800DAFE0
-    0x48 func_800DB0C0
-    0x48 func_800DB108
-    0xe4 func_800DB150
-    0x20 func_800DB234
-    0x74 func_800DB254
+gl_20/cars
+    0x5f4 Init__3CarP7CarInfoiP5Worldi
+    0x30c Free__3Car
+    0x1b8 ShowParts__3CarP6MATRIX
+    0x140 MoveCollider__3CarP6Matrix
+    0x1b0 Update__11PlayerTrain
+    0x330 AddDoors__11PlayerTrain
+    0x330 AddDoors2__11PlayerTrain
+    0x1d4 __10OtherTrainP4TaskiPP7CarInfoiP5Worldii
+    0x128 Update__10OtherTrain
+    0xd8 Update__8LastCars
+    0x2fc Init__7CarDoorP3Cariiiiii
+    0x12c Free__7CarDoor
+    0x170 Update__7CarDoor
+    0x84 Find__8HitShapeP8HitTableUi
+    0x7c Free__8HitShapeP8HitTable
+    0x5c __7CarDoor
+    0x1b0 __8LastCarsP4TaskiPP7CarInfoiP5Worldii
+    0x64 FreeDoors__11PlayerTrain
+    0x70 FreeAll__11PlayerTrain
+    0xd0 Reload__11PlayerTraini
+    0x1f0 __11PlayerTrainP4TaskiPP7CarInfoiiP5Worldiii
+    0xe0 _._4Cars
+    0x48 _._8LastCars
+    0x48 _._10OtherTrain
+    0xe4 _._11PlayerTrain
+    0x20 Add__t4List1Z4LinkP4Link
+    0x74 Release__t6RefPtr1Z6RefObj
+
+gl_20/outside
     0x848 func_800DB2C8
     0x18c func_800DBB10
     0x74 func_800DBC9C
