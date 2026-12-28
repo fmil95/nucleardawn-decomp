@@ -2929,45 +2929,63 @@ gl_11/enemy
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-gl_11/gl_11
+gl_11/create
     0x634 func_800DD7E4
-    0x1e8 func_800DDE18
-    0x54 func_800DE000
-    0x64 func_800DE054
-    0x234 func_800DE0B8
-    0x3cc func_800DE2EC
-    0x1a4 func_800DE6B8
-    0x1a4 func_800DE85C
-    0x7c func_800DEA00
-    0xc func_800DEA7C
-    0xc func_800DEA88
+
+gl_11/plan_screen
+    0x1e8 Step__10PlanScreen
+    0x54 _._10PlanScreen
+    0x64 __10PlanScreeniPi
+
+gl_11/key_screen
+    0x234 __9KeyScreeniPi
+    0x3cc Step__9KeyScreen
+    0x1a4 DrawLamp__9KeyScreenSc
+    0x1a4 DrawKey__9KeyScreenP4Vec3i
+    0x7c _._9KeyScreen
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+gl_11/gl_11
     0x1198 func_800DEA94
     0xbc4 func_800DFC2C
-    0x39c func_800E07F0
-    0x1a8 func_800E0B8C
-    0x54 func_800E0D34
-    0x9c func_800E0D88
-    0x25c func_800E0E24
-    0x79c func_800E1080
-    0x94 func_800E181C
+
+gl_11/switch_screen
+    0x39c Step__12SwitchScreen
+    0x1a8 DrawLever__12SwitchScreenP4Vec3
+    0x54 _._12SwitchScreen
+    0x9c __12SwitchScreeniPi
+
+gl_11/chain
+    0x25c __5ChainP10SpawnParamP4Taski
+    0x79c Update__5Chain
+    0x94 _._5Chain
     0x78 func_800E18B0
-    0x12c func_800E1928
-    0x1f0 func_800E1A54
-    0x48 func_800E1C44
-    0x64 func_800E1C8C
+
+gl_11/flap
+    0x12c __4FlapP10SpawnParamP4Taski
+    0x1f0 Update__4Flap
+    0x48 IsOpen__4Flap
+    0x64 _._4Flap
     0x78 func_800E1CF0
     0xc func_800E1D68
-    0x270 func_800E1D74
-    0x430 func_800E1FE4
-    0x48 func_800E2414
-    0xd8 func_800E245C
+
+gl_11/lifter
+    0x270 __6LifterP10SpawnParamP4Taski
+    0x430 Update__6Lifter
+    0x48 IsOn__6Lifter
+    0xd8 _._6Lifter
     0x78 func_800E2534
     0xc func_800E25AC
+
+gl_11/start
     0xc10 func_800E25B8
     0x808 func_800E31C8
-    0x13c func_800E39D0
-    0x64 func_800E3B0C
-    0xd0 func_800E3B70
+
+gl_11/cargo
+    0x13c Update__5Cargo
+    0x64 _._5Cargo
+    0xd0 __5CargoP4TaskiP4Vec3P4SVeci
     0xc func_800E3C40
 
 gl_12/enemy

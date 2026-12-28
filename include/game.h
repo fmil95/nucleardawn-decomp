@@ -705,6 +705,7 @@ public:
     s32 func_80064DD0(s32, s32);
     s32 func_80064E08(s32 door, s32 area);
     s32 func_80064EF0(s32 door, s32 area, s32);
+    s32 func_80067AD4(s32 area, s32); /* flags of the view of another area */
     s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */
     void func_80064580(MATRIX*, MATRIX*, s32);
     ShortPos* func_800646FC(s32 area, s32 sector); /* middle of a part of an area */
@@ -1011,6 +1012,24 @@ public:
     void* operator new(size_t size) { return malloc3(size); }
 };
 
+/* Platform with four sides */
+class BoxPlatform : public ColliderBase {
+public:
+    u8 unk54[2];
+    s16 halfWidth;
+    s16 halfDepth;
+    s32 unk5C;
+    s16 unk60;
+    s32 unk64;
+    s32 unk68;
+
+    BoxPlatform();
+    virtual ~BoxPlatform();
+    void func_800773DC(s16 width, s16 depth, s16 height); /* set the size */
+
+    void* operator new(size_t size) { return malloc3(size); }
+};
+
 /* Nearest thing on a line */
 struct LineHit {
     s32 distance;
@@ -1056,6 +1075,8 @@ public:
     void func_80076D4C(ColliderBase* collider); /* add the one of an area */
     void func_80076B9C(Platform* platform); /* remove */
     void func_80076BBC(Platform* platform); /* add */
+    void func_80076B30(BoxPlatform* collider); /* remove */
+    void func_80076B50(BoxPlatform* collider); /* add */
     void func_80076C08(Collider* collider); /* remove */
     void func_80076C28(Collider* collider); /* add */
     void func_80076C94(ColliderBase* collider); /* add */

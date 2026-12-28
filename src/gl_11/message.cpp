@@ -1,0 +1,29 @@
+#include "message.h"
+
+const char* D_800E4FC8[] = { "Nothing unusual here.", NULL };
+const char* D_800E4FE8[] = { "Nothing unusual here.", NULL };
+const char* D_800E5008[] = { "Nothing unusual here.", NULL };
+const char* D_800E5024[] = { "It's a forklift.", NULL };
+const char* D_800E5044[] = { "Nothing unusual here.", NULL };
+const char* D_800E5068[] = { "It's a stack of containers.", NULL };
+const char* D_800E5088[] = { "Nothing unusual here.", NULL };
+const char* D_800E50A0[] = { "It's locked.", NULL };
+const char* D_800E50E4[] = { "It's a forklift.", "/n", "Should I press the switch?", "/yesno", NULL };
+const char* D_800E510C[] = { "It's a forklift.", NULL };
+const char* D_800E514C[] = { "The doors must have locked ", "when the alarm went off.", NULL };
+const char* D_800E5170[] = { "Nothing unusual here.", NULL };
+const char* D_800E5194[] = { "A row of radar equipment.", NULL };
+const char* D_800E51D4[] = { "Shot in the back of the ", "head. Can't see his face...", NULL };
+const char* D_800E5218[] = { "State of the art radar...", "Must be the control room.", NULL };
+const char* D_800E524C[] = { "This looks like the ", "control room.", NULL };
+const char* D_800E5288[] = { "A radar display panel.", "Nothing useful here.", NULL };
+const char* D_800E52BC[] = { "Two perfect shots to the ", "heart...", NULL };
+const char* D_800E52FC[] = { "State of the art radar...", "Nothing useful here.", NULL };
+const char* D_800E531C[] = { "Shot to death...", NULL };
+const char* D_800E533C[] = { "Nothing unusual here.", NULL };
+const char* D_800E5370[] = { "Anti-chopper machine-gun.", "But no juice...", NULL };
+const char* D_800E53A4[] = { "I guess I won't be using ", "this again.", NULL };
+const char* D_800E53D8[] = { "This is the machine-gun ", "controller.", NULL };
+const char* D_800E5414[] = { "Machine-gun control panel.", "The power is off...", NULL };
+const char* D_800E5430[] = { "It's locked.", NULL };
+const char* D_800E5448[] = { "Door unlocked.", NULL };
