@@ -3799,9 +3799,11 @@ gl_27/helicopter
     0x20 AddGlow__t4List1Z4LinkP4Link
     0x74 Release__t6RefPtr1Z6RefObj
 
+gl_27/effects
+    0x370 Burst__11EffectPoint
+    0x6c Flicker__11EffectPoint
+
 gl_27/stage
-    0x370 func_800E8890
-    0x6c func_800E8C00
     0x2fc func_800E8C6C
 
 gl_28/gl_28

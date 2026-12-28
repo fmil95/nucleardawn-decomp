@@ -11,6 +11,7 @@ void func_80035E40(void* sound, s32 no, s32, s32);
 void func_8009B7F4(Task* parent, s32 id, s32, Vec3* pos, s32, s32 kind, s8 area); /* explosion */
 void func_8009B974(Task* parent, s32 id, Vec3* pos, s32, s32 kind, s8 area);        /* sparks */
 void func_800B3068(void* effect, Task* parent, s32 id, s32, Matrix* m, s32 kind, s32 area);
+void func_800B3470(void* effect, void* point, s32 id, s32 area, s32, s32, Vec3* pos);
 extern void* D_800C8000;
 }
 
@@ -49,6 +50,10 @@ public:
     s32 SparkCable();
     s32 SparkRoof();
     s32 SparkCoupling();
+
+    /* gl_27 */
+    s32 Burst();
+    s32 Flicker();
 };
 
 #endif /* GL_20_EFFECTS_H */

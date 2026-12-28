@@ -52,3 +52,5 @@ _vt.6MoveTo = 0x800E9328;
 _vt.5Evade = 0x800E9340;
 _vt.6Patrol = 0x800E9358;
 _vt.6Motion = 0x800E9370;
+Burst__11EffectPoint = 0x800E8890; // type:func
+Flicker__11EffectPoint = 0x800E8C00; // type:func
