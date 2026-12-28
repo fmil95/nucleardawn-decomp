@@ -10,6 +10,7 @@ import sys
 COMMANDS = {
     0x007F: 0x4A180001,  # rtps
     0x00BF: 0x4A280030,  # rtpt
+    0x01FF: 0x4A49E012,  # rtir
     0x033F: 0x4A498012,  # rtirtr
     0x117F: 0x4B400006,  # nclip
     0x11BF: 0x4B58002D,  # avsz3
