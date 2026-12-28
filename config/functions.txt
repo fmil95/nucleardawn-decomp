@@ -3418,7 +3418,9 @@ gl_18/gl_18
     0x878 func_800DCF50
     0x410 func_800DD7C8
     0x658 func_800DDBD8
-    0x14 func_800DE230
+    0x14 DebugPrint__FiPCce
+
+gl_18/cockpit
     0x6a4 func_800DE244
     0x1034 func_800DE8E8
     0x468 func_800DF91C
@@ -3437,6 +3439,8 @@ gl_18/gl_18
     0x100 func_800E1FF4
     0x10 func_800E20F4
     0xc func_800E2104
+
+gl_18/boss
     0x1b0 __4BossPiPP9EnemyWorkP10EnemyParamii
     0x350 func_800E22C0
     0xa7c func_800E2610
