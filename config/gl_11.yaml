@@ -51,7 +51,11 @@ segments:
     align: 4
     subsegments:
       - [0x0, textbin, id]
-      - [0x4, cpp, gl_11/gl_11]
-      - [0xb084, rodata, rodata]
+      - [0x4, cpp, gl_11/enemy]
+      - [0x4c1c, cpp, gl_11/gl_11]
+      - [0xb084, .rodata, gl_11/enemy]
+      - [0xbea8, rodata, rodata]
+      - [0xc998, .data, gl_11/enemy]
+      - [0xd128, data, data2]
 
   - [0xd368]

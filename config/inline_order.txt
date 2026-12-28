@@ -17,3 +17,4 @@ src/gl_13/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D _._10Ezako_De
 src/gl_07/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_Nt __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
 src/gl_19/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_SS func_800A8264__9Ezako_Dogi _._9Ezako_Dog _._9Ezako_Tnr _._8Ezako_07 Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce
 src/gl_16/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_D _._8Ezako_SS _._9Ezako_SUR _._8Ezako_Nt __9Ezako_RunPiPP9EnemyWorkP10EnemyParamii DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__9Ezako_RuniP7Command func_800A7314__9Ezako_RuniP7Command _._9Ezako_Run !Get__8BoneListi
+src/gl_11/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D func_800A8264__9Ezako_Dogi _._9Ezako_Dog _._9Ezako_Tnr _._9Ezako_E26 _._8Ezako_27 Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce
