@@ -462,6 +462,7 @@ struct HitInfo {
     s16 unk06;
 
     s32 GetRange() { return range; }
+    s32 GetDamage() { return damage; }
 };
 
 /* Voices of a sound that follows an object */
@@ -494,7 +495,9 @@ struct Player {
     s16 height;
     u8 unk1AC[0x24];
     s32 unk1D0;
-    u8 unk1D4[0x74];
+    u8 unk1D4[0x2A];
+    s16 unk1FE;
+    u8 unk200[0x48];
     s8 unk248;
 };
 
@@ -664,6 +667,9 @@ public:
     void func_80067688(s32, s32, s32, s32);
     void func_800654F0();
     s32 func_80064AE0();
+    s32 func_80064B68();
+    void func_80064B94(s32);
+    void func_80067570(s32);
     void func_80062E08(s32, s32, s32);
     s32 func_80063A8C();
     void func_8006A108(s32, s32);

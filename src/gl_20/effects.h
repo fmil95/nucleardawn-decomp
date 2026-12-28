@@ -59,6 +59,10 @@ public:
 
     /* gl_05 */
     s32 Leak();
+
+    /* gl_19 */
+    s32 BurnColumn();
+    s32 BreakWall();
 };
 
 #endif /* GL_20_EFFECTS_H */

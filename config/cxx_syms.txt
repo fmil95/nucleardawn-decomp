@@ -85,3 +85,4 @@ __6Lights = 0x8004FAA0;
 __9ViewPoint = 0x8004E284;
 __5CloudP4TaskiiP4Vec3iii = 0x8009BCD0;
 __5SightP4Taskiii = 0x80097738;
+__8SplinterP4TaskiiG4Vec3i = 0x800B4684;

@@ -35,6 +35,7 @@ public:
     void func_80036230(struct Voice* voice); /* stop */
     void func_800366A0(s32, s32, s32);
     void func_80036908(s32 stereo);
+    void func_80036948(s32, s32);
     void func_80036C38(s16 volume);
 };
 

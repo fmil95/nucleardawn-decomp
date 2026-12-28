@@ -1,0 +1,30 @@
+#include "message.h"
+
+const char* D_800E4768[] = { "I've got to get back ", "to the train!", NULL };
+const char* D_800E47AC[] = { "The floor is broken.", "Looks like an unused church.", NULL };
+const char* D_800E47E8[] = { "Looks like a pulpit.", "Nothing unusual here.", NULL };
+const char* D_800E4824[] = { "Looks like a pulpit.", "Nothing unusual here.", NULL };
+const char* D_800E4868[] = { "A statue of the Virgin Mary.", "It's covered with dust.", NULL };
+const char* D_800E48B8[] = { "A faded old pipe organ.", "It's been played.", "Nothing unusual here.", NULL };
+const char* D_800E48E0[] = { "Nothing unusual here.", NULL };
+const char* D_800E4914[] = { "A brick fireplace.", "Nothing unusual here.", NULL };
+const char* D_800E4940[] = { "Just a stack of broken ", "chairs.", NULL };
+const char* D_800E4978[] = { "A rocking chair.", "Nothing unusual here.", NULL };
+const char* D_800E49B4[] = { "Cleaning supplies...", "Nothing useful here.", NULL };
+const char* D_800E49D0[] = { "It's locked.", NULL };
+const char* D_800E49F0[] = { "Nothing useful here.", NULL };
+const char* D_800E4A10[] = { "Nothing useful here.", NULL };
+const char* D_800E4A40[] = { "An old desk. ", "Nothing useful here.", NULL };
+const char* D_800E4A64[] = { "A row of small graves.", NULL };
+const char* D_800E4A84[] = { "Nothing useful here.", NULL };
+const char* D_800E4AC0[] = { "A new switchboard. It's ", "been replaced recently.", NULL };
+const char* D_800E4AE0[] = { "An old tombstone.", NULL };
+const char* D_800E4B00[] = { "Nothing unusual here.", NULL };
+const char* D_800E4B20[] = { "Nothing useful here.", NULL };
+const char* D_800E4B40[] = { "Nothing unusual here.", NULL };
+const char* D_800E4B60[] = { "Nothing unusual here.", NULL };
+const char* D_800E4B98[] = { "Just a rusty drum can. ", "Nothing unusual here.", NULL };
+const char* D_800E4BD4[] = { "Just a rusty drum can. ", "Nothing unusual here.", NULL };
+const char* D_800E4C04[] = { "There is a small ", "airplane here.", NULL };
+const char* D_800E4C44[] = { "A small airplane.", "/n", "Should I take it?", "/yesno", NULL };
+const char* D_800E4C7C[] = { "There is a small ", "airplane here.", NULL };

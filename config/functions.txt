@@ -3449,8 +3449,10 @@ gl_19/enemy
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-gl_19/gl_19
+gl_19/create
     0x598 func_800DDED0
+
+gl_19/gl_19
     0x110c func_800DE468
     0x3f8 func_800DF574
     0x584 func_800DF96C
@@ -3459,24 +3461,32 @@ gl_19/gl_19
     0x94 func_800E0C10
     0x8 func_800E0CA4
     0xd8 func_800E0CAC
-    0x1d0 func_800E0D84
-    0x1f0 func_800E0F54
-    0x29c func_800E1144
-    0x268 func_800E13E0
-    0x74 func_800E1648
-    0x48 func_800E16BC
-    0xe0 func_800E1704
+
+gl_19/effects
+    0x1d0 BurnColumn__11EffectPoint
+    0x1f0 BreakWall__11EffectPoint
+
+gl_19/broken_wall
+    0x29c __10BrokenWallP10SpawnParamP4Taski
+    0x268 Update__10BrokenWall
+    0x74 Break__10BrokenWall
+    0x48 IsBroken__10BrokenWall
+    0xe0 _._10BrokenWall
     0x78 func_800E17E4
     0xc func_800E185C
-    0x438 func_800E1868
-    0x5b4 func_800E1CA0
-    0x40 func_800E2254
-    0x84 func_800E2294
-    0x80 func_800E2318
-    0x48 func_800E2398
-    0xd8 func_800E23E0
+
+gl_19/swing_door
+    0x438 __9SwingDoorP10SpawnParamP4Taski
+    0x5b4 Update__9SwingDoor
+    0x40 IsHidden__9SwingDoor
+    0x84 ClearFlag__9SwingDoori
+    0x80 SetFlag__9SwingDoori
+    0x48 IsOpen__9SwingDoor
+    0xd8 _._9SwingDoor
     0x78 func_800E24B8
     0xc func_800E2530
+
+gl_19/start
     0x514 func_800E253C
     0xac func_800E2A50
     0x564 func_800E2AFC
