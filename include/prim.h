@@ -152,6 +152,11 @@ public:
         *(u32*)&xy2 = *(u32*)&c;
         *(u32*)&xy3 = *(u32*)&d;
     }
+    void SetColor(s32 r, s32 g, s32 b) {
+        color.r = r;
+        color.g = g;
+        color.b = b;
+    }
     void SetXY(PrimXY* xy) {
         *(u32*)&xy0 = *(u32*)&xy[0];
         *(u32*)&xy1 = *(u32*)&xy[1];
@@ -190,6 +195,11 @@ public:
     }
     void Add(u32* ot) { addPrim(ot, this); }
     void SetSemiTrans() { color.SetSemiTrans(); }
+    void SetColor(s32 r, s32 g, s32 b) {
+        color.r = r;
+        color.g = g;
+        color.b = b;
+    }
     void SetXY(PrimXY* xy) {
         *(u32*)&xy0 = *(u32*)&xy[0];
         *(u32*)&xy1 = *(u32*)&xy[1];

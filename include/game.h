@@ -235,7 +235,8 @@ extern ResourceTable* D_800C7664;
 struct ModelData {
     u8 unk00[8];
     s8* color; /* r, g, b */
-    u8 unk0C[0x12];
+    u8 unk0C[0xC];
+    s16 center[3];
     s16 radius;
 };
 

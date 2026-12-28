@@ -3421,24 +3421,24 @@ gl_18/gl_18
     0x14 DebugPrint__FiPCce
 
 gl_18/cockpit
-    0x6a4 func_800DE244
-    0x1034 func_800DE8E8
-    0x468 func_800DF91C
-    0x23c func_800DFD84
-    0x2f4 func_800DFFC0
-    0x324 func_800E02B4
-    0x2b0 func_800E05D8
-    0x2ec func_800E0888
-    0x8d0 func_800E0B74
-    0x588 func_800E1444
-    0x358 func_800E19CC
-    0x170 func_800E1D24
-    0xc4 func_800E1E94
-    0x30 func_800E1F58
-    0x6c func_800E1F88
-    0x100 func_800E1FF4
-    0x10 func_800E20F4
-    0xc func_800E2104
+    0x6a4 __13CockpitScreenP4TaskiPi
+    0x1034 Step__13CockpitScreen
+    0x468 DrawGround__13CockpitScreeni
+    0x23c DrawOwnTrain__13CockpitScreeni
+    0x2f4 DrawTrain__13CockpitScreeni
+    0x324 LoadPictures__13CockpitScreen
+    0x2b0 DrawGear__13CockpitScreen
+    0x2ec DrawNeedle__13CockpitScreen
+    0x8d0 DrawDistance__13CockpitScreen
+    0x588 DrawTime__13CockpitScreen
+    0x358 DrawArrows__13CockpitScreen
+    0x170 DrawBack__13CockpitScreenis
+    0xc4 SetText__13CockpitScreenPPCc
+    0x30 CheckArrows__13CockpitScreen
+    0x6c SetCamera__13CockpitScreeni
+    0x100 _._13CockpitScreen
+    0x10 LoadVertex__Fii
+    0xc GetModel__8Resource
 
 gl_18/boss
     0x1b0 __4BossPiPP9EnemyWorkP10EnemyParamii
