@@ -13,9 +13,9 @@ WireScreen::WireScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
 
     this->type = type;
     this->resultPtr = resultPtr;
-    unk330 = 0;
-    unk440 = 1;
-    unk444 = 1;
+    result = 0;
+    selected = 1;
+    lastSelected = 1;
     for (i = 0; i < 18; i++) {
         positions[i].x = D_800E9F38[i][0];
         positions[i].y = D_800E9F38[i][1];
@@ -81,7 +81,206 @@ WireScreen::WireScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     }
 }
 
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", Step__10WireScreen);
+inline void ShowText(MessageBox* box, const char* const* const& text) { box->func_800BEC2C(-128, 64, 2, 14, text, 0); }
+
+void WireScreen::Step() {
+    s16 brightness = 0;
+    s32 oldState = state;
+    PadManager* pad = D_800C7634;
+    s32 wires = 3;
+
+    switch (state) {
+    case 0:
+        func_800BE364(13);
+        picture->func_800BE764(pictureAddr);
+        state++;
+        /* fallthrough */
+    case 1:
+        brightness = 255 - count * 16;
+        if (brightness < 0) {
+            brightness = 0;
+        }
+        func_800BE164(brightness);
+        if (count >= 16) {
+            state++;
+        }
+        break;
+    case 2:
+        ShowText(messageBox, text = D_800E9448);
+        state++;
+        break;
+    case 3:
+        if (messageBox->answer != -1) {
+            messageBox->func_800BF9D4();
+            ShowText(messageBox, text = D_800E9510);
+            state++;
+        }
+        break;
+    case 4:
+        if (messageBox->answer != -1) {
+            if (messageBox->answer == 0) {
+                messageBox->func_800BF9D4();
+                state = 2;
+            } else if (messageBox->answer == 1) {
+                messageBox->func_800BF9D4();
+                ShowText(messageBox, text = D_800E94BC);
+                D_800E9FD4 = -1;
+                state = 100;
+            }
+        } else if (pad->pads[0].trigger & 0x20) {
+            messageBox->func_800BF9D4();
+            ShowText(messageBox, text = D_800E9510);
+        }
+        break;
+    case 100:
+        if (pad->pads[0].trigger & 0x8000) {
+            if (--selected < 0) {
+                selected = 0;
+            }
+            goto moved;
+        }
+        if (pad->pads[0].trigger & 0x2000) {
+            if (++selected >= wires) {
+                selected = 2;
+            }
+        moved:
+            if (lastSelected == selected) {
+                break;
+            }
+            positions[0].x = D_800E9FBC[selected][0];
+            messageBox->func_800BF9D4();
+            if (visible[selected * 2 + 2]) {
+                ShowText(messageBox, text = D_800E9FC8[selected]);
+            }
+        } else if (pad->pads[0].trigger & 0x40) {
+            messageBox->func_800BF9D4();
+            D_800C8000->func_80035C20(0x1A5);
+            D_800C8978->func_80040210(0);
+            visible[0] = 0;
+            visible[1] = 1;
+            positions[1].x = positions[0].x;
+            if (stopped) {
+                if (visible[selected * 2 + 3] == 0) {
+                    if (selected == reelV / 48) {
+                        visible[selected * 2 + 2] = 0;
+                        visible[selected * 2 + 3] = 1;
+                        if (visible[2] == 0 && visible[4] == 0 && visible[6] == 0) {
+                            state = 200;
+                            result = 1;
+                        } else {
+                            DrawFade(255);
+                            state = 105;
+                        }
+                    } else {
+                        state = 210;
+                        result = 0;
+                    }
+                } else {
+                    state = 120;
+                }
+            } else if (visible[selected * 2 + 3]) {
+                state = 120;
+            } else {
+                state = 210;
+                result = 0;
+            }
+        }
+        lastSelected = selected;
+        break;
+    case 105:
+        if (count >= 7) {
+            state = 110;
+        }
+        DrawFade(255);
+        break;
+    case 110:
+        if (count >= 16) {
+            visible[0] = 1;
+            visible[1] = 0;
+            state = 100;
+        }
+        break;
+    case 120:
+        if (count >= 6) {
+            visible[0] = 1;
+            visible[1] = 0;
+            state = 100;
+        }
+        break;
+    case 200:
+        brightness = count * 16;
+        if (brightness >= 256) {
+            brightness = 255;
+        }
+        func_800BE164(brightness);
+        if (count >= 17) {
+            D_800E9FD4 = 0;
+            state++;
+        }
+        break;
+    case 201:
+        func_800BE164(255);
+        if (count >= 90) {
+            picture->unk14 = 0;
+            SetResult(result);
+            state++;
+        }
+        break;
+    case 210:
+        D_800C8978->func_80040210(3);
+        brightness = count * 16;
+        if (brightness >= 256) {
+            brightness = 255;
+        }
+        DrawFade(brightness);
+        if (count >= 17) {
+            picture->unk14 = 0;
+            D_800E9FD4 = 0;
+            SetResult(result);
+            state++;
+        }
+        break;
+    }
+
+    for (s8 i = 0; i < 8; i++) {
+        DrawPart(D_800E9EF0[i], &positions[i], &angles[i], visible[i], 0);
+    }
+
+    s32 step = D_800E9FD4;
+    timeLeft += step;
+    if (timeLeft < 0) {
+        timeLeft = 0;
+    }
+    s32 clock[3];
+    clock[0] = timeLeft / 1800;
+    clock[1] = timeLeft % 1800 / 30;
+    clock[2] = timeLeft % 1800 % 30 * 100 / 30;
+    for (s32 i = 0; i < 3; i++) {
+        s32 digits[2];
+        Vec3 pos;
+
+        digits[1] = clock[i];
+        digits[0] = digits[1] / 10 + 8;
+        digits[1] = digits[1] % 10 + 8;
+        for (s32 j = 0; j < 2; j++) {
+            pos.x = D_800E9FB0[i][j];
+            pos.y = positions[8].y;
+            pos.z = positions[8].z;
+            DrawPart(D_800E9EF0[digits[j]], &pos, &angles[8], 1, 1);
+        }
+    }
+    if (D_800E9FD4) {
+        DrawReel(brightness);
+    }
+    if (timeLeft == 0) {
+        state = 210;
+        result = 0;
+    }
+    count++;
+    if (state != oldState) {
+        count = 0;
+    }
+}
 
 void WireScreen::DrawPart(u32 id, Vec3* pos, Vec3* angle, s8 visible, s8 red) {
     if (visible) {
@@ -232,3 +431,6 @@ WireScreen::~WireScreen() {
 }
 
 ModelData* Resource::GetModel() { return (ModelData*)data; }
+
+/* The compiled code has oldState and the address of the models in each other's register */
+INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/gl_27", Step__10WireScreen);
