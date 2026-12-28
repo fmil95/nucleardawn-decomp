@@ -52,16 +52,4 @@ INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E28E8);
 
 INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E29FC);
 
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E2F38);
-
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E30EC);
-
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E35C8);
-
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E3610);
-
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E36A4);
-
-INCLUDE_ASM("../asm/gl_08/nonmatchings/gl_08/gl_08", func_800E371C);
-
 } // extern "C"

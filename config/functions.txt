@@ -2754,10 +2754,12 @@ gl_08/gl_08
     0x2a0 func_800E2648
     0x114 func_800E28E8
     0x53c func_800E29FC
-    0x1b4 func_800E2F38
-    0x4dc func_800E30EC
-    0x48 func_800E35C8
-    0x94 func_800E3610
+
+gl_08/fence
+    0x1b4 __5FenceP10SpawnParamP4Taski
+    0x4dc Update__5Fence
+    0x48 IsSet__5Fence
+    0x94 _._5Fence
     0x78 func_800E36A4
     0xc func_800E371C
 
