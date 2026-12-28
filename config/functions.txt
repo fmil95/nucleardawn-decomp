@@ -3761,41 +3761,45 @@ gl_27/gl_27
     0x140 func_800E4D9C
     0x64 func_800E4EDC
     0xc func_800E4F40
-    0x1ac func_800E4F4C
-    0x140 func_800E50F8
-    0x428 func_800E5238
-    0x164 func_800E5660
-    0x508 func_800E57C4
-    0x2d0 func_800E5CCC
-    0x6f0 func_800E5F9C
-    0x1d4 func_800E668C
-    0x2e8 func_800E6860
-    0x160 func_800E6B48
-    0x604 func_800E6CA8
-    0x46c func_800E72AC
-    0x344 func_800E7718
-    0x1ac func_800E7A5C
-    0x1f8 func_800E7C08
-    0x27c func_800E7E00
-    0x1a0 func_800E807C
-    0x48 func_800E821C
-    0x58 func_800E8264
-    0x58 func_800E82BC
-    0x7c func_800E8314
-    0x64 func_800E8390
-    0xb4 func_800E83F4
-    0x78 func_800E84A8
-    0x9c func_800E8520
-    0x20 func_800E85BC
-    0x78 func_800E85DC
-    0x78 func_800E8654
-    0x58 func_800E86CC
-    0x78 func_800E8724
-    0x20 func_800E879C
-    0x20 func_800E87BC
-    0x20 func_800E87DC
-    0x20 func_800E87FC
-    0x74 func_800E881C
+
+gl_27/helicopter
+    0x1ac __10HelicopterP4TaskiP10EnemyParamP10EnemyState
+    0x140 _._10Helicopter
+    0x428 Update__10Helicopter
+    0x164 NewPatrol__10Helicopter
+    0x508 Move__10Helicopter
+    0x2d0 CreateModels__10HelicopterP5Model
+    0x6f0 Step__6PatrolP10Helicopter
+    0x1d4 Step__5EvadeP10Helicopter
+    0x2e8 Step__6MoveToP10Helicopter
+    0x160 __3GunP6Motions
+    0x604 Step__3GunP10Helicopter
+    0x46c Step__3HitP10Helicopter
+    0x344 Step__5CrashP10Helicopter
+    0x1ac Step__6AttackP10Helicopter
+    0x1f8 __7MissileP4TaskiP5Modeliiiiiii
+    0x27c Update__7Missile
+    0x1a0 SetVolume__FP5VoiceP6MATRIXiii
+    0x48 __6AttackP6Motion
+    0x58 __5CrashP6Motions
+    0x58 __3HitP6Motions
+    0x7c __6MoveToP6MotionP6FlyVecT2i
+    0x64 __5EvadeP6Motionss
+    0xb4 __6PatrolP6MotionP6FlyVecT2i
+    0x78 _._6Motion
+    0x9c _._7Missile
+    0x20 _._6Attack
+    0x78 _._5Crash
+    0x78 _._3Hit
+    0x58 _._3Gun
+    0x78 _._6MoveTo
+    0x20 _._5Evade
+    0x20 _._6Patrol
+    0x20 Add__t4List1Z4LinkP4Link
+    0x20 AddGlow__t4List1Z4LinkP4Link
+    0x74 Release__t6RefPtr1Z6RefObj
+
+gl_27/stage
     0x370 func_800E8890
     0x6c func_800E8C00
     0x2fc func_800E8C6C

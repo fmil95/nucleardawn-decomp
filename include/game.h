@@ -83,6 +83,12 @@ struct Matrix : public MATRIX {
         t[2] = z;
     }
 
+    void ResetRot() {
+        s32* w = (s32*)this;
+        w[1] = w[3] = 0;
+        w[0] = w[2] = w[4] = 0x1000;
+    }
+
     void SetTrans(Vec3* pos) { SetTrans(pos->x, pos->y, pos->z); }
     void SetTrans(const Vec3& pos) { SetTrans(pos.GetPtr()); }
     void GetTrans(Vec3* out) {
@@ -263,6 +269,7 @@ public:
     Model();
     virtual ~Model();
     s32 func_8004F2E0(Model* parent);
+    Matrix* GetLocal() { return &local; }
     void func_8004F0E0(MATRIX* out, Model* base); /* matrix relative to base */
 };
 
@@ -313,15 +320,21 @@ public:
 
 template <class T>
 struct List {
-    u8 unk00[0xC];
+    Link glows;
     Link link;
 
     void Add(T* node);
+    void AddGlow(T* node);
 };
 
 template <class T>
 void List<T>::Add(T* node) {
     link.func_80044FE8(node);
+}
+
+template <class T>
+void List<T>::AddGlow(T* node) {
+    glows.func_80044FE8(node);
 }
 
 struct View {
@@ -371,6 +384,7 @@ public:
     virtual void Draw();
     virtual ~Task();
     Task* GetParent() { return parent; }
+    s32 GetId() { return id; }
     void operator delete(void* ptr);
     void* operator new(size_t size) { return malloc3(size); }
 };
@@ -457,7 +471,8 @@ struct Voice {
 struct Player {
     u8 unk00[0x24];
     s16 motion;
-    u8 unk26[0x22];
+    u8 unk26[0x1E];
+    class Skeleton* unk44;
     class Skeleton* unk48;
     s32 pos[3];
     u8 unk58[0xC];
@@ -525,7 +540,7 @@ public:
     s32 func_8006393C(s32, s32, s32);
     void func_80063A48(s32, s32);
     s32 func_80063A78(s32);
-    s32 func_80063BD0(Collider* collider);
+    s32 func_80063BD0(class ColliderBase* collider);
     s32 func_80063C58();
     s32 func_80064480();
     s32 func_80063D14();
@@ -534,7 +549,10 @@ public:
     void func_80063B0C(s32, s32, s32);
     void func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* pos, s32);
     void func_80063F30(s32 sound, s32, Vec3* pos);
+    void func_80064020(s32 sound, s32 volume);
     void func_80064050(s32);
+    void func_800635D0(s32);
+    void func_800636E8(s32);
     void func_80064800(s32);
     s32 func_800643C8();
     s32 func_800647BC(s32);
@@ -871,12 +889,17 @@ public:
     s32 flags; /* 1: enabled */
     s32 unk14;
     s8 kind;
+    s8 unk19;
     s16 unk1A;
-    u8 unk1C[0x14];
+    s16 top;
+    s16 bottom;
+    Vec3 pos;
+    s32 unk2C;
     HitInfo unk30;
     u8 unk38[0x18];
 
     void SetOwner(s32 n) { unk1A = n; }
+    void SetKind(s32 n) { kind = n; }
     void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
     s32 GetOwner() { return unk1A; }
@@ -961,6 +984,7 @@ public:
     void func_80076BBC(Platform* platform); /* add */
     void func_80076C08(Collider* collider); /* remove */
     void func_80076C28(Collider* collider); /* add */
+    void func_80076C94(ColliderBase* collider); /* add */
     Collider* func_80076704(const s32& area, Cylinder* cylinder, const s16& height, const s16& range, Collider* self);
 };
 

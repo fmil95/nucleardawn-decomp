@@ -13,7 +13,7 @@ s32 func_800E1804(EnemyParam* param, s32 a, s32 b) {
     (*work)->unk16 = info->unk00;
     switch (param->stat.type) {
     case 15:
-        func_800E4F4C(malloc3(0x180), a, b, param, work);
+        new Helicopter((Task*)a, b, param, (EnemyState*)work);
         break;
     case 25:
         new Hisyo(&info->unk10, work, param, a, b);

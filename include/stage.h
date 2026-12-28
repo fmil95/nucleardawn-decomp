@@ -36,6 +36,8 @@ struct EnemyParam {
     s16 unk06[2];
     s16 unk0A;
     EnemyStat stat;
+
+    s32 GetWeapon() { return stat.unk00[3]; }
 };
 
 struct EnemyWork {

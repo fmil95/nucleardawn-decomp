@@ -3,6 +3,7 @@
 
 #include "ezako.h"
 #include "fading_body.h"
+#include "helicopter.h"
 
 /* Soldier who fades in and out */
 class Hisyo : public Enemy {
@@ -38,7 +39,6 @@ extern EnemyInfo D_800E9E84[];
 
 extern "C" {
 s32 func_800E1804(EnemyParam* param, s32 a, s32 b);
-void* func_800E4F4C(s32 self, s32 a, s32 b, EnemyParam* param, EnemyWork** work);
 }
 
 #endif /* GL_27_ENEMIES_H */
