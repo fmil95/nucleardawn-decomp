@@ -2021,12 +2021,14 @@ main/ray_starter
     0x28 Update__10RayStarter
     0x48 _._10RayStarter
 
-main/main_800AD8EC
-    0x11c func_800AD8EC
-    0x354 func_800ADA08
-    0x98 func_800ADD5C
-    0x196c func_800ADDF4
-    0x24 func_800AF760
+main/area_data
+    0x11c _._8AreaData
+    0x354 SetFile__8AreaDataP8AreaFile
+    0x98 __8AreaData
+
+main/unpacker
+    0x196c Read__8UnpackerPUii
+    0x24 SetData__8UnpackerPUii
 
 main/main_800AF7A4
     0x154 func_800AF7A4
