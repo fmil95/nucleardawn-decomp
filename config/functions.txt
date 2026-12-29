@@ -2088,12 +2088,14 @@ main/scrap
     0x38 CheckPri__5Scrap
     0x48 _._5Scrap
 
-main/main_800B4F34
-    0x42c func_800B4F34
-    0x1c0 func_800B5360
-    0x64 func_800B5520
-    0x20 func_800B5584
-    0x74 func_800B55A4
+main/area_light
+    0x42c __9AreaLightP4TaskUiiii
+    0x1c0 Update__9AreaLight
+    0x64 _._9AreaLight
+    0x20 AddGlow__t4List1Z4LinkP4Link
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/main_800B5618
     0x1a0 func_800B5618
     0x240 func_800B57B8
     0x48 func_800B59F8

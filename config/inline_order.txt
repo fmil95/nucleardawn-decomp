@@ -66,3 +66,4 @@ src/main/wall_lamp.cpp: !FindArea__8WallLamp _._8WallLamp
 src/main/shot_accel.cpp: DrawTrail__9ShotAccel DrawModel__9ShotAccel Move__9ShotAccel Update__9ShotAccel Reset__9ShotAccel _._9ShotAccel GetModel__8Resource DebugPrint__FiiPCce
 src/main/shot_hand.cpp: DrawTrail__8ShotHand Update__8ShotHand Reset__8ShotHand _._8ShotHand DebugPrint__FiiPCce
 src/main/ray_starter.cpp: Update__10RayStarter _._10RayStarter
+src/main/area_light.cpp: _._9AreaLight AddGlow__t4List1Z4LinkP4Link Release__t6RefPtr1Z6RefObj
