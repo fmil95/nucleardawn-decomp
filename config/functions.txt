@@ -1989,17 +1989,19 @@ main/wall_lamp
     0xa4 Update__8WallLamp
     0x58 _._8WallLamp
 
-main/main_800AB88C
-    0x1f8 func_800AB88C
-    0x454 func_800ABA84
-    0x8 func_800ABED8
-    0x64 func_800ABEE0
-    0x60 func_800ABF44
-    0xcc func_800ABFA4
-    0x14 func_800AC070
-    0x64 func_800AC084
-    0xc func_800AC0E8
-    0x10 func_800AC0F4
+main/shot_accel
+    0x1f8 __9ShotAccelP6MatrixiiP8ColliderUi
+    0x454 FindHit__9ShotAccel
+    0x8 DrawTrail__9ShotAccel
+    0x64 DrawModel__9ShotAccel
+    0x60 Move__9ShotAccel
+    0xcc Update__9ShotAccel
+    0x14 Reset__9ShotAccel
+    0x64 _._9ShotAccel
+    0xc GetModel__8Resource
+    0x10 DebugPrint__FiiPCce
+
+main/main_800AC104
     0x508 func_800AC104
     0x98 func_800AC60C
     0xac func_800AC6A4

@@ -63,3 +63,4 @@ src/main/fading_body.cpp: LoadV2__FUii LoadV1__FUii LoadV0__FUii Release__t6RefP
 src/main/corpse.cpp: GetModel__8Resource MoveTrans__FPC4Vec3
 src/main/lamp.cpp: !FindArea__4Lamp _._4Lamp LoadV2__FUii LoadV1__FUii LoadV0__FUii
 src/main/wall_lamp.cpp: !FindArea__8WallLamp _._8WallLamp
+src/main/shot_accel.cpp: DrawTrail__9ShotAccel DrawModel__9ShotAccel Move__9ShotAccel Update__9ShotAccel Reset__9ShotAccel _._9ShotAccel GetModel__8Resource DebugPrint__FiiPCce
