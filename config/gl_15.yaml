@@ -69,6 +69,7 @@ segments:
       - [0xfc28, .rodata, gl_15/generator]
       - [0xfc48, .rodata, gl_15/slider]
       - [0xfc68, rodata, rodata2]
+      - [0x10598, .rodata, gl_15/start]
       - [0x105a8, .data, gl_15/enemy]
       - [0x10c74, data, data2]
       - [0x10da0, .data, gl_15/terminal]
