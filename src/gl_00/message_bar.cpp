@@ -1,22 +1,5 @@
 #include "message_bar.h"
 
-inline void SetUV0(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv0.u = u;
-    poly->uv0.v = v;
-}
-inline void SetUV1(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv1.u = u;
-    poly->uv1.v = v;
-}
-inline void SetUV2(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv2.u = u;
-    poly->uv2.v = v;
-}
-inline void SetUV3(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv3.u = u;
-    poly->uv3.v = v;
-}
-
 /* The text goes on at this line after a button */
 #define WAIT_FOR_BUTTON(no)       \
     do {                          \

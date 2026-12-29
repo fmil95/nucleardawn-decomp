@@ -1,8 +1,5 @@
 #include "wheel.h"
 
-/* Nothing is left of it in the game */
-void PrintWheel(s32 level, const char* format, ...) {}
-
 /* Heights of the pictures */
 static const s16 HEIGHTS[Wheel::PLACES] = { 0, 4, 9, 19, 28, 19, 9, 4, 0 };
 /* How the places change when the wheel turns up and down */

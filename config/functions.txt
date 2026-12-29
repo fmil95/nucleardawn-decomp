@@ -2280,19 +2280,19 @@ gl_00/file_screen
     0x14 PrintFile__FiPCce
     0x14 PrintFileModel__FiPCce
 
-gl_00/talk_screen
-    0x30c func_8010A9C4
-    0x168 func_8010ACD0
-    0x160 func_8010AE38
-    0x1e8 func_8010AF98
-    0xdc func_8010B180
-    0xb78 func_8010B25C
-    0x3dc func_8010BDD4
-    0x120 func_8010C1B0
-    0xe8 func_8010C2D0
+gl_00/contact_screen
+    0x30c __13ContactScreenP4Task
+    0x168 Update__13ContactScreen
+    0x160 UpdateAsk__13ContactScreen
+    0x1e8 UpdateTalk__13ContactScreen
+    0xdc UpdateCalled__13ContactScreen
+    0xb78 UpdateFace__13ContactScreen
+    0x3dc DrawFace__13ContactScreenssss
+    0x120 DrawName__13ContactScreenssss
+    0xe8 _._13ContactScreen
+    0x14 PrintContact__FiPCce
 
 gl_00/wheel
-    0x14 PrintWheel__FiPCce
     0x114 __5WheelP4Task
     0x1b4 Update__5Wheel
     0x624 Open__5Wheel

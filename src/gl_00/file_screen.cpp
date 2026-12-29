@@ -3,26 +3,6 @@
 /* Files on the disc of the pictures: colors and data */
 static const u8 MODEL_FILES[][2] = { { 0xD6, 0xD7 }, { 0xD8, 0xD9 }, { 0xDA, 0xDB } };
 
-inline void SetUV0(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv0.u = u;
-    poly->uv0.v = v;
-}
-
-inline void SetUV1(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv1.u = u;
-    poly->uv1.v = v;
-}
-
-inline void SetUV2(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv2.u = u;
-    poly->uv2.v = v;
-}
-
-inline void SetUV3(QuadPoly* poly, s32 u, s32 v) {
-    poly->uv3.u = u;
-    poly->uv3.v = v;
-}
-
 /* Nothing is left of them in the game */
 inline void PrintFile(s32 level, const char* format, ...) {}
 inline void PrintFileModel(s32 level, const char* format, ...) {}
