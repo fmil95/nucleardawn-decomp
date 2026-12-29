@@ -83,7 +83,7 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
     gte_SetTransMatrix(view);
     gte_ldtr(0, 0, 0);
     gte_ReadRot(&m);
-    func_80030C58(m.m[2][0] << 4, (m.m[2][1] << 4) - view->unk68 + unk1C, m.m[2][2] * 0xFFFF >> 12, &middle);
+    func_80030C58(m.m[2][0] << 4, (m.m[2][1] << 4) - view->unk68 + unk1C, m.m[2][2] * 0xFFFF >> 12, &middle.x);
     gte_getH(h);
     s32 x = middle.x * h;
     gte_getH(h);
@@ -100,7 +100,7 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
     y -= m.m[2][1] * h / length;
     length = (m.m[0][0] * m.m[0][0] + m.m[0][2] * m.m[0][2]) >> 12;
     gte_ldIdentity();
-    func_80030AC0((-m.m[0][0] << 12) / length, (m.m[0][2] << 12) / length, SLICE_MATRIX);
+    func_80030AC0((-m.m[0][0] << 12) / length, (m.m[0][2] << 12) / length, (MATRIX*)SLICE_MATRIX);
     gte_SetRotMatrix(SLICE_MATRIX);
 
     ScenerySlice* slice = SLICES;

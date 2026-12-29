@@ -65,33 +65,33 @@ Gunner::~Gunner() {
     D_800CC5FC->func_8007ACD0();
 }
 
-inline s32 IsFiring(PadManager* pads) { return (pads->pads->status & 0x10) && D_800E9A24->time != 0; }
+inline s32 IsFiring(PadManager* pads) { return (pads->pads->held & 0x10) && D_800E9A24->time != 0; }
 
 inline s8 Turn(Gunner* gunner, PadManager* pads) {
     s8 moved = 0;
 
-    if (pads->pads->status & 0x20) {
+    if (pads->pads->held & 0x20) {
         gunner->turnSpeed <<= 1;
         if (gunner->turnSpeed > 80) {
             gunner->turnSpeed = 80;
         }
     }
-    if (pads->pads->status & 0x8000) {
+    if (pads->pads->held & 0x8000) {
         gunner->angle.y -= gunner->turnSpeed;
         moved = 1;
         gunner->direction = 0;
     }
-    if (pads->pads->status & 0x2000) {
+    if (pads->pads->held & 0x2000) {
         gunner->direction = 1;
         gunner->angle.y += gunner->turnSpeed;
         moved = 1;
     }
-    if (pads->pads->status & 0x4000) {
+    if (pads->pads->held & 0x4000) {
         gunner->angle.x += gunner->turnSpeed;
         moved = 1;
         gunner->direction = 2;
     }
-    if (pads->pads->status & 0x1000) {
+    if (pads->pads->held & 0x1000) {
         gunner->angle.x -= gunner->turnSpeed;
         moved = 1;
         gunner->direction = 3;
@@ -225,7 +225,7 @@ s32 Gunner::Control() {
     }
 
     s32 no = D_800E9920[0].distance > D_800E9920[1].distance;
-    func_80039F94(engineVoice.no, D_800E9920[no].volume);
+    func_80039F94(engineVoice.no, (s16)D_800E9920[no].volume);
     func_80039FC0(engineVoice.no, D_800E9920[no].left, D_800E9920[no].right);
     return finished;
 }

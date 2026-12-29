@@ -137,7 +137,7 @@ s32 EffectPoint::SparkCoupling() {
         s8 areas[7] = { 4, 4, 5, 9, 10, 10 };
 
         m.Copy(&(D_800CB61C->models + areas[no])[0]->local);
-        D_800CC5FC->GetPos(&p);
+        GetCameraPos(&p);
         if (abs(m.t[2] - p.z) < 14000) {
             if ((rand() & 0xFFFF) < 0x800U) {
                 s32 outside = areas[no] == 0;

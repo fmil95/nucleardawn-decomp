@@ -193,7 +193,7 @@ s32 func_800DFAD0(void) {
                         SET_FLAG(0, 1);
                         SET_FLAG(2, 1);
                         SET_FLAG(1, 1);
-                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->unkVirtual11(0));
+                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->func_80036E4C(0));
                         D_800CA2E4->func_80063B0C(none, 0, 3);
                         D_800CA2E4->func_8005FAD0(1, none);
                     } else if (D_800CA2E4->func_80064AE0() != none) {

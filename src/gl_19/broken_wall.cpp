@@ -107,7 +107,7 @@ BrokenWall* func_800E17E4(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* pare
 }
 
 inline void* func_800E185C(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

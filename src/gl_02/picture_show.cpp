@@ -102,7 +102,7 @@ s32 PictureShow::Update() {
             if (!IsLoading(this)) {
                 info = &D_800E2218[no];
 
-                texture = D_800C765C->func_8002F1A4(this->image, pack);
+                texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)this->image, (u32*)pack);
                 if (polys != NULL) {
                     free3(polys);
                 }
@@ -160,7 +160,7 @@ s32 PictureShow::Update() {
                     poly[i + n] = poly[i];
                 }
                 polyCount = n;
-                D_800C765C->func_8002F164(texture);
+                D_800C765C->func_8002F164((TextureFile*)texture);
                 D_800C74D8->func_8003B848(imageFile);
                 D_800C74D8->func_8003B848(packFile);
                 VSync(0);

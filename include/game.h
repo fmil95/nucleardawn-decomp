@@ -125,6 +125,28 @@ struct Matrix33 {
     void SetRot(SVec* rot);
 };
 
+/* Directions of three lights */
+struct LightMatrix {
+    s16 m[3][3];
+    s16 pad;
+
+    LightMatrix() {
+        s32* w = (s32*)this;
+        w[1] = w[3] = 0;
+        w[0] = w[2] = w[4] = 0x1000;
+    }
+    void Clear(s32 i) {
+        m[i][0] = 0;
+        m[i][1] = 0;
+        m[i][2] = 0;
+    }
+    void Set(s32 i, const SVECTOR* v) {
+        m[i][0] = v->vx;
+        m[i][1] = v->vy;
+        m[i][2] = v->vz;
+    }
+};
+
 struct SVec2 {
     s16 x, y;
 
@@ -160,16 +182,20 @@ struct SVec : public SVECTOR {
 
 /* ---- lists ---- */
 
-class Link {
+#include "link.h"
+#include "tree.h"
+
+class Link : public LinkBase {
 public:
-    Link* prev;
-    Link* next;
     void* owner;
 
     Link();
+    Link(void* newOwner) {
+        prev = this;
+        next = this;
+        owner = newOwner;
+    }
     ~Link() { func_800450AC(); }
-    Link* func_80044FE8(Link* link); /* insert */
-    void func_800450AC();            /* unlink */
     void Remove() { func_800450AC(); }
 };
 
@@ -179,8 +205,14 @@ class RefObj {
 public:
     s32 refCount;
 
+    RefObj() { refCount = 0; }
     void* operator new(size_t size) { return malloc3(size); }
-    virtual ~RefObj();
+    void operator delete(void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
+    virtual ~RefObj() {}
 };
 
 /* Smart pointer to a RefObj. The code is shared by all pointer types, so it
@@ -212,16 +244,6 @@ public:
 };
 
 template <class T>
-void RefPtr<T>::Release() {
-    if (ptr != NULL) {
-        if (--ptr->refCount == 0) {
-            delete ptr;
-        }
-        ptr = NULL;
-    }
-}
-
-template <class T>
 class Ref : public RefPtr<RefObj> {
 public:
     T* operator->() { return (T*)ptr; }
@@ -239,64 +261,95 @@ public:
 
 /* ---- resources ---- */
 
-class ResourceTable;
+#include "resource_list.h"
+#include "material.h"
 
-extern "C" void func_80046D5C(void* model, void* ot, s32 pri, s32 id); /* draw a model */
+struct ModelData;
+class ZTable;
+
+/* Draw a model; without materials: the ones of the file */
+extern "C" void func_80046D5C(ModelData* model, ZTable* ot, s32 pri, const Material* materials);
+
+
+#include "model_data.h"
+
+typedef ResourceList<ModelData> ModelFile;
+
+class ResourceTable : public ModelFile {
+public:
+    ResourceTable();
+    ~ResourceTable();
+    ModelFile* func_8003183C(void* data); /* add */
+    ModelFile* func_80031D18(ModelFile* file); /* remove */
+    ModelFile* func_80031CF8(u32 id);                       /* find */
+    void* operator new(size_t size) { return malloc3(size); }
+    void operator delete(void* ptr);
+};
 
 extern ResourceTable* D_800C7664;
 
-struct ModelData {
-    u8 unk00[8];
-    s8* color; /* r, g, b */
-    u8 unk0C[0xC];
-    s16 center[3];
-    s16 radius;
-};
-
-class Resource {
+class Resource : public ResourceRef<ModelData> {
 public:
-    void* data;
-    s32 id;
+    Material* materials; /* own copy, NULL: the ones of the file */
 
     Resource();
+    Resource(Material* newMaterials) { materials = newMaterials; }
     ~Resource();
-    s32 func_80031C04(ResourceTable* table, u32 id); /* load */
-    void func_80031BB4(ResourceTable* table);        /* free */
+    ModelFile* func_80031C04(ModelFile* table, u32 id); /* load */
+    ModelFile* func_80031BB4(ModelFile* table); /* free */
+    s32 func_80031B10();                           /* copy the colors: they can be changed */
     void Load(u32 id) { func_80031C04(D_800C7664, id); }
-    void Free() { func_80031BB4(D_800C7664); }
+    ModelFile* Free() { return func_80031BB4(D_800C7664); }
     ModelData* GetModel();
+    void SetColor(s32 part, u8 r, u8 g, u8 b) {
+        if (materials != NULL) {
+            ((u8*)materials)[part * 8] = r;
+            ((u8*)materials)[part * 8 + 1] = g;
+            ((u8*)materials)[part * 8 + 2] = b;
+        }
+    }
+    void Draw(void* ot, s32 pri) {
+        if (info != NULL) {
+            func_80046D5C(info, (ZTable*)ot, pri, materials);
+        }
+    }
 };
 
 /* ---- models ---- */
 
+/* Place in the tree of models */
+class ModelLink {
+public:
+    ChainNode node;
+    class Model* owner;
+
+    ModelLink(class Model* newOwner) { owner = newOwner; }
+};
+
 class Model : public RefObj {
 public:
     s32 unk08;
-    MATRIX unk0C;
+    Matrix unk0C;
     Matrix local;
-    s32 unk4C;
-    s32 unk50;
-    void* parent;
-    s32 unk58;
-    s32 unk5C;
+    ModelLink link;
 
     Model();
     virtual ~Model();
-    s32 func_8004F2E0(Model* parent);
-    Matrix* GetLocal() { return &local; }
+    void func_8004F26C();             /* leave the parent */
+    s32 func_8004F2E0(Model* parent); /* set the parent */
     void func_8004F0E0(MATRIX* out, Model* base); /* matrix relative to base */
 };
 
-class ModelNode : public RefObj {
-public:
-    Ref<Model> model;
-    s32 unk0C;
-    Link link;
-    s32 unk1C[13];
+inline Matrix* GetLocal(Model* model) { return &model->local; }
+inline Model* GetOwner(ModelLink* link) { return link->owner; }
 
-    ModelNode();
-    virtual ~ModelNode();
-};
+inline Model* GetParent(Model* model) {
+    ModelLink* parent = (ModelLink*)model->link.node.parent;
+
+    return parent != NULL ? GetOwner(parent) : NULL;
+}
+
+#include "model_node.h"
 
 class DrawObj;
 
@@ -355,59 +408,9 @@ void List<T>::AddGlow(T* node) {
     glows.func_80044FE8(node);
 }
 
-struct View {
-    u8 unk00[0x10];
-    MATRIX matrix;
-    SVec angles;
-    u8 unk38[0x12];
-    s16 unk4A;
-
-    void GetPos(Vec3* out) {
-        out->x = matrix.t[0];
-        out->y = matrix.t[1];
-        out->z = matrix.t[2];
-    }
-    void GetAngles(SVec* out) { out->Copy(&angles); }
-    void func_8007ACD0();
-    void func_8007AD4C();
-    void func_8007AF44(s32);
-    void func_8007AF8C(s32);
-    void func_8007A30C(void*, void*, s32);
-    void func_8007AED4(s32, s32, s32, s32); /* shake */
-};
-
-extern View* D_800CC5FC;
-
 /* ---- tasks ---- */
 
-class Task;
-
-class TaskNode {
-public:
-    TaskNode* prev;
-    TaskNode* next;
-    Task* parent;
-    Task* child;
-
-    TaskNode();
-    ~TaskNode();
-};
-
-class Task : public TaskNode {
-public:
-    u32 flags;
-    u16 id;
-    s16 unk16;
-
-    Task(Task* parent, s32 id, u32 flags);
-    virtual s32 Update();
-    virtual void Draw();
-    virtual ~Task();
-    Task* GetParent() { return parent; }
-    s32 GetId() { return id; }
-    void operator delete(void* ptr);
-    void* operator new(size_t size) { return malloc3(size); }
-};
+#include "task.h"
 
 /* ---- matrices ---- */
 
@@ -469,12 +472,17 @@ class Collider;
 
 /* Attack a collider was hit with */
 struct HitInfo {
-    s8 unk00;
-    s8 range;
+    s8 wasHit;
+    s8 range;     /* 4: normal */
     s16 weapon;
     s16 damage;
-    s16 unk06;
+    s16 angle;    /* where it came from */
+    Vec3 place;   /* of the attacker */
+    s32 part;     /* that was hit, -1: any */
+    Vec3* pos;    /* of the collider */
+    s16* area;
 
+    HitInfo();    /* func_80078CA4 */
     s32 GetRange() { return range; }
     s32 GetDamage() { return damage; }
 };
@@ -492,7 +500,8 @@ struct Voice {
 
 class ColliderBase {
 public:
-    u8 unk00[0x10];
+    ColliderBase* next;
+    u8 unk04[0xC];
     s32 flags; /* 1: enabled */
     s32 unk14;
     s8 kind;
@@ -503,15 +512,21 @@ public:
     Vec3 pos;
     s32 unk2C;
     HitInfo unk30;
-    u8 unk38[0x18];
 
     void SetOwner(s32 n) { unk1A = n; }
     void AddFlags(s32 n) { flags |= n; }
     void SetKind(s32 n) { kind = n; }
+    void SetPart(s32 n) { unk19 = n; }
+    void SetPlace(const Vec3* newPos) {
+        pos.x = newPos->x;
+        pos.y = newPos->y;
+        pos.z = newPos->z;
+    }
     void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
     void DisableBody() { flags &= ~4; }
     s32 GetOwner() { return unk1A; }
+    s32 GetTop() { return top; }
     s32 GetBottom() { return bottom; }
     virtual ~ColliderBase();
     virtual s32 GetType();
@@ -524,6 +539,7 @@ public:
     virtual void SetHeight(s32 height);
     virtual void unkVirtual10();
     virtual void SetAngle(s16 angle);
+    virtual s16 GetAngle();
 };
 
 class Collider : public ColliderBase {
@@ -534,6 +550,30 @@ public:
     virtual ~Collider();
 
     void* operator new(size_t size) { return malloc3(size); }
+};
+
+class BoxCollider : public ColliderBase {
+public:
+    s16 angle;
+    s16 unk56;
+    s16 unk58;
+
+    void SetBox(s32 area, s32 newTop, s32 newBottom) {
+        top = newTop;
+        bottom = newBottom;
+        unk2C = 0;
+        SetOwner(area);
+    }
+    void SetPos(const struct FlyVec* v); /* gl_27 */
+    void SetTurn(s16 n) { angle = n; }
+    void Place(const Vec3* newPos, s16 newAngle) {
+        angle = newAngle;
+        pos.x = newPos->x;
+        pos.y = newPos->y;
+        pos.z = newPos->z;
+    }
+    BoxCollider();
+    virtual ~BoxCollider();
 };
 
 struct Player {
@@ -567,7 +607,8 @@ struct Player {
     u8 unk1E4[8];
     s32 time; /* in the step */
     s32 step; /* of the action */
-    u8 unk1F4[0xA];
+    u8 unk1F4[8];
+    s16 unk1FC;
     s16 unk1FE;
     u8 unk200[4];
     s16 unk204;
@@ -605,7 +646,8 @@ public:
     u8 unk26[6];
     s32 frame; /* counts the frames */
     s32 unk30;
-    u8 unk34[0x14];
+    s32 unk34;
+    u8 unk38[0x10];
     Task* unk48; /* parent of the objects */
     s32 unk4C;
     u8 unk50[2];
@@ -639,7 +681,15 @@ public:
     u8 unk2AC[0xE4];
     s32 unk390;
     s32 unk394;
+    u8 unk398[0x34];
 
+    Scenario(Task* parent, s32 id, s32 isDemo); /* func_8005911C */
+    ~Scenario();                               /* func_8005952C */
+    void* operator new(size_t size) { return malloc3(size); }
+    void func_800657AC(); /* close */
+    s32 func_800657FC();
+    void func_80067140(s32 area, s32 door, s32, s32);
+    void func_800676B8();
     void func_8005F018(s32);
     void func_8005FAD0(s32, s32);
     s32 func_800638D4(s32);
@@ -658,11 +708,17 @@ public:
     void func_80063D84(s32, s32);
     void func_80063B0C(s32, s32, s32);
     void func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* pos, s32);
+    void func_80063ECC(s32 sound, s32 area, Vec3* pos, s32);
     void func_80063F30(s32 sound, s32, Vec3* pos);
+    void func_80064644(s32 area, s32);
+    void func_8006467C(s32 area, s32);
+    s32 func_8005997C(ColliderBase* collider, s32); /* part of the area it is in */
+    void func_8005973C(s32 area, s32 from, s32 fromArea, s32 to, struct WalkPath* path); /* find a route */
     void func_80064020(s32 sound, s32 volume);
     void func_80064050(s32);
     void func_800635D0(s32);
     void func_800636E8(s32);
+    void func_80063664(s32);
     void func_80064800(s32);
     s32 func_800643C8();
     s32 func_800647BC(s32);
@@ -733,6 +789,9 @@ public:
     void func_800672E8(s32, s32, s32);
     void func_800673E8(s32);
     void func_80069A98(s32);
+    void func_80063AD4(s32);
+    void func_8006C164(s32);
+    s32 func_80069C04(); /* health of the player */
     void func_80069BB4();
     void func_8006A168(s32, s32);
     void func_8006A574();
@@ -768,6 +827,7 @@ public:
     void func_800668D4(s32); /* of the camera */
     void func_800668E4(s32, s32 n);
     void func_80067688(s32, s32, s32, s32);
+    s8 func_8006746C();
     void func_800654F0();
     s32 func_80064AE0();
     s32 func_80064B68();
@@ -780,6 +840,7 @@ public:
     s32 func_800617B8(const char* const* text, s32);
     void func_80061954(s32, s32, s32);
     s32 func_8006692C();
+    void func_8005CE44();
     void func_800660DC(s32, s32, Vec3* pos, SVec* rot, s32, s32, s32);
     s32 func_8006501C(s32, s32);
     void func_80063500(s32);
@@ -812,6 +873,7 @@ public:
     s32 func_80064EF0(s32 door, s32 area, s32);
     s32 func_80067AD4(s32 area, s32); /* flags of the view of another area */
     s32 func_80067B58(); /* the area stays loaded */
+    s32 func_800677C0(s32, s32, MATRIX* m, s32, s32);
     s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */
     void func_80064580(MATRIX*, MATRIX*, s32);
     ShortPos* func_800646FC(s32 area, s32 sector); /* middle of a part of an area */
@@ -827,30 +889,27 @@ inline s32 IsStepStart() { return D_800CA2E4->mode == 0 || (D_800CA2E4->event ==
 inline s32 IsStepMain() { return D_800CA2E4->mode == 1 || (D_800CA2E4->event == 11 && D_800CA2E4->step != -1); }
 inline s32 IsCommand(s32 n) { return D_800CA2E4->func_800643C8() == n; }
 inline s32 GetLevel() { return D_800CA2E4->func_80064A50(); } /* difficulty */
+/* unk1D4 of the player */
+struct PlayerFlags {
+    u8 unk0;
+    u8 isLocked : 1;
+};
+
+inline s32 CanLockPlayer() {
+    s32 result = 0;
+    Player* player = D_800CA2E4->unk260;
+
+    if (player->unk1D0 == 3 && !((PlayerFlags*)&player->unk1D4)->isLocked) {
+        result = 1;
+    }
+    return result;
+}
 inline s32 IsAlarm() { return D_800CA2E4->func_80063A78(9) && D_800CA2E4->unk260->unk1D0 == 3; }
 inline s32 IsAction(s32 n) { return D_800CA2E4->func_8006676C(n, -1, -1, -1); }
 
 /* ---- game flags ---- */
 
-class FlagTable {
-public:
-    s32 func_8001CBD8(u32 id, s32 bit);  /* the bit is clear */
-    void func_8001CB1C(u32 id, s32 bit);
-    s32 func_8001CB9C(u32 id, s32 bit);  /* test bit */
-    s32 func_8001CB64(s32 id, s32 size);
-    void func_8001CC54(u32 id, s32 bit); /* set bit */
-    s32 func_8001CD04(u32 id);           /* get word */
-    s16 func_8001CD34(u32 id);           /* get half */
-    s8 func_8001CD64(u32 id);            /* get byte */
-    void func_8001CC90(u32 id, s32 bit); /* clear bit */
-    void func_8001CDC0(u32 id, s32 val); /* set word */
-    void func_8001CDEC(u32 id, s16 val); /* set half */
-    void func_8001CE18(u32 id, s8 val); /* set byte */
-    void* func_8001CE44(u32 id);         /* get address */
-    void func_8001CE6C(void* save);      /* load */
-};
-
-extern FlagTable* D_800C5640;
+#include "flag_table.h"
 
 /* ---- textures ---- */
 
@@ -868,24 +927,37 @@ struct TextureInfo {
     s32 GetY() { return v + ((tpage << 4) & 0x100); }
 };
 
-class TextureTable {
+typedef ResourceList<TextureInfo> TextureFile;
+
+class TextureTable : public TextureFile {
 public:
-    void func_8002F164(s32 id);           /* unload */
-    s32 func_8002F1A4(s32 id, s32 addr);  /* load, returns the id */
+    TextureTable();
+    ~TextureTable();
+    void* operator new(size_t size) { return malloc3(size); }
+    void operator delete(void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
+    TextureFile* func_8002F164(TextureFile* file); /* remove */
+    TextureFile* func_8002F184(u32 id);                          /* the same */
+    /* Add; the pictures in the format of the SDK, with "EOF" behind, go to the video memory */
+    TextureFile* func_8002F1A4(void* data, u32* pictures);
 };
 
 extern TextureTable* D_800C765C;
 
-class Texture {
+class Texture : public ResourceRef<TextureInfo> {
 public:
-    TextureInfo* info;
-
     Texture();
     ~Texture();
-    void func_8002F074(TextureTable* table, s32 id);
+    TextureFile* func_8002F074(TextureFile* table, u32 id); /* load */
+    TextureFile* func_8002F054(TextureFile* table);         /* free */
     s16 GetWidth() { return info->w << (2 - info->mode); }
     s16 GetHeight() { return info->h; }
-    void Load(s32 id) { func_8002F074(D_800C765C, id); }
+    s32 GetClut() { return info->clut; }
+    s32 GetClut(s32 no) { return info->clut + (no << 6); }
+    void Load(u32 id) { func_8002F074(D_800C765C, id); }
 };
 
 /* ---- primitives ---- */
@@ -937,6 +1009,26 @@ public:
     void* operator new(size_t size) { return malloc3(size); }
 };
 
+/* Position and lens of the camera of a world */
+struct ViewPoint : public Matrix {
+    SVec sides[4];  /* normals of the planes at the sides of the view */
+    Vec3 min;       /* box around the part of the world that is visible */
+    Vec3 max;
+    Vec3 middle;    /* the positions are relative to it */
+    Vec3 pos;
+    s32 left;       /* sides at the far plane */
+    s32 top;
+    s32 right;
+    s32 bottom;
+    u16 nearZ;
+    u16 farZ;
+    u32 distance;
+
+    ViewPoint();
+    void func_8004D644(u32 zoom, u32 distance, s32 nearZ, s32 farZ); /* lens */
+    void SetZoom(s32 zoom) { func_8004D644(zoom, distance, nearZ, farZ); }
+};
+
 struct World {
     u8 unk00[0x1C];
     Model* camera;
@@ -945,117 +1037,63 @@ struct World {
     OrderTable back; /* drawn before the rest */
     List<Link> nodes;
     u8 unkC4[8];
-    Matrix view;
-    u8 unkEC[0x6C];
+    ViewPoint view;
+    u8 unk154[4];
     s32 fade; /* object that fades the screen */
+    u8 unk15C[0x290];
+    s32 fade2; /* another one, drawn in front */
+    u8 unk3F0[0x290];
+    OrderTable front; /* drawn after the rest */
+
+    World(s32 near, s32 far, s32, s32, Task* parent, s32 id);
+    void* operator new(size_t size) { return malloc3(size); }
 };
 
-/* Vibration of the pad */
-struct Vibrator {
-    void func_80040210(s32);
-};
-
-extern Vibrator* D_800C8978;
+#include "vibrator.h"
 
 extern World* D_800C8004;
 
 extern "C" s32 func_80037130(World* world);
+extern "C" s32 func_80037138(World* world);
 extern "C" void func_8004EBD0(void* fade, s32 from, s32 to, s32 frames, s32, s32, s32, s32);
-
-struct ScreenCopy {
-    u8 unk00[0x44];
-    World* world;
-
-    void func_8002ABE0(s32);
-    void func_8002B064();
-};
-
-extern ScreenCopy* D_800C74D4;
 
 inline ObjList* GetObjects() { return &D_800C8004->objects; }
 
 /* ---- files and disc ---- */
 
-class FileLoader {
-public:
-    u8 unk00[0x1000];
-
-    FileLoader();
-    ~FileLoader();
-    void* operator new(size_t size) { return malloc3(size); }
-    s32 func_8003B3C8(s32 slot, s32, u32 addr);
-    s32 func_8003B5A4(s32 slot, s32);
-    s32 func_8003B760(s32 slot); /* state, 7: loaded */
-    void func_8003B848(s32 slot);
-    void func_8003BAD4(); /* close */
-    s32 func_8003BB30(s32 slot);
-    s32 func_8003BB94();
-    s32 func_8003BC08(s32 file); /* open */
-};
-
-class DiscDrive {
-public:
-    s32 func_80050868(); /* disc type */
-    s32 func_800508F4();
-    s32 func_80050964();
-    s32 func_800509E0();
-    s32 func_80050A04();
-};
-
-extern DiscDrive* D_800C9430;
+#include "disc_drive.h"
+#include "file_loader.h"
 
 /* ---- debugging ---- */
 
-class DebugPrinter {
-public:
-    void func_80038BC8(s32 mask, s32, const char* format, ...);
-    void func_8003899C(s32 mask, s32 x, s32 y, u32 color, const char* format, ...);
-    void func_80038DF4(s32 mask, const char* format, ...);
-};
+#include "debug_printer.h"
 
-extern DebugPrinter* D_800C8014;
+/* It prints nothing in this version */
+inline void PrintDebug(s32, const char*, ...) {}
 
 /* ---- pads ---- */
 
-struct Pad {
-    u8 unk00[0x2E];
-    u16 trigger;
-    u8 unk30[2];
-    u16 status;
-    u8 unk34[9];
-    u8 unk3D;
-    u8 unk3E[2];
-
-    s32 IsTriggered(s32 mask) { return trigger & mask; }
-};
-
-struct PadManager {
-    u8 unk00[0x1C];
-    Pad* pads;
-
-    void func_8002E2C4();
-};
-
-extern PadManager* D_800C7634;
+#include "pads.h"
 
 inline void DrawModel(void* ot, Resource* model, s32 pri) {
-    if (model->data != NULL) {
-        func_80046D5C(model->data, ot, pri, model->id);
+    if (model->info != NULL) {
+        func_80046D5C(model->info, (ZTable*)ot, pri, model->materials);
     }
 }
 
-/* ---- full screen menus ---- */
+#include "screen.h"
+#include "flat_poly.h"
+#include "play_camera.h"
 
-/* Base class of the full screen menus */
-class Screen : public Task {
-public:
-    s32 unk1C[5];
+inline void GetCameraPos(Vec3* out) {
+    PlayCamera* camera = D_800CC5FC;
 
-    Screen(s32);
-    virtual ~Screen();
-    virtual void func_80020288();
-    virtual void func_80020280();
-};
+    out->x = camera->pos.x;
+    out->y = camera->pos.y;
+    out->z = camera->pos.z;
+}
+inline void GetCameraAngles(SVec* out) { out->Copy(&D_800CC5FC->rot); }
+#include "main_program.h"
 
 /* ---- collision ---- */
 
@@ -1076,32 +1114,7 @@ public:
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-/* Platform with four sides */
-class BoxPlatform : public ColliderBase {
-public:
-    u8 unk54[2];
-    s16 halfWidth;
-    s16 halfDepth;
-    s32 unk5C;
-    s16 unk60;
-    s32 unk64;
-    s32 unk68;
-
-    BoxPlatform();
-    virtual ~BoxPlatform();
-    void func_800773DC(s16 width, s16 depth, s16 height); /* set the size */
-
-    void* operator new(size_t size) { return malloc3(size); }
-};
-
-/* One that the player can push */
-class PushBox : public BoxPlatform {
-public:
-    PushBox();
-    virtual ~PushBox();
-
-    void* operator new(size_t size) { return malloc3(size); }
-};
+class BoxPlatform;
 
 /* Nearest thing on a line */
 struct LineHit {
@@ -1125,24 +1138,44 @@ struct LineHit {
         unk04 = -1;
         unk06 = -1;
     }
-    LineHit() {
-        Reset();
+    void Clear() {
         Reset();
         unk28 = 0;
         unk24 = NULL;
     }
+    LineHit() {
+        Reset();
+        Clear();
+    }
     s32 GetKind() { return unk24 != NULL ? unk24->kind : -1; } /* -1: nothing */
+    s32 IsKind(s32 n) {
+        s32 result = 0;
+
+        if (unk24 != NULL) {
+            result = unk24->kind == n;
+        }
+        return result;
+    }
 };
 
 class CollisionManager {
 public:
-    u8 unk00[0x30];
+    u8 unk00[4];
+    struct {
+        u8 unk00[0xC];
+        ColliderBase* first; /* the player */
+    }* colliders;
+    u8 unk08[0x28];
     Ref<Model> models[7]; /* of the areas */
     Model* root; /* all models hang on it */
 
     Model* GetModel(s32 no) { return models[no]; }
 
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
+    void func_80076044(MATRIX* m, MATRIX* out, s32 area); /* from the position in the world */
+    void func_80075BD4(Vec3* pos, s32 area, Vec3* out, s32 newArea); /* to the position in another area */
+    s32 func_80076830(ColliderBase* collider, LineHit* hit); /* floor */
+    void func_80076C74(ColliderBase* collider); /* remove */
     ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);
     ColliderBase* func_800769B0(s32 area, Vec3* pos, s16 range, LineHit* hit); /* floor under a point */
@@ -1159,5 +1192,15 @@ public:
 };
 
 extern CollisionManager* D_800CB61C;
+
+template <class T>
+inline void RefPtr<T>::Release() {
+    if (ptr != NULL) {
+        if (--ptr->refCount == 0) {
+            delete ptr;
+        }
+        ptr = NULL;
+    }
+}
 
 #endif /* GAME_H */

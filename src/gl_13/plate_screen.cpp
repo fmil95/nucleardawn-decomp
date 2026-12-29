@@ -69,8 +69,8 @@ void PlateScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(messageBox->answer);
+            picture->data = 0;
+            SetScreenResult(this, messageBox->answer);
             D_800E49AE = 0;
             state++;
         }

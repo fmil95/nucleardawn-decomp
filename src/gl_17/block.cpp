@@ -60,7 +60,7 @@ Block* func_800DD888(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s
 }
 
 inline void* func_800DD900(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

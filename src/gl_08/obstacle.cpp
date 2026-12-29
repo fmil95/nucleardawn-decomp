@@ -54,7 +54,7 @@ Obstacle* func_800E43C0(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent
 }
 
 inline void* func_800E4438(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

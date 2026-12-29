@@ -113,7 +113,7 @@ s32 SwingDoor::Update() {
         s32 pri = D_800CA2E4->func_800677F0(param.unk04, view, &matrix, models, 1);
         if (pri >= 0) {
             Vec3 eye;
-            D_800CC5FC->GetPos(&eye);
+            GetCameraPos(&eye);
             u32 view = GetDirection(&pos, &eye) >> 10;
             s32 side = D_800E5894[(view & 3) + direction * 4];
             s16 pri1 = side << 6;
@@ -175,7 +175,7 @@ SwingDoor* func_800E24B8(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* paren
 }
 
 inline void* func_800E2530(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

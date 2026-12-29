@@ -4,7 +4,7 @@
 #include "menu_parts.h"
 #include "message_bar.h"
 #include "text_table.h"
-#include "viewport.h"
+#include "prim_list.h"
 
 extern FileLoader* D_800C74D8;
 

@@ -96,7 +96,7 @@ BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen
     warningWait = 30;
     warningFrame = 0;
     wires = 0;
-    sight = NULL;
+    panel = NULL;
     unk948 = 0;
     running = 0;
     for (s32 i = 0; i < 3; i++) {
@@ -117,8 +117,8 @@ BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen
     } else {
         timeLeft = D_800C5640->func_8001CD04(0x5E0);
     }
-    sight = new Sight(this, 2, 0, 0x872);
-    sight->unk94 = 2;
+    panel = new StatusPanel(this, 2, 0, 0x872);
+    panel->mode = 2;
     D_800C5640->func_8001CE18(0x872, 0);
 }
 
@@ -136,7 +136,7 @@ BombScreen::~BombScreen() {
         D_800C5640->func_8001CE18(D_800E3A48[type], wires);
     }
     D_800C5640->func_8001CDC0(0x5E0, timeLeft);
-    delete sight;
+    delete panel;
 }
 
 inline void ShowText(MessageBox* box, const char** const& text) { box->func_800BEC2C(-128, 44, 2, 15, text, 0); }
@@ -210,7 +210,7 @@ void BombScreen::Step() {
         }
         break;
     case 6:
-        if (pad->pads[0].status & 0x8000) {
+        if (pad->pads[0].held & 0x8000) {
             if (aimZoomTarget < 700) {
                 aimTarget.vy -= 4;
             } else {
@@ -220,7 +220,7 @@ void BombScreen::Step() {
                 aimTarget.vy = -0x480;
             }
         }
-        if (pad->pads[0].status & 0x2000) {
+        if (pad->pads[0].held & 0x2000) {
             if (aimZoomTarget < 700) {
                 aimTarget.vy += 4;
             } else {
@@ -230,7 +230,7 @@ void BombScreen::Step() {
                 aimTarget.vy = 0x480;
             }
         }
-        if (pad->pads[0].status & 0x1000) {
+        if (pad->pads[0].held & 0x1000) {
             if (aimZoomTarget < 700) {
                 aimTarget.vx -= 4;
             } else {
@@ -240,7 +240,7 @@ void BombScreen::Step() {
                 aimTarget.vx = -0x200;
             }
         }
-        if (pad->pads[0].status & 0x4000) {
+        if (pad->pads[0].held & 0x4000) {
             if (aimZoomTarget < 700) {
                 aimTarget.vx += 4;
             } else {
@@ -250,13 +250,13 @@ void BombScreen::Step() {
                 aimTarget.vx = 0x200;
             }
         }
-        if (pad->pads[0].status & 4) {
+        if (pad->pads[0].held & 4) {
             aimZoomTarget -= 32;
             if (aimZoomTarget < 0x2A0) {
                 aimZoomTarget = 0x2A0;
             }
         }
-        if (pad->pads[0].status & 8) {
+        if (pad->pads[0].held & 8) {
             aimZoomTarget += 32;
             if (aimZoomTarget > 0x49A) {
                 aimZoomTarget = 0x49A;
@@ -818,7 +818,7 @@ void BombScreen::Cut() {
                 total += cutCount;
                 if (total >= 9) {
                     running = 0;
-                    D_800C8000->func_80035D24(221, (Voice*)D_800C8000->unkVirtual11(1));
+                    D_800C8000->func_80035D24(221, (Voice*)D_800C8000->func_80036E4C(1));
                 }
             } else {
                 state = 6;
@@ -843,4 +843,4 @@ inline s32 TextureInfo::GetWidth() { return w; }
 
 inline s32 TextureInfo::GetHeight() { return h; }
 
-inline ModelData* Resource::GetModel() { return (ModelData*)data; }
+inline ModelData* Resource::GetModel() { return info; }

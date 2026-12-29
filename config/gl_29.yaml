@@ -73,7 +73,6 @@ segments:
       - [0x8068, .rodata, gl_29/heat]
       - [0x8088, .rodata, gl_29/compass]
       - [0x80a8, .rodata, gl_29/helicopter]
-      - [0x80e0, rodata, helicopter_vtable]
       - [0x8100, .rodata, gl_29/screen_flash]
       - [0x8120, .data, gl_29/gunner]
       - [0x8200, .data, gl_29/gl_29]

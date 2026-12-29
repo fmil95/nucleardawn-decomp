@@ -6,6 +6,7 @@
 #include "prim.h"
 #include "../gl_28/roll.h"
 #include "talk.h"
+#include "text_tools.h"
 
 /* The driver's seat: the speed has to be set so that the train runs beside car 4 */
 class CockpitScreen : public EventScreen {

@@ -4,6 +4,8 @@
 #include "work.h"
 #include "text_table.h"
 
+class Window;
+
 /* Two lines of text at the bottom of the menu */
 class MessageBar : public Task {
 public:
@@ -20,7 +22,7 @@ public:
     s32 isEvent;
     s32 markerOn;
     s32 markerTime;
-    s32 unk3C;
+    Window* window;
     TextLine** texts;
     QuadPoly marker[2];
     Texture texture;

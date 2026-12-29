@@ -62,7 +62,7 @@ Container* func_800DD424(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* paren
 }
 
 inline void* func_800DD49C(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

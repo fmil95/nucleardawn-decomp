@@ -471,7 +471,7 @@ s32 func_800DCDF0(void) {
                 if (D_800C5640->func_8001CD64(FLAG(1)) == 2) {
                     if (D_800E1986-- <= 0) {
                         D_800C8978->func_80040210(0);
-                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->unkVirtual11(0));
+                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->func_80036E4C(0));
                         D_800CA2E4->func_8006697C(2, 300, 0x1000, 64);
                         Vec3 pos;
                         pos.Set(0, 0, 0);
@@ -488,7 +488,7 @@ s32 func_800DCDF0(void) {
                     } else if (D_800CA2E4->unk75 == 2) {
                         D_800CA2E4->func_8006A574();
                         D_800C8978->func_80040210(5);
-                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->unkVirtual11(0));
+                        D_800CA2E4->func_80063E08((Voice*)D_800C8000->func_80036E4C(0));
                         D_800CA2E4->func_8006697C(2, 90, 0x1000, 64);
                         D_800CA2E4->func_80065F18(0xFFFF0A00, 0, 0);
                         D_800CA2E4->func_8005FAD0(1, -1);

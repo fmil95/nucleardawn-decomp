@@ -122,7 +122,7 @@ s32 OptionMenu::OnDecide() {
         if (title != NULL) {
             OpenPage(this, title, 16);
         } else {
-            OpenPage(this, func_800DEA40(malloc3(0xA0C4), parent, id - 1, 2), 16);
+            OpenPage(this, func_800DEA40(malloc3(0xA0C4), GetParent(), id - 1, 2), 16);
         }
         break;
     case 3:
@@ -149,7 +149,7 @@ s32 OptionMenu::OnCancel() {
     if (title != NULL) {
         OpenPage(this, title, 1);
     } else {
-        OpenPage(this, func_800DEA40(malloc3(0xA0C4), parent, id - 1, 2), 1);
+        OpenPage(this, func_800DEA40(malloc3(0xA0C4), GetParent(), id - 1, 2), 1);
     }
     return 1;
 }

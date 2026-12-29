@@ -2,16 +2,7 @@
 #define GL_23_BOSS_H
 
 #include "enemy.h"
-
-/* Shots of an enemy that fly in a fixed direction */
-class SpreadShot : public Task {
-public:
-    u8 unk1C[0xE8];
-
-    SpreadShot(Matrix* m, s32 area, s32 weapon, Collider* self, s32 angle, s32 kind); /* func_800C0DA0 */
-    virtual s32 Update();
-    virtual ~SpreadShot();
-};
+#include "spread_shot.h"
 
 /* Boss of the stage; runs along the cars and shoots from cover */
 class Boss : public Enemy {

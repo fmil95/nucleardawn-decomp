@@ -94,10 +94,4 @@ public:
     void Add(u32* ot) { addPrim(ot, this); }
 };
 
-/* Blending mode of the polygons behind it */
-class ModePrim : public DR_TPAGE {
-public:
-    void Add(u32* ot) { addPrim(ot, this); }
-};
-
 #endif /* POLY_H */

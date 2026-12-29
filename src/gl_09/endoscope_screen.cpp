@@ -40,8 +40,8 @@ void EndoscopeScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;

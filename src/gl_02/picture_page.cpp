@@ -150,10 +150,10 @@ s32 PicturePage::Update() {
                 loaded = D_800C74D8->func_8003B760(packFile) == 7;
             }
             if (loaded) {
-                s32 id = D_800C765C->func_8002F1A4(image, pack);
+                s32 id = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
 
                 MakePolys();
-                D_800C765C->func_8002F164(id);
+                D_800C765C->func_8002F164((TextureFile*)id);
                 D_800C74D8->func_8003B848(packFile);
                 D_800C74D8->func_8003B848(imageFile);
                 FadeScreen(255, 0, 60, 0);
@@ -198,7 +198,7 @@ void PicturePage::Show() {
 
 PicturePage::~PicturePage() { ++*count; }
 
-PicturePage::PicturePage(Task* parent, s32 id, s16 newNo, s32* newCount) : Task(parent, id, 2) {
+PicturePage::PicturePage(Task* parent, s32 id, s32 newNo, s32* newCount) : Task(parent, id, 2) {
     no = newNo;
     info = &PAGES[no];
     imageFile = info->imageFile;

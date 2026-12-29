@@ -3,15 +3,9 @@
 
 #include "game.h"
 #include "stage.h"
-
-/* Stack of matrices of the GTE */
-class MatrixStack {
-public:
-    void func_80030F54(); /* push */
-    void func_80030EFC(); /* pop */
-};
-
-extern MatrixStack* D_800C7660;
+#include "push_box.h"
+#include "matrix_stack.h"
+#include "gte_turn.h"
 
 /* Thing with a blinking lamp that is lifted by a motor */
 class Lifter : public Task {
@@ -41,7 +35,6 @@ public:
 extern "C" {
 Lifter* func_800E2534(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id);
 ModelData* func_800E25AC(Resource* model);
-void func_8002FF50(s32 angle, MATRIX* m); /* rotate and multiply to the GTE matrix */
 }
 
 #endif /* GL_11_LIFTER_H */

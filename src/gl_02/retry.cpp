@@ -43,7 +43,7 @@ RetryScreen::RetryScreen(Task* parent, s32 id, s32* newResult) : Task(parent, id
     s32 pack = D_800C74D8->func_8003B5A4(PACK_FILE, 1);
     WaitFile(IMAGE_FILE);
     WaitFile(PACK_FILE);
-    texture = D_800C765C->func_8002F1A4(image, pack);
+    texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
     D_800C74D8->func_8003B848(PACK_FILE);
     sprites = new SpriteSet(RETRY_SPRITES);
     SetSemiTrans(&sprites->polys[2]);
@@ -54,7 +54,7 @@ RetryScreen::RetryScreen(Task* parent, s32 id, s32* newResult) : Task(parent, id
     SetAdd(&sprites->polys[3]);
     SetAdd(&sprites->polys[14]);
     SetAdd(&sprites->polys[15]);
-    func_8003AC14(7, 0, this->parent, this->id);
+    func_8003AC14(7, 0, this->GetParent(), this->id);
 }
 
 /* The next palette is the one of the buttons that are not selected */
@@ -175,6 +175,6 @@ s32 RetryScreen::Update() {
 RetryScreen::~RetryScreen() {
     func_8003ADC4(0);
     delete sprites;
-    D_800C765C->func_8002F164(texture);
+    D_800C765C->func_8002F164((TextureFile*)texture);
     D_800C74D8->func_8003B848(IMAGE_FILE);
 }

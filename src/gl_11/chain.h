@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "stage.h"
+#include "gte_turn.h"
 
 /* Where the chain is seen from, by the part of the car the player is in */
 struct ViewPlace {
@@ -38,7 +39,6 @@ public:
 
 extern "C" {
 Chain* func_800E18B0(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id);
-void func_8002FDD8(s32 angle, MATRIX* m); /* rotate and multiply to the GTE matrix */
 }
 
 #endif /* GL_11_CHAIN_H */

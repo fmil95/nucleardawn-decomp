@@ -78,8 +78,8 @@ void PhotoScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(0);
+            picture->data = 0;
+            SetScreenResult(this, 0);
             state++;
         }
         break;

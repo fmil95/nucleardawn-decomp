@@ -99,8 +99,8 @@ void BreakerScreen::Step() {
         func_800BE164(brightness);
         if (count >= 17) {
             D_800C8000->func_80036230(&voice);
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;

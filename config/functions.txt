@@ -1,7 +1,7 @@
 # Size of every function, by source file. Written by tools/progress.py update, do not edit.
 
-main/main_8001C484
-    0x160 func_8001C484
+main/main
+    0x160 main
     0x54 func_8001C5E4
     0x80 func_8001C638
     0x50 func_8001C6B8
@@ -10,38 +10,40 @@ main/main_8001C484
     0xa4 func_8001C91C
     0xc0 func_8001C9C0
     0x14 func_8001CA80
-    0x48 func_8001CA94
-    0x40 func_8001CADC
-    0x48 func_8001CB1C
-    0x38 func_8001CB64
-    0x3c func_8001CB9C
-    0x38 func_8001CBD8
-    0x44 func_8001CC10
-    0x3c func_8001CC54
-    0x44 func_8001CC90
-    0x30 func_8001CCD4
-    0x30 func_8001CD04
-    0x30 func_8001CD34
-    0x30 func_8001CD64
-    0x2c func_8001CD94
-    0x2c func_8001CDC0
-    0x2c func_8001CDEC
-    0x2c func_8001CE18
-    0x28 func_8001CE44
-    0x18 func_8001CE6C
-    0x8 func_8001CE84
 
-main/main_8001FD9C
-    0x1a0 func_8001FD9C
-    0x120 func_8001FF3C
-    0x178 func_8002005C
-    0xac func_800201D4
-    0x8 func_80020280
-    0x8 func_80020288
-    0x54 func_80020290
-    0x6c func_800202E4
+main/flag_table
+    0x48 func_8001CA94__9FlagTableUii
+    0x40 func_8001CADC__9FlagTableUii
+    0x48 func_8001CB1C__9FlagTableUii
+    0x38 func_8001CB64__9FlagTableUii
+    0x3c func_8001CB9C__9FlagTableUii
+    0x38 func_8001CBD8__9FlagTableUii
+    0x44 func_8001CC10__9FlagTableUii
+    0x3c func_8001CC54__9FlagTableUii
+    0x44 func_8001CC90__9FlagTableUii
+    0x30 func_8001CCD4__9FlagTableUi
+    0x30 func_8001CD04__9FlagTableUi
+    0x30 func_8001CD34__9FlagTableUi
+    0x30 func_8001CD64__9FlagTableUi
+    0x2c func_8001CD94__9FlagTableUis
+    0x2c func_8001CDC0__9FlagTableUii
+    0x2c func_8001CDEC__9FlagTableUis
+    0x2c func_8001CE18__9FlagTableUiSc
+    0x28 func_8001CE44__9FlagTableUi
+    0x18 func_8001CE6C__9FlagTablePv
+    0x8 __9FlagTable
 
-main/main_80021AB4
+main/screen
+    0x1a0 func_8001FD9C__6Screen
+    0x120 __4Gamei
+    0x178 _._4Game
+    0xac func_800201D4__4Game
+    0x8 func_80020280__6Screen
+    0x8 func_80020288__6Screen
+    0x54 _._6Screen
+    0x6c __6Screeni
+
+main/sound_driver
     0x5a0 func_80021AB4
     0x7d4 func_80022054
     0x780 func_80022828
@@ -127,99 +129,108 @@ main/main_80021AB4
     0x94 func_80029A70
     0x68 func_80029B04
 
-main/main_80029C84
-    0x434 func_80029C84
-    0x930 func_8002A0B8
-    0x1f8 func_8002A9E8
-    0x154 func_8002ABE0
-    0x1c0 func_8002AD34
-    0xc4 func_8002AEF4
-    0xac func_8002AFB8
-    0xac func_8002B064
-    0xe8 func_8002B110
-    0x24 func_8002B1F8
-    0x48 func_8002B21C
+main/main_program
+    0x434 __11MainProgram
+    0x930 Update__11MainProgram
+    0x1f8 func_8002A9E8__11MainProgram
+    0x154 func_8002ABE0__11MainProgramP10FileLoader
+    0x1c0 func_8002AD34__11MainProgram
+    0xc4 func_8002AEF4__11MainProgram
+    0xac func_8002AFB8__11MainProgram
+    0xac func_8002B064__11MainProgram
+    0xe8 func_8002B110__11MainProgramP10FileLoaderiPCcUii
+    0x24 func_8002B1F8__11MainProgram
+    0x48 _._11MainProgram
     0x14 func_8002B264
 
-main/main_8002B288
-    0x10 func_8002B288
-
-main/main_8002B368
+main/colors
     0x24 func_8002B368
     0x24 func_8002B38C
     0x2c func_8002B3B0
 
-main/main_8002CBDC
-    0x10 func_8002CBDC
+main/task
+    0x118 func_8002D1A8__4TaskP4TaskUi
+    0xe0 func_8002D2C0__4Task
+    0x7c func_8002D3A0__4Taski
+    0x4c func_8002D41C__4Taski
+    0x8 Draw__4Task
+    0x74 func_8002D470__4Task
+    0xc0 _._4Task
+    0x40 __4Task
+    0x74 __4TaskP4TaskUiUi
+    0x50 __dl__4TaskPv
 
-main/main_8002CD6C
-    0x10 func_8002CD6C
-
-main/main_8002D1A8
-    0x118 func_8002D1A8
-    0xe0 func_8002D2C0
-    0x7c func_8002D3A0
-    0x4c func_8002D41C
-    0x8 func_8002D468
-    0x74 func_8002D470
-    0xc0 func_8002D4E4
-    0x40 func_8002D5A4
-    0x74 func_8002D5E4
-    0x50 func_8002D658
-    0x140 func_8002D6A8
+main/time_limit
+    0x140 Update__9TimeLimit
     0x108 func_8002D7E8
-    0xc func_8002D8F0
-    0xc func_8002D8FC
-    0x20 func_8002D908
-    0x5c func_8002D928
-    0x48 func_8002D984
-    0x38 func_8002D9CC
-    0x28 func_8002DA04
+    0xc func_8002D8F0__9TimeLimit
+    0xc func_8002D8FC__9TimeLimit
+    0x20 func_8002D908__9TimeLimitii
+    0x5c _._9TimeLimit
+    0x48 __9TimeLimitP4Taski
+
+main/geometry
+    0x38 _._8Geometry
+    0x28 __8Geometry
+
+main/graphics
     0xfc func_8002DA2C
     0xfc func_8002DB28
-    0x30 func_8002DC24
-    0x68 func_8002DC54
-    0x29c func_8002DCBC
-    0x158 func_8002DF58
-    0x214 func_8002E0B0
-    0x58 func_8002E2C4
-    0x110 func_8002E31C
-    0x34 func_8002E42C
-    0xb4 func_8002E460
-    0x24 func_8002E514
+    0x30 _._8Graphics
+    0x68 __8Graphics
+
+main/pads
+    0x29c func_8002DCBC__3PadPCUc
+    0x158 __10PadManageri
+    0x214 Update__10PadManager
+    0x58 func_8002E2C4__10PadManager
+    0x110 _._10PadManager
+    0x34 func_8002E42C__3Pad
+    0xb4 func_8002E460__3PadUi
+    0x24 func_8002E514__3Pad
+
+main/frame_timer
     0xd4 func_8002E538
     0x34 func_8002E60C
-    0x40 func_8002E640
-    0x68 func_8002E680
-    0x5c func_8002E6E8
-    0x40 func_8002E744
-    0x70 func_8002E784
-    0x140 func_8002E7F4
-    0x2d8 func_8002E934
-    0x30 func_8002EC0C
-    0xdc func_8002EC3C
-    0x90 func_8002ED18
-    0xa4 func_8002EDA8
-    0x20 func_8002EE4C
-    0xd8 func_8002EE6C
+    0x40 Update__10FrameTimer
+    0x68 _._10FrameTimer
+    0x5c __10FrameTimer
+    0x40 Update__10EventTimer
+    0x70 _._10EventTimer
+
+main/draw_screen
+    0x140 func_8002E7F4__8Viewporti
+    0x2d8 GetOrderTable__10DrawScreen
+    0x30 _._10DrawScreen
+    0xdc __10DrawScreeniiiiUi
+    0x90 GetOrderTable__8Viewport
+    0xa4 __8ViewportUiiiiiii
+    0x20 _._8Viewport
+
+main/draw_node
+    0xd8 __8DrawNodeUi
     0x8c func_8002EF44
-    0x84 func_8002EFD0
-    0x20 func_8002F054
-    0x74 func_8002F074
-    0x54 func_8002F0E8
-    0x28 func_8002F13C
-    0x20 func_8002F164
-    0x20 func_8002F184
-    0x150 func_8002F1A4
-    0x54 func_8002F2F4
-    0x30 func_8002F348
-    0x88 func_8002F378
-    0x84 func_8002F400
-    0xc func_8002F484
-    0x74 func_8002F490
-    0x40 func_8002F504
-    0x6c func_8002F544
-    0x20 func_8002F5B0
+    0x84 _._8DrawNode
+
+main/texture
+    0x20 func_8002F054__7TexturePt12ResourceList1Z11TextureInfo
+    0x74 func_8002F074__7TexturePt12ResourceList1Z11TextureInfoUi
+    0x54 _._7Texture
+    0x28 __7Texture
+    0x20 func_8002F164__12TextureTablePt12ResourceList1Z11TextureInfo
+    0x20 func_8002F184__12TextureTableUi
+    0x150 func_8002F1A4__12TextureTablePvPUi
+    0x54 _._12TextureTable
+    0x30 __12TextureTable
+    0x88 Set__t11ResourceRef1Z11TextureInfoPt12ResourceList1Z11TextureInfoUi
+    0x84 Release__t11ResourceRef1Z11TextureInfoPt12ResourceList1Z11TextureInfo
+    0xc __t11ResourceRef1Z11TextureInfo
+    0x74 RemoveId__t12ResourceList1Z11TextureInfoUi
+    0x40 Remove__t12ResourceList1Z11TextureInfoPt12ResourceList1Z11TextureInfo
+    0x6c Add__t12ResourceList1Z11TextureInfoPt12ResourceList1Z11TextureInfo
+    0x20 __t12ResourceList1Z11TextureInfo
+
+main/gte_turn
     0x314 func_8002F5D0
     0x314 func_8002F8E4
     0xd8 func_8002FBF8
@@ -235,44 +246,47 @@ main/main_8002D1A8
     0xcc func_80030D58
     0x54 func_80030E24
     0x84 func_80030E78
-    0x58 func_80030EFC
-    0x58 func_80030F54
-    0x60 func_80030FAC
-    0x50 func_8003100C
-    0x428 func_8003105C
-    0x3b8 func_80031484
-    0x16c func_8003183C
-    0x6c func_800319A8
-    0x4c func_80031A14
-    0x54 func_80031A60
-    0x5c func_80031AB4
-    0xa4 func_80031B10
-    0x50 func_80031BB4
-    0x74 func_80031C04
-    0x54 func_80031C78
-    0x2c func_80031CCC
-    0x20 func_80031CF8
-    0xd4 func_80031D18
-    0x4c func_80031DEC
-    0x30 func_80031E38
-    0x74 func_80031E68
-    0xa8 func_80031EDC
-    0x30 func_80031F84
-    0x8 func_80031FB4
-    0x8 func_80031FBC
-    0x60 func_80031FC4
-    0x20 func_80032024
-    0x3c func_80032044
-    0x24 func_80032080
-    0x7c func_800320A4
-    0x84 func_80032120
-    0xc func_800321A4
-    0x40 func_800321B0
-    0x34 func_800321F0
-    0x20 func_80032224
-    0x4 func_80032244
 
-main/main_80033808
+main/matrix_stack
+    0x58 func_80030EFC__11MatrixStack
+    0x58 func_80030F54__11MatrixStack
+    0x60 _._11MatrixStack
+    0x50 __11MatrixStacki
+
+main/resource
+    0x428 func_8003105C__9ModelDataPC8FaceHeadi
+    0x3b8 func_80031484__9ModelDataPv
+    0x16c func_8003183C__13ResourceTablePv
+    0x6c Add__t12ResourceList1Z9ModelDataPt12ResourceList1Z9ModelData
+    0x4c _._8PanTable
+    0x54 __8PanTableiiiii
+    0x5c __7DrawObj
+    0xa4 func_80031B10__8Resource
+    0x50 func_80031BB4__8ResourcePt12ResourceList1Z9ModelData
+    0x74 func_80031C04__8ResourcePt12ResourceList1Z9ModelDataUi
+    0x54 _._8Resource
+    0x2c __8Resource
+    0x20 func_80031CF8__13ResourceTableUi
+    0xd4 func_80031D18__13ResourceTablePt12ResourceList1Z9ModelData
+    0x4c _._13ResourceTable
+    0x30 __13ResourceTable
+    0x74 func_80031E68__9ModelData
+    0xa8 func_80031EDC__9ModelData
+    0x30 RegistPacket__12PSxModelUnitPUiP6ZTablePC8Material
+    0x8 func_80031FB4__12PSxModelUnit
+    0x8 func_80031FBC__12PSxModelUnit
+    0x60 __12PSxModelUnitPC8FaceHeadi
+    0x20 func_80032024__7ObjListP7DrawObj
+    0x3c _._12PSxModelUnit
+    0x24 __dl__13ResourceTablePv
+    0x7c Release__t11ResourceRef1Z9ModelDataPt12ResourceList1Z9ModelData
+    0x84 Set__t11ResourceRef1Z9ModelDataPt12ResourceList1Z9ModelDataUi
+    0xc __t11ResourceRef1Z9ModelData
+    0x40 Remove__t12ResourceList1Z9ModelDataPt12ResourceList1Z9ModelData
+    0x34 Find__t12ResourceList1Z9ModelDataUi
+    0x20 __t12ResourceList1Z9ModelData
+
+main/ground
     0x130 func_80033808
     0x134 func_80033938
     0x164 func_80033A6C
@@ -282,258 +296,288 @@ main/main_80033808
     0x14c func_80034520
     0x10c func_8003466C
     0x110 func_80034778
-    0xad4 func_80034888
-    0x20 func_8003535C
-    0x134 func_8003537C
-    0x30 func_800354B0
-    0xc0 func_800354E0
-    0x100 func_800355A0
-    0x40 func_800356A0
-    0x94 func_800356E0
-    0x4c func_80035774
-    0x2c func_800357C0
-    0x40 func_800357EC
-    0x5c func_8003582C
-    0x74 func_80035888
-    0x6c func_800358FC
-    0x20 func_80035968
-    0x84 func_80035988
-    0x7c func_80035A0C
-    0xc func_80035A88
-    0x18c func_80035A94
-    0x104 func_80035C20
-    0x11c func_80035D24
-    0x134 func_80035E40
-    0x148 func_80035F74
-    0x94 func_800360BC
-    0x54 func_80036150
-    0x54 func_800361A4
-    0x10 func_800361F8
-    0x8 func_80036208
-    0x20 func_80036210
-    0x44 func_80036230
-    0x54 func_80036274
-    0x54 func_800362C8
-    0x50 func_8003631C
-    0x54 func_8003636C
-    0x54 func_800363C0
-    0xe0 func_80036414
-    0x5c func_800364F4
-    0x48 func_80036550
-    0x18 func_80036598
-    0x18 func_800365B0
-    0x28 func_800365C8
-    0x28 func_800365F0
-    0x88 func_80036618
-    0x88 func_800366A0
-    0xb0 func_80036728
-    0x24 func_800367D8
-    0x10c func_800367FC
-    0x40 func_80036908
-    0x2c func_80036948
-    0x24 func_80036974
-    0x2c func_80036998
-    0x90 func_800369C4
-    0x6c func_80036A54
-    0x2c func_80036AC0
-    0x90 func_80036AEC
-    0x54 func_80036B7C
-    0x2c func_80036BD0
-    0x3c func_80036BFC
-    0x64 func_80036C38
-    0x28 func_80036C9C
-    0x18 func_80036CC4
-    0x168 func_80036CDC
-    0x8 func_80036E44
-    0x8 func_80036E4C
-    0x8 func_80036E54
-    0x8 func_80036E5C
-    0x8 func_80036E64
-    0x8 func_80036E6C
-    0x8 func_80036E74
-    0x8 func_80036E7C
-    0x14 func_80036E84
-    0xd0 func_80036E98
-    0x50 func_80036F68
-    0x178 func_80036FB8
-    0x8 func_80037130
-    0x8 func_80037138
-    0x74 func_80037140
-    0x114 func_800371B4
-    0x558 func_800372C8
-    0x594 func_80037820
-    0x35c func_80037DB4
+    0xad4 func_80034888__6GroundP7ObjListP4Vec3
+    0x20 func_8003535C__11GroundTableUi
+    0x134 func_8003537C__11GroundTableP10GroundFile
+    0x30 __11GroundTable
+    0xc0 func_800354E0__6GroundUiUi
+    0x100 func_800355A0__6Groundii
+    0x40 func_800356A0__6Ground
+    0x94 func_800356E0__6GroundP11GroundTableUi
+    0x4c _._6Ground
+    0x2c __6Ground
+    0x40 SetDetail__12GroundVertex
+    0x5c AddFog__12GroundVertex
+    0x74 RemoveId__t12ResourceList1Z9GroundMapUi
+    0x6c Add__t12ResourceList1Z9GroundMapPt12ResourceList1Z9GroundMap
+    0x20 __t12ResourceList1Z9GroundMap
+    0x84 Set__t11ResourceRef1Z9GroundMapPt12ResourceList1Z9GroundMapUi
+    0x7c Release__t11ResourceRef1Z9GroundMapPt12ResourceList1Z9GroundMap
+    0xc __t11ResourceRef1Z9GroundMap
+
+main/sound_player
+    0x18c __11SoundPlayerP4TaskUi
+    0x104 func_80035C20__11SoundPlayeri
+    0x11c func_80035D24__11SoundPlayeriP5Voice
+    0x134 func_80035E40__11SoundPlayeriss
+    0x148 func_80035F74__11SoundPlayeriP5Voicess
+    0x94 Update__9SoundTask
+    0x54 _._9SoundTask
+    0x54 __9SoundTaskP11SoundPlayerP4TaskUi
+    0x10 func_800361F8__11SoundPlayer
+    0x8 Update__11SoundPlayer
+    0x20 func_80036210__11SoundPlayer
+    0x44 func_80036230__11SoundPlayerP5Voice
+    0x54 func_80036274__11SoundPlayer
+    0x54 func_800362C8__11SoundPlayeriss
+    0x50 func_8003631C__11SoundPlayeris
+    0x54 func_8003636C__11SoundPlayeriss
+    0x54 func_800363C0__11SoundPlayeri
+    0xe0 func_80036414__11SoundPlayeriP14SequenceHeader
+    0x5c func_800364F4__11SoundPlayeri
+    0x48 func_80036550__11SoundPlayerii
+    0x18 func_80036598__11SoundPlayeri
+    0x18 func_800365B0__11SoundPlayeri
+    0x28 func_800365C8__11SoundPlayeri
+    0x28 func_800365F0__11SoundPlayers
+    0x88 func_80036618__11SoundPlayeriis
+    0x88 func_800366A0__11SoundPlayeriis
+    0xb0 func_80036728__11SoundPlayeri
+    0x24 func_800367D8__11SoundPlayer
+    0x10c func_800367FC__11SoundPlayeriUiP10BankHeader
+    0x40 func_80036908__11SoundPlayeri
+    0x2c func_80036948__11SoundPlayerss
+    0x24 func_80036974__11SoundPlayers
+    0x2c func_80036998__11SoundPlayerss
+    0x90 func_800369C4__11SoundPlayer
+    0x6c func_80036A54__11SoundPlayer
+    0x2c func_80036AC0__11SoundPlayer
+    0x90 func_80036AEC__11SoundPlayer
+    0x54 func_80036B7C__11SoundPlayer
+    0x2c func_80036BD0__11SoundPlayer
+    0x3c func_80036BFC__11SoundPlayer
+    0x64 func_80036C38__11SoundPlayers
+    0x28 func_80036C9C__11SoundPlayers
+    0x18 func_80036CC4__11SoundPlayeriPvN22
+    0x168 _._11SoundPlayer
+    0x8 func_80036E44__11SoundPlayer
+    0x8 func_80036E4C__11SoundPlayeri
+    0x8 func_80036E54__11SoundPlayer
+    0x8 func_80036E5C__11SoundPlayer
+    0x8 func_80036E64__11SoundPlayer
+    0x8 func_80036E6C__11SoundPlayeri
+    0x8 func_80036E74__11SoundPlayer
+    0x8 func_80036E7C__11SoundPlayeriii
+    0x14 PrintDebug__FiPCce
+
+main/world
+    0xd0 _._9WorldTask
+    0x50 Update__9WorldTask
+    0x178 __9WorldTaskiiiiP4Taski
+    0x8 func_80037130__9WorldTask
+    0x8 func_80037138__9WorldTask
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/rails
+    0x114 func_800371B4__9RailTablePt12ResourceList1Z9RailTrack
+    0x558 func_800372C8__8RailRideiP3Cari
+    0x594 func_80037820__9RailTrackP6ZTableP9ViewPointP9RailShape
+    0x35c func_80037DB4__9RailTrackP6ZTableP9ViewPointP8RailNodeT3iP9RailShape
     0x498 func_80038110
-    0x6c func_800385A8
-    0x7c func_80038614
-    0x3c func_80038690
-    0xdc func_800386CC
-    0x54 func_800387A8
-    0x28 func_800387FC
-    0x30 func_80038824
-    0x90 func_80038854
-    0x8c func_800388E4
-    0xc func_80038970
-    0x20 func_8003897C
-    0x22c func_8003899C
-    0x22c func_80038BC8
-    0x230 func_80038DF4
-    0x798 func_80039024
-    0x14 func_800397BC
-    0x14 func_800397D0
-    0xc func_800397E4
-    0x3c func_800397F0
-    0x84 func_8003982C
-    0xf8 func_800398B0
-    0x34 func_800399A8
-    0x7c func_800399DC
-    0x50 func_80039A58
-    0x50 func_80039AA8
-    0x60 func_80039AF8
-    0x5c func_80039B58
-    0x44 func_80039BB4
-    0x48 func_80039BF8
-    0xcc func_80039C40
-    0x4c func_80039D0C
-    0x50 func_80039D58
-    0x7c func_80039DA8
-    0xb8 func_80039E24
-    0xb8 func_80039EDC
-    0x2c func_80039F94
-    0xd8 func_80039FC0
-    0x24 func_8003A098
-    0xbc func_8003A0BC
-    0x60 func_8003A178
-    0x4c func_8003A1D8
-    0xf4 func_8003A224
-    0x14 func_8003A318
-    0x2bc func_8003A32C
-    0x364 func_8003A5E8
+    0x6c Add__t12ResourceList1Z9RailTrackPt12ResourceList1Z9RailTrack
+    0x7c func_80038614__8RailRideUi
+    0x3c func_80038690__8RailRideP9RailTable
+    0xdc func_800386CC__8RailRideP9RailTableUiP6Ground
+    0x54 _._8RailRide
+    0x28 __8RailRide
+    0x30 __9RailTable
+    0x90 Set__t11ResourceRef1Z9RailTrackPt12ResourceList1Z9RailTrackUi
+    0x8c Release__t11ResourceRef1Z9RailTrackPt12ResourceList1Z9RailTrack
+    0xc __t11ResourceRef1Z9RailTrack
+    0x20 __t12ResourceList1Z9RailTrack
+
+main/debug_printer
+    0x22c func_8003899C__12DebugPrinteriiiUiPCce
+    0x22c func_80038BC8__12DebugPrinteriiPCce
+    0x230 func_80038DF4__12DebugPrinteriPCce
+    0x798 func_80039024__12DebugPrinterPScPCScPv
+    0x14 func_800397BC__12DebugPrinter
+    0x14 func_800397D0__12DebugPrinterP10OrderTablei
+    0xc func_800397E4__12DebugPrinterP10OrderTable
+    0x3c _._12DebugPrinter
+    0x84 __12DebugPrinterP10OrderTable
+
+main/sound_bank
+    0xf8 func_800398B0__13SoundSequences
+    0x34 func_800399A8__13SoundSequence
+    0x7c func_800399DC__13SoundSequencess
+    0x50 func_80039A58__13SoundSequence
+    0x50 func_80039AA8__13SoundSequence
+    0x60 func_80039AF8__13SoundSequences
+    0x5c func_80039B58__13SoundSequencess
+    0x44 func_80039BB4__13SoundSequencesss
+    0x48 func_80039BF8__13SoundSequences
+    0xcc func_80039C40__13SoundSequence
+    0x4c _._13SoundSequence
+    0x50 __13SoundSequenceP14SequenceHeaderP9SoundBank
+    0x7c func_80039DA8__9SoundBank
+    0xb8 func_80039E24__9SoundBankis
+    0xb8 func_80039EDC__9SoundBankis
+    0x2c func_80039F94__9SoundBankss
+    0xd8 func_80039FC0__9SoundBanksss
+    0x24 func_8003A098__9SoundBanks
+    0xbc func_8003A0BC__9SoundBanksssss
+    0x60 func_8003A178__9SoundBank
+    0x4c _._9SoundBank
+    0xf4 __9SoundBankUiP10BankHeaderUiii
+    0x14 PrintDebug__FiPCce
+
+main/stream_task
+    0x2bc Update__9MovieTask
+    0x364 Update__9MusicTask
     0x2c8 func_8003A94C
     0x174 func_8003AC14
     0x3c func_8003AD88
     0x4c func_8003ADC4
-    0x48 func_8003AE10
-    0x1c func_8003AE58
-    0x14 func_8003AE74
-    0x30 func_8003AE88
-    0x64 func_8003AEB8
-    0x144 func_8003AF1C
-    0xc func_8003B060
-    0x80 func_8003B06C
-    0xdc func_8003B0EC
-    0xc func_8003B1C8
-    0x14 func_8003B1D4
-    0x1e0 func_8003B1E8
-    0x1dc func_8003B3C8
-    0x1bc func_8003B5A4
-    0xe8 func_8003B760
-    0xec func_8003B848
-    0xd0 func_8003B934
-    0xc4 func_8003BA04
-    0xc func_8003BAC8
-    0x5c func_8003BAD4
-    0x64 func_8003BB30
-    0x74 func_8003BB94
-    0xb8 func_8003BC08
-    0x4c func_8003BCC0
-    0x24 func_8003BD0C
-    0x28 func_8003BD30
-    0x14 func_8003BD58
+    0x48 func_8003AE10__9MusicTaski
+    0x1c func_8003AE58__9MusicTask
+    0x14 func_8003AE74__9MusicTask
+    0x30 func_8003AE88__9MusicTask
+    0x64 _._9MusicTask
+    0x144 __9MusicTaskiiP4Taski
+    0xc func_8003B060__9MusicTask
+    0x80 _._9MovieTask
+    0xdc __9MovieTaskii
+    0xc func_8003B1C8__9MovieTask
+    0x14 PrintDebug__FiPCce
 
-main/main_8003BDBC
-    0x198 func_8003BDBC
-    0x124 func_8003BF54
-    0x4c func_8003C078
-    0xdc func_8003C0C4
-    0x60 func_8003C1A0
-    0x88 func_8003C200
-    0xd8 func_8003C288
-    0xb0 func_8003C360
-    0x7c func_8003C410
-    0x40 func_8003C48C
-    0x134 func_8003C4CC
-    0x1c func_8003C600
-    0x30 func_8003C61C
-    0x8 func_8003C64C
+main/file_loader
+    0x1e0 func_8003B1E8__10FileSystemPCc
+    0x1dc func_8003B3C8__10FileLoaderiiUi
+    0x1bc func_8003B5A4__10FileLoaderii
+    0xe8 func_8003B760__10FileLoaderi
+    0xec func_8003B848__10FileLoaderi
+    0xd0 func_8003B934__10FileLoaderiiiii
+    0xc4 func_8003BA04__10FileLoaderiiii
+    0xc func_8003BAC8__10FileLoader
+    0x5c func_8003BAD4__10FileLoader
+    0x64 func_8003BB30__10FileLoaderi
+    0x74 func_8003BB94__10FileLoader
+    0xb8 func_8003BC08__10FileLoaderi
+    0x4c _._10FileLoader
+    0x24 __10FileLoader
+    0x28 __10FileSystemi
+    0x14 PrintDebug__FiPCce
+
+main/archive
+    0x198 func_8003BDBC__9ModelPack
+    0x124 func_8003BF54__8DataPack
+    0x4c _._8DataPack
+    0xdc func_8003C0C4__8DataPack
+    0x60 func_8003C1A0__8DataPackPiUiT1
+    0x88 func_8003C200__8DataPackPiUiP8DataPack
+    0xd8 _._9ModelPack
+    0xb0 func_8003C360__9ModelPack
+    0x7c func_8003C410__9ModelPackPiUiT1
+    0x40 __9ModelPackPiUi
+    0x134 func_8003C4CC__9ModelPackPiUiP9ModelPack
+    0x1c func_8003C600__11ShortReaderPCs
+    0x30 _._11ShortReader
+    0x8 __11ShortReader
     0x110 func_8003C654
     0x14 func_8003C764
 
-main/main_8003D0D8
+main/startup
     0xbc func_8003D0D8
-    0x14 func_8003D194
-    0x1248 func_8003D1A8
-    0x1b4 func_8003E3F0
-    0xe8 func_8003E5A4
-    0x88 func_8003E68C
-    0x9c func_8003E714
-    0xac func_8003E7B0
-    0xa8 func_8003E85C
-    0x14 func_8003E904
-    0x10 func_8003E918
-    0x13c func_8003E928
+    0x14 func_8003D194__FiPCce
+
+main/stage_task
+    0x1248 Update__9StageTask
+    0x1b4 func_8003E3F0__9StageTaski
+    0xe8 func_8003E5A4__9StageTaski
+    0x88 _._9StageTask
+    0x9c __9StageTaskP11MainProgramiii
+    0xac Update__11PauseScreen
+    0xa8 _._11PauseScreen
+    0x14 func_8003E904__FiPCce
+    0x10 func_8003E918__FiiPCce
+
+main/small_font
+    0x13c __9SmallFontPUl
     0x1d4 func_8003EA64
     0x1e8 func_8003EC38
+
+main/new_game
     0x420 func_8003EE20
+
+main/text_base
     0x1bc func_8003F240
-    0x1b4 func_8003F3FC
-    0x2e8 func_8003F5B0
-    0x130 func_8003F898
-    0xfc func_8003F9C8
-    0x274 func_8003FAC4
-    0x44 func_8003FD38
-    0x58 func_8003FD7C
-    0x8 func_8003FDD4
-    0x20 func_8003FDDC
-    0xdc func_8003FDFC
-    0xb8 func_8003FED8
-    0x38 func_8003FF90
-    0xc4 func_8003FFC8
-    0x20 func_8004008C
-    0x20 func_800400AC
-    0xe8 func_800400CC
-    0x5c func_800401B4
-    0x78 func_80040210
-    0x8c func_80040288
-    0x7c func_80040314
+    0x1b4 __8TextBasess
+    0x2e8 func_8003F5B0__8TextBase
+    0x130 func_8003F898__8TextBaseP10OrderTablei
+    0xfc func_8003F9C8__8TextBaseUc
+    0x274 func_8003FAC4__8TextBaseiiP8QuadPolyT3
+
+main/text_line
+    0x44 __8TextLineiii
+    0x58 func_8003FD7C__8TextBase
+    0x8 func_8003FDD4__8TextBaseG5SVec2
+    0x20 func_8003FDDC__8TextBase
+    0xdc func_8003FDFC__8TextBasePCci
+    0xb8 func_8003FED8__8TextBasePCUcii
+    0x38 func_8003FF90__8TextBaseG5SVec2T1
+    0xc4 _._8TextBase
+    0x20 _._9TextBlock
+    0x20 _._8TextLine
+
+main/vibrator
+    0xe8 Update__8Vibrator
+    0x5c func_800401B4__8Vibrator
+    0x78 func_80040210__8Vibratori
+    0x8c _._8Vibrator
+    0x7c __8VibratorP4Taski
+
+main/button_hint
     0x13c func_80040390
     0x164 func_800404CC
     0x13c func_80040630
 
-main/main_80043ECC
-    0x14c func_80043ECC
-    0xbc func_80044018
-    0xbc func_800440D4
-    0xa0 func_80044190
-    0x60 func_80044230
-    0x70 func_80044290
-    0x3c func_80044300
-    0x4c func_8004433C
-    0x18 func_80044388
-    0x80 func_800443A0
-    0x68 func_80044420
-    0xac func_80044488
-    0x24 func_80044534
-    0x4c func_80044558
-    0x18 func_800445A4
-    0x24 func_800445BC
-    0x1d4 func_800445E0
-    0x1ac func_800447B4
+main/tree
+    0x14c func_80043ECC__8TreeNodeP8TreeNode
+    0xbc func_80044018__8TreeNodeP8TreeNode
+    0xbc func_800440D4__8TreeNodeP8TreeNode
+    0xa0 func_80044190__8TreeNode
+    0x60 func_80044230__8TreeNode
+    0x70 func_80044290__8TreeNodeP8TreeNode
+    0x3c func_80044300__8TreeNodeP8TreeNode
+    0x4c _._8TreeNode
+    0x18 __8TreeNode
+    0x80 func_800443A0__9ChainNode
+    0x68 func_80044420__9ChainNode
+    0xac func_80044488__9ChainNodeP9ChainNode
+    0x24 func_80044534__9ChainNode
+    0x4c _._9ChainNode
+    0x18 __9ChainNode
+    0x24 __dl__8TreeBasePv
+
+main/fade
+    0x1d4 Update__4Fade
+    0x1ac func_800447B4__4Fade
     0x18 func_80044960
     0xa8 func_80044978
-    0x10 func_80044A20
-    0x38 func_80044A30
-    0x5c func_80044A68
-    0xe4 func_80044AC4
+    0x10 func_80044A20__4Fadeiii
+    0x38 func_80044A30__4Fadeiii
+    0x5c _._4Fade
+    0xe4 __4FadeP4Taski
 
-main/main_80044F78
-    0x70 func_80044F78
-    0x64 func_80044FE8
-    0x60 func_8004504C
-    0x3c func_800450AC
-    0x2c func_800450E8
+main/link
+    0x70 func_80044F78__8LinkBaseP8LinkBase
+    0x64 func_80044FE8__8LinkBaseP8LinkBase
+    0x60 func_8004504C__8LinkBaseP8LinkBase
+    0x3c func_800450AC__8LinkBase
+    0x2c func_800450E8__8LinkBaseP8LinkBase
 
-main/main_800452A4
+main/matrix
     0x3f0 func_800452A4
     0x3f4 func_80045694
     0x334 func_80045A88
@@ -549,306 +593,326 @@ main/main_800452A4
     0x148 func_8004616C
     0x150 func_800462B4
 
-main/main_80046444
-    0x108 func_80046444
-    0x80 func_8004654C
-    0xcc func_800465CC
-    0x9c func_80046698
-    0x78 func_80046734
-    0x60 func_800467AC
-    0xac func_8004680C
-    0x7c func_800468B8
-    0x5c func_80046934
-    0x70 func_80046990
-    0x6c func_80046A00
-    0x60 func_80046A6C
-    0x4c func_80046ACC
-    0x6c func_80046B18
-    0x1d8 func_80046B84
-    0x188 func_80046D5C
-    0x214 func_80046EE4
-    0x240 func_800470F8
-    0x208 func_80047338
-    0x230 func_80047540
-    0x230 func_80047770
-    0x280 func_800479A0
-    0x234 func_80047C20
-    0x26c func_80047E54
-    0x268 func_800480C0
-    0x2c4 func_80048328
-    0x234 func_800485EC
-    0x264 func_80048820
-    0x278 func_80048A84
-    0x2c8 func_80048CFC
-    0x1b8 func_80048FC4
-    0x1ec func_8004917C
-    0x2d4 func_80049368
-    0x234 func_8004963C
-    0x2b8 func_80049870
-    0x2f0 func_80049B28
-    0x304 func_80049E18
-    0x36c func_8004A11C
-    0x2f0 func_8004A488
-    0x34c func_8004A778
-    0x3c func_8004AAC4
-    0x44 func_8004AB00
-    0x3c func_8004AB44
-    0x44 func_8004AB80
-    0x3c func_8004ABC4
-    0x44 func_8004AC00
-    0x3c func_8004AC44
-    0x44 func_8004AC80
-    0x3c func_8004ACC4
-    0x44 func_8004AD00
-    0x3c func_8004AD44
-    0x44 func_8004AD80
-    0x3c func_8004ADC4
-    0x44 func_8004AE00
-    0x3c func_8004AE44
-    0x44 func_8004AE80
-    0x3c func_8004AEC4
-    0x44 func_8004AF00
-    0x3c func_8004AF44
-    0x44 func_8004AF80
-    0x3c func_8004AFC4
-    0x44 func_8004B000
-    0x3c func_8004B044
-    0x44 func_8004B080
-    0x3c func_8004B0C4
-    0x44 func_8004B100
-    0x3c func_8004B144
-    0x44 func_8004B180
-    0x3c func_8004B1C4
-    0x44 func_8004B200
-    0x3c func_8004B244
-    0x44 func_8004B280
-    0x3c func_8004B2C4
-    0x44 func_8004B300
-    0x3c func_8004B344
-    0x44 func_8004B380
-    0x3c func_8004B3C4
-    0x44 func_8004B400
-    0x3c func_8004B444
-    0x44 func_8004B480
-    0x3c func_8004B4C4
-    0x44 func_8004B500
-    0x3c func_8004B544
-    0x44 func_8004B580
-    0x3c func_8004B5C4
-    0x44 func_8004B600
-    0x3c func_8004B644
-    0x44 func_8004B680
-    0x3c func_8004B6C4
-    0x44 func_8004B700
-    0x3c func_8004B744
-    0x44 func_8004B780
-    0x3c func_8004B7C4
-    0x44 func_8004B800
-    0x3c func_8004B844
-    0x44 func_8004B880
-    0x3c func_8004B8C4
-    0x44 func_8004B900
-    0x3c func_8004B944
-    0x44 func_8004B980
-    0x30 func_8004B9C4
-    0x30 func_8004B9F4
-    0x30 func_8004BA24
-    0x30 func_8004BA54
-    0x3c func_8004BA84
+main/z_table
+    0x108 func_80046444__6ZTableii
+    0x80 _._6ZTable
+    0xcc __6ZTableiiiii
 
-main/main_8004BB20
-    0x14c func_8004BB20
-    0x244 func_8004BC6C
-    0x10c func_8004BEB0
-    0x2a4 func_8004BFBC
-    0xa4 func_8004C260
-    0x17c func_8004C304
+main/tag_table
+    0x9c GetOrderTable__8TagTable
+    0x78 func_80046734__8TagTablei
+    0x60 _._8TagTable
+    0xac __8TagTableiii
+
+main/packet_table
+    0x7c GetOrderTable__11PacketTable
+    0x5c func_80046934__11PacketTable
+    0x70 func_80046990__11PacketTableiPUi
+    0x6c func_80046A00__11PacketTablei
+    0x60 _._11PacketTable
+
+main/model_unit
+    0x4c func_80046ACC__6ZTablei
+    0x6c func_80046B18__6ZTablei
+    0x1d8 func_80046B84__8PanTable
+    0x188 func_80046D5C
+    0x214 RegistPacket__15PSxModelUnit3ntPUiP6ZTablePC8Material
+    0x240 RegistPacket__15PSxModelUnit4ntPUiP6ZTablePC8Material
+    0x208 RegistPacket__16PSxModelUnit3nftPUiP6ZTablePC8Material
+    0x230 RegistPacket__16PSxModelUnit4nftPUiP6ZTablePC8Material
+    0x230 RegistPacket__16PSxModelUnit3ngtPUiP6ZTablePC8Material
+    0x280 RegistPacket__16PSxModelUnit4ngtPUiP6ZTablePC8Material
+    0x234 RegistPacket__15PSxModelUnit3ctPUiP6ZTablePC8Material
+    0x26c RegistPacket__15PSxModelUnit4ctPUiP6ZTablePC8Material
+    0x268 RegistPacket__15PSxModelUnit3stPUiP6ZTablePC8Material
+    0x2c4 RegistPacket__15PSxModelUnit4stPUiP6ZTablePC8Material
+    0x234 RegistPacket__16PSxModelUnit3cftPUiP6ZTablePC8Material
+    0x264 RegistPacket__16PSxModelUnit4cftPUiP6ZTablePC8Material
+    0x278 RegistPacket__16PSxModelUnit3sftPUiP6ZTablePC8Material
+    0x2c8 RegistPacket__16PSxModelUnit4sftPUiP6ZTablePC8Material
+    0x1b8 RegistPacket__15PSxModelUnit3nfPUiP6ZTablePC8Material
+    0x1ec RegistPacket__15PSxModelUnit4nfPUiP6ZTablePC8Material
+    0x2d4 RegistPacket__15PSxModelUnit3ngPUiP6ZTablePC8Material
+    0x234 RegistPacket__15PSxModelUnit4ngPUiP6ZTablePC8Material
+    0x2b8 RegistPacket__15PSxModelUnit3cfPUiP6ZTablePC8Material
+    0x2f0 RegistPacket__15PSxModelUnit4cfPUiP6ZTablePC8Material
+    0x304 RegistPacket__15PSxModelUnit3cgPUiP6ZTablePC8Material
+    0x36c RegistPacket__15PSxModelUnit4cgPUiP6ZTablePC8Material
+    0x2f0 RegistPacket__15PSxModelUnit3sfPUiP6ZTablePC8Material
+    0x34c RegistPacket__15PSxModelUnit4sfPUiP6ZTablePC8Material
+    0x3c _._16PSxModelUnit4sgt
+    0x44 __16PSxModelUnit4sgtPC8FaceHeadi
+    0x3c _._16PSxModelUnit4sft
+    0x44 __16PSxModelUnit4sftPC8FaceHeadi
+    0x3c _._15PSxModelUnit4st
+    0x44 __15PSxModelUnit4stPC8FaceHeadi
+    0x3c _._16PSxModelUnit4cgt
+    0x44 __16PSxModelUnit4cgtPC8FaceHeadi
+    0x3c _._16PSxModelUnit4cft
+    0x44 __16PSxModelUnit4cftPC8FaceHeadi
+    0x3c _._15PSxModelUnit4ct
+    0x44 __15PSxModelUnit4ctPC8FaceHeadi
+    0x3c _._16PSxModelUnit4ngt
+    0x44 __16PSxModelUnit4ngtPC8FaceHeadi
+    0x3c _._16PSxModelUnit4nft
+    0x44 __16PSxModelUnit4nftPC8FaceHeadi
+    0x3c _._15PSxModelUnit4nt
+    0x44 __15PSxModelUnit4ntPC8FaceHeadi
+    0x3c _._15PSxModelUnit4sg
+    0x44 __15PSxModelUnit4sgPC8FaceHeadi
+    0x3c _._15PSxModelUnit4sf
+    0x44 __15PSxModelUnit4sfPC8FaceHeadi
+    0x3c _._15PSxModelUnit4cg
+    0x44 __15PSxModelUnit4cgPC8FaceHeadi
+    0x3c _._15PSxModelUnit4cf
+    0x44 __15PSxModelUnit4cfPC8FaceHeadi
+    0x3c _._15PSxModelUnit4ng
+    0x44 __15PSxModelUnit4ngPC8FaceHeadi
+    0x3c _._15PSxModelUnit4nf
+    0x44 __15PSxModelUnit4nfPC8FaceHeadi
+    0x3c _._16PSxModelUnit3sgt
+    0x44 __16PSxModelUnit3sgtPC8FaceHeadi
+    0x3c _._16PSxModelUnit3sft
+    0x44 __16PSxModelUnit3sftPC8FaceHeadi
+    0x3c _._15PSxModelUnit3st
+    0x44 __15PSxModelUnit3stPC8FaceHeadi
+    0x3c _._16PSxModelUnit3cgt
+    0x44 __16PSxModelUnit3cgtPC8FaceHeadi
+    0x3c _._16PSxModelUnit3cft
+    0x44 __16PSxModelUnit3cftPC8FaceHeadi
+    0x3c _._15PSxModelUnit3ct
+    0x44 __15PSxModelUnit3ctPC8FaceHeadi
+    0x3c _._16PSxModelUnit3ngt
+    0x44 __16PSxModelUnit3ngtPC8FaceHeadi
+    0x3c _._16PSxModelUnit3nft
+    0x44 __16PSxModelUnit3nftPC8FaceHeadi
+    0x3c _._15PSxModelUnit3nt
+    0x44 __15PSxModelUnit3ntPC8FaceHeadi
+    0x3c _._15PSxModelUnit3sg
+    0x44 __15PSxModelUnit3sgPC8FaceHeadi
+    0x3c _._15PSxModelUnit3sf
+    0x44 __15PSxModelUnit3sfPC8FaceHeadi
+    0x3c _._15PSxModelUnit3cg
+    0x44 __15PSxModelUnit3cgPC8FaceHeadi
+    0x3c _._15PSxModelUnit3cf
+    0x44 __15PSxModelUnit3cfPC8FaceHeadi
+    0x3c _._15PSxModelUnit3ng
+    0x44 __15PSxModelUnit3ngPC8FaceHeadi
+    0x3c _._15PSxModelUnit3nf
+    0x44 __15PSxModelUnit3nfPC8FaceHeadi
+    0x30 RegistPacket__16PSxModelUnit4sgtPUiP6ZTablePC8Material
+    0x30 RegistPacket__16PSxModelUnit3sgtPUiP6ZTablePC8Material
+    0x30 RegistPacket__16PSxModelUnit4cgtPUiP6ZTablePC8Material
+    0x30 RegistPacket__16PSxModelUnit3cgtPUiP6ZTablePC8Material
+    0x3c SetMode__10ModePacketUiii
+
+main/stream_player
+    0x14c __12StreamPlayerP4Task
+    0x244 func_8004BC6C__12StreamPlayerG6DslLOCiiUii
+    0x10c func_8004BEB0__12StreamPlayer
+    0x2a4 Update__12StreamPlayer
+    0xa4 func_8004C260__12StreamPlayer
+    0x17c func_8004C304__12StreamPlayer
     0x1b4 func_8004C480
-    0x138 func_8004C634
+    0x138 func_8004C634__12StreamPlayerP12MovieBuffers
     0x34c func_8004C76C
     0x1f0 func_8004CAB8
     0x10c func_8004CCA8
     0xf0 func_8004CDB4
-    0x4c func_8004CEA4
-    0x74 func_8004CEF0
-    0x2c func_8004CF64
-    0x68 func_8004CF90
-    0x78 func_8004CFF8
+    0x4c func_8004CEA4__12StreamPlayer
+    0x74 func_8004CEF0__12StreamPlayer
+    0x2c func_8004CF64__12StreamPlayerPUci
+    0x68 func_8004CF90__12StreamPlayerPUci
+    0x78 func_8004CFF8__12StreamPlayerUcUc
     0x88 func_8004D070
-    0x84 func_8004D0F8
-    0xc0 func_8004D17C
-    0xac func_8004D23C
-    0x7c func_8004D2E8
-    0x94 func_8004D364
-    0xc func_8004D3F8
-    0x7c func_8004D404
-    0x104 func_8004D480
-    0x20 func_8004D584
-    0x78 func_8004D5A4
-    0x14 func_8004D61C
-    0x14 func_8004D630
-    0x390 func_8004D644
+    0x84 func_8004D0F8__12StreamPlayerP6DslLOC
+    0xc0 func_8004D17C__12StreamPlayerP12MovieBuffers
+    0xac func_8004D23C__12StreamPlayerP12MovieBuffers
+    0x7c func_8004D2E8__12StreamPlayerP6DslLOCPFv_v
+    0x94 func_8004D364__12StreamPlayerP12MovieBuffersiiii
+    0xc func_8004D3F8__12StreamPlayer
+    0x7c func_8004D404__12StreamPlayer
+    0x104 func_8004D480__12StreamPlayerG6DslLOCiii
+    0x20 func_8004D584__12StreamPlayer
+    0x78 _._12StreamPlayer
+    0x14 func_8004D61C__FiPCce
+    0x14 func_8004D630__FiPCce
+
+main/view_point
+    0x390 func_8004D644__9ViewPointUiUiii
     0x598 func_8004D9D4
     0x190 func_8004DF6C
     0xa0 func_8004E0FC
     0xe8 func_8004E19C
-    0x8 func_8004E284
-    0xd4 func_8004E28C
-    0x240 func_8004E360
-    0x1ac func_8004E5A0
-    0x368 func_8004E74C
-    0x10 func_8004EAB4
-    0xa0 func_8004EAC4
-    0x6c func_8004EB64
-    0xac func_8004EBD0
-    0x18 func_8004EC7C
-    0x30 func_8004EC94
+    0x8 __9ViewPoint
+
+main/screen_fade
+    0xd4 __10ScreenFade
+    0x240 func_8004E360__10ScreenFade
+    0x1ac func_8004E5A0__10ScreenFadessiii
+    0x368 func_8004E74C__10ScreenFadess
+    0x10 func_8004EAB4__10ScreenFade
+    0xa0 func_8004EAC4__10ScreenFadeiiiiP10OrderTableii
+    0x6c func_8004EB64__10ScreenFadeiiiiP10OrderTableii
+    0xac func_8004EBD0__10ScreenFadeiiiiP10OrderTableii
+    0x18 func_8004EC7C__10ScreenFade
+    0x30 _._10ScreenFade
+
+main/model
     0x41c func_8004ECC4
-    0x18c func_8004F0E0
-    0x74 func_8004F26C
-    0xa0 func_8004F2E0
-    0x6c func_8004F380
-    0xac func_8004F3EC
-    0x38 func_8004F498
-    0x30 func_8004F4D0
-    0x3c func_8004F500
-    0x30 func_8004F53C
-    0x180 func_8004F56C
-    0x3b4 func_8004F6EC
-    0x24 func_8004FAA0
-    0x98 func_8004FAC4
-    0x70 func_8004FB5C
-    0x60 func_8004FBCC
-    0x68 func_8004FC2C
-    0x60 func_8004FC94
-    0x60 func_8004FCF4
-    0x74 func_8004FD54
-    0x60 func_8004FDC8
-    0x60 func_8004FE28
-    0x58 func_8004FE88
-    0x3c func_8004FEE0
-    0x98 func_8004FF1C
+    0x18c func_8004F0E0__5ModelP6MATRIXP5Model
+    0x74 func_8004F26C__5Model
+    0xa0 func_8004F2E0__5ModelP5Model
+    0x6c _._5Model
+    0xac __5Model
+    0x38 func_8004F498__9GteMatrixPC4Vec3
+    0x30 func_8004F4D0__9GteMatrixP6MATRIX
+    0x3c _._6RefObj
 
-main/main_8004FFE4
-    0x160 func_8004FFE4
-    0x128 func_80050144
-    0x118 func_8005026C
-    0x15c func_80050384
-    0x1c4 func_800504E0
-    0x88 func_800506A4
-    0xd8 func_8005072C
-    0x64 func_80050804
-    0x8c func_80050868
-    0x70 func_800508F4
-    0x7c func_80050964
-    0x24 func_800509E0
-    0x94 func_80050A04
-    0xdc func_80050A98
-    0x40 func_80050B74
-    0x70 func_80050BB4
-    0x114 func_80050C24
-    0x11c func_80050D38
-    0xc4 func_80050E54
-    0x108 func_80050F18
-    0x44 func_80051020
-    0x40 func_80051064
-    0xcc func_800510A4
-    0x78 func_80051170
-    0x14 func_800511E8
-    0x50 func_800511FC
-    0x68 func_8005124C
-    0xb0 func_800512B4
-    0x34 func_80051364
-    0x44 func_80051398
-    0x5c func_800513DC
-    0x3c func_80051438
-    0x14 func_80051474
+main/gte_move
+    0x30 func_8004F53C__9GteMatrixPC4Vec3
 
-main/main_8005159C
-    0x4 func_8005159C
-    0x4d0 func_800515A8
-    0x410 func_80051A78
-    0x3c func_80051E88
-    0x84 func_80051EC4
-    0xc8 func_80051F48
-    0xc4 func_80052010
-    0x80 func_800520D4
-    0x68 func_80052154
-    0x44 func_800521BC
-    0xe4 func_80052200
-    0x13c func_800522E4
-    0x2c4 func_80052420
-    0x250 func_800526E4
-    0xe0 func_80052934
-    0x78 func_80052A14
-    0x8c func_80052A8C
-    0x68 func_80052B18
-    0x64 func_80052B80
-    0x10 func_80052BE4
-    0x20 func_80052BF4
-    0x20 func_80052C14
-    0x74 func_80052C34
-    0x1f4 func_80052CA8
-    0x424 func_80052E9C
-    0xd0 func_800532C0
-    0x210 func_80053390
-    0x20c func_800535A0
-    0x15c func_800537AC
-    0x5bc func_80053908
-    0x170 func_80053EC4
-    0x208 func_80054034
-    0x1d8 func_8005423C
-    0x11c func_80054414
-    0x288 func_80054530
-    0x2c4 func_800547B8
-    0x460 func_80054A7C
-    0x274 func_80054EDC
-    0x29c func_80055150
-    0x1a4 func_800553EC
-    0x194 func_80055590
-    0x22c func_80055724
-    0x3c0 func_80055950
-    0x30c func_80055D10
-    0x224 func_8005601C
-    0x18c func_80056240
-    0xd8 func_800563CC
-    0xe8 func_800564A4
-    0x98 func_8005658C
-    0x20 func_80056624
-    0x44 func_80056644
-    0x3c func_80056688
-    0x60 func_800566C4
-    0x70 func_80056724
-    0x30 func_80056794
-    0x30 func_800567C4
-    0x8 func_800567F4
-    0x8 func_800567FC
-    0x8 func_80056804
-    0x8 func_8005680C
-    0x8 func_80056814
-    0x8c func_8005681C
-    0xb0 func_800568A8
-    0x114 func_80056958
-    0x24 func_80056A6C
-    0x9c func_80056A90
-    0xbc func_80056B2C
-    0x50 func_80056BE8
-    0x30 func_80056C38
-    0x44 func_80056C68
-    0x10c func_80056CAC
-    0x7c func_80056DB8
-    0x30 func_80056E34
-    0x78 func_80056E64
-    0x74 func_80056EDC
-    0x58 func_80056F50
-    0xe0 func_80056FA8
-    0xb0 func_80057088
-    0x30 func_80057138
-    0x20 func_80057168
-    0x20 func_80057188
-    0x14 func_800571A8
-    0x10 func_800571BC
-    0x20 func_800571CC
+main/light
+    0x180 Shine__8GlowNodeP10LightEntryPC6MATRIX
+    0x3b4 func_8004F6EC__6Lights
+    0x24 __6Lights
+    0x98 __9ModelNode
+    0x70 __8GlowNode
+    0x60 Shine__7SunNodeP10LightEntryPC6MATRIX
+    0x68 __7SunNode
+    0x60 _._8GlowNode
+    0x60 _._7SunNode
+    0x74 Release__t6RefPtr1Z6RefObj
+    0x60 _._9ModelNode
+    0x60 _._5Light
+    0x58 _._8NodeBase
+    0x3c _._6RefObj
+
+main/ref_ptr
+    0x98 Assign__t6RefPtr1Z6RefObjP6RefObj
+
+main/disc_drive
+    0x160 func_8004FFE4__9DiscDrive
+    0x128 func_80050144__9DiscDriveii
+    0x118 func_8005026C__9DiscDrive
+    0x15c func_80050384__9DiscDriveP11DiscRequesti
+    0x1c4 func_800504E0__9DiscDriveUcPUcPUl
+    0x88 func_800506A4__9DiscDrivei
+    0xd8 func_8005072C__9DiscDriveUcPUc
+    0x64 func_80050804__9DiscDrive
+    0x8c func_80050868__9DiscDrive
+    0x70 func_800508F4__9DiscDrive
+    0x7c func_80050964__9DiscDrive
+    0x24 func_800509E0__9DiscDrive
+    0x94 func_80050A04__9DiscDrive
+    0xdc func_80050A98__9DiscDrive
+    0x40 func_80050B74__9DiscDrive
+    0x70 func_80050BB4__9DiscDrive
+    0x114 func_80050C24__9DiscDriveG6DslLOCiiii
+    0x11c func_80050D38__9DiscDriveG6DslLOCiii
+    0xc4 func_80050E54__9DiscDriveP11DiscRequest
+    0x108 func_80050F18__9DiscDriveP11DiscRequesti
+    0x44 func_80051020__9DiscDriveiiiG6DslLOCPUc
+    0x40 func_80051064__9DiscDriveii
+    0xcc func_800510A4__9DiscDrive
+    0x78 __9DiscDrive
+    0x14 PrintDebug__FiPCce
+
+main/file_index
+    0x50 func_800511FC__9FileIndex
+    0x68 func_8005124C__9FileIndexi
+    0xb0 func_800512B4__9FileIndexiPi
+    0x34 func_80051364__9FileIndexPi
+    0x44 func_80051398__9FileIndexi
+    0x5c _._9FileIndex
+    0x3c __9FileIndexi
+    0x14 PrintDebug__FiPCce
+
+main/skeleton
+    0x4d0 func_800515A8__10BoneMotioni
+    0x410 func_80051A78__10BoneMotionP11MotionTracki
+    0x3c func_80051E88__8Skeletoni
+    0x84 func_80051EC4__8Skeleton
+    0xc8 func_80051F48__8Skeletonii
+    0xc4 func_80052010__8SkeletonPi
+    0x80 func_800520D4__8Skeletonii
+    0x68 _._8Skeleton
+    0x44 __8Skeleton
+    0xe4 _._8BoneList
+    0x13c func_800522E4__8BoneListi
+    0x2c4 func_80052420__8BoneListPi
+    0x250 func_800526E4__8BoneListP6MATRIX
+    0xe0 func_80052934__8BoneListi
+    0x78 func_80052A14__8BoneListP5Model
+    0x8c func_80052A8C__8BoneListii
+    0x68 func_80052B18__8BoneList
+    0x64 func_80052B80__8BoneListi
+    0x10 __8BoneList
+    0x20 Get__8BoneListi
+    0x20 Add__t4List1Z4LinkP4Link
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/human
+    0x1f4 func_80052CA8__9HumanView
+    0x424 Update__9HumanView
+    0xd0 func_800532C0__9HumanViewiiP4Vec3
+    0x210 __5HumanP4TaskUi
+    0x20c __5HumanP9HumanInfoP10EnemyParamP4TaskUi
+    0x15c _._5Human
+    0x5bc func_80053908__5HumanP9HumanInfoP10EnemyParam
+    0x170 func_80053EC4__5Humaniiiii
+    0x208 func_80054034__5HumanP10HumanModel
+    0x1d8 func_8005423C__5Humanii
+    0x11c func_80054414__5Humani
+    0x288 func_80054530__5Humaniii
+    0x2c4 func_800547B8__5Human
+    0x460 Update__5Human
+    0x274 func_80054EDC__5Human
+    0x29c func_80055150__5Humaniii
+    0x1a4 func_800553EC__5Human
+    0x194 func_80055590__5Human
+    0x22c func_80055724__5Human
+    0x3c0 func_80055950__5Humani
+    0x30c func_80055D10__5Humaniss
+    0x224 func_8005601C__5Human
+    0x18c func_80056240__5Humani
+    0xd8 func_800563CC__5Human
+    0xe8 func_800564A4__5Humanii
+    0x98 func_8005658C__5Human
+    0x20 func_80056624__5HumanPCs
+    0x44 func_80056644__5Human
+    0x3c func_80056688__5Humani
+    0x60 func_800566C4__5Humanii
+    0x70 func_80056724__5HumanPC12MotionSounds
+    0x30 func_80056794__5Humani
+    0x30 func_800567C4__5Humani
+    0x8 func_800567F4__5Human
+    0x8 func_800567FC__5Human
+    0x8 func_80056804__5Human
+    0x8 func_8005680C__5HumanP10MotionInfo
+    0x8 func_80056814__5Human
+    0x8c func_8005681C__5Humani
+    0xb0 func_800568A8__5Humani
+    0x114 func_80056958__5Human
+    0x24 func_80056A6C__5Humanii
+    0x9c func_80056A90__5HumaniPi
+    0xbc func_80056B2C__5Humaniii
+    0x50 func_80056BE8__5Humaniii
+    0x30 func_80056C38__5Humanii
+    0x44 func_80056C68__5Human
+    0x10c func_80056CAC__5Humani
+    0x7c func_80056DB8__5Humani
+    0x30 func_80056E34__5Humani
+    0x78 func_80056E64__5Human
+    0x74 func_80056EDC__5Humani
+    0x58 func_80056F50__5Human
+    0xe0 func_80056FA8__9HumanViewUi
+    0xb0 _._9HumanView
+    0x30 func_80057138__8BoneListi
+    0x20 Get__8BoneListi
+    0x20 Get__10AreaPointsi
+    0x14 DebugPrint__FiPCce
+    0x10 DebugPrintColor__FiiPCce
 
 main/main_80058AD8
     0x1c func_80058AD8
@@ -1270,10 +1334,7 @@ main/main_80058AD8
 main/main_8006F588
     0x8 func_8006F588
 
-main/main_8006FD48
-    0xc func_8006FD48
-
-main/main_8006FE68
+main/vector
     0x1d8 func_8006FE68
     0x17c func_80070040
     0xb4 func_800701BC
@@ -1405,57 +1466,67 @@ main/main_80070698
     0x48 func_80077B98
     0x74 func_80077BE0
     0x14 func_80077C54
-    0x27c func_80077C68
-    0x3e4 func_80077EE4
-    0x294 func_800782C8
-    0x1ec func_8007855C
-    0x60 func_80078748
+
+main/body_effect
+    0x27c __10BodyEffectiSc
+    0x3e4 func_80077EE4__10BodyEffectiiii
+    0x294 func_800782C8__10BodyEffects
+    0x1ec func_8007855C__10BodyEffectiiP4Vec3iScsssi
+    0x60 _._10BodyEffect
     0x10 func_800787A8
+
+main/hit_info
     0x3c4 func_800787B8
     0x11c func_80078B7C
     0xc func_80078C98
-    0x40 func_80078CA4
-    0x88 func_80078CE4
-    0x1c func_80078D6C
-    0x38 func_80078D88
-    0x20 func_80078DC0
+    0x40 __7HitInfo
 
-main/main_80079000
-    0xe0 func_80079000
-    0x3d8 func_800790E0
-    0x2c func_800794B8
-    0x30 func_800794E4
-    0x10 func_80079514
-    0x10 func_80079524
-    0x10 func_80079534
-    0x3a8 func_80079544
-    0x15c func_800798EC
-    0x738 func_80079A48
-    0x18c func_8007A180
-    0xfc func_8007A30C
-    0x788 func_8007A408
-    0x98 func_8007AB90
-    0x54 func_8007AC28
-    0x54 func_8007AC7C
-    0x7c func_8007ACD0
-    0x40 func_8007AD4C
-    0x8 func_8007AD8C
-    0x8 func_8007AD94
-    0xe8 func_8007AD9C
-    0x8 func_8007AE84
-    0xc func_8007AE8C
-    0x3c func_8007AE98
-    0x40 func_8007AED4
-    0x30 func_8007AF14
-    0x48 func_8007AF44
-    0x84 func_8007AF8C
-    0xb8 func_8007B010
-    0x80 func_8007B0C8
-    0x10 func_8007B148
-    0x664 func_8007B158
-    0x158 func_8007B7BC
-    0x104 func_8007B914
-    0x20 func_8007BA18
+main/model_animation
+    0x88 func_80078CE4__14ModelAnimation
+    0x1c func_80078D6C__14ModelAnimationPi
+    0x38 _._14ModelAnimation
+    0x20 __14ModelAnimation
+
+main/shadow
+    0xe0 __6Shadow
+    0x3d8 func_800790E0__6ShadowP4Vec3iiii
+    0x2c func_800794B8__6ShadowP4Vec3iiii
+    0x30 _._6Shadow
+    0x10 LoadVertex2__Fii
+    0x10 LoadVertex1__Fii
+    0x10 LoadVertex0__Fii
+
+main/camera
+    0x3a8 __10PlayCameraP4Taskii
+    0x15c Update__10PlayCamera
+    0x738 func_80079A48__10PlayCamera
+    0x18c func_8007A180__10PlayCamera
+    0xfc func_8007A30C__10PlayCameraPvT1i
+    0x788 func_8007A408__10PlayCamera
+    0x98 Update__9CameraEnd
+    0x54 _._9CameraEnd
+    0x54 __9CameraEndP10PlayCameraP4Taski
+    0x7c func_8007ACD0__10PlayCamera
+    0x40 func_8007AD4C__10PlayCamera
+    0x8 func_8007AD8C__10PlayCamera
+    0x8 func_8007AD94__10PlayCamera
+    0xe8 func_8007AD9C__10PlayCamera
+    0x8 func_8007AE84__10PlayCamera
+    0xc func_8007AE8C__10PlayCamera
+    0x3c func_8007AE98__10PlayCamerai
+    0x40 func_8007AED4__10PlayCameraiiss
+    0x30 func_8007AF14__10PlayCamera
+    0x48 func_8007AF44__10PlayCameras
+    0x84 func_8007AF8C__10PlayCamerai
+    0xb8 func_8007B010__10PlayCamera
+    0x80 _._10PlayCamera
+    0x10 PrintDebug__FiiPCce
+
+main/path_walker
+    0x664 func_8007B158__10PathWalkerP12ColliderBasesiP7WalkHitii
+    0x158 func_8007B7BC__10PathWalkerP12ColliderBaseP8WalkPath
+    0x104 func_8007B914__10PathWalkerP12ColliderBaseP8WalkPathiP7WalkHit
+    0x20 func_8007BA18__10AreaPointsi
 
 main/main_8007BAB8
     0x100 func_8007BAB8
@@ -1708,96 +1779,112 @@ main/main_8007BAB8
     0x10 func_80096094
     0x10 func_800960A4
 
-main/main_800963C4
-    0x5b4 func_800963C4
-    0x124 func_80096978
-    0x13c func_80096A9C
-    0x5bc func_80096BD8
-    0x234 func_80097194
-    0x168 func_800973C8
-    0xf0 func_80097530
-    0x3c func_80097620
-    0xdc func_8009765C
-    0x420 func_80097738
-    0x460 func_80097B58
-    0x24c func_80097FB8
-    0x44 func_80098204
-    0x88 func_80098248
+main/message_window
+    0x5b4 func_800963C4__13MessageWindowiiPPCciP10OrderTableii
+    0x124 _._13MessageWindow
+    0x13c Update__13MessageWindow
+    0x5bc func_80096BD8__13MessageWindow
+    0x234 func_80097194__13MessageWindowss
+    0x168 func_800973C8__13MessageWindowssss
+    0xf0 func_80097530__13MessageWindowi
+    0x3c func_80097620__13MessageWindowiiPPCciP10OrderTablei
+    0xdc __13MessageWindowiiPPCciP10OrderTablei
 
-main/main_800982E0
-    0x22c func_800982E0
-    0x9e4 func_8009850C
-    0x27c func_80098EF0
-    0x1c8 func_8009916C
-    0x4c func_80099334
-    0x54 func_80099380
-    0xc func_800993D4
-    0x14 func_800993E0
-    0x150 func_800993F4
-    0x4c4 func_80099544
-    0x168 func_80099A08
-    0x174 func_80099B70
-    0x198 func_80099CE4
-    0x1c func_80099E7C
-    0x7c func_80099E98
-    0x24 func_80099F14
-    0x54 func_80099F38
-    0x5c0 func_80099F8C
-    0x23c func_8009A54C
-    0x106c func_8009A788
+main/status_panel
+    0x420 __11StatusPanelP4Taskiii
+    0x460 func_80097B58__11StatusPanel
+    0x24c func_80097FB8__11StatusPanel
+    0x44 Update__11StatusPanel
+    0x88 _._11StatusPanel
+
+main/keypad
+    0x22c __6KeypadiPi
+    0x9e4 Step__6Keypad
+    0x27c DrawLights__6Keypad
+    0x1c8 DrawDigit__6KeypadP4Vec3i
+    0x4c SetLamp__6Keypadi
+    0x54 _._6Keypad
+    0xc GetModel__8Resource
+    0x14 PrintDebug__FiPCce
+
+main/card_reader
+    0x150 __10CardReaderiPi
+    0x4c4 Step__10CardReader
+    0x168 DrawLamp__10CardReader
+    0x174 UpdateLamp__10CardReader
+    0x198 DrawCard__10CardReaderP4Vec3i
+    0x1c func_80099E7C__Fi
+    0x7c func_80099E98__Fii
+    0x24 SetLamp__10CardReaderi
+    0x54 _._10CardReader
+
+main/effect_sprite
+    0x5c0 Draw3D__12EffectSprite
+    0x23c Init__12EffectSpriteP4Vec3iii
+    0x106c Move__12EffectSprite
     0x180 func_8009B7F4
     0x184 func_8009B974
     0x34 func_8009BAF8
     0x4c func_8009BB2C
     0x88 func_8009BB78
-    0x68 func_8009BC00
-    0x68 func_8009BC68
-    0x9c func_8009BCD0
-    0xcc func_8009BD6C
-    0x10 func_8009BE38
-    0x10 func_8009BE48
-    0x10 func_8009BE58
-    0x38 func_8009BE68
-    0x224 func_8009BEA0
-    0x6c4 func_8009C0C4
-    0x110 func_8009C788
-    0x58 func_8009C898
-    0x10 func_8009C8F0
+    0x68 _._12EffectSprite
+    0x68 Update__12EffectSprite
+    0x9c __12EffectSpriteP4TaskiiP4Vec3iiSc
+    0xcc CheckArea__12EffectSprite
+    0x10 LoadV2__FUii
+    0x10 LoadV1__FUii
+    0x10 LoadV0__FUii
+    0x38 MoveTrans__FPC4Vec3
+
+main/locator
+    0x224 __7LocatorP4Taskii
+    0x6c4 DrawAll__7Locator
+    0x110 Update__7Locator
+    0x58 _._7Locator
+    0x10 LoadV0__FUii
+
+main/set_command
     0x78 func_8009C900
-    0x758 func_8009C978
-    0x1d0 func_8009D0D0
-    0x5b0 func_8009D2A0
-    0x17c func_8009D850
-    0x6bc func_8009D9CC
-    0x194 func_8009E088
-    0x64 func_8009E21C
-    0xc func_8009E280
-    0xc func_8009E28C
+
+main/heart_monitor
+    0x758 __12HeartMonitorP4Taski
+    0x1d0 DrawLines__12HeartMonitor
+    0x5b0 DrawParts__12HeartMonitor
+    0x17c ChangeFace__12HeartMonitor
+    0x6bc Beating__12HeartMonitor
+    0x194 Update__12HeartMonitor
+    0x64 _._12HeartMonitor
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+main/common_script
     0x408 func_8009E298
     0xb8 func_8009E6A0
     0x16c func_8009E758
     0x1ec8 func_8009E8C4
     0x14 func_800A078C
-    0x1a4 func_800A07A0
-    0x1b4 func_800A0944
-    0x15c func_800A0AF8
-    0x168 func_800A0C54
-    0xdc func_800A0DBC
-    0xd4 func_800A0E98
-    0x184 func_800A0F6C
-    0xf0 func_800A10F0
-    0xec func_800A11E0
-    0x98 func_800A12CC
-    0xd4 func_800A1364
-    0xf4 func_800A1438
-    0xd4 func_800A152C
-    0x3c func_800A1600
-    0xdc func_800A163C
-    0x94 func_800A1718
-    0x10 func_800A17AC
-    0x24 func_800A17BC
 
-main/main_800A1D10
+main/sprite
+    0x1a4 __9SpriteSetPC9SpriteDef
+    0x1b4 func_800A0944__9SpriteSetP10OrderTable
+    0x15c func_800A0AF8__9SpriteSetP10OrderTablei
+    0x168 func_800A0C54__6SpriteP10OrderTable
+    0xdc func_800A0DBC__11ColorSprite
+    0xd4 func_800A0E98__11ColorSprite
+    0x184 __10SpriteListPPC9SpriteDefiii
+    0xf0 func_800A10F0__10SpriteList
+    0xec func_800A11E0__10SpriteList
+    0x98 func_800A12CC__5Gaugei
+    0xd4 __5GaugePC8GaugeDefi
+    0xf4 _._10SpriteList
+    0xd4 __11ColorSpritePC9SpriteDefiii
+    0x3c __6SpritePC9SpriteDefi
+    0xdc func_800A163C__9SpriteSetiPC11TextureInfo
+    0x94 _._9SpriteSet
+    0x10 func_800A17AC__14SpriteListBasei
+    0x24 func_800A17BC__14SpriteListBase
+
+main/collision_mesh
     0x168 func_800A1D10
     0x344 func_800A1E78
     0x3f8 func_800A21BC
@@ -1805,16 +1892,18 @@ main/main_800A1D10
     0x280 func_800A2E20
     0x1fc func_800A30A0
     0x188 func_800A329C
-    0x2a0 func_800A3424
-    0x378 func_800A36C4
-    0x58 func_800A3A3C
-    0x54 func_800A3A94
-    0x40 func_800A3AE8
-    0x30 func_800A3B28
-    0x10 func_800A3B58
+    0x2a0 func_800A3424__12CollisionMapP4Vec3T1P7LineHitP6MATRIXi
+    0x378 func_800A36C4__12CollisionMapP4Vec3iP7LineHitP6MATRIXi
+    0x58 func_800A3A3C__12CollisionMapP17CollisionMeshList
+    0x54 func_800A3A94__12CollisionMapP17CollisionMeshList
+    0x40 func_800A3AE8__12CollisionMapP17CollisionMeshListT1
+    0x30 _._12CollisionMap
+    0x10 __12CollisionMap
+
+main/texture_poly
     0x2b4 func_800A3B68
-    0xc func_800A3E1C
-    0xc func_800A3E28
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
 
 main/main_800A3F24
     0x288 func_800A3F24
@@ -2071,146 +2160,160 @@ main/main_800AF7A4
     0x78 func_800BDB74
     0xc func_800BDBEC
 
-main/main_800BDC08
-    0x230 func_800BDC08
-    0x1f0 func_800BDE38
-    0x13c func_800BE028
-    0x140 func_800BE164
-    0xc0 func_800BE2A4
-    0x68 func_800BE364
-    0x54 func_800BE3CC
-    0x9c func_800BE420
-    0x8 func_800BE4BC
-    0xb4 func_800BE4C4
-    0x80 func_800BE578
-    0xc func_800BE5F8
-    0x74 func_800BE604
-    0x14 func_800BE678
-    0xd8 func_800BE68C
-    0xc0 func_800BE764
-    0x70 func_800BE824
-    0x28 func_800BE894
-    0x84 func_800BE8BC
-    0x14 func_800BE940
-    0x158 func_800BE954
-    0x180 func_800BEAAC
-    0x498 func_800BEC2C
-    0x528 func_800BF0C4
-    0x114 func_800BF5EC
-    0x168 func_800BF700
-    0xc4 func_800BF868
-    0xa8 func_800BF92C
-    0x10 func_800BF9D4
-    0xb4 func_800BF9E4
-    0x6c func_800BFA98
-    0x25c func_800BFB04
-    0x30 func_800BFD60
-    0x1c func_800BFD90
-    0x4c func_800BFDAC
-    0xc func_800BFDF8
-    0xc func_800BFE04
-    0x48 func_800BFE10
+main/event_screen
+    0x230 __11EventScreeniPi
+    0x1f0 Step__11EventScreen
+    0x13c func_800BE028__11EventScreen
+    0x140 func_800BE164__11EventScreens
+    0xc0 Update__11EventScreen
+    0x68 func_800BE364__11EventScreeni
+    0x54 func_800BE3CC__11EventScreen
+    0x9c func_800BE420__11EventScreeni
+    0x8 func_800BE4BC__11EventScreen
+    0xb4 func_800BE4C4__11EventScreen
+    0x80 _._11EventScreen
+    0xc func_800BE5F8__11EventScreen
+    0x74 Release__t6RefPtr1Z6RefObj
+    0x14 PrintDebug__FiPCce
 
-main/main_800C06E8
-    0xe0 func_800C06E8
-    0x1b0 func_800C07C8
-    0x178 func_800C0978
-    0xd8 func_800C0AF0
-    0x74 func_800C0BC8
-    0x158 func_800C0C3C
-    0xc func_800C0D94
-    0x234 func_800C0DA0
-    0x2b8 func_800C0FD4
-    0x2c8 func_800C128C
-    0x108 func_800C1554
-    0x258 func_800C165C
-    0x120 func_800C18B4
-    0x144 func_800C19D4
-    0x358 func_800C1B18
-    0x88 func_800C1E70
-    0xb0 func_800C1EF8
-    0x74 func_800C1FA8
-    0xc func_800C201C
-    0xc func_800C2028
-    0x10 func_800C2034
-    0x10 func_800C2044
-    0x10 func_800C2054
-    0x38 func_800C2064
+main/picture_view
+    0xd8 func_800BE68C__11PictureView
+    0xc0 func_800BE764__11PictureViewi
+    0x70 GetOrderTable__11PictureView
+    0x28 _._11PictureView
+    0x84 __11PictureViewi
+    0x14 PrintDebug__FiPCce
 
-main/main_800C213C
-    0x37c func_800C213C
-    0xb4 func_800C24B8
-    0x164 func_800C256C
-    0x8 func_800C26D0
-    0x30 func_800C26D8
-    0x8c func_800C2708
-    0x8 func_800C2794
-    0x64 func_800C279C
-    0xc func_800C2800
-    0x258 func_800C280C
-    0x4dc func_800C2A64
-    0x1c0 func_800C2F40
-    0xcc func_800C3100
-    0x30 func_800C31CC
-    0xc func_800C31FC
-    0xc func_800C3208
+main/message_box
+    0x158 __10MessageBoxiP10OrderTableP4Taski
+    0x180 func_800BEAAC__10MessageBox
+    0x498 func_800BEC2C__10MessageBoxiiiiPCPCci
+    0x528 func_800BF0C4__10MessageBox
+    0x114 func_800BF5EC__10MessageBoxs
+    0x168 func_800BF700__10MessageBoxssss
+    0xc4 func_800BF868__10MessageBoxi
+    0xa8 Update__10MessageBox
+    0x10 func_800BF9D4__10MessageBox
+    0xb4 func_800BF9E4__10MessageBox
+    0x6c _._10MessageBox
 
-main/main_800C3274
-    0x560 func_800C3274
-    0x28 func_800C37D4
-    0x54 func_800C37FC
-    0x8 func_800C3850
-    0x28 func_800C3858
-    0x44 func_800C3880
-    0x8 func_800C38C4
-    0x1c0 func_800C38CC
-    0x214 func_800C3A8C
-    0x110 func_800C3CA0
-    0x260 func_800C3DB0
-    0x2b4 func_800C4010
-    0xd8 func_800C42C4
-    0x8 func_800C439C
-    0xcc func_800C43A4
-    0xe0 func_800C4470
+main/anim_sprite
+    0x25c func_800BFB04__10AnimSprite
+    0x30 func_800BFD60__10AnimSpritei
+    0x1c func_800BFD90__10AnimSpritei
+    0x4c __10AnimSpriteP4Taski
+    0xc GetHeight__FP11TextureInfo
+    0xc GetWidth__FP11TextureInfo
+    0x48 _._10AnimSprite
+
+main/thrown_shot
+    0xe0 func_800C06E8__10ThrownShot
+    0x1b0 func_800C07C8__10ThrownShot
+    0x178 func_800C0978__10ThrownShot
+    0xd8 Update__10ThrownShot
+    0x74 _._10ThrownShot
+    0x158 __10ThrownShotP4Vec3P4SVecP8Collideri
+    0xc GetModel__8Resource
+
+main/spread_shot
+    0x234 __10SpreadShotP6MatrixssP8Colliderss
+    0x2b8 Reset__10SpreadShot
+    0x2c8 Move__10SpreadShot
+    0x108 Update__10SpreadShot
+    0x258 CheckHit__10SpreadShot
+    0x120 func_800C18B4__10SpreadShot
+    0x144 func_800C19D4__10SpreadShot
+    0x358 func_800C1B18__10SpreadShot
+    0x88 func_800C1E70__10SpreadShot
+    0xb0 DrawTrail__10SpreadShot
+    0x74 _._10SpreadShot
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+    0x10 LoadV2__FUiUi
+    0x10 LoadV1__FUiUi
+    0x10 LoadV0__FUiUi
+    0x38 TranslateGte__FPCv
+
+main/bullet
+    0x37c __6BulletG6MatrixiiP8ColliderUi
+    0xb4 func_800C24B8__6Bullet
+    0x164 func_800C256C__6Bullet
+    0x8 DrawTrail__6Bullet
+    0x30 Move__6Bullet
+    0x8c Update__6Bullet
+    0x8 Reset__6Bullet
+    0x64 _._6Bullet
+    0xc GetModel__8Resource
+
+main/trail
+    0x258 __5Trailsi
+    0x4dc func_800C2A64__5TrailiG6Matrixi
+    0x1c0 func_800C2F40__5Trail
+    0xcc func_800C3100__5TrailiG6Matrixi
+    0x30 _._5Trail
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+
+main/push_box
+    0x560 Push__11BoxPlatformP4Vec3sss
+    0x28 _._7PushBox
+    0x54 __7PushBox
+    0x8 unkVirtual18__11BoxPlatform
+    0x28 _._11BoxPlatform
+    0x44 __11BoxPlatform
+    0x8 GetType__11BoxPlatform
+
+main/mine
+    0x1c0 __4MineP4Vec3ss
+    0x214 Update__4Mine
+    0x110 func_800C3CA0__4Mine
+    0x260 func_800C3DB0__4Mine
+    0x2b4 func_800C4010__4Mine
+    0xd8 func_800C42C4__4Mine
+    0x8 func_800C439C__4Mine
+    0xcc func_800C43A4__4Mine
+    0xe0 _._4Mine
     0x5c func_800C4550
-    0xc func_800C45AC
-    0xc func_800C45B8
-    0xc func_800C45C4
-    0x10 func_800C45D0
-    0x1e4 func_800C45E0
-    0x3bc func_800C47C4
-    0x1ac func_800C4B80
-    0xec func_800C4D2C
-    0x508 func_800C4E18
-    0x1b0 func_800C5320
-    0x64 func_800C54D0
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
+    0xc GetModel__8Resource
+    0x10 DebugPrint__FiiPCce
+
+main/laser_trap
+    0x1e4 __9LaserTrapP4Vec3s
+    0x3bc func_800C47C4__9LaserTrap
+    0x1ac Update__9LaserTrap
+    0xec func_800C4D2C__9LaserTrap
+    0x508 func_800C4E18__9LaserTrapP4Vec3P6PolyG4T1i
+    0x1b0 func_800C5320__9LaserTrap
+    0x64 _._9LaserTrap
     0x48 func_800C5534
-    0xc func_800C557C
-    0x10 func_800C5588
+    0xc GetModel__8Resource
+    0x10 DebugPrint__FiiPCce
 
 main/boot
     0x278 func_800E3C98
 
 gl_00/item_screen
-    0x5d0 func_800FF000
-    0x2a0 func_800FF5D0
-    0x250 func_800FF870
-    0x4ec func_800FFAC0
-    0x4bc func_800FFFAC
-    0x4b8 func_80100468
-    0x3c8 func_80100920
-    0x29c func_80100CE8
-    0x314 func_80100F84
-    0x498 func_80101298
+    0x5d0 __10ItemScreenP4Taski
+    0x2a0 Update__10ItemScreen
+    0x250 Save__10ItemScreenPi
+    0x4ec UpdateList__10ItemScreeni
+    0x4bc UpdateCommands__10ItemScreen
+    0x4b8 UpdateFound__10ItemScreen
+    0x3c8 UseItem__10ItemScreen
+    0x29c UpdateText__10ItemScreen
+    0x314 UpdateAmmo__10ItemScreen
+    0x498 UpdateCombine__10ItemScreen
     0x314 Fill__10ItemScreenScScUc
-    0x1280 func_80101A44
-    0x62c func_80102CC4
+    0x1280 Combine__10ItemScreenScSc
+    0x62c MakeParts__10ItemScreeni
     0x288 OpenCommands__10ItemScreen
     0x180 CloseCommands__10ItemScreen
     0x104 AddItem__10ItemScreenUs
     0x1e4 UpdateParts__10ItemScreen
-    0x3f0 func_801039E0
-    0xd60 func_80103DD0
+    0x3f0 UpdateCar__10ItemScreen
+    0xd60 UpdateWheel__10ItemScreen
     0x170 LoadPicture__10ItemScreen
     0x160 UnloadPicture__10ItemScreen
     0x198 ShowPicture__10ItemScreen
@@ -2398,7 +2501,7 @@ gl_02/picture_page
     0x284 Update__11PicturePage
     0xf4 Show__11PicturePage
     0x64 _._11PicturePage
-    0x134 __11PicturePageP4TaskisPi
+    0x134 __11PicturePageP4TaskiiPi
 
 gl_02/staff_roll
     0x128 __9StaffRollP4TaskiPi
@@ -3655,7 +3758,7 @@ gl_20/cars
     0x1b0 Update__11PlayerTrain
     0x330 AddDoors__11PlayerTrain
     0x330 AddDoors2__11PlayerTrain
-    0x1d4 __10OtherTrainP4TaskiPP7CarInfoiP5WorldP3Skyi
+    0x1d4 __10OtherTrainP4TaskiPP7CarInfoiP5WorldP6Groundi
     0x128 Update__10OtherTrain
     0xd8 Update__8LastCars
     0x2fc Init__7CarDoorP3Cariiiiii
@@ -3664,11 +3767,11 @@ gl_20/cars
     0x84 Find__8HitShapeP8HitTableUi
     0x7c Free__8HitShapeP8HitTable
     0x5c __7CarDoor
-    0x1b0 __8LastCarsP4TaskiPP7CarInfoiP5WorldP3Skyi
+    0x1b0 __8LastCarsP4TaskiPP7CarInfoiP5WorldP6Groundi
     0x64 FreeDoors__11PlayerTrain
     0x70 FreeAll__11PlayerTrain
     0xd0 Reload__11PlayerTraini
-    0x1f0 __11PlayerTrainP4TaskiPP7CarInfoiiP5WorldP3Skyii
+    0x1f0 __11PlayerTrainP4TaskiPP7CarInfoiiP5WorldP6Groundii
     0xe0 _._4Cars
     0x48 _._8LastCars
     0x48 _._10OtherTrain
@@ -4026,7 +4129,7 @@ gl_27/helicopter
     0x6f0 Step__6PatrolP10Helicopter
     0x1d4 Step__5EvadeP10Helicopter
     0x2e8 Step__6MoveToP10Helicopter
-    0x160 __3GunP6Motions
+    0x160 __3GunP9FlyMotions
     0x604 Step__3GunP10Helicopter
     0x46c Step__3HitP10Helicopter
     0x344 Step__5CrashP10Helicopter
@@ -4034,13 +4137,13 @@ gl_27/helicopter
     0x1f8 __7MissileP4TaskiP5Modeliiiiiii
     0x27c Update__7Missile
     0x1a0 SetVolume__FP5VoiceP6MATRIXiii
-    0x48 __6AttackP6Motion
-    0x58 __5CrashP6Motions
-    0x58 __3HitP6Motions
-    0x7c __6MoveToP6MotionP6FlyVecT2i
-    0x64 __5EvadeP6Motionss
-    0xb4 __6PatrolP6MotionP6FlyVecT2i
-    0x78 _._6Motion
+    0x48 __6AttackP9FlyMotion
+    0x58 __5CrashP9FlyMotions
+    0x58 __3HitP9FlyMotions
+    0x7c __6MoveToP9FlyMotionP6FlyVecT2i
+    0x64 __5EvadeP9FlyMotionss
+    0xb4 __6PatrolP9FlyMotionP6FlyVecT2i
+    0x78 _._9FlyMotion
     0x9c _._7Missile
     0x20 _._6Attack
     0x78 _._5Crash

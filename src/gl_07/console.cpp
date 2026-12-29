@@ -40,7 +40,7 @@ Console* func_800E1FC0(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent,
 }
 
 inline void* func_800E2038(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

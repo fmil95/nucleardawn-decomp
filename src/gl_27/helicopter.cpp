@@ -1,11 +1,11 @@
 #include "helicopter.h"
 #include "../gl_20/flash.h"
 #include "menu.h"
+#include "gte_turn.h"
 #include <inline_c.h>
 
 extern "C" {
 void func_800702C4(FlyVec* v);                 /* normalize */
-void func_8002FF50(s32 angle, MATRIX* out); /* GTE matrix, rotated around y */
 void func_80039FC0(s32 voice, s32 left, s32 right);
 }
 
@@ -45,7 +45,7 @@ s32 Helicopter::Update() {
     BoxCollider* box = &collider;
     if (damage > 0 && energy != 0 && !(flags >> 4 & 1)) {
         delete motion;
-        Motion* next = NULL;
+        FlyMotion* next = NULL;
         if (energy < damage) {
             if (energy != 0) {
                 D_800CA2E4->func_80063500(no);
@@ -59,7 +59,7 @@ s32 Helicopter::Update() {
             r.vx = -0x71;
             r.vy = -0x155;
             r.vz = 0;
-            Motion* crash = new Crash(NULL, 120);
+            FlyMotion* crash = new Crash(NULL, 120);
             next = new MoveTo(crash, &p, &r, 180);
         } else {
             energy -= damage;
@@ -68,7 +68,7 @@ s32 Helicopter::Update() {
         func_80078C98(&collider.unk30);
     }
 
-    Motion* next = motion->Step(this);
+    FlyMotion* next = motion->Step(this);
     Move();
     if (next == NULL) {
         next = motion->TakeNext();
@@ -94,7 +94,7 @@ s32 Helicopter::Update() {
                     r.vy = -0x800;
                     r.vz = 0xAA;
                 }
-                Motion* attack = new Attack(NULL);
+                FlyMotion* attack = new Attack(NULL);
                 next = new MoveTo(attack, &p, &r, 180);
                 flags |= 0x10;
                 collider.Disable();
@@ -118,7 +118,7 @@ s32 Helicopter::Update() {
     return flags >> 2 & 2;
 }
 
-Motion* Helicopter::NewPatrol() {
+FlyMotion* Helicopter::NewPatrol() {
     FlyVec p;
     FlyVec r;
     FlyVec min;
@@ -150,7 +150,7 @@ Motion* Helicopter::NewPatrol() {
     if (max.vz < p.vz) {
         p.vz = min.vz;
     }
-    Motion* move = new MoveTo(NULL, &p, &r, 60);
+    FlyMotion* move = new MoveTo(NULL, &p, &r, 60);
     return new Patrol(move, &min, &max, 900);
 }
 
@@ -158,14 +158,14 @@ void Helicopter::Move() {
     pos.Add(&motion->move);
     rot.Add(&motion->turn);
     func_80045694(&models[0]->local, rot.vx + Sin(time * 32) / 128, rot.vy, rot.vz + Cos(time * 32) / 128);
-    models[0]->GetLocal()->SetTrans(pos.vx + Cos(time * 48) / 32, pos.vy + Sin(time * 32) / 32, pos.vz + Cos(time * 16) / 64);
+    GetLocal(models[0])->SetTrans(pos.vx + Cos(time * 48) / 32, pos.vy + Sin(time * 32) / 32, pos.vz + Cos(time * 16) / 64);
     func_80045694(&models[1]->local, 0, time * 320, 0);
-    models[1]->GetLocal()->SetTrans(0, -100, 240);
+    GetLocal(models[1])->SetTrans(0, -100, 240);
     func_80045694(&models[2]->local, 0, -time * 320, 0);
-    models[2]->GetLocal()->SetTrans(0, -100, 240);
+    GetLocal(models[2])->SetTrans(0, -100, 240);
 
     FlyVec p;
-    p.SetTrans(models[0]->GetLocal());
+    p.SetTrans(GetLocal(models[0]));
     collider.SetPos(&p);
     collider.SetTurn(rot.vy);
 }
@@ -224,7 +224,7 @@ inline s32 GetWait() {
     return 48;
 }
 
-inline Patrol::Patrol(Motion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime) : Motion(next) {
+inline Patrol::Patrol(FlyMotion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime) : FlyMotion(next) {
     min = *newMin;
     max = *newMax;
     speed = 1;
@@ -235,10 +235,10 @@ inline Patrol::Patrol(Motion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime)
     dir.Set(0, 0, 0);
 }
 
-Motion* Patrol::Step(Helicopter* heli) {
+FlyMotion* Patrol::Step(Helicopter* heli) {
     FlyVec p;
 
-    p.SetTrans(GetPlayerBody()->list.bones[0].model->GetLocal());
+    p.SetTrans(GetLocal(GetPlayerBody()->list.bones[0].model));
     if (p.GetX() * heli->models[0]->local.t[0] >= 0) {
         lostTime = 60;
     } else if (lostTime > 0) {
@@ -297,7 +297,7 @@ Motion* Patrol::Step(Helicopter* heli) {
             if (distance != 0 && (dx * x + dz * z) / distance > Cos(56)) {
                 Vec3 from;
                 Vec3 to;
-                Matrix* m = heli->models[0]->GetLocal();
+                Matrix* m = GetLocal(heli->models[0]);
 
                 s32 px = m->t[0];
                 s32 py = m->t[1];
@@ -306,7 +306,7 @@ Motion* Patrol::Step(Helicopter* heli) {
                 from.y = py;
                 from.z = pz;
 
-                Matrix* target = bones[0].model->GetLocal();
+                Matrix* target = GetLocal(bones[0].model);
                 s32 x = target->t[0];
                 s32 y = target->t[1] - 64;
                 s32 z = target->t[2];
@@ -356,14 +356,14 @@ Motion* Patrol::Step(Helicopter* heli) {
     return this;
 }
 
-inline Evade::Evade(Motion* next, s16 newSpeed, s16 newTime) : Motion(next) {
+inline Evade::Evade(FlyMotion* next, s16 newSpeed, s16 newTime) : FlyMotion(next) {
     speed = 1;
     maxSpeed = newSpeed;
     time = newTime;
     dir.Set(0, 0, 0);
 }
 
-Motion* Evade::Step(Helicopter* heli) {
+FlyMotion* Evade::Step(Helicopter* heli) {
     Matrix* m = &GetPlayerBody()->list.bones[0].model->local;
     Matrix33 side;
     s32 angle = 0x555;
@@ -391,22 +391,22 @@ Motion* Evade::Step(Helicopter* heli) {
     return this;
 }
 
-inline Motion::~Motion() { delete next; }
+inline FlyMotion::~FlyMotion() { delete next; }
 
 /* For the derived classes. The original has no copy of it (config/inline_order.txt) */
-inline MoveTo::MoveTo(Motion* next, s16 newTime) : Motion(next) {
+inline MoveTo::MoveTo(FlyMotion* next, s16 newTime) : FlyMotion(next) {
     time = newTime;
     left = newTime;
 }
 
-inline MoveTo::MoveTo(Motion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime) : Motion(next) {
+inline MoveTo::MoveTo(FlyMotion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime) : FlyMotion(next) {
     time = newTime;
     left = newTime;
     pos.Copy(newPos);
     rot.Copy(newRot);
 }
 
-Motion* MoveTo::Step(Helicopter* heli) {
+FlyMotion* MoveTo::Step(Helicopter* heli) {
     if (left <= 0) {
         move.Set(pos.X() - heli->pos.X(), pos.vy - heli->pos.Y(), pos.vz - heli->pos.Z());
         turn.Set(rot.X() - heli->rot.X(), rot.vy - heli->rot.Y(), rot.vz - heli->rot.Z());
@@ -427,18 +427,18 @@ Motion* MoveTo::Step(Helicopter* heli) {
     return this;
 }
 
-Gun::Gun(Motion* next, s16 newTime) : Motion(next) {
+Gun::Gun(FlyMotion* next, s16 newTime) : FlyMotion(next) {
     time = newTime;
     glow = new GlowNode;
     glow->flags &= ~1;
     D_800C8004->nodes.AddGlow(&glow->link);
-    glow->texture = 0x2255;
+    glow->range = 0x2255;
     Create(glow->model);
     glow->model->local.Identity();
     glow->model->unk08 &= ~1;
 }
 
-Motion* Gun::Step(Helicopter* heli) {
+FlyMotion* Gun::Step(Helicopter* heli) {
     if ((time & 3) == 0) {
         new Flash(heli, 0, &muzzles[0], 0);
         new Flash(heli, 0, &muzzles[1], 0);
@@ -447,21 +447,21 @@ Motion* Gun::Step(Helicopter* heli) {
     if (glow->flags & 1) {
         s32 size = (time & 3) + 1;
 
-        glow->scale.Set(size << 10, size * 0x380, size * 0x380);
+        glow->color.Set(size << 10, size * 0x380, size * 0x380);
     } else {
         glow->flags |= 1;
         glow->model->func_8004F2E0(heli->models[0]);
         glow->model->local.SetTrans(0, 0, 400);
         glow->model->unk08 |= 1;
-        glow->scale.Set(0x1000, 0xE00, 0xE00);
+        glow->color.Set(0x1000, 0xE00, 0xE00);
     }
 
     Vec3 from;
     Vec3 to;
     Bone* bones = GetPlayerBody()->list.bones;
-    Matrix* m = heli->models[0]->GetLocal();
+    Matrix* m = GetLocal(heli->models[0]);
     from.Set(m->t[0], m->t[1], m->t[2]);
-    Matrix* target = bones[0].model->GetLocal();
+    Matrix* target = GetLocal(bones[0].model);
     s32 x = target->t[0];
     s32 y = target->t[1] - 16;
     s32 z = target->t[2];
@@ -492,7 +492,7 @@ Motion* Gun::Step(Helicopter* heli) {
 
     muzzles[0].Set(180, 202, 856);
     muzzles[1].Set(-180, 202, 856);
-    Matrix* base = heli->models[0]->GetLocal();
+    Matrix* base = GetLocal(heli->models[0]);
     gte_SetRotMatrix(base);
     gte_SetTransMatrix(base);
     gte_ldlvl(&muzzles[0]);
@@ -518,7 +518,7 @@ Motion* Gun::Step(Helicopter* heli) {
                 r.vy = -0x71;
                 r.vz = -0x5B;
             }
-            Motion* second = new MoveTo(NULL, &p, &r, 60);
+            FlyMotion* second = new MoveTo(NULL, &p, &r, 60);
             p.Set(0, -2000, 4000);
             r.vx = -0xE3;
             r.vy = 0;
@@ -532,9 +532,9 @@ Motion* Gun::Step(Helicopter* heli) {
     return this;
 }
 
-inline Hit::Hit(Motion* next, s16 time) : MoveTo(next, time) {}
+inline Hit::Hit(FlyMotion* next, s16 time) : MoveTo(next, time) {}
 
-Motion* Hit::Step(Helicopter* heli) {
+FlyMotion* Hit::Step(Helicopter* heli) {
     if (time <= left) {
         if (heli->pos.X() < 0) {
             pos.Set(-1200, heli->pos.Y() + 200, heli->pos.Z() - 3200);
@@ -562,9 +562,9 @@ Motion* Hit::Step(Helicopter* heli) {
     return this;
 }
 
-inline Crash::Crash(Motion* next, s16 time) : MoveTo(next, time) {}
+inline Crash::Crash(FlyMotion* next, s16 time) : MoveTo(next, time) {}
 
-Motion* Crash::Step(Helicopter* heli) {
+FlyMotion* Crash::Step(Helicopter* heli) {
     if (time <= left) {
         pos.Set(0, -600, 4000);
         rot.Set(-0x5B, -0x555, -0x2AA);
@@ -587,9 +587,9 @@ Motion* Crash::Step(Helicopter* heli) {
     return this;
 }
 
-inline Attack::Attack(Motion* next) : Motion(next) { time = 0; }
+inline Attack::Attack(FlyMotion* next) : FlyMotion(next) { time = 0; }
 
-Motion* Attack::Step(Helicopter* heli) {
+FlyMotion* Attack::Step(Helicopter* heli) {
     if (time == 10) {
         new Missile(heli->GetParent(), 0, heli->models[0], 560, 120, 380, 190, -400, 3100, 60);
     } else if (time == 20) {
@@ -607,7 +607,7 @@ Missile::Missile(Task* parent, s32 id, Model* base, s32 x, s32 y, s32 z, s32 goa
     time = newTime;
     left = newTime;
     Create(model);
-    model->func_8004F2E0(base->parent != NULL ? ((ModelParent*)base->parent)->model : NULL);
+    model->func_8004F2E0(::GetParent(base));
     model->local.Copy(&base->local);
     func_80045E88(&model->local, x, y, z);
     model->local.ResetRot();
@@ -619,9 +619,6 @@ Missile::Missile(Task* parent, s32 id, Model* base, s32 x, s32 y, s32 z, s32 goa
     object.model = model;
     object.resource.func_80031C04(D_800C7664, 0x1453000F);
 }
-
-/* The compiled code tests the parent of the model in another register */
-INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/helicopter", __7MissileP4TaskiP5Modeliiiiiii);
 
 s32 Missile::Update() {
     if (left == time - 2) {

@@ -189,7 +189,7 @@ s32 StaffRoll::Update() {
         func_800DCCC4(64, 0xFF00, "gMenuPackFile Closed?\n");
         if (IsLoaded()) {
             func_800DCCC4(64, 0xFF00, "gMenuPackFile %d %d \n", step, *count);
-            texture = D_800C765C->func_8002F1A4(image, pack);
+            texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
             image2 = D_800C74D8->func_8003B5A4(imageFile2, 1);
             pack2 = D_800C74D8->func_8003B3C8(packFile2, 1, 0x800EB000);
             step++;
@@ -198,16 +198,16 @@ s32 StaffRoll::Update() {
     case eWaitSecond:
         if (IsSecondLoaded()) {
             func_800DCCC4(64, 0xFF00, "gMenuPackFile %d %d \n", step, *count);
-            texture2 = D_800C765C->func_8002F1A4(image2, pack2);
+            texture2 = (s32)D_800C765C->func_8002F1A4((TextureFile*)image2, (u32*)pack2);
             Setup(0);
-            D_800C765C->func_8002F164(texture);
-            D_800C765C->func_8002F164(texture2);
+            D_800C765C->func_8002F164((TextureFile*)texture);
+            D_800C765C->func_8002F164((TextureFile*)texture2);
             step++;
         }
         break;
     case eFadeIn:
         FadeScreen(255, 0, 60, 0);
-        func_8003AC14(6, 0, parent, id);
+        func_8003AC14(6, 0, GetParent(), id);
         step++;
         break;
     case eShow:

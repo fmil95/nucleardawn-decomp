@@ -91,13 +91,15 @@ void Fire::Animate() {
         if (--time == 0) {
             changed = 2;
             time = anim[++frame].time;
-            if (time == 0) {
+            if (time != 0) {
+                if (time == -1) {
+                    time = 1;
+                    flags = 0;
+                    frame = -1;
+                    return;
+                }
+            } else {
                 flags |= 1;
-            } else if (time == -1) {
-                time = 1;
-                flags = 0;
-                frame = -1;
-                return;
             }
             texture.func_8002F074(D_800C765C, anim[frame].texture);
 

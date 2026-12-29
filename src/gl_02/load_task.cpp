@@ -27,7 +27,7 @@ s32 LoadTask::Update() {
     case eOpen:
         new TitleScreen(this, 0, 0);
         D_800C7634->func_8002E2C4();
-        func_8003AC14(0, 0, parent, id);
+        func_8003AC14(0, 0, GetParent(), id);
         ++*count;
         state = eShown;
         break;

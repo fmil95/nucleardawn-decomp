@@ -213,8 +213,8 @@ void WireScreen::Step() {
     case 201:
         func_800BE164(255);
         if (count >= 90) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;
@@ -226,9 +226,9 @@ void WireScreen::Step() {
         }
         DrawFade(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
+            picture->data = 0;
             D_800E9FD4 = 0;
-            SetResult(result);
+            SetScreenResult(this, result);
             state++;
         }
         break;
@@ -422,7 +422,7 @@ void WireScreen::DrawFade(s16 brightness) {
 WireScreen::~WireScreen() {
 }
 
-ModelData* Resource::GetModel() { return (ModelData*)data; }
+ModelData* Resource::GetModel() { return info; }
 
 /* The compiled code has oldState and the address of the models in each other's register */
 INCLUDE_ASM("../asm/gl_27/nonmatchings/gl_27/wire", Step__10WireScreen);

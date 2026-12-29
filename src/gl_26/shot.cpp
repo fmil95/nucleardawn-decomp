@@ -75,7 +75,7 @@ s32 Shot::Update() {
     m.SetTrans(&p);
     D_800CB61C->func_80075E7C(&m, &world, area);
     world.GetTrans(&p);
-    Vec3* eye = (Vec3*)D_800CC5FC->matrix.t;
+    Vec3* eye = &D_800CC5FC->pos;
     d.x = p.x - eye->x;
     d.y = p.y - eye->y;
     d.z = p.z - eye->z;

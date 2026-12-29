@@ -940,7 +940,7 @@ s32 Boss::func_800A4F30(s32 no) {
     if (unk200 == 0) {
         unk23A = info->damage;
         unk23C = info->weapon;
-        unk23E = info->unk06;
+        unk23E = info->angle;
     } else {
         unk23A = 0;
     }

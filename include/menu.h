@@ -48,6 +48,23 @@ public:
     PrimUV uv3;
     u16 pad3;
 
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        code = newCode;
+    }
+    SpritePoly() { Init(0x2C, 9); }
+    void* operator new[](size_t size) { return malloc3(size); }
+    void* operator new[](size_t size, OrderTable* ot) {
+        void* prim = (void*)ot->unk10[0];
+        ot->unk10[0] += size;
+        return prim;
+    }
+    void* operator new(size_t size, OrderTable* ot) {
+        void* prim = (void*)ot->unk10[0];
+        ot->unk10[0] += size;
+        return prim;
+    }
+    void SetXY0(s32 x, s32 y) { xy0.x = x; xy0.y = y; }
     s32 GetColor() { return *(s32*)&r; }
     void SetColor(s32 color) { *(s32*)&r = (color & 0xFFFFFF) | (code << 24); }
     void SetRGB(s32 nr, s32 ng, s32 nb) {
@@ -69,10 +86,16 @@ public:
     PrimColor color3;
     PrimXY xy3;
 
-    GaugePoly() {
-        tag = 0x8FFFFFF;
-        color0.code = 0x38;
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        color0.code = newCode;
     }
+    GaugePoly() { Init(0x38, 8); }
+    s32 GetCode() { return color0.code; }
+    void SetXY0(s32 x, s32 y) { xy0.x = x; xy0.y = y; }
+    void SetXY1(s32 x, s32 y) { xy1.x = x; xy1.y = y; }
+    void SetXY2(s32 x, s32 y) { xy2.x = x; xy2.y = y; }
+    void SetXY3(s32 x, s32 y) { xy3.x = x; xy3.y = y; }
     void* operator new(size_t size, OrderTable* ot) {
         void* prim = (void*)ot->unk10[0];
         ot->unk10[0] += size;
@@ -82,11 +105,28 @@ public:
 
 /* ---- parts of a menu ---- */
 
+/* The overlays were compiled without the operator delete of these classes: they
+ * pass another value to the destructors. */
+#ifdef MENU_LIBRARY
+#define MENU_DELETE                       \
+    void operator delete(void* ptr) {     \
+        if (ptr != NULL) {                \
+            free3(ptr);                   \
+        }                                 \
+    }
+#else
+#define MENU_DELETE
+#endif
+
 class MenuLink {
 public:
     MenuLink* prev;
     MenuLink* next;
 
+    MenuLink() {
+        prev = this;
+        next = this;
+    }
     ~MenuLink() { func_800450AC(); }
     void func_800450AC(); /* unlink */
 };
@@ -104,7 +144,11 @@ public:
     ~SpriteSet();
     void func_800A0944(OrderTable* ot); /* draw */
     void func_800A0AF8(OrderTable* ot, s32 n); /* draw sprite n */
+    void func_800A163C(s32 n, const TextureInfo* info); /* set the picture of sprite n */
     void* operator new(size_t size) { return malloc3(size); }
+    void* operator new(size_t size, void* place) { return place; }
+    MENU_DELETE
+    SpritePoly* GetSprite(s32 n) { return &polys[n]; }
 };
 
 /* Sprite with several frames */
@@ -114,6 +158,10 @@ public:
     s16 disabled;
 
     Sprite(const SpriteDef* defs, s32 frame);
+    Sprite(const SpriteDef* defs, s32 newFrame, s16 newDisabled) : SpriteSet(defs) {
+        frame = newFrame;
+        disabled = newDisabled;
+    }
 
     /* The highlighted frame keeps its color */
     void SetFrame(s32 n) {
@@ -153,17 +201,26 @@ public:
     void func_800A0C54(OrderTable* ot); /* draw */
 };
 
-/* Sprites the player selects from */
-class SpriteList : public MenuLink {
+/* Sprite with several frames, one of them highlighted */
+class ColorSprite : public Sprite {
 public:
+    s32 color;
+
+    ColorSprite(const SpriteDef* defs, s32 frame, s32 selectedColor, s32 color);
+    void func_800A0DBC(); /* previous */
+    void func_800A0E98(); /* next */
+};
+
+/* Sprites the player selects from */
+class SpriteListBase : public MenuLink {
+public:
+    MENU_DELETE
     Sprite* items;
     u16 selected;
     u16 count;
     s32 color;
     s32 selectedColor;
 
-    SpriteList(const SpriteDef** defs, s32 selected, s32 color, s32 selectedColor);
-    virtual ~SpriteList();
 
     Sprite* GetCurrent() { return func_800A17AC(selected); }
     s32 GetSelected() { return selected; }
@@ -190,10 +247,16 @@ public:
             items[i].func_800A0C54(ot);
         }
     }
-    void func_800A10F0(); /* next */
-    void func_800A11E0(); /* previous */
     Sprite* func_800A17AC(s32 n);
     Sprite* func_800A17BC(); /* selected one */
+};
+
+class SpriteList : public SpriteListBase {
+public:
+    SpriteList(const SpriteDef** defs, s32 selected, s32 color, s32 selectedColor);
+    virtual ~SpriteList();
+    void func_800A10F0(); /* next */
+    void func_800A11E0(); /* previous */
 };
 
 class Gauge : public MenuLink {

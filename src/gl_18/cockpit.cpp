@@ -266,7 +266,7 @@ void CockpitScreen::Step() {
             break;
         }
         for (s32 i = 0; i < LINES; i++) {
-            lines[i]->SetPos(-128, 48 + i * 19);
+            SetTextPos(lines[i], -128, 48 + i * 19);
             lines[i]->func_8003F898(&list, 0);
         }
         if (oldGear != gear) {
@@ -483,7 +483,7 @@ void CockpitScreen::Step() {
             if (result == 0) {
                 time = 0;
             }
-            SetResult(result);
+            SetScreenResult(this, result);
             state++;
         }
         break;
@@ -534,7 +534,7 @@ void CockpitScreen::Step() {
         } else {
             SetText(D_800E6574);
             for (s32 i = 0; i < LINES; i++) {
-                lines[i]->SetPos(-128, 48 + i * 19);
+                SetTextPos(lines[i], -128, 48 + i * 19);
                 lines[i]->func_8003F898(&list, 0);
             }
             helpTime++;
@@ -577,10 +577,10 @@ void CockpitScreen::DrawGround(s32 z) {
     lastNo = no;
     for (s32 i = 0; i < 6; i++) {
         model.func_80031C04(D_800C7664, parts[i][0]);
-        SetModelView(GetView(), &m);
+        SetModelView(GetScreenView(this), &m);
         DrawModel(&list, &model, -40);
         model.func_80031C04(D_800C7664, parts[i][1]);
-        SetModelView(GetView(), &m);
+        SetModelView(GetScreenView(this), &m);
         DrawModel(&list, &model, -50);
         func_80045E88(&m, 0, 0, -length);
     }
@@ -597,10 +597,10 @@ void CockpitScreen::DrawGround(s32 z) {
     endM.SetTrans(0, -21200, z + 32000);
     end2M.SetTrans(0, -21200, z - 17780);
     end.func_80031C04(D_800C7664, 0x28030013);
-    SetModelView(GetView(), &endM);
+    SetModelView(GetScreenView(this), &endM);
     DrawModel(&list, &end, 0);
     end.func_80031C04(D_800C7664, 0x28030013);
-    SetModelView(GetView(), &end2M);
+    SetModelView(GetScreenView(this), &end2M);
     DrawModel(&list, &end, 0);
 }
 
@@ -1032,4 +1032,4 @@ inline void LoadVertex(s32 xy, s32 z) {
     gte_ldVZ0(z);
 }
 
-inline ModelData* Resource::GetModel() { return (ModelData*)data; }
+inline ModelData* Resource::GetModel() { return info; }

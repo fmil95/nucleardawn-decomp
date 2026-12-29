@@ -1,22 +1,13 @@
 #ifndef GL_05_BOMB_SCREEN_H
 #define GL_05_BOMB_SCREEN_H
 
+#include "status_panel.h"
 #include "pan_screen.h"
 #include "sound.h"
 #include "talk.h"
 
 struct ShortVec3 {
     s16 x, y, z;
-};
-
-/* The aim; follows the flag 0x872 */
-class Sight : public Task {
-public:
-    u8 unk1C[0x78];
-    s8 unk94;
-    u8 unk95[0x3EB];
-
-    Sight(Task* parent, s32, s32, s32 flag);
 };
 
 /* Inside of a triggering device: aim at the wires and cut the right three */
@@ -59,7 +50,7 @@ public:
     Voice voice0;
     Voice voice1;
     Voice voice2;
-    Sight* sight;
+    StatusPanel* panel;
     s32 unk948;
     s32 running; /* the clock */
 

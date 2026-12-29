@@ -58,7 +58,6 @@ segments:
       - [0xe084, cpp, gl_00/message_bar]
       - [0xf754, rodata, text_table]
       - [0xfd30, .rodata, gl_00/item_screen]
-      - [0xfd58, rodata, item_screen_data]
       - [0xffa8, .rodata, gl_00/menu_parts]
       - [0x102c0, .rodata, gl_00/file_screen]
       - [0x10380, .rodata, gl_00/contact_screen]
@@ -66,5 +65,7 @@ segments:
       - [0x153a8, .rodata, gl_00/wheel]
       - [0x154a8, .rodata, gl_00/message_bar]
       - [0x15608, rodata, text]
+      - [0x200d0, .data, gl_00/item_screen]
+      - [0x200d8, data, icon_tables]
 
   - [0x20120]

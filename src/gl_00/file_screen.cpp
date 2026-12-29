@@ -53,7 +53,7 @@ inline void FileScreen::LoadModel() {
             if (loadState == 0) {
                 loadState = 1;
             } else {
-                pack = D_800C765C->func_8002F1A4(imageData, packData);
+                pack = (s32)D_800C765C->func_8002F1A4((TextureFile*)imageData, (u32*)packData);
                 D_800C74D8->func_8003B848(0xCD);
                 if (pack == 0) {
                     PrintFile(0x200, "ALOCATE ERROR! FILE_MODEL_DATA!\n");
@@ -263,7 +263,7 @@ void FileScreen::UpdateList() {
             row = LINES - 1;
         }
         holdTime = 0;
-    } else if (pads->pads->status & 0x1000 && cursor != 0) {
+    } else if (pads->pads->held & 0x1000 && cursor != 0) {
         if (holdTime >= 16 && holdTime & 1) {
             D_800C8000->func_80035C20(27);
             cursor--;
@@ -276,7 +276,7 @@ void FileScreen::UpdateList() {
             }
         }
         holdTime++;
-    } else if (pads->pads->status & 0x4000 && files[cursor + 1] != -1 && cursor != FILES - 1) {
+    } else if (pads->pads->held & 0x4000 && files[cursor + 1] != -1 && cursor != FILES - 1) {
         if (holdTime >= 16 && holdTime & 1) {
             D_800C8000->func_80035C20(27);
             cursor++;
@@ -375,13 +375,13 @@ void FileScreen::DrawTexts() {
     if (scroll == 1) {
         if (scrollY >= -179) {
             for (s32 i = 0; i < count; i++) {
-                texts[i]->SetPos(-120, scrollY + i * 19);
+                SetTextPos(texts[i], -120, scrollY + i * 19);
                 texts[i]->func_8003F898(&table, 0);
             }
             scrollY -= 20;
         } else {
             for (s32 i = 0; i < count; i++) {
-                texts[i]->SetPos(-120, -66 + i * 19);
+                SetTextPos(texts[i], -120, -66 + i * 19);
             }
             isDone = 1;
             scroll = 0;
@@ -390,13 +390,13 @@ void FileScreen::DrawTexts() {
     } else if (scroll == -1) {
         if (scrollY < 48) {
             for (s32 i = 0; i < count; i++) {
-                texts[i]->SetPos(-120, scrollY + i * 19);
+                SetTextPos(texts[i], -120, scrollY + i * 19);
                 texts[i]->func_8003F898(&table, 0);
             }
             scrollY += 20;
         } else {
             for (s32 i = 0; i < count; i++) {
-                texts[i]->SetPos(-120, -66 + i * 19);
+                SetTextPos(texts[i], -120, -66 + i * 19);
             }
             isDone = 1;
             scroll = 0;
@@ -430,9 +430,9 @@ void FileScreen::ShowTitles() {
     for (s16 i = 0; i < LINES; i++) {
         texts[i]->func_8003FDDC();
         if (row == i) {
-            texts[i]->SetColor(7);
+            SetTextColor(texts[i], 7);
         } else {
-            texts[i]->SetColor(5);
+            SetTextColor(texts[i], 5);
         }
         if (files[i + top] != -1) {
             const char* const* title = D_8010E8EC[files[i + top]];
@@ -467,7 +467,7 @@ void FileScreen::ShowText() {
                 if (strcmp(text, "/n") == 0) {
                     texts[i]->func_8003FDDC();
                 } else {
-                    texts[i]->SetColor(7);
+                    SetTextColor(texts[i], 7);
                     texts[i]->func_8003FDFC(text, -1);
                 }
             } else {
@@ -567,7 +567,7 @@ void FileScreen::UnloadPicture() {
     }
     if (model != -1) {
         if (pack != 0) {
-            D_800C765C->func_8002F164(pack);
+            D_800C765C->func_8002F164((TextureFile*)pack);
         }
         if (loadState != 2) {
             D_800C74D8->func_8003B848(MODEL_FILES[model][1]);
@@ -594,7 +594,7 @@ void FileScreen::ShowPicture() {
                 loadState = 1;
             } else {
                 loadState = 2;
-                pack = D_800C765C->func_8002F1A4(imageData, packData);
+                pack = (s32)D_800C765C->func_8002F1A4((TextureFile*)imageData, (u32*)packData);
                 D_800C74D8->func_8003B848(MODEL_FILES[model][1]);
                 if (pack == 0) {
                     PrintFileModel(0x200, "MODEL REGIST ERROR!\n");

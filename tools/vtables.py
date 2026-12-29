@@ -3,12 +3,13 @@
 
     cc1plus ... | tools/vtables.py | maspsx ...
 
-Our cc1plus 2.8.1 writes all the vtables at the end of the file. In the enemy sources of
+Our cc1plus 2.8.0 writes all the vtables at the end of the file. In the enemy sources of
 the game each one directly follows the last member function of its class, so its place in
 .rodata is behind the jump tables of that function. No option we tried makes the compiler do this;
 the original one was probably a slightly different build.
 """
 
+import os
 import re
 import sys
 
@@ -27,6 +28,13 @@ VTABLE = re.compile(r"\t\.globl\t_vt\.(\w+)\n(?:\t\.rdata\n)?(?:\t\.align\t\d+\n
 tables = list(VTABLE.finditer(text))
 for m in tables:
     text = text.replace(m[0], "")
+if tables and os.environ.get("MOVE_VTABLES") == "2":
+    # They are together, right before the functions that come behind the rest of the file
+    start = min(text.index(f"\t.ent\t{n}\n") for n in deferred if f"\t.ent\t{n}\n" in text)
+    end = text.rindex("\t.end\t", 0, start)
+    end = text.index("\n", end) + 1
+    text = text[:end] + "\t.rdata\n" + "".join(m[0].replace("\t.rdata\n", "") for m in tables) + "\t.text\n" + text[end:]
+    tables = []
 for m in tables:
     # Inline functions come last, starting with the destructors; they don't count
     dtor = re.search(r"^\t\.ent\t_\._\w+\n", text, flags=re.M)

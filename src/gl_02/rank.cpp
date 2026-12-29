@@ -134,8 +134,8 @@ s32 RankScreen::Update() {
     switch (state) {
     case eLoad:
         if (IsLoaded(this)) {
-            texture2 = D_800C765C->func_8002F1A4(image2, pack2);
-            texture = D_800C765C->func_8002F1A4(image, pack);
+            texture2 = (s32)D_800C765C->func_8002F1A4((TextureFile*)image2, (u32*)pack2);
+            texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
             if (MakeNumbers(this)) {
                 state = eNoMemory;
                 break;
@@ -283,8 +283,8 @@ RankScreen::~RankScreen() {
     delete[] time.polys;
     delete[] saves.polys;
     delete[] kills.polys;
-    D_800C765C->func_8002F164(texture2);
-    D_800C765C->func_8002F164(texture);
+    D_800C765C->func_8002F164((TextureFile*)texture2);
+    D_800C765C->func_8002F164((TextureFile*)texture);
     delete[] polys2;
     delete[] polys;
     D_800C74D8->func_8003B848(imageFile2);

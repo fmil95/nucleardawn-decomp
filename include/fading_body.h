@@ -12,7 +12,7 @@ public:
     u8 unk7A[0x3A6];
 
     FadingBody(World* world, s32, s32 count); /* func_800A86A8 */
-    void func_800A8E68(Model** model, s32 no);
+    void func_800A8E68(Ref<Model>* model, s32 no);
     virtual s32 Update();
     virtual ~FadingBody();
 };

@@ -235,8 +235,8 @@ void SystemScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             D_800E496C = 0;
             D_800E4968 = 0;
             state++;
@@ -330,16 +330,16 @@ void SystemScreen::DrawFade(s16 brightness) {
 }
 
 inline void SetColor(ModelData* data, s32 r, s32 g, s32 b) {
-    data->color[0] = r;
-    data->color[1] = g;
-    data->color[2] = b;
+    ((s8*)data->color)[0] = r;
+    ((s8*)data->color)[1] = g;
+    ((s8*)data->color)[2] = b;
 }
 
 inline void SetIdColor(Resource* model, s32 r, s32 g, s32 b) {
-    if (model->id != 0) {
-        ((u8*)model->id)[0] = r;
-        ((u8*)model->id)[1] = g;
-        ((u8*)model->id)[2] = b;
+    if (model->materials != 0) {
+        ((u8*)model->materials)[0] = r;
+        ((u8*)model->materials)[1] = g;
+        ((u8*)model->materials)[2] = b;
     }
 }
 
@@ -378,4 +378,4 @@ s16 SystemScreen::FadeIn() {
 SystemScreen::~SystemScreen() {
 }
 
-ModelData* Resource::GetModel() { return (ModelData*)data; }
+ModelData* Resource::GetModel() { return info; }

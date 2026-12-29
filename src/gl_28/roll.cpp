@@ -100,6 +100,8 @@ void TextRoll::Init(s32 a, s32 ncolorNo, const char** nlines, s32 nduration) {
     }
 }
 
+inline void DrawLine(TextLine* line, OrderTable* ot) { line->func_8003F898(ot, 1); }
+
 void TextRoll::Scroll() {
     s32 done = 0;
     s32 i;
@@ -115,7 +117,7 @@ void TextRoll::Scroll() {
         if (no < lineCount) {
             if (lines[no] != NULL) {
                 const char* text = lines[no];
-                texts[i]->SetPos(D_800E3B44.x, D_800E3B44.y + y);
+                SetTextPos(texts[i], D_800E3B44.x, D_800E3B44.y + y);
                 if (strcmp(text, "/n") != 0) {
                     s32 level = y + 8;
                     if (level < 0) {
@@ -123,7 +125,7 @@ void TextRoll::Scroll() {
                     } else if (level >= 16) {
                         level = 15;
                     }
-                    texts[i]->SetColor(15);
+                    SetTextColor(texts[i], 15);
                     texts[i]->brightness = level * 256 + 256;
                     texts[i]->func_8003FDFC(text, -1);
                 }
@@ -132,7 +134,7 @@ void TextRoll::Scroll() {
         y += 4 + D_800E3B30.GetY();
     }
     for (i = 0; i < 5; i++) {
-        texts[i]->Draw(&ot);
+        DrawLine(texts[i], &ot);
     }
     scroll += speed;
     DrawFade(D_800E3B48[colorNo][0], D_800E3B48[colorNo][1]);

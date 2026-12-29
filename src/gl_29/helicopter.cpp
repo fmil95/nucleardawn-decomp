@@ -1,10 +1,16 @@
 #include "helicopter.h"
+#include "enemy.h"
+#include "../gl_20/flash.h"
 #include "event_screen.h"
 #include "gte_ext.h"
 #include "gunner.h"
 #include "panel.h"
+#include "screen_flash.h"
 
 extern "C" void func_8002F5D0(s32 r, s32 g, s32 b);
+
+/* From -range to range */
+#define SPREAD(range) ((rand() - 0x3FFF) % (range))
 
 /* Limits of the distance and the speed when it attacks */
 s16 D_800E9A50[2][8] = {
@@ -54,7 +60,7 @@ inline s32 GetBottom(Texture* t) { return t->info->GetHeight() - 1; }
 
 inline void Create(Ref<Model>& model) { model = new Model; }
 
-Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newPath, s32 newNo) : Task(parent, id, 2) {
+Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newState, s32 newNo) : Task(parent, id, 2) {
     no = newNo;
     D_800E9920[newNo].alive = 1;
     Create(models[0]);
@@ -98,19 +104,19 @@ Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newPath, s32 newN
     objects[4].resource.func_80031C04(D_800C7664, 0x14520004);
     objects[5].resource.func_80031C04(D_800C7664, 0x14520005);
     objects[6].resource.func_80031C04(D_800C7664, 0x14520007);
-    swayX = swayY = swayZ = roll = 0;
-    path = newPath;
-    unk1A4[0] = 0;
-    unk184[0] = 0;
-    unk184[1] = 0;
-    unk184[2] = 0;
-    unk184[3] = 0;
-    unk19C = 0;
+    yaw = pitch = bank = roll = 0;
+    state = newState;
+    time = 0;
+    rollAngle = 0;
+    smokeTime = 0;
+    burnTime = 0;
+    unk190 = 0;
+    damage = 0;
     CopyVec(&pos, newPos);
     rot.Set(0, 0, 0);
     Reset();
     SetMark();
-    state = 0;
+    frames = 0;
 }
 
 Helicopter::~Helicopter() {
@@ -123,11 +129,559 @@ Helicopter::~Helicopter() {
     }
 }
 
-INCLUDE_ASM("../asm/gl_29/nonmatchings/gl_29/helicopter", Update__10Helicopter);
-
 inline void MoveDot(Vec3* dot, s16 angle, s32 distance) {
     dot->x += Sin(angle) * distance >> 12;
     dot->z += Cos(angle) * distance >> 12;
+}
+
+/* Fires at the player */
+inline void Shoot(Helicopter* self) {
+    if (self->pos.z > -2800) {
+        if (self->time % 6 == 0) {
+            D_800E9AB8->time = 2;
+        }
+        if (self->time % 2 == 0) {
+            D_800C8978->func_80040210(3);
+            D_800E9A24->time -= 30;
+            if (D_800E9A24->time < 0) {
+                D_800E9A24->time = 0;
+            }
+            s32 count = D_800C5640->func_8001CD34(0x32000006);
+
+            D_800C5640->func_8001CDEC(0x32000006, count + 1);
+        }
+        if (self->time % 5 == 0) {
+            new Flash(self->GetParent(), self->GetId(), &self->target, 7);
+        }
+        if (self->time % 3 == 0) {
+            D_800CA2E4->func_80064050(0x26B);
+            D_800E9AC8++;
+        }
+    }
+}
+
+
+s32 Helicopter::Update() {
+    Vec3 next;
+
+    if (D_800E9920[no].hit != 0) {
+        damage += D_800E9920[no].hit;
+    }
+    if (state != eCrash && state != eEscape && D_800E9A24->time == 0) {
+        state = eEscape;
+        time = 0;
+    }
+    switch (state) {
+    case eFlyRight:
+        if (time == 0) {
+            goal = rand() & 0x7F;
+        }
+        yaw += 6;
+        if (bank < 0x200) {
+            bank += 50;
+        } else {
+            bank = 0x200;
+        }
+        MoveDot(&pos, yaw, 100);
+        time++;
+        if (yaw >= goal + 0x4A0) {
+            state = eTurnRight;
+            time = 0;
+        }
+        break;
+    case eTurnRight:
+        if (time == 0) {
+            goal = (ratan2(pos.x, pos.z - 2000) + 0x800) & 0xFFF;
+            step = goal - yaw;
+            step /= 30;
+            hits = 0;
+            speed = yaw;
+        }
+        if (pitch > -0x180) {
+            pitch -= 12;
+        } else {
+            pitch = -0x180;
+        }
+        if (bank > 0) {
+            bank -= 20;
+        } else {
+            bank = 0;
+        }
+        MoveDot(&pos, yaw, 100);
+        if (++time >= 30) {
+            state = eAttackRight;
+            time = 0;
+        } else {
+            yaw += step;
+        }
+        break;
+    case eAttackRight:
+        if (time == 0) {
+            goal = 0;
+            speed = 0;
+        }
+        if (D_800E9920[no].hit != 0) {
+            hits++;
+        }
+        if (hits < 5) {
+            Shoot(this);
+            if (bank > 0) {
+                bank -= 22;
+            } else {
+                bank = 0;
+            }
+            if (pos.y < -2999) {
+                speed += 4;
+            } else {
+                speed -= speed / 3;
+            }
+        } else {
+            speed -= speed / 3;
+        }
+        if (pitch > -0x180) {
+            pitch -= 11;
+            MoveDot(&pos, yaw, 80);
+        } else {
+            pitch = -0x180;
+            MoveDot(&pos, yaw, goal + 80);
+        }
+        pos.y += speed;
+        if (goal < 100) {
+            goal += 5;
+        }
+        if (++time > 120) {
+            state = eLeaveRight;
+            time = 0;
+        }
+        break;
+    case eLeaveRight:
+        if (pitch < 0) {
+            pitch += 10;
+        } else {
+            pitch = 0;
+        }
+        if (pos.y > -8000) {
+            pos.y -= 30;
+        }
+        yaw = (yaw & 0xFFF) - 6;
+        if (yaw < 0) {
+            yaw = 0;
+            state = eCrossRight;
+            time = 0;
+        }
+        MoveDot(&pos, yaw, 80);
+        time++;
+        break;
+    case eWaitRight:
+        if (time == 0) {
+            time = 90;
+        }
+        if (--time == 0) {
+            state = eCrossRight;
+            time = 0;
+        }
+        break;
+    case eWaitLeft:
+        if (time == 0) {
+            time = 90;
+        }
+        if (--time == 0) {
+            state = eCrossLeft;
+            time = 0;
+        }
+        break;
+    case eCrossRight:
+        goal = 10000;
+        step = goal - pos.x;
+        if (abs(step) < 60) {
+            pos.x = goal;
+        } else {
+            if (step < 0) {
+                pos.x -= 60;
+            } else {
+                pos.x = pos.x + 60;
+            }
+        }
+        if (bank > -0x200) {
+            bank -= 20;
+        } else {
+            bank = -0x200;
+        }
+        time++;
+        next = pos;
+        MoveDot(&next, yaw, 120);
+        if (next.z < 0) {
+            MoveDot(&pos, yaw, 120);
+        } else if (pos.x == goal) {
+            state = eCircle;
+            time = 0;
+        }
+        break;
+    case eCircle:
+        if (time == 0) {
+            goal = 0;
+        }
+        pos.x = Sin(-time * 0x1000 / 600 + 0x400) * 8000 / 4096;
+        pos.z = Sin(-time * 0x1000 / 600) * 12000 / 4096;
+        pos.x += 2000;
+        if (goal < 0x100) {
+            goal += 8;
+        }
+        yaw = time * 0x1000 / 600 & 0xFFF;
+        if (bank > -0x200) {
+            bank -= 50;
+        } else {
+            bank = -0x200;
+        }
+        time--;
+        yaw &= 0xFFF;
+        if (yaw > 0xA00 && yaw < 0xA80) {
+            state = eTurnLeft;
+            time = 0;
+        }
+        break;
+    case eTurnLeft:
+        if (time == 0) {
+            goal = (ratan2(pos.x - 200, pos.z) + 0x800) & 0xFFF;
+            step = goal - yaw;
+            step /= 30;
+            hits = 0;
+            speed = yaw;
+        }
+        if (pitch > -0x180) {
+            pitch -= 12;
+        } else {
+            pitch = -0x180;
+        }
+        if (bank < 0) {
+            bank += 20;
+        } else {
+            bank = 0;
+        }
+        MoveDot(&pos, yaw, 100);
+        if (++time >= 30) {
+            state = eAttackLeft;
+            time = 0;
+        } else {
+            yaw += step;
+        }
+        break;
+    case eAttackLeft:
+        if (time == 0) {
+            goal = 0;
+            speed = 0;
+        }
+        if (D_800E9920[no].hit != 0) {
+            hits++;
+        }
+        if (hits < 5) {
+            Shoot(this);
+            if (bank < 0) {
+                bank += 22;
+            } else {
+                bank = 0;
+            }
+            if (pos.y < -2999) {
+                speed += 4;
+            } else {
+                speed -= speed / 3;
+            }
+        } else {
+            speed -= speed / 3;
+        }
+        if (pitch > -0x180) {
+            pitch -= 11;
+            MoveDot(&pos, yaw, 80);
+        } else {
+            pitch = -0x180;
+            MoveDot(&pos, yaw, goal + 80);
+        }
+        pos.y += speed;
+        if (goal < 100) {
+            goal += 5;
+        }
+        if (++time > 120) {
+            state = eLeaveLeft;
+            time = 0;
+        }
+        break;
+    case eLeaveLeft:
+        if (pitch < 0) {
+            pitch += 10;
+        } else {
+            pitch = 0;
+        }
+        if (pos.y > -8000) {
+            pos.y -= 30;
+        }
+        yaw = (yaw & 0xFFF) + 6;
+        if (yaw > 0x1000) {
+            yaw = 0;
+            state = eCrossLeft;
+            time = 0;
+        }
+        MoveDot(&pos, yaw, 80);
+        time++;
+        break;
+    case eCrossLeft:
+        goal = -10000;
+        step = goal - pos.x;
+        if (abs(step) < 60) {
+            pos.x = goal;
+        } else {
+            if (step < 0) {
+                pos.x -= 60;
+            } else {
+                pos.x = pos.x + 60;
+            }
+        }
+        if (bank < 0x200) {
+            bank += 20;
+        } else {
+            bank = 0x200;
+        }
+        time++;
+        next = pos;
+        MoveDot(&next, yaw, 120);
+        if (next.z < 0) {
+            MoveDot(&pos, yaw, 120);
+        } else if (pos.x == goal) {
+            state = eFlyRight;
+            time = 0;
+        }
+        break;
+    case eCrash:
+        if (time == 0) {
+            burnTime = 1;
+            rollAngle = 0xF000;
+            goal = 0;
+        }
+        pos.y += goal;
+        goal += 8;
+        if (goal > 100) {
+            goal = 100;
+        }
+        if (pitch > -0x200) {
+            pitch -= 15;
+        } else {
+            pitch = -0x200;
+        }
+        MoveDot(&pos, yaw, 120);
+        if (burnTime == 1) {
+            burnTime = rand() % 3 + 5;
+            s32 x = rand() - 0x3FFF;
+            x %= 380;
+            s32 y = rand() - 0x3FFF;
+            y %= 380;
+            s32 z = rand() - 0x3FFF;
+            z %= 380;
+            Vec3 p;
+            p.Set(pos.x + x, pos.y + y, pos.z + z);
+            MoveDot(&p, yaw, 1200);
+            p.y += 600;
+            new Effect(GetParent(), 45, 0, GetId(), 7, 0, p);
+        }
+        burnTime--;
+        if (pos.y > -2000) {
+            new Effect(GetParent(), 46, 0, GetId(), 7, 0, pos);
+            new Effect(GetParent(), 47, 0, GetId(), 7, 0, pos);
+            new Effect(GetParent(), 48, 0, GetId(), 7, 60, pos);
+            return 1;
+        }
+        time++;
+        break;
+    case eEscape:
+        if (time == 0) {
+            goal = 0;
+            isLeft = 0;
+            if (pos.x < 0) {
+                isLeft = 1;
+            }
+            s32 angle = yaw;
+            if (angle & 0x800) {
+                angle |= 0xFFFF000;
+            }
+            if (abs(angle) < 0x400) {
+                isBack = 0;
+            } else {
+                isBack = 1;
+            }
+            escapeSpeed = 100;
+        }
+        if (yaw & 0x800) {
+            yaw |= 0xFFFF000;
+        }
+        if (isBack) {
+            if (yaw != -0x800) {
+                if (yaw < 0) {
+                    yaw += (-0x800 - yaw) / 8;
+                    if (yaw < -0x800) {
+                        yaw = -0x800;
+                    }
+                } else {
+                    yaw += (0x800 - yaw) / 8;
+                    if (yaw > 0x800) {
+                        yaw = 0x800;
+                    }
+                }
+            }
+        } else {
+            yaw += -yaw / 8;
+        }
+        if (isLeft) {
+            if (isBack) {
+                if (bank < 0x180) {
+                    bank += 20;
+                } else {
+                    bank = 0x180;
+                }
+            } else {
+                if (bank > -0x180) {
+                    bank -= 20;
+                } else {
+                    bank = -0x180;
+                }
+            }
+            MoveDot(&pos, 0xC00, 100 - escapeSpeed);
+            if (pos.x < -FAR) {
+                pos.x = -FAR;
+            }
+        } else {
+            if (isBack) {
+                if (bank > -0x180) {
+                    bank -= 20;
+                } else {
+                    bank = -0x180;
+                }
+            } else {
+                if (bank < 0x180) {
+                    bank += 20;
+                } else {
+                    bank = 0x180;
+                }
+            }
+            MoveDot(&pos, 0x400, 100 - escapeSpeed);
+            if (pos.x > FAR) {
+                pos.x = FAR;
+            }
+        }
+        if (pitch < 0) {
+            pitch += 3;
+        } else {
+            pitch = 0;
+        }
+        pos.y -= 10;
+        MoveDot(&pos, yaw, escapeSpeed);
+        if (escapeSpeed > 0) {
+            escapeSpeed -= 4;
+        }
+        time++;
+        break;
+    }
+
+    s32 volume = 0x1100 - (pos.y + 3000) * 512 / -5000;
+    if (volume < 0x200) {
+        volume = 0x200;
+    }
+    if (volume > 0x2000) {
+        volume = 0x2000;
+    }
+    D_800E9920[no].volume = volume;
+
+    s16 left;
+    s16 right;
+    D_800CA2E4->func_8005A364(7, &pos, 0x1000, &left, &right, 0, (s32)D_800E9A50[0]);
+    D_800E9920[no].left = left;
+    D_800E9920[no].right = right;
+    D_800CA2E4->func_8005A364(7, &pos, 0x1000, &left, &right, 0, (s32)D_800E9A50[1]);
+    D_800E9920[no].unk68[0] = left;
+    D_800E9920[no].unk68[1] = right;
+
+    Matrix m;
+    func_80045694(&m, rot.vx, rot.vy, rot.vz);
+    m.SetTrans(pos.x, pos.y, pos.z);
+    func_8004602C(&m, yaw);
+    func_8004607C(&m, pitch);
+    func_80045FDC(&m, bank + roll);
+    func_80045E88(&m, 0, 300, 1700);
+    target.Set(m.t[0], m.t[1], m.t[2]);
+
+    if (rollAngle != 0) {
+        rollAngle -= 0x100;
+    }
+    if (state == eCrash) {
+        roll = Sin(rollAngle) / ((0x1800 - rollAngle) / 768 + 8);
+    } else {
+        roll = Sin(rollAngle) / 8;
+    }
+    if (damage > DAMAGED && smokeTime == 0) {
+        if (rollAngle == 0) {
+            rollAngle = 0x1800;
+        }
+        smokeTime = 1;
+    } else if (damage > DESTROYED && state != eCrash && state != eEscape) {
+        state = eCrash;
+        time = 0;
+    }
+    if (pos.z > -FAR && (u16)pos.x != FAR && smokeTime != 0) {
+        if (smokeTime == 1) {
+            s32 wait = (rand() & 1) + 6;
+            s32 energy = (DESTROYED - damage) * 2;
+            smokeTime = wait * energy / 400 + 2;
+            Matrix m;
+            func_80045694(&m, rot.vx, rot.vy, rot.vz);
+            m.SetTrans(pos.x, pos.y, pos.z);
+            func_8004602C(&m, yaw);
+            func_8004607C(&m, pitch);
+            func_80045FDC(&m, bank + roll);
+            s32 x = rand() - 0x3FFF;
+            x %= 340;
+            s32 y = rand() - 0x3FFF;
+            y %= 340;
+            func_80045E88(&m, x, y, SPREAD(200) + 800);
+            next.Set(m.t[0], m.t[1], m.t[2]);
+            new Effect(GetParent(), 44, 0, GetId(), 7, 0, next);
+        }
+        smokeTime--;
+    }
+
+    func_80045694(&models[0]->local, rot.vx, rot.vy, rot.vz);
+    models[0]->local.SetTrans(pos.x, pos.y, pos.z);
+    func_8004602C(&models[0]->local, yaw);
+    func_8004607C(&models[0]->local, pitch);
+    func_80045FDC(&models[0]->local, bank + roll);
+    func_80045694(&models[1]->local, 0, frames * 320, 0);
+    models[1]->local.SetTrans(0, -240, 624);
+    func_80045694(&models[2]->local, -frames * 640, 0, 0);
+    models[2]->local.SetTrans(100, -410, -1456);
+    func_80045694(&models[3]->local, 0, 0, 0);
+    models[3]->local.SetTrans(0, 298, 1240);
+    if (pos.z <= -FAR || (u16)pos.x == FAR) {
+        objects[0].Hide();
+        objects[1].Hide();
+        objects[2].Hide();
+        objects[3].Hide();
+        objects[4].Hide();
+        objects[5].Hide();
+        objects[6].Hide();
+        for (s32 i = 0; i < Target::PARTS; i++) {
+            for (s32 j = 0; j < 4; j++) {
+                D_800E9920[no].boxes[i][j].x = 0xFF;
+            }
+        }
+    } else {
+        objects[0].Show();
+        objects[1].Show();
+        objects[2].Show();
+        objects[3].Show();
+        objects[4].Show();
+        objects[5].Show();
+        objects[6].Show();
+        DrawDot();
+        DrawMark();
+    }
+    frames++;
+    return 0;
 }
 
 void Helicopter::DrawDot() {
@@ -220,9 +774,9 @@ void Helicopter::DrawMark() {
 
     func_80045694(&m, rot.vx, rot.vy, rot.vz);
     m.SetTrans(pos.x, pos.y, pos.z);
-    func_8004602C(&m, swayX);
-    func_8004607C(&m, swayY);
-    func_80045FDC(&m, swayZ + roll);
+    func_8004602C(&m, yaw);
+    func_8004607C(&m, pitch);
+    func_80045FDC(&m, bank + roll);
     base.Copy(&m);
 
     v.Set(0, 0, 880);
@@ -308,5 +862,5 @@ inline s32 TextureInfo::GetWidth() { return w; }
 
 inline s32 TextureInfo::GetHeight() { return h; }
 
-/* The compiled code differs in the order of two instructions */
+/* Not matching yet (tools/nonmatching.py) */
 INCLUDE_ASM("../asm/gl_29/nonmatchings/gl_29/helicopter", DrawMark__10Helicopter);

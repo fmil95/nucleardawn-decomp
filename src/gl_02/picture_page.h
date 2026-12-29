@@ -1,6 +1,7 @@
 #ifndef GL_02_PICTURE_PAGE_H
 #define GL_02_PICTURE_PAGE_H
 
+#include "game_state.h"
 #include "route_map.h"
 
 /* Page of pictures of the result screens */
@@ -48,7 +49,7 @@ public:
     const PageInfo* info;
     PagePoly polys[PageInfo::PICTURES];
 
-    PicturePage(Task* parent, s32 id, s16 no, s32* count);
+    PicturePage(Task* parent, s32 id, s32 no, s32* count);
     virtual s32 Update();
     virtual ~PicturePage();
 
@@ -56,6 +57,5 @@ public:
     void Show();
 };
 
-extern s32 D_800C5628; /* language */
 
 #endif /* GL_02_PICTURE_PAGE_H */

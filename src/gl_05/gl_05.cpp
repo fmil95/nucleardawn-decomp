@@ -44,7 +44,7 @@ static s16 D_800E3D4E;
         D_800CA2E4->func_80066038(type, 1, &p, 0, flag, 4); \
     }
 
-inline Voice* GetVoice(s32 n) { return (Voice*)D_800C8000->unkVirtual11(n); }
+inline Voice* GetVoice(s32 n) { return (Voice*)D_800C8000->func_80036E4C(n); }
 
 inline s32 IsHurry() { return D_800CA2E4->func_8006ADEC() == 3 || D_800CA2E4->func_8006ADEC() == 4; }
 

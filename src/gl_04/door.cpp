@@ -228,13 +228,13 @@ s32 Door::Update() {
 void Door::DrawDoor() {
     Vec3 eye;
 
-    D_800CC5FC->GetPos(&eye);
+    GetCameraPos(&eye);
     if (state == 1 || state == 3 || unk78 == -1234) {
         matrix.GetTrans(&unkB0);
         Move(&unkB0, rot.vy, area.radius / 2);
         Vec3 center = unkB0;
         center.y -= 0x80;
-        D_800CC5FC->GetPos(&eye);
+        GetCameraPos(&eye);
         if (unk78 == -1234) {
             unk78 = -1;
         }
@@ -354,7 +354,7 @@ Door* func_800DB740(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s3
 }
 
 inline void* func_800DB7B8(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

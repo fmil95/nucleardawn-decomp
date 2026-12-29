@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "stage.h"
+#include "gte_turn.h"
 
 struct HatchPlace {
     Vec3 pos;
@@ -33,7 +34,6 @@ public:
 };
 
 extern "C" {
-void func_800300C4(s32 angle, MATRIX* m); /* rotate x and multiply to the GTE matrix */
 Hatch* func_800E1E34(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id);
 void* func_800E1EAC(Resource* model);
 }

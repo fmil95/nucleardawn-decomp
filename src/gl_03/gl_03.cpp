@@ -183,8 +183,8 @@ s32 DiscChange::Update() {
     case 31:
         if (UpdateDisc()) {
             Unload();
+            D_800C5634->oldDisc = disc;
             D_800C5634->disc = disc;
-            D_800C5634->unk05 = disc;
             result = 2;
         }
         break;
@@ -219,7 +219,7 @@ void DiscChange::Load() {
     }
     while (loader->func_8003B760(4) != 7) {
     }
-    D_800C765C->func_8002F1A4(textures, texData);
+    D_800C765C->func_8002F1A4((TextureFile*)textures, (u32*)texData);
     DrawSync(0);
     loader->func_8003B848(4);
     InitPrims();
@@ -454,7 +454,7 @@ s32 DiscChange::CheckKeys() {
     PadManager* manager = D_800C7634;
     Pad* pad = &manager->pads[1];
 
-    if (pad->status & 1) {
+    if (pad->held & 1) {
         u16 trigger = pad->trigger;
         if (trigger & 0x800) {
             key = 0;
@@ -549,7 +549,7 @@ s32 DiscChange::FindDiscFile() {
 
 void DiscChange::Unload() {
     FreePrims();
-    D_800C765C->func_8002F164(textures);
+    D_800C765C->func_8002F164((TextureFile*)textures);
     loader->func_8003B848(3);
     delete loader;
 }
@@ -580,7 +580,7 @@ void DiscChange::EndSave() {
 }
 
 s32 DiscChange::UpdateWindow() {
-    func_8001FD9C(window);
+    window->func_8001FD9C();
     return D_800CA410 == 0 ? 1 : -1;
 }
 
@@ -602,7 +602,7 @@ DiscChange::~DiscChange() {
 DiscChange::DiscChange(s32 disc, s32 skip) : Screen(1) {
     ot = new OrderTable(D_800C8004->objects.unk08 - 1, 0x10, 0x100);
     ot->func_80046990(0x800, 0x8012F000);
-    background = new Background(ot);
+    background = new DebugPrinter(ot);
     if (skip == 0) {
         state = 0;
     } else {

@@ -21,13 +21,13 @@ s32 func_800D8BCC(Scenario* scenario, s32 disc, s32 flags) {
     ((DrawList*)&D_800C8004->back)->Hide();
     D_800CC5FC->func_8007AD4C();
     s32 image = D_800CA2E8->unk08;
-    D_800C74D4->func_8002ABE0(image);
+    D_800C74D4->func_8002ABE0((FileLoader*)image);
     if (D_800CA398 != NULL) {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
     DiscChange* screen = new DiscChange(disc, 0);
-    func_8001FD9C((Window*)screen);
+    screen->func_8001FD9C();
     delete screen;
     func_80067B8C();
     D_800CA398 = malloc3(0x8000);

@@ -75,7 +75,7 @@ LensFlare::LensFlare(Task* parent, s32 id, Vec3* newPos, u8 newIsSun, u8 newArea
         func_8002FBF8(&m);
         ReadView(&world);
         world.GetTrans(&light);
-        D_800CC5FC->GetPos(&view);
+        GetCameraPos(&view);
         d.Set(light.x - view.x, light.y - view.y, light.z - view.z);
         /* angles that look along the direction */
         length = SquareRoot0(d.x * d.x + d.z * d.z);
@@ -116,7 +116,7 @@ void LensFlare::Step() {
         ReadView(&world);
         world.GetTrans(&light);
     }
-    D_800CC5FC->GetPos(&view);
+    GetCameraPos(&view);
     eye = view;
     if (isSun == 1) {
         points[0].x = view.x + pos.x;
@@ -127,7 +127,7 @@ void LensFlare::Step() {
         points[0].y = light.y;
         points[0].z = light.z;
     }
-    D_800CC5FC->GetAngles(&viewAngles);
+    GetCameraAngles(&viewAngles);
     rot.SetRot(&viewAngles);
     d.Set(0, 0, 0x1000);
     Turn(&d, &rot);

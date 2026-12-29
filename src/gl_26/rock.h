@@ -3,17 +3,7 @@
 
 #include "enemy.h"
 #include "menu.h"
-
-/* Round shadow on the floor (main executable) */
-class Shadow {
-public:
-    u8 unk00[0x60];
-
-    Shadow();  /* func_80079000 */
-    ~Shadow(); /* func_800794E4 */
-    void* operator new(size_t size) { return malloc3(size); }
-    void func_800794B8(Vec3* pos, s32 pri, s32 area, s32 size, s32); /* draw */
-};
+#include "shadow.h"
 
 struct FloorHit : public LineHit {
     s32 unk2C;

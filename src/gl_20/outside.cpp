@@ -238,7 +238,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     palettes[3]->MakeFades(fogR, fogG, fogB, 0x1000);
     gte_SetFarColor(fogR, fogG, fogB);
     if (skyId != 0) {
-        sky.func_800356E0(D_800C7FF8, skyId);
+        ground.func_800356E0(D_800C7FF8, skyId);
     }
 
     CarInfo** cars;
@@ -272,7 +272,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
             break;
         }
     }
-    train = new PlayerTrain(parent, 4, cars, trainId, trainKind, D_800C8004, &sky, firstArea, bank);
+    train = new PlayerTrain(parent, 4, cars, trainId, trainKind, D_800C8004, &ground, firstArea, bank);
     switch (kind) {
     case 6:
         D_800C800C = 0;
@@ -290,12 +290,12 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
 }
 
 s32 Outside::Update() {
-    if (sky.IsLoaded()) {
+    if (ground.IsLoaded()) {
         Vec3 pos;
 
-        D_800CC5FC->GetPos(&pos);
+        GetCameraPos(&pos);
         SetView((MATRIX*)&D_800C8004->unkC4[8]);
-        sky.func_80034888(&D_800C74D4->world->objects, &pos);
+        ground.func_80034888(&D_800C74D4->world->objects, &pos);
     }
     if (scenery.IsLoaded()) {
         SetView((MATRIX*)&D_800C8004->unkC4[8]);
@@ -317,17 +317,17 @@ s32 Outside::Update() {
 }
 
 void Outside::AddLastCars() {
-    train->motion.func_80038614(0);
-    new LastCars(GetParent(), 4, D_800E9398, 0x14050000, D_800C8004, &sky, 0x11);
+    train->ride.func_80038614(0);
+    new LastCars(GetParent(), 4, D_800E9398, 0x14050000, D_800C8004, &ground, 0x11);
 }
 
 void Outside::AddOtherTrain() {
-    train->motion.func_80038614(0);
+    train->ride.func_80038614(0);
     s32 id = 0x140B0001;
     if (D_800CA2E4->func_8006AD3C() == 2) {
         id = 0x14030001;
     }
-    new OtherTrain(GetParent(), 4, D_800E9F08, id, D_800C8004, &sky, 0x10);
+    new OtherTrain(GetParent(), 4, D_800E9F08, id, D_800C8004, &ground, 0x10);
 }
 
 Outside::~Outside() {

@@ -10,9 +10,9 @@ inline void MoveOrigin(s32 x, s32 y, s32 z) {
 }
 
 inline void SetColor(ModelData* model, s32 r, s32 g, s32 b) {
-    model->color[0] = r;
-    model->color[1] = g;
-    model->color[2] = b;
+    ((s8*)model->color)[0] = r;
+    ((s8*)model->color)[1] = g;
+    ((s8*)model->color)[2] = b;
 }
 
 Gate::Gate(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
@@ -176,7 +176,7 @@ Gate* func_800E4054(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s3
 }
 
 inline ModelData* func_800E40CC(Resource* model) {
-    return (ModelData*)model->data;
+    return (ModelData*)model->info;
 }
 
 } // extern "C"

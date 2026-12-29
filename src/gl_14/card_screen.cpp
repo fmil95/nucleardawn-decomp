@@ -63,7 +63,7 @@ void CardScreen::Step() {
         break;
     case 101:
         if (count >= 15) {
-            D_800C8000->func_80035D24(347, (Voice*)D_800C8000->unkVirtual11(0));
+            D_800C8000->func_80035D24(347, (Voice*)D_800C8000->func_80036E4C(0));
             MessageBox* box = messageBox;
             text = D_800E7E94;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -93,8 +93,8 @@ void CardScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;

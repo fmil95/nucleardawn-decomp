@@ -15,7 +15,7 @@ public:
     void ApplySettings(Settings* settings);
 };
 
-inline s32 GetPadState() { return PadGetState(D_800C7634->pads[0].unk3D); }
+inline s32 GetPadState() { return PadGetState(D_800C7634->pads[0].port); }
 
 /* Creates the title menu (gl_02) */
 extern "C" MenuPage* func_800DEA40(void* mem, Task* parent, s32 id, s32);

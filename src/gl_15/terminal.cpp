@@ -47,7 +47,7 @@ TerminalScreen::TerminalScreen(s32 type, s32* resultPtr) : EventScreen(type, res
     digits[3] = 0;
     digits[4] = 0;
     Clear();
-    table = new TextTable(D_800C7654->unk08 - 2, 4000, 16, 40, 128);
+    table = new TextTable(D_800C7654->priority - 2, 4000, 16, 40, 128);
 }
 
 
@@ -64,7 +64,7 @@ void TerminalScreen::Step() {
     s32 i;
 
     lastButtons = buttons;
-    buttons = pad->pads->status;
+    buttons = pad->pads->held;
     pressed = (lastButtons & buttons) ^ buttons;
     oldState = state;
     moved = 0;
@@ -368,8 +368,8 @@ void TerminalScreen::Step() {
         }
         func_800BE164(brightness);
         if (count > 16) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;

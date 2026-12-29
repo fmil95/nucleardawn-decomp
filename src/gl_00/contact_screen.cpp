@@ -79,7 +79,7 @@ s32 ContactScreen::Update() {
             if (loadState == 0) {
                 loadState = 1;
             } else {
-                pack = D_800C765C->func_8002F1A4(imageData, packData);
+                pack = (s32)D_800C765C->func_8002F1A4((TextureFile*)imageData, (u32*)packData);
                 D_800C74D8->func_8003B848(0xD3);
                 if (pack == 0) {
                     PrintContact(0x200, "ALOCATE ERROR! CONTACT_MODEL_DATA!\n");
@@ -356,7 +356,7 @@ void ContactScreen::DrawName(s16 x, s16 y, s16 w, s16 h) {
 
 ContactScreen::~ContactScreen() {
     if (loadState == 2) {
-        D_800C765C->func_8002F164(pack);
+        D_800C765C->func_8002F164((TextureFile*)pack);
     } else {
         D_800C74D8->func_8003B848(0xD3);
     }

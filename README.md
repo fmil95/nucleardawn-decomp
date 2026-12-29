@@ -120,12 +120,12 @@ e.g. `Update__5Enemy = 0x800E21BC; // type:func`.
 
 ## Compiler
 
-GCC 2.8.1, `-O2 -G0 -fno-exceptions -fno-rtti`, with maspsx emulating ASPSX 2.86.
+GCC 2.8.0, `-O2 -G0 -fno-exceptions -fno-rtti`, with maspsx emulating ASPSX 2.86.
 
-- 2.8.0 and 2.8.1 gave the same code for all functions tried; 2.7.2, 2.91.66 and 2.95.2 did not match.
+- 2.8.1 gives the same code except for structs of bytes passed in registers (`DiscDrive::func_80050D38`); 2.7.2, 2.91.66 and 2.95.2 did not match.
 - ASPSX 2.81 and 2.86 also gave the same result, so the exact version is unconfirmed.
-- `main/main_80021AB4` has checked divisions (`break 7`), unlike all other code. It may come from a different
-  toolchain (a sound driver); none of its functions has been matched yet.
+- `main/sound_driver` has checked divisions (`break 7`), unlike all other code, so it is assembled with
+  `--expand-div`. It is plain C and may come from a different toolchain.
 - A jump table is aligned to 8 bytes in `.rodata`, which often shows where a source file begins.
 - `tools/vtables.py` moves each vtable behind the code of its class for some files. The original compiler did this and
   the reason is not known.

@@ -9,8 +9,6 @@
 
 
 
-extern ResourceTable* D_800C7FF8;
-extern s32 D_800C800C;
 
 /* Cars of the trains */
 extern CarInfo* D_800E0E08[];
@@ -25,10 +23,10 @@ extern CarInfo* D_800E9F08[];
 
 inline DepthTable* GetDepthTable() { return (DepthTable*)&D_800C8004->objects; }
 
-/* Everything outside of the train: the sky, the ground, the fog and the trains */
+/* Everything outside of the train: the ground, the ground, the fog and the trains */
 class Outside : public Task {
 public:
-    Sky sky;
+    Ground ground;
     SceneryTexture scenery;
     FogPalette* palettes[4];
     PlayerTrain* train;

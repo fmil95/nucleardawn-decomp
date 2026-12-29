@@ -5,9 +5,9 @@
 #define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
 
 inline void SetColor(ModelData* model, s32 r, s32 g, s32 b) {
-    model->color[0] = r;
-    model->color[1] = g;
-    model->color[2] = b;
+    ((s8*)model->color)[0] = r;
+    ((s8*)model->color)[1] = g;
+    ((s8*)model->color)[2] = b;
 }
 
 inline void MoveView(s32 x, s32 y, s32 z) {
@@ -37,7 +37,7 @@ Lifter::Lifter(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
     collider->SetAngle(0);
     collider->func_800773DC(480, 480, -480);
     collider->flags |= 1;
-    collider->unk5C = 2;
+    collider->pushState = 2;
     D_800CB61C->func_80076B50(collider);
 
     if (IsOn()) {
@@ -139,7 +139,7 @@ Lifter* func_800E2534(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, 
 }
 
 inline ModelData* func_800E25AC(Resource* model) {
-    return (ModelData*)model->data;
+    return (ModelData*)model->info;
 }
 
 } // extern "C"

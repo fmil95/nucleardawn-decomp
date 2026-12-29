@@ -44,5 +44,5 @@ Cargo::Cargo(Task* parent, s32 id, Vec3* pos, SVec* rot, s32 kind) : Task(parent
 }
 
 extern "C" inline void* func_800E3C40(Resource* model) {
-    return model->data;
+    return model->info;
 }

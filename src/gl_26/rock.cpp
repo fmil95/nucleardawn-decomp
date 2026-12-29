@@ -131,7 +131,7 @@ void Rock::Start() {
 
 Rock::~Rock() { delete shadow; }
 
-inline ModelData* Resource::GetModel() { return (ModelData*)data; }
+inline ModelData* Resource::GetModel() { return info; }
 
 /* The compiled code has no branch for one of the random numbers */
 INCLUDE_ASM("../asm/gl_26/nonmatchings/gl_26/rock", Explode__4Rock);

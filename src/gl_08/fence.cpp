@@ -83,7 +83,7 @@ Fence* func_800E36A4(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s
 }
 
 inline void* func_800E371C(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

@@ -4,13 +4,6 @@
 /* Memory with the saved game */
 extern "C" s8* D_800C74C0;
 
-/* State of the game (not the whole struct) */
-struct CardState {
-    u8 unk00[0x24];
-    s16 isAllowed;
-};
-extern "C" CardState* D_800C6904;
-
 /* Messages of the main executable, one string for each line */
 extern "C" const char* D_800165AC[]; /* Please select a file. */
 extern "C" const char* D_800165E8[]; /* Use this file? */
@@ -191,10 +184,10 @@ inline void LoadMenu::SetStep(s32 newStep, s32 error) {
     step = newStep;
 }
 
-inline LoadMenu::~LoadMenu() { D_800C6904->isAllowed = 1; }
+inline LoadMenu::~LoadMenu() { D_800C6904->delay = 1; }
 
 inline LoadMenu::LoadMenu(Task* parent, s32 id, OrderTable* ot, s32* result)
     : CardMenu(parent, id, ot, result, 0, CARD_TEXTURES, 2, 3, 4) {
-    D_800C6904->isAllowed = 0;
+    D_800C6904->delay = 0;
     *result = -1;
 }

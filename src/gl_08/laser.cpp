@@ -259,7 +259,7 @@ void Laser::DrawBeam() {
                 i++;
             }
         }
-        D_800CC5FC->GetAngles(&angles);
+        GetCameraAngles(&angles);
         angles.vy &= 0xFFF;
         if ((angles.vy > 0x300 && angles.vy < 0x500) || (angles.vy > 0xB00 && angles.vy < 0xD00)) {
             gte_avsz3();
@@ -278,7 +278,7 @@ void Laser::DrawBeam() {
             if (abs(tan) > 0x800) {
                 tan >>= 1;
             }
-            end = (pos.z - D_800CC5FC->matrix.t[2]) * tan >> 12;
+            end = (pos.z - D_800CC5FC->pos.z) * tan >> 12;
             if (end < -800) {
                 end = -800;
             } else if (end > 800) {

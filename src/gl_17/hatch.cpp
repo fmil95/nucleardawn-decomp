@@ -112,7 +112,7 @@ Hatch* func_800DCF80(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s
 }
 
 inline void* func_800DCFF8(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

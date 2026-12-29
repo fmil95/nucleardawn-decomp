@@ -4,6 +4,7 @@
 #include "draw_screen.h"
 #include "game.h"
 #include "prim.h"
+#include "gte_turn.h"
 
 struct Rect : public RECT {
     void Set(s32 nx, s32 ny, s32 nw, s32 nh) {
@@ -34,11 +35,6 @@ struct SceneryView : public Matrix {
 struct ScenerySlice {
     SVec corners[4];
 };
-
-extern "C" {
-void func_80030C58(s32 x, s32 y, s32 z, Vec3* out);      /* multiply a long vector with the GTE matrix */
-void func_80030AC0(s32 sin, s32 cos, Matrix33* out); /* turn the GTE matrix */
-}
 
 /* Texture that is repeated along the ground beside the train */
 class SceneryTexture {

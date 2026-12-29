@@ -410,7 +410,7 @@ s32 Ezako_RA::func_800A4F30(s32 no) {
     if (info->damage != 0) {
         unk23A = info->damage;
         unk23C = info->weapon;
-        unk23E = info->unk06;
+        unk23E = info->angle;
         switch (GetWeaponInfo(unk23C)->unk20) {
         case 9:
             unk1B4 = 0;

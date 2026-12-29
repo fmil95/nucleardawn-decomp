@@ -27,9 +27,9 @@ Burst::Burst(Matrix* m, s8 area, s8 kind) : Task(D_800CA374, 0x91, 2) {
 inline void SetColor(Resource* model, s8 n) {
     ModelData* data = model->GetModel();
 
-    data->color[0] = n;
-    data->color[1] = n;
-    data->color[2] = n;
+    ((s8*)data->color)[0] = n;
+    ((s8*)data->color)[1] = n;
+    ((s8*)data->color)[2] = n;
 }
 
 void Burst::Move() {
@@ -38,9 +38,9 @@ void Burst::Move() {
         scale += 3000;
         ModelData* data = model.GetModel();
         s32 n = brightness;
-        data->color[0] = n;
-        data->color[1] = n;
-        data->color[2] = n;
+        ((s8*)data->color)[0] = n;
+        ((s8*)data->color)[1] = n;
+        ((s8*)data->color)[2] = n;
         brightness -= 18;
         break;
     }
@@ -71,4 +71,4 @@ s32 Burst::Update() {
 
 Burst::~Burst() {}
 
-inline ModelData* Resource::GetModel() { return (ModelData*)data; }
+inline ModelData* Resource::GetModel() { return info; }

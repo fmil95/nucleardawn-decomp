@@ -127,8 +127,8 @@ void PowerScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             D_800E7C80 = 0;
             state++;
         }

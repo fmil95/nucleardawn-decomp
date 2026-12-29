@@ -4,12 +4,12 @@
 /* Base class of the enemies */
 
 #include "game.h"
+#include "debug_print.h"
+#include "weapon.h"
 #include "stage.h"
+#include "skeleton.h"
+#include "enemy_fx.h"
 #include <abs.h>
-
-/* Debug output that was compiled out */
-inline void DebugPrintColor(s32 mask, s32 color, const char* format, ...) {}
-inline void DebugPrint(s32 mask, const char* format, ...) {}
 
 extern Task* D_800CA374; /* parent of the effects */
 
@@ -46,10 +46,8 @@ public:
 extern "C" {
 void func_80056FA8(void*, s32);
 void func_80078C98(HitInfo* hit);
-void func_800787B8(HitInfo* target, s32 weapon, Vec3 pos, s32 area, s32, s32, s32);
 void func_80039FC0(s32 voice, s32, s32);
 void func_8003A098(s32 voice);
-Vec3 func_80078B7C(HitInfo* hit, s32 area, Vec3 pos, s32 owner);
 }
 
 inline Vec3 GetPlayerPos() {
@@ -60,14 +58,8 @@ inline SVec GetPlayerRot() {
     return *(SVec*)&D_800CA2E4->unk260->rot;
 }
 
-inline void FireAt(HitInfo* target, s32 weapon, const Vec3& pos, s32 area, s32 b, s32 miss) {
-    func_800787B8(target, weapon, pos, area, b, miss, 0x100);
-}
-
 /* One step towards 0 */
 inline s32 CountDown(s16 n) { return n <= 0 ? n + (n < 0) : n - 1; }
-
-inline Vec3 AimPoint(HitInfo* hit, s32 area, Vec3 pos, s32 owner) { Vec3 p = pos; return func_80078B7C(hit, area, p, owner); }
 
 /* Order an enemy carries out */
 struct Command {
@@ -85,17 +77,6 @@ struct Command {
     }
 };
 
-struct WeaponInfo {
-    s16 unk00[3];
-    s16 unk06;
-    s16 unk08;
-    s16 unk0A;
-    u8 unk0C[0xE];
-    s16 speed;
-    u8 unk1C[4];
-    s32 unk20;
-};
-
 /* Weapons of each enemy type */
 struct WeaponSet {
     s16 no0;
@@ -103,7 +84,6 @@ struct WeaponSet {
 };
 
 extern WeaponSet D_800C9BF8[];
-extern WeaponInfo D_800CBE30[];
 
 struct FastParam {
     s16 time;
@@ -115,31 +95,6 @@ struct MotionSet {
     u16 no;
     s16 motions[3];
 };
-
-struct Bone {
-    u8 unk00[0x30];
-    Model* model;
-    u8 unk34[0x18];
-};
-
-struct BoneList {
-    u8 unk00[8];
-    Bone* bones;
-
-    Bone* Get(s32 no);
-};
-
-class Skeleton {
-public:
-    u8 unk00[0x1C];
-    BoneList list;
-
-    Bone* GetBone(s32 no) { return list.Get(no); }
-    MATRIX GetMatrix(s32 no) { return GetBone(no)->model->local; }
-};
-
-/* Defined behind GetBone, which therefore calls it */
-inline Bone* BoneList::Get(s32 no) { return &bones[no]; }
 
 inline MATRIX GetPlayerMatrix() {
     return *(MATRIX*)&D_800CA2E4->unk260->unk48->GetBone(0)->model->local;

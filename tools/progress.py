@@ -122,7 +122,7 @@ def measures(functions: list[tuple[int, bool]]) -> dict:
 def measure() -> dict:
     """The report: totals, one category per binary and one unit per source file."""
     table = read_table()
-    todo = {pair for path in (ROOT / "src").rglob("*.cpp") for pair in INCLUDE_ASM.findall(path.read_text())}
+    todo = {pair for path in (ROOT / "src").rglob("*.c*") for pair in INCLUDE_ASM.findall(path.read_text())}
     if unknown := sorted(f"{source}: {name}" for source, name in todo if name not in table.get(source, {})):
         sys.exit("progress: INCLUDE_ASM of functions that are not in config/functions.txt:\n  "
                  + "\n  ".join(unknown) + "\nRun `ninja` and then `tools/progress.py update`.")

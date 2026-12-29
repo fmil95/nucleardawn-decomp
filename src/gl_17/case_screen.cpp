@@ -146,7 +146,7 @@ void CaseScreen::Step() {
         break;
     case 300:
         if (count >= 30) {
-            D_800C8000->func_80035D24(0x180, (Voice*)D_800C8000->unkVirtual11(0));
+            D_800C8000->func_80035D24(0x180, (Voice*)D_800C8000->func_80036E4C(0));
             state = 500;
         }
         break;
@@ -157,8 +157,8 @@ void CaseScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
             D_800DE108 = 0;
         }

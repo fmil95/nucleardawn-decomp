@@ -76,7 +76,6 @@ extern PictureShow* D_800D5118;
 
 extern "C" {
 s32 func_800D8BCC(EndTask* task);
-void func_8002B264(s32, const char*);
 void func_8002DA2C(RECT* rect, s32 r, s32 g, s32 b);
 void SetPicturePoly(QuadPoly* poly, s32 x, s32 y, s32 w, s32 h, s32 u, s32 v, s32 clut, s32 tpage);
 extern const char D_8001280C[];

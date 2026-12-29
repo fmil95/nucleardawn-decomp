@@ -3,6 +3,7 @@
 
 #include "game.h"
 #include "stage.h"
+#include "push_box.h"
 #include "../gl_20/cars.h"
 
 struct ShortRot {

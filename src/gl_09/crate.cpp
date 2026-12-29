@@ -23,7 +23,7 @@ Crate::Crate(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
     box->SetPos(&pos);
     box->SetAngle(rot.vy);
     box->func_800773DC(depth, width, height);
-    box->unk60 = 0;
+    box->radius = 0;
     box->Enable();
     D_800CB61C->func_80076B50(box);
 
@@ -41,9 +41,9 @@ Crate::Crate(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
 
 s32 Crate::Update() {
     PushBox* b = box;
-    if (b->unk5C == 1) {
+    if (b->pushState == 1) {
         pos = b->pos;
-        b->unk5C = 0;
+        b->pushState = 0;
     }
     if (D_800CA2E4->unk74 != 0 || view == -1234) {
         Vec3 center = pos;
@@ -119,7 +119,7 @@ Crate* func_800E5564(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s
 }
 
 inline ModelData* func_800E55DC(Resource* model) {
-    return (ModelData*)model->data;
+    return (ModelData*)model->info;
 }
 
 } // extern "C"

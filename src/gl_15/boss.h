@@ -2,16 +2,7 @@
 #define GL_15_BOSS_H
 
 #include <enemy.h>
-
-/* Object that the boss throws at the player */
-class ThrownShot : public Task {
-public:
-    u8 unk1C[0x4C];
-
-    ThrownShot(Vec3* from, SVec* dir, Collider* self, s32 distance); /* func_800C0C3C */
-    virtual s32 Update();
-    virtual ~ThrownShot();
-};
+#include "thrown_shot.h"
 
 inline s32 GetPlayerMotion() { return D_800CA2E4->unk260->motion; }
 

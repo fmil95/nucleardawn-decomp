@@ -1,8 +1,11 @@
 #ifndef GL_28_ROLL_H
 #define GL_28_ROLL_H
 
+#include "text_line.h"
+#include "text_tools.h"
 #include "game.h"
 #include <strings.h>
+#include "prim_list.h"
 
 /* Gouraud shaded polygon */
 class PolyG4 : public POLY_G4 {
@@ -27,80 +30,11 @@ public:
     }
 };
 
-/* One line of text */
-class TextLine {
-public:
-    u8 unk00[0x10];
-    SVec2 pos;
-    SVec2 drawPos;
-    u8 unk18[6];
-    s16 brightness;
-    u8 unk20;
-    u8 unk21;
-    u8 unk22;
-    u8 unk23[5];
-
-    TextLine(s32 x, s32 y, s32 color);
-    virtual ~TextLine();
-    void func_8003F898(OrderTable* ot, s32 pri); /* draw */
-    void func_8003FDDC(); /* clear */
-    void func_8003FDFC(const char* text, s32 len); /* set text */
-    void func_8003FF90(SVec2 size, SVec2 pos);
-    void* operator new(size_t size) { return malloc3(size); }
-
-    void SetPos(s16 x, s16 y) {
-        pos.x = x;
-        pos.y = y;
-        drawPos = pos;
-        unk22 = 2;
-    }
-    void SetColor(s32 color) {
-        unk20 = color;
-        unk22 = 2;
-    }
-    void Draw(OrderTable* ot) { func_8003F898(ot, 1); }
-};
-
 inline void SetRGB(CVECTOR* color, s32 r, s32 g, s32 b) {
     color->r = r;
     color->g = g;
     color->b = b;
 }
-
-/* Drawing environment of a screen area */
-class Viewport {
-public:
-    u8 unk00[0xA];
-    u16 flags;
-    u8 unk0C[0x10];
-    CVECTOR color;
-    u8 unk20[5];
-    u8 unk25;
-    u8 unk26[0xBA];
-
-    Viewport(s32, s32 x, s32 y, s32 x2, s32 y2, s32 w, s32 h);
-    ~Viewport();
-    void SetMode(s32 mode) {
-        flags &= ~0x10;
-        unk25 = mode;
-        flags |= 4;
-    }
-    void SetPri(s32 n) { unk25 = n; }
-    void SetColor(s32 r, s32 g, s32 b) {
-        SetRGB(&color, r, g, b);
-    }
-};
-
-/* Ordering table with its own buffers */
-class PrimList : public OrderTable {
-public:
-    PrimList(s32, s32, s32, s32, s32);
-    ~PrimList();
-    void Add(s32 pri, void* prim) {
-        u32* tag = GetTag(pri);
-        addPrim(tag, prim);
-    }
-};
 
 inline void SetRect(SVec2& v0, SVec2& v1, SVec2& v2, SVec2& v3, s32 left, s32 top, s32 right, s32 bottom) {
     v0.x = left;

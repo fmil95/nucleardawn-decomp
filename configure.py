@@ -32,7 +32,7 @@ MACROS = "include/macro.inc include/labels.inc include/gte_macros.inc"
 class Target:
     name: str
     original: str                 # path under disks/us/
-    gcc: str = "2.8.1"            # tools/gcc-<version> (decompals/old-gcc)
+    gcc: str = "2.8.0"            # tools/gcc-<version> (decompals/old-gcc)
     aspsx: str = "2.86"           # ASPSX version emulated by maspsx
     g: int = 0                    # -G: the game code does not use $gp
     cflags: list[str] = field(default_factory=lambda: ["-O2"])
@@ -43,7 +43,7 @@ class Target:
     expand_div: frozenset[str] = frozenset()
 
 
-TARGETS = {"main": Target("main", "SLUS_011.51", expand_div=frozenset({"main/main_80021AB4"}))}
+TARGETS = {"main": Target("main", "SLUS_011.51", expand_div=frozenset({"main/sound_driver"}))}
 TARGETS |= {n: Target(n, f"overlays/{n}.bin") for n in (f"gl_{i:02}" for i in range(30))}
 # Text tables: every string stays next to its table in .data, never merged
 for _n, _file in (("gl_04", "message"), ("gl_04", "place"), ("gl_28", "text"),
@@ -206,6 +206,7 @@ rule configure
               f"  gccdir = tools/gcc-{t.gcc}\n  aspsx = {t.aspsx}\n  g = {t.g}\n"
               f"  cflags = {' '.join(t.cflags + (t.cxxflags if src.endswith('.cpp') else []) + t.file_cflags.get(str(rel), []))}\n"
               + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else "")
+              + ("  move_vtables = 2\n" if str(rel) == "main/human" else "")
               + ("  move_vtables = 1\n" if str(rel).endswith(("/enemy", "/enemy1", "/enemy2", "/enemy3", "/enemy4", "/boss")) else ""))
         ld = f"linker/{t.name}.ld"
         elf, binary = f"build/{t.name}/{t.name}.elf", f"build/{t.name}/{Path(t.original).name}"
@@ -239,7 +240,7 @@ def main() -> None:
 
     if not args.no_split:
         todo = [TARGETS[n] for n in args.targets or TARGETS]
-        sources = set((ROOT / "src").rglob("*.cpp"))
+        sources = set((ROOT / "src").rglob("*.c*"))
         with ThreadPoolExecutor(args.j) as pool:
             errors = [e for e in pool.map(run_splat, todo) if e]
         wrap_new_sources(sources)

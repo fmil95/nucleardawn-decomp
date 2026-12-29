@@ -205,8 +205,8 @@ void CardWriterScreen::Step() {
         func_800BE164(brightness);
         if (count > 16) {
             lamp = OFF;
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
         }
         break;

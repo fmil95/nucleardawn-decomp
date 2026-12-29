@@ -2,7 +2,7 @@
 #include "event_screen.h"
 #include "gte_ext.h"
 
-void* D_800E0DE8[3] = { &D_800E9FD0, &D_800E9FE0, NULL };
+RailShape* D_800E0DE8[3] = { &D_800E9FD0, &D_800E9FE0, NULL };
 
 void Car::Init(CarInfo* info, s32 newArea, World* world, s32 bank) {
     Free();
@@ -24,8 +24,8 @@ void Car::Init(CarInfo* info, s32 newArea, World* world, s32 bank) {
     root->model = nodes[0];
     world->nodes.Add(&root->link);
     pos.Set(info->nodes);
-    unk28 = info->unk10;
-    unk2A = info->unk12;
+    back = info->unk10;
+    front = info->unk12;
     farCount = 0;
     nearCount = 0;
     while (info->farParts[farCount].model != 0) {
@@ -170,10 +170,10 @@ void Car::MoveCollider(Matrix* m) {
 }
 
 s32 PlayerTrain::Update() {
-    motion.func_800372C8(speed, cars, count);
+    ride.func_800372C8(speed, cars, count);
     UpdateCars();
     if (GetFlag(3)) {
-        func_80037820(motion.unk00, &D_800C8004->objects, (Matrix*)&D_800C8004->unkC4[8], D_800E0DE8[kind]);
+        ride.track.info->func_80037820((ZTable*)&D_800C8004->objects, &D_800C8004->view, D_800E0DE8[kind]);
     }
     if (GetFlag(4)) {
         if (time <= 0) {
@@ -233,7 +233,7 @@ inline Car::Car() {
 
 inline Car::~Car() { Free(); }
 
-inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Sky* sky, s32 firstArea, s32 bank)
+inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Ground* ground, s32 firstArea, s32 bank)
     : Task(parent, id, 2) {
     s32 n = 0;
 
@@ -246,24 +246,24 @@ inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, Wor
         n--;
         cars[n].Init(infos[n], firstArea + n, world, bank);
     }
-    motion.func_800386CC(D_800C8008, a, sky);
-    motion.func_80038614(0);
+    ride.func_800386CC(D_800C8008, a, ground);
+    ride.func_80038614(0);
     kind = newKind;
     speed = 400;
 }
 
-OtherTrain::OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea)
-    : Cars(parent, id, infos, a, 0, world, sky, firstArea, 0x08070000) {
+OtherTrain::OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
+    : Cars(parent, id, infos, a, 0, world, ground, firstArea, 0x08070000) {
     if (D_800C5640->func_8001CD64(0x6A0)) {
-        motion.func_80038614(0);
+        ride.func_80038614(0);
     } else {
-        motion.func_80038614(0xF230);
+        ride.func_80038614(0xF230);
     }
     offset = 0;
 }
 
 s32 OtherTrain::Update() {
-    motion.func_800372C8(speed + offset / 32, cars, count);
+    ride.func_800372C8(speed + offset / 32, cars, count);
     UpdateCars();
     if (GetFlag(3)) {
         if (--speed == 0) {
@@ -276,7 +276,7 @@ s32 OtherTrain::Update() {
 }
 
 s32 LastCars::Update() {
-    motion.func_800372C8(speed + offset / 32, cars, count);
+    ride.func_800372C8(speed + offset / 32, cars, count);
     UpdateCars();
     return D_800C5640->func_8001CD64(0x69F) ? 2 : 0;
 }
@@ -399,14 +399,14 @@ inline HitTable* HitShape::Free(HitTable* first) {
     return NULL;
 }
 
-inline LastCars::LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Sky* sky, s32 firstArea)
-    : Cars(parent, id, infos, a, 0, world, sky, firstArea, 0x08080000) {
-    motion.func_80038614(0x60E0);
+inline LastCars::LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
+    : Cars(parent, id, infos, a, 0, world, ground, firstArea, 0x08080000) {
+    ride.func_80038614(0x60E0);
     offset = 0;
 }
 
-inline PlayerTrain::PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Sky* sky, s32 newFirstArea, s32 bank)
-    : Cars(parent, id, newInfos, a, newKind, world, sky, newFirstArea, bank) {
+inline PlayerTrain::PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Ground* ground, s32 newFirstArea, s32 bank)
+    : Cars(parent, id, newInfos, a, newKind, world, ground, newFirstArea, bank) {
     infos = newInfos;
     firstArea = newFirstArea;
     if (bank == 0x08060000) {

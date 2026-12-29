@@ -135,7 +135,7 @@ void SlideDoor::DrawDoor() {
         Move(&center, rot.vy, area.radius / 2);
         p.y -= 0x80;
         Vec3 eye;
-        D_800CC5FC->GetPos(&eye);
+        GetCameraPos(&eye);
         if (rot.vy & 0x400) {
             if (eye.z - pos.z < 0) {
                 p.z += 80;

@@ -12,7 +12,7 @@ PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2) {
     *this->resultPtr = -1;
     D_800E3D40 = this;
     this->loader = loader;
-    ot = new PanTable(D_800C7654->unk08 - 2, 16, 0x1000, 40, 0xFFC);
+    ot = new PanTable(D_800C7654->priority - 2, 16, 0x1000, 40, 0xFFC);
     ot->func_80046990(0x2000, 0x80119000);
     ot->buffer &= ~2;
     view.func_8004D644(0x2AA, 0x1000, 40, 0xFFC);
@@ -27,8 +27,8 @@ PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2) {
     lights.ambient.Set(0x200, 0x200, 0x200);
     messageBox = new MessageBox(0, ot, this, 1);
     MakeFade();
-    background = new Background(ot);
-    background->flags |= 0xFFFF;
+    background = new DebugPrinter(ot);
+    background->mask |= 0xFFFF;
     state = 0;
     count = 0;
     frame = 0;

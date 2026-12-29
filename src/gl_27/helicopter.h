@@ -1,6 +1,7 @@
 #ifndef GL_27_HELICOPTER_H
 #define GL_27_HELICOPTER_H
 
+#include <light.h>
 #include "enemy.h"
 
 inline void* operator new(size_t size) { return malloc3(size); }
@@ -11,7 +12,7 @@ inline void operator delete(void* ptr) {
     }
 }
 
-class Motion;
+class FlyMotion;
 
 struct EnemyState {
     EnemyWork* work;
@@ -52,26 +53,11 @@ struct FlyVec : public SVECTOR {
     s32 Z() const { return vz; }
 };
 
-class BoxCollider : public ColliderBase {
-public:
-    s16 angle;
-    u8 unk56[6];
-
-    void SetBox(s32 area, s32 newTop, s32 newBottom) {
-        top = newTop;
-        bottom = newBottom;
-        unk2C = 0;
-        SetOwner(area);
-    }
-    void SetPos(const FlyVec* v) {
-        pos.x = v->GetX();
-        pos.y = v->GetY();
-        pos.z = v->GetZ();
-    }
-    void SetTurn(s16 n) { angle = n; }
-    BoxCollider();
-    virtual ~BoxCollider();
-};
+inline void BoxCollider::SetPos(const FlyVec* v) {
+    pos.x = v->GetX();
+    pos.y = v->GetY();
+    pos.z = v->GetZ();
+}
 
 class Helicopter : public Task {
 public:
@@ -84,7 +70,7 @@ public:
     Voice voice;
     s32 no;
     BoxCollider collider;
-    Motion* motion;
+    FlyMotion* motion;
     u16 maxEnergy;
     u16 energy;
     u16 time;
@@ -93,28 +79,28 @@ public:
     virtual s32 Update();
     virtual ~Helicopter();
 
-    Motion* NewPatrol();
+    FlyMotion* NewPatrol();
     void Move();
     void CreateModels(Model* parent);
 };
 
 /* What the helicopter does; the next one follows when it is over */
-class Motion {
+class FlyMotion {
 public:
-    Motion* next;
+    FlyMotion* next;
     FlyVec move; /* in this frame */
     FlyVec turn;
 
-    Motion(Motion* newNext) {
+    FlyMotion(FlyMotion* newNext) {
         next = newNext;
         move.Set(0, 0, 0);
         turn.Set(0, 0, 0);
     }
-    virtual ~Motion();
-    virtual Motion* Step(Helicopter* heli) = 0; /* NULL: over */
+    virtual ~FlyMotion();
+    virtual FlyMotion* Step(Helicopter* heli) = 0; /* NULL: over */
 
-    Motion* TakeNext() {
-        Motion* n = next;
+    FlyMotion* TakeNext() {
+        FlyMotion* n = next;
 
         next = NULL;
         return n;
@@ -122,7 +108,7 @@ public:
 };
 
 /* Flies around within a box and looks for the player */
-class Patrol : public Motion {
+class Patrol : public FlyMotion {
 public:
     FlyVec min;
     FlyVec max;
@@ -133,24 +119,24 @@ public:
     s16 time;
     s16 lostTime; /* while the player is on the other side */
 
-    Patrol(Motion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime);
-    virtual Motion* Step(Helicopter* heli);
+    Patrol(FlyMotion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 /* Flies aside when the player aims at it */
-class Evade : public Motion {
+class Evade : public FlyMotion {
 public:
     FlyVec dir;
     u16 maxSpeed;
     u16 speed;
     u16 time;
 
-    Evade(Motion* next, s16 newSpeed, s16 newTime);
-    virtual Motion* Step(Helicopter* heli);
+    Evade(FlyMotion* next, s16 newSpeed, s16 newTime);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 /* Flies to a place */
-class MoveTo : public Motion {
+class MoveTo : public FlyMotion {
 public:
     FlyVec pos;
     FlyVec rot;
@@ -159,34 +145,21 @@ public:
     s16 time;
     s16 left;
 
-    MoveTo(Motion* next, s16 newTime);
-    MoveTo(Motion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime);
-    virtual Motion* Step(Helicopter* heli);
-};
-
-/* Light in front of the gun */
-class GlowNode : public RefObj {
-public:
-    Ref<Model> model;
-    s32 flags; /* 1: visible */
-    Link link;
-    FlyVec scale;
-    s32 texture;
-
-    GlowNode(); /* func_8004FB5C */
-    virtual ~GlowNode();
+    MoveTo(FlyMotion* next, s16 newTime);
+    MoveTo(FlyMotion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 /* Fires the machine gun at the player */
-class Gun : public Motion {
+class Gun : public FlyMotion {
 public:
     Voice voice;
     Ref<GlowNode> glow;
     Vec3 muzzles[2];
     s16 time;
 
-    Gun(Motion* next, s16 newTime);
-    virtual Motion* Step(Helicopter* heli);
+    Gun(FlyMotion* next, s16 newTime);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 /* Was hit */
@@ -195,29 +168,23 @@ public:
     FlyVec startPos;
     FlyVec startRot;
 
-    Hit(Motion* next, s16 time);
-    virtual Motion* Step(Helicopter* heli);
+    Hit(FlyMotion* next, s16 time);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 class Crash : public MoveTo {
 public:
-    Crash(Motion* next, s16 time);
-    virtual Motion* Step(Helicopter* heli);
+    Crash(FlyMotion* next, s16 time);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 /* Fires the missiles at the end */
-class Attack : public Motion {
+class Attack : public FlyMotion {
 public:
     s32 time;
 
-    Attack(Motion* next);
-    virtual Motion* Step(Helicopter* heli);
-};
-
-/* What a model hangs on */
-struct ModelParent {
-    u8 unk00[0x10];
-    Model* model;
+    Attack(FlyMotion* next);
+    virtual FlyMotion* Step(Helicopter* heli);
 };
 
 class Missile : public Task {

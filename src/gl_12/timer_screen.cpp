@@ -113,7 +113,7 @@ void TimerScreen::Step() {
         break;
     case 200:
         if (count >= 16) {
-            D_800C8000->func_80035D24(0x13F, (Voice*)D_800C8000->unkVirtual11(0));
+            D_800C8000->func_80035D24(0x13F, (Voice*)D_800C8000->func_80036E4C(0));
             state++;
         }
         break;
@@ -134,8 +134,8 @@ void TimerScreen::Step() {
         }
         func_800BE164(brightness);
         if (count >= 17) {
-            picture->unk14 = 0;
-            SetResult(result);
+            picture->data = 0;
+            SetScreenResult(this, result);
             state++;
             D_800E16C0 = 0;
         }

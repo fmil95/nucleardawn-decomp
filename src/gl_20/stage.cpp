@@ -5,7 +5,7 @@ inline s32 GetCamera() { return D_800CA2E4->unk4C; }
 
 inline s32 IsInside() {
     return GetCamera() != 32 && GetCamera() != 33 && GetCamera() != 35 && GetCamera() != 34 && GetCamera() != 31 &&
-           D_800CC5FC->unk4A == 0;
+           D_800CC5FC->turnTime == 0;
 }
 
 inline s32 IsAtRear(Vec3* pos) { return pos->y >= -255 && pos->z >= 0xA61; }

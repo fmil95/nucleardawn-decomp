@@ -407,7 +407,7 @@ s32 PrimModelTask::Update() {
     Negate((MatrixRow*)m.m[1]);
     Negate((MatrixRow*)m.m[2]);
     gte_SetLightMatrix(&m);
-    func_80046D5C(model.GetModel(), D_800CDEA0, 0, 0);
+    func_80046D5C(model.GetModel(), (ZTable*)D_800CDEA0, 0, NULL);
     D_800C7660->func_80030EFC();
     return 0;
 }
@@ -629,7 +629,7 @@ inline s32 TextureInfo::GetHeight() { return h; }
 
 inline s32 TextureInfo::GetWidth() { return w; }
 
-inline ModelData* Resource::GetModel() { return (ModelData*)data; }
+inline ModelData* Resource::GetModel() { return info; }
 
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" {

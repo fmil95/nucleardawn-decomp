@@ -22,7 +22,7 @@ MessageBar::MessageBar(Task* parent) : Task(parent, 0, 2) {
     markerOn = 0;
     markerTime = 0;
     texts = NULL;
-    unk3C = 0;
+    window = NULL;
 
     SVec2 pos;
     SVec2 clut;
@@ -243,7 +243,7 @@ void MessageBar::ShowText() {
                     }
                     break;
                 }
-                texts[i]->SetColor(7);
+                SetTextColor(texts[i], 7);
                 texts[i]->func_8003FDFC(text, -1);
             } else {
                 end = 1;
@@ -287,7 +287,7 @@ void MessageBar::ShowText() {
                     }
                     break;
                 }
-                texts[i]->SetColor(7);
+                SetTextColor(texts[i], 7);
                 texts[i]->func_8003FDFC(text, -1);
             } else {
                 end = 1;
@@ -343,7 +343,7 @@ void MessageBar::ShowCheck() {
                 wait = 1;
                 break;
             }
-            texts[i]->SetColor(7);
+            SetTextColor(texts[i], 7);
             texts[i]->func_8003FDFC(text, -1);
         } else {
             end = 1;
@@ -367,7 +367,7 @@ void MessageBar::ShowGive() {
     s32 colors[2][2] = { { 7, 5 }, { 5, 7 } };
     const char* const* lines = NULL;
 
-    texts[0]->SetColor(2);
+    SetTextColor(texts[0], 2);
     switch (D_800CDEA0->item) {
     case 46:
         lines = D_8010E754[17];

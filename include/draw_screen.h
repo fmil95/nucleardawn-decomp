@@ -1,44 +1,38 @@
 #ifndef DRAW_SCREEN_H
 #define DRAW_SCREEN_H
 
-#include "prim.h"
+#pragma interface
 
-/* Color behind everything */
-struct BackColor {
-    u8 r;
-    u8 g;
-    u8 b;
+#include "viewport.h"
 
-    void Set(s32 nr, s32 ng, s32 nb) {
-        r = nr;
-        g = ng;
-        b = nb;
-    }
-};
-
-/* Settings of the picture that is drawn; "changed" counts the buffers that
- * still have to take them over */
-class DrawScreen {
+/* The whole screen: it also swaps the buffers */
+class DrawScreen : public Viewport {
 public:
-    u8 unk00[8];
-    u16 unk08;
-    u16 flags; /* bit 0: buffer that is drawn */
-    u8 unk0C[4];
-    PrimXY offset[2];
-    s16 width;
-    s16 height;
-    BackColor back;
-    u8 unk1F[6];
-    s8 changed;
+    enum { e24Bit = 0x20, eInterlaced = 0x40 };
 
+    DISPENV disp[2];
+    RECT area; /* visible part of the television */
+
+    DrawScreen(s32 x0, s32 y0, s32 x1, s32 y1, u32 size);
+    virtual ~DrawScreen();
+    virtual u32* GetOrderTable();
+    s32 NeedsBothFields();
+    void SetDisplay(s32 no); /* set the environment of a buffer */
+    s32 IsInterlaced() {
+        s32 f = flags;
+        return (f >> 6) & 1;
+    }
+    void* operator new(size_t size) { return malloc3(size); }
     void SetBack(s32 r, s32 g, s32 b) {
         back.Set(r, g, b);
         changed = 2;
     }
+    void SetBackColor(u32 color) {
+        *(u32*)&back = color;
+        changed = 2;
+    }
     void Hide() { changed = 2; flags &= ~0x10; }
     void Show() { changed = 2; flags |= 0x10; }
-    s32 GetOffsetX(s32 n) { return offset[n].x; }
-    s32 GetOffsetY(s32 n) { return offset[n].y; }
     void SetOffset(s32 n, s32 x, s32 y) {
         offset[n].Set(x, y);
         changed = 2;
@@ -58,6 +52,22 @@ public:
     void ClearFlag10() {
         flags &= ~0x10;
         changed = 2;
+    }
+    s32 Is24Bit() {
+        s32 f = flags;
+        return (f >> 5) & 1;
+    }
+    void ShowBuffer(s32 no) {
+        PutDispEnv(&disp[no]);
+        PutDrawEnv(&draw[no]);
+    }
+    void Set24Bit() {
+        changed = 2;
+        flags |= 0x20;
+    }
+    void Clear24Bit() {
+        changed = 2;
+        flags &= ~0x20;
     }
     void Enable() {
         changed = 2;

@@ -6,16 +6,6 @@
 #include "load_task.h"
 #include "route_map.h"
 
-/* The selected frame has another color */
-class ColorSprite : public Sprite {
-public:
-    s32 color;
-
-    ColorSprite(const SpriteDef* defs, s32 frame, s32 selectedColor, s32 color);
-    void func_800A0DBC(); /* previous */
-    void func_800A0E98(); /* next */
-};
-
 class TilePoly {
 public:
     u32 tag;

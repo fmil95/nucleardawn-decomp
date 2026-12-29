@@ -1,9 +1,9 @@
 #ifndef GL_11_PLAN_SCREEN_H
 #define GL_11_PLAN_SCREEN_H
 
+#include "game_state.h"
 #include "event_screen.h"
 
-extern s32 D_800C5628; /* language */
 
 /* Picture with text, one for each language */
 class PlanScreen : public EventScreen {

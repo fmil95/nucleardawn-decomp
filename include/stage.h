@@ -112,7 +112,7 @@ struct ScriptArea {
     s32 unk10;
 };
 
-extern "C" void func_8009E6A0(MessageInfo* messages);
+extern "C" s32 func_8009E6A0(MessageInfo* messages);
 
 inline void PlaceItem(s32 type, s32 count, s32 x, s32 y, s32 z, s32 a, s32 flag, s32 b) {
     Vec3 pos;

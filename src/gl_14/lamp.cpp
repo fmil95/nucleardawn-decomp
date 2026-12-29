@@ -51,7 +51,7 @@ Lamp* func_800E3B7C(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s3
 }
 
 inline void* func_800E3BF4(Resource* model) {
-    return model->data;
+    return model->info;
 }
 
 } // extern "C"

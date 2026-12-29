@@ -5,43 +5,30 @@
 
 #include "game.h"
 #include "sound.h"
+#include "scene.h"
+#include "message_box.h"
+#include "picture_view.h"
 #include <inline_c.h>
-
-class MessageBox : public Task {
-public:
-    u8 unk1C[0x1E];
-    s16 answer;
-    u8 unk3C[0x208];
-
-    MessageBox(s32, OrderTable* ot, Task* parent, s32);
-
-    void func_800BEC2C(s32 x, s32 y, s32, s32, const char* const* text, s32);
-    void func_800BF9D4();
-};
-
-class PictureView {
-public:
-    u8 unk00[0x14];
-    s32 unk14;
-
-    void func_800BE764(s32 addr); /* decode */
-};
 
 /* Close-up picture with a question */
 class EventScreen : public Screen {
 public:
-    u8 unk30[0x24];
-    Matrix view;
-    u8 unk74[0x68];
-    OrderTable* ot;
+    Ref<Model> camera;
+    Lights lights;
+    ViewPoint view;
+    PanTable* ot;
     PictureView* picture;
     MessageBox* messageBox;
-    u8 unkE8[0x64];
+    GradPoly fade[2];
+    ModePrim fadeMode[2];
+    FileLoader* loader;
+    DebugPrinter* background;
+    s32 frame;
     s32 state;
     s32 count;
     s32 type;
-    s32 unk158;
-    s32* resultPtr;
+    s32 ownResult;
+    s32* resultPtr; /* -1: not finished */
     s32 pictureAddr;
     s32 unk164;
 
@@ -51,11 +38,18 @@ public:
     virtual void Step();
     virtual s32 func_800BE4BC();
     OrderTable* func_800BE5F8();
-    MATRIX* GetView() { return &view; }
-    void SetResult(s32 n) { *resultPtr = n; }
-    void func_800BE164(s16 brightness);
-    void func_800BE364(s32 file);
+    void func_800BE028();               /* create the fade */
+    void func_800BE164(s16 brightness); /* draw the fade */
+    void func_800BE364(s32 file);       /* load a picture */
+    void func_800BE3CC();               /* close the file */
+    s32 func_800BE420(s32 file);        /* open the file */
+    void func_800BE4C4();               /* delete all */
 };
+
+inline void SetScreenResult(EventScreen* screen, s32 n) { *screen->resultPtr = n; }
+inline MATRIX* GetScreenView(EventScreen* screen) { return &screen->view; }
+
+extern EventScreen* D_800D03AC; /* the open one */
 
 extern "C" {
 void func_8004D9D4(MATRIX* view, MATRIX* m, s32);
