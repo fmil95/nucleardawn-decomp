@@ -151,6 +151,40 @@ public:
     }
 };
 
+/* Triangle of one color */
+class TrianglePrim {
+public:
+    u32 tag;
+    PrimColor color;
+    PrimXY xy0;
+    PrimXY xy1;
+    PrimXY xy2;
+
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        color.code = newCode;
+    }
+    TrianglePrim() { Init(0x20, 4); }
+    /* Everything but the tag */
+    void operator=(const TrianglePrim& p) {
+        color.Copy(p.color);
+        xy0 = p.xy0;
+        xy1 = p.xy1;
+        xy2 = p.xy2;
+    }
+    void SetRGB(s32 r, s32 g, s32 b) {
+        color.r = r;
+        color.g = g;
+        color.b = b;
+    }
+    void SetXY(PrimXY* xy) {
+        *(u32*)&xy0 = *(u32*)&xy[0];
+        *(u32*)&xy1 = *(u32*)&xy[1];
+        *(u32*)&xy2 = *(u32*)&xy[2];
+    }
+    void SetSemiTrans() { color.SetSemiTrans(); }
+};
+
 /* Line of one color */
 class LinePrim {
 public:

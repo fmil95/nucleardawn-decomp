@@ -2030,10 +2030,12 @@ main/unpacker
     0x196c Read__8UnpackerPUii
     0x24 SetData__8UnpackerPUii
 
-main/main_800AF7A4
-    0x154 func_800AF7A4
-    0x60 func_800AF8F8
-    0x50 func_800AF958
+main/map_input
+    0x154 Update__8MapInput
+    0x60 _._8MapInput
+    0x50 __8MapInputP4TaskUi
+
+main/main_800AF9A8
     0x76c func_800AF9A8
     0x328 func_800B0114
     0x360 func_800B043C
@@ -2052,11 +2054,15 @@ main/main_800AF7A4
     0x48 func_800B28D0
     0xc func_800B2918
     0xc func_800B2924
-    0x38c func_800B2930
-    0x310 func_800B2CBC
-    0x9c func_800B2FCC
-    0xa0 func_800B3068
-    0x58 func_800B3108
+
+main/ray
+    0x38c DrawRay__3Ray
+    0x310 Start__3RayP6MatrixSci
+    0x9c Update__3Ray
+    0xa0 __3RayP4TaskUiiP6MatrixSci
+    0x58 _._3Ray
+
+main/main_800B3160
     0x2bc func_800B3160
     0x54 func_800B341C
     0x94 func_800B3470
