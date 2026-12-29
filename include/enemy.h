@@ -284,7 +284,7 @@ public:
     virtual s32 func_800A7EC0(s32 count);
     virtual s32 func_800A8264(s32 weapon);
     virtual s32 func_800A455C();
-    virtual s32 func_800A4B98();
+    virtual s32 func_800A4B98(s32 weapon, s32);
     virtual s32 func_800A4F30(s32 no);
 
     s32 func_8005423C(s32 motion, s32); /* set motion */
@@ -294,6 +294,7 @@ public:
     void func_80056BE8(s32 no, s32, s32);
     s32 func_80055D10(s32, s32 area, s32 sector); /* jump */
     s32 func_800A510C(s32);
+    s32 func_800A5208(s32 sector, s32 area); /* angle to a sector */
     s32 func_800566C4(s32 sound, s32);
     s32 func_800A493C(HitInfo* hit);
     s32 func_80058AF4(const void*);

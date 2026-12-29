@@ -90,3 +90,4 @@ __5SightP4Taskiii = 0x80097738;
 __8SplinterP4TaskiiG4Vec3i = 0x800B4684;
 __11SmokePillarP4TaskiiP4Vec3i = 0x800B4570;
 __builtin_delete = 0x8002CBEC;
+__10ThrownShotP4Vec3P4SVecP8Collideri = 0x800C0C3C;

@@ -61,6 +61,8 @@ segments:
       - [0xd560, cpp, gl_15/start]
       - [0xe7c4, .rodata, gl_15/enemy]
       - [0xf120, rodata, rodata]
+      - [0xf4d0, .rodata, gl_15/boss]
+      - [0xfbd8, rodata, rodata3]
       - [0xfc28, .rodata, gl_15/generator]
       - [0xfc48, .rodata, gl_15/slider]
       - [0xfc68, rodata, rodata2]

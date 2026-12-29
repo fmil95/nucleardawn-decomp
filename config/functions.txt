@@ -3314,24 +3314,24 @@ gl_15/terminal
 
 gl_15/boss
     0x1ec __4BossPiPP9EnemyWorkP10EnemyParamii
-    0xd4 func_800E2B78
-    0x770 func_800E2C4C
-    0x1f4 func_800E33BC
-    0x61c func_800E35B0
-    0x684 func_800E3BCC
-    0x110 func_800E4250
-    0x1f0 func_800E4360
-    0x560 func_800E4550
-    0x2e8 func_800E4AB0
-    0x274 func_800E4D98
-    0x158 func_800E500C
-    0x120 func_800E5164
-    0xb4 func_800E5284
-    0xd0 func_800E5338
-    0x98 func_800E5408
-    0x54 func_800E54A0
-    0x20 func_800E54F4
-    0x10 func_800E5514
+    0xd4 GetLook__4BossP7Command
+    0x770 Think__4BossiP7Command
+    0x1f4 Follow__4BossiP7Command
+    0x61c Search__4BossiP7Command
+    0x684 Attack__4BossiP7Command
+    0x110 GetGoal__4Bossi
+    0x1f0 Turn__4BossP7Command
+    0x560 func_800A6F30__4BossiP7Command
+    0x2e8 func_800A7314__4BossiP7Command
+    0x274 func_800A4F30__4Bossi
+    0x158 func_800A770C__4BossiP7Command
+    0x120 func_800A7CF0__4Bossi
+    0xb4 IsProvoked__4Boss
+    0xd0 func_800A6B14__4BossiP7Command
+    0x98 Kick__4Boss
+    0x54 _._4Boss
+    0x20 Get__8BoneListi
+    0x10 DebugPrintColor__FiiPCce
 
 gl_15/generator
     0x218 __9GeneratorP10SpawnParamP4Taski
