@@ -2080,13 +2080,15 @@ main/shock_wave
     0xbc __9ShockWaveP4TaskUiiP4Vec3i
     0x58 _._9ShockWave
 
-main/main_800B4684
-    0x1cc func_800B4684
-    0x2c4 func_800B4850
-    0x368 func_800B4B14
-    0x38 func_800B4E7C
-    0x38 func_800B4EB4
-    0x48 func_800B4EEC
+main/scrap
+    0x1cc __5ScrapP4TaskUiiG4Vec3i
+    0x2c4 DrawPoly__5Scrap
+    0x368 Move__5Scrap
+    0x38 Update__5Scrap
+    0x38 CheckPri__5Scrap
+    0x48 _._5Scrap
+
+main/main_800B4F34
     0x42c func_800B4F34
     0x1c0 func_800B5360
     0x64 func_800B5520
