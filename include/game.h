@@ -246,6 +246,9 @@ public:
 template <class T>
 class Ref : public RefPtr<RefObj> {
 public:
+    Ref() {}
+    Ref(T* p) { Assign(p); }
+
     T* operator->() { return (T*)ptr; }
     operator T*() { return (T*)ptr; }
 

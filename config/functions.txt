@@ -2001,11 +2001,13 @@ main/shot_accel
     0xc GetModel__8Resource
     0x10 DebugPrint__FiiPCce
 
-main/main_800AC104
-    0x508 func_800AC104
-    0x98 func_800AC60C
-    0xac func_800AC6A4
-    0x74 func_800AC750
+main/skin
+    0x508 Update__4Skin
+    0x98 _._4Skin
+    0xac __4SkinP4TaskUiP5ModelN23P9ModelNodePC8SkinData
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/main_800AC7C4
     0x38c func_800AC7C4
     0x830 func_800ACB50
     0x8 func_800AD380

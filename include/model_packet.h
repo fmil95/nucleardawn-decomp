@@ -143,6 +143,11 @@ struct PacketGT3 : Packet {
     u16 pad2;
 
     PacketGT3() { Init(0x34, 9); }
+    void SetPoints(u32 p0, u32 p1, u32 p2) {
+        xy0 = p0;
+        xy1 = p1;
+        xy2 = p2;
+    }
     void SetTexture(u16 newUv0, u16 newUv1, u16 newUv2, u16 tpage, u16 clut) {
         uv0 = newUv0 | clut << 16;
         uv1 = newUv1 | tpage << 16;
