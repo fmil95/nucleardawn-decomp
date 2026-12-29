@@ -1331,9 +1331,6 @@ main/main_80058AD8
     0x14 func_8006D428
     0x10 func_8006D43C
 
-main/main_8006F588
-    0x8 func_8006F588
-
 main/vector
     0x1d8 func_8006FE68
     0x17c func_80070040

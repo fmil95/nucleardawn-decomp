@@ -298,7 +298,7 @@ segments:
       - [0x5cbac, asm, psyq/libpress/build]
       - [0x5cc9c, asm, psyq/libcd/c_011]
       - [0x5d78c, asm, psyq/libpress/libpress]
-      - [0x5dc88, cpp, main/main_8006F588]
+      - [0x5dc88, asm, psyq/libpress/empty]
       - [0x5dc98, asm, psyq/libcd/c_003]
       - [0x5dd18, asm, psyq/libpress/vlc_c]
       - [0x5e068, asm, psyq/libcd/c_005]
