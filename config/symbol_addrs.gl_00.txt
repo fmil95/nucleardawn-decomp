@@ -104,3 +104,6 @@ PrintItem__FiPCce = 0x80105768; // type:func
 PrintItemModel__FiPCce = 0x8010577C; // type:func
 _vt.10ItemScreen = 0x8010EF40;
 _._10ItemScreen = 0x801056B4; // type:func
+OpenCommands__10ItemScreen = 0x801032F0; // type:func
+UpdateParts__10ItemScreen = 0x801037FC; // type:func
+Fill__10ItemScreenScScUc = 0x80101730; // type:func

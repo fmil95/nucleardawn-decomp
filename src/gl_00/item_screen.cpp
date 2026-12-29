@@ -25,15 +25,93 @@ INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_80100F84);
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_80101298);
 
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_80101730);
+} // extern "C"
+
+/* Number of the item at a place */
+#define ITEM(place) ((u16)items[place] >> 8)
+
+s32 ItemScreen::Fill(s8 from, s8 to, u8 max) {
+    s32 fromCount = items[from] & 0xFF;
+    s32 toCount = items[to] & 0xFF;
+
+    if (((ITEM(to) == 54 || ITEM(to) == 57) && ITEM(from) == 61) || ((ITEM(to) == 55 || ITEM(to) == 58) && ITEM(from) == 62)) {
+        toCount = items[to + 1] & 0xFF;
+    }
+    if (toCount < max || D_800C74E4.unk03 & 0x20) {
+        s32 need = max - toCount;
+        if (fromCount < need) {
+            toCount += fromCount;
+            fromCount = 0;
+        } else {
+            fromCount -= need;
+            toCount = max;
+        }
+        if (((ITEM(to) == 54 || ITEM(to) == 57) && ITEM(from) == 61) || ((ITEM(to) == 55 || ITEM(to) == 58) && ITEM(from) == 62)) {
+            items[to + 1] = (items[to + 1] & 0xFF00) | toCount;
+            if (!(D_800C74E4.unk03 & 0x20)) {
+                digits[to + 1]->func_801075A0(toCount);
+            }
+        } else {
+            items[to] = (items[to] & 0xFF00) | toCount;
+            if (!(D_800C74E4.unk03 & 0x20)) {
+                digits[to]->func_801075A0(toCount);
+            }
+        }
+        if (fromCount == 0 || D_800C74E4.unk03 & 0x20) {
+            items[from] = NOTHING;
+            digits[from]->func_8010777C(0);
+            icons[from]->isVisible = 0;
+        } else {
+            items[from] = (items[from] & 0xFF00) | fromCount;
+            digits[from]->func_8010777C(fromCount);
+        }
+        frame->isBlinking = 1;
+        state = 0;
+        D_800C8000->func_80035C20(17);
+        return 1;
+    }
+    return 0;
+}
+
+extern "C" {
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_80101A44);
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_80102CC4);
 
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_801032F0);
-
 } // extern "C"
+
+void ItemScreen::OpenCommands() {
+    s32 item = (u16)items[cursor] >> 8;
+
+    for (s32 i = 0; i < 4; i++) {
+        commands[i] = new Icon(this, 0, 0x20000056, 24);
+    }
+    if (item != 28 && item != 29 && item != 0 && item != 2 && item != 3 && item < 44) {
+        commands[2]->isVisible = 0;
+    }
+    if (item != 54 && item != 55 && item != 57 && item != 58 && item != 46 && item != 47) {
+        commands[3]->isVisible = 0;
+    }
+    commands[0]->slide.func_801080D8(0, 0, 4, 0);
+    commands[1]->slide.func_801080D8(52, 0, 5, 0);
+    commands[2]->slide.func_801080D8(104, 0, 6, 0);
+    commands[3]->slide.func_801080D8(156, 0, 7, 0);
+    if ((item >= 43 && item <= 58) || item == 2) {
+        SetPicture(commands[0], 0x20000056);
+    } else {
+        SetPicture(commands[0], 0x20000057);
+    }
+    SetPicture(commands[1], 0x20000058);
+    SetPicture(commands[2], 0x20000059);
+    if (item == 54 || item == 55 || item == 57 || item == 58 || item == 46 || item == 47) {
+        SetPicture(commands[3], 0x2000005A);
+        SetClut(commands[3], 1);
+    }
+    SetClut(commands[0], 0);
+    SetClut(commands[1], 1);
+    SetClut(commands[2], 1);
+}
 
 void ItemScreen::CloseCommands() {
     for (s32 i = 0; i < 4; i++) {
@@ -86,8 +164,67 @@ void ItemScreen::AddItem(u16 item) {
     }
 }
 
+/* Message about the chosen part of the menu */
+inline void ShowPartName() {
+    switch (D_800CDEA0->unk82) {
+    case 0:
+        D_800CDEA0->message = 16;
+        break;
+    case 1:
+        D_800CDEA0->message = 17;
+        break;
+    default:
+        D_800CDEA0->message = 0;
+        break;
+    }
+}
+
+void ItemScreen::UpdateParts() {
+    if (D_800C7634->pads->IsTriggered(0x40)) {
+        switch (D_800CDEA0->unk82) {
+        case 0:
+            D_800CDEA0->message = 0;
+            state = 7;
+            wheel->Open();
+            break;
+        case 1:
+            D_800CDEA0->message = 0;
+            state = 10;
+            Hide();
+            D_800CDEA0->unk98 = -1;
+            break;
+        case 2:
+            D_800CDEA0->message = 0;
+            D_800CDEA0->page = 7;
+            result = 2;
+            break;
+        }
+        D_800C8000->func_80035C20(10);
+        return;
+    }
+    if (D_800C7634->pads->IsTriggered(0x20)) {
+        D_800CDEA0->message = 0;
+        D_800CDEA0->page = 7;
+        result = 2;
+        D_800C8000->func_80035C20(15);
+        return;
+    }
+    if (D_800C7634->pads->IsTriggered(0x1000)) {
+        if (D_800CDEA0->unk82 > 0) {
+            D_800CDEA0->unk82--;
+            D_800C8000->func_80035C20(9);
+        }
+        ShowPartName();
+    } else if (D_800C7634->pads->IsTriggered(0x4000)) {
+        if (D_800CDEA0->unk82 < 2) {
+            D_800CDEA0->unk82++;
+            D_800C8000->func_80035C20(9);
+        }
+        ShowPartName();
+    }
+}
+
 extern "C" {
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_801037FC);
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/item_screen", func_801039E0);
 

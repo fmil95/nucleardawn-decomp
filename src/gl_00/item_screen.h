@@ -53,6 +53,9 @@ public:
     ItemScreen(Task* parent);
     virtual s32 Update();
     virtual ~ItemScreen();
+    s32 Fill(s8 from, s8 to, u8 max); /* put a magazine into a weapon */
+    void OpenCommands();
+    void UpdateParts();
     void CloseCommands();
     void AddItem(u16 item);
     void LoadPicture();
