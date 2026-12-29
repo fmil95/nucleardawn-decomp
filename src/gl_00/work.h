@@ -7,10 +7,22 @@
 #include <strings.h>
 #include <stdio.h>
 
+struct MenuModels;
+
+extern "C" void func_8008D208(MenuModels* models, s16 isVisible); /* show or hide the models */
+
+struct MenuState {
+    u8 unk00[0x93];
+    s8 unk93;
+};
+
 /* State that the parts of the in-game menu share; it is also their ordering table */
 class MenuWork : public OrderTable {
 public:
-    u8 unk28[0x30];
+    u8 unk28[0x10];
+    MenuModels* models;
+    u8 unk3C[0x18];
+    MenuState* state;
     s32 page;     /* open page */
     s32 unk5C;
     s32 item;     /* selected item */
@@ -22,7 +34,8 @@ public:
     s32 unk78;
     u16 message;  /* kind of the message, enum MessageBar::Messages */
     s16 unk7E;
-    s32 unk80;
+    s16 unk80;
+    s16 unk82;
     s16 answer;   /* 1: the second one */
     s16 unk86;
     s16* files;
@@ -65,6 +78,12 @@ public:
     void func_8003FDFC(const char* text, s32 color); /* add a text */
     void func_8003FF90(SVec2 size, SVec2 pos);
     void* operator new(size_t size) { return malloc3(size); }
+    void SetPos(s16 x, s16 y) {
+        pos.x = x;
+        pos.y = y;
+        drawPos = pos;
+        unk22 = 2;
+    }
     void SetColor(s32 n) {
         color = n;
         unk22 = 2;

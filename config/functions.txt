@@ -2260,25 +2260,27 @@ gl_00/menu_parts
     0xc GetWidth__11TextureInfo
     0xc GetModel__8Resource
 
-gl_00/files
-    0xa80 func_80108250
-    0x158 func_80108CD0
-    0x408 func_80108E28
-    0x368 func_80109230
-    0x2f8 func_80109598
-    0x1e8 func_80109890
-    0x2b0 func_80109A78
-    0x1c0 func_80109D28
-    0x148 func_80109EE8
-    0x1a4 func_8010A030
-    0x1e0 func_8010A1D4
-    0x2c4 func_8010A3B4
-    0x128 func_8010A678
-    0x60 func_8010A7A0
-    0xd8 func_8010A800
-    0xc4 func_8010A8D8
-    0x14 func_8010A99C
-    0x14 func_8010A9B0
+gl_00/file_screen
+    0xa80 __10FileScreenP4Task
+    0x158 _._10FileScreen
+    0x408 UpdateList__10FileScreen
+    0x368 UpdateText__10FileScreen
+    0x2f8 DrawTexts__10FileScreen
+    0x1e8 ShowTitles__10FileScreen
+    0x2b0 ShowText__10FileScreen
+    0x1c0 UpdatePicture__10FileScreen
+    0x148 LoadPicture__10FileScreen
+    0x1a4 UnloadPicture__10FileScreen
+    0x1e0 ShowPicture__10FileScreen
+    0x2c4 DrawArrows__10FileScreenssssss
+    0x128 DrawLast__10FileScreenssss
+    0x60 UpdateStart__10FileScreen
+    0xd8 LoadModel__10FileScreen
+    0xc4 Update__10FileScreen
+    0x14 PrintFile__FiPCce
+    0x14 PrintFileModel__FiPCce
+
+gl_00/talk_screen
     0x30c func_8010A9C4
     0x168 func_8010ACD0
     0x160 func_8010AE38
