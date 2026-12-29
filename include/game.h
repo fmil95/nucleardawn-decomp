@@ -641,6 +641,7 @@ public:
     void func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* pos, s32);
     void func_80063ECC(s32 sound, s32 area, Vec3* pos, s32);
     void func_80063F30(s32 sound, s32, Vec3* pos);
+    void func_80064524(Matrix* m, s32 area, Matrix* out, s32 newArea); /* from one area to another */
     void func_80064644(s32 area, s32);
     void func_8006467C(s32 area, s32);
     s32 func_8005997C(ColliderBase* collider, s32); /* part of the area it is in */

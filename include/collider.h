@@ -53,6 +53,8 @@ public:
     s32 GetTop() { return top; }
     s32 GetBottom() { return bottom; }
 
+    void* operator new(size_t size) { return malloc3(size); }
+
     ColliderBase();                  /* func_80077960 */
     virtual ~ColliderBase();         /* func_80077928 */
     virtual s32 GetType();           /* func_80077B90 */
@@ -123,8 +125,6 @@ public:
     virtual void SetAngle(s16 angle);
     virtual s16 GetAngle();
     virtual s32 GetDepth(Vec3* point, s32 angle, s16 radius, s16 height); /* func_80070AA4 */
-
-    void* operator new(size_t size) { return malloc3(size); }
 };
 
 /* Collider with a top that can be stood on */

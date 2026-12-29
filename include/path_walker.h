@@ -56,7 +56,7 @@ struct WalkPath {
 inline ShortPos* AreaPoints::Get(s32 no) { return list->points[no]; }
 
 struct WalkHit : public LineHit {
-    s32 unk2C;
+    s16 unk2C; /* angle */
     ColliderBase* unk30; /* door or area */
     Vec3 pos; /* end of the movement */
     Vec3 wall;
@@ -66,6 +66,8 @@ struct WalkHit : public LineHit {
         Clear();
         unk30 = NULL;
     }
+    ColliderBase* GetCollider() { return unk24; }
+    s32 GetAngle() { return unk2C; }
     s32 GetArea() { return unk30 != NULL ? unk30->unk1A : 0; }
 };
 
