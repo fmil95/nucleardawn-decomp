@@ -4,6 +4,7 @@
 #include "event_screen.h"
 #include "prim.h"
 #include "sound.h"
+#include "writer_text.h"
 
 /* Machine that writes the ID cards */
 class CardWriterScreen : public EventScreen {
@@ -27,10 +28,5 @@ public:
     void DrawMachine();
     void DrawCard(Vec3* pos);
 };
-
-extern const char* const D_800E895C[];
-extern const char* const D_800E8984[];
-extern const char* const D_800E899C[];
-extern const char* const D_800E89D0[];
 
 #endif /* GL_15_CARD_WRITER_H */

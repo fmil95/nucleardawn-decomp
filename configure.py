@@ -59,7 +59,7 @@ for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
                  ("gl_19", "talk"), ("gl_19", "message"), ("gl_19", "place"),
                  ("gl_08", "talk"), ("gl_08", "message"), ("gl_16", "guard_talk"), ("gl_16", "mail"), ("gl_16", "message"), ("gl_16", "place"),
                  ("gl_11", "talk"), ("gl_11", "message"), ("gl_11", "place"),
-                 ("gl_14", "message"), ("gl_14", "place"), ("gl_09", "talk"), ("gl_09", "message"),
+                 ("gl_15", "talk"), ("gl_15", "writer_text"), ("gl_15", "message"), ("gl_15", "place"), ("gl_14", "message"), ("gl_14", "place"), ("gl_09", "talk"), ("gl_09", "message"),
                  ("gl_18", "talk"), ("gl_18", "message"), ("gl_18", "place")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 

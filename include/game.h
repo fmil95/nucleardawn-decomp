@@ -763,6 +763,7 @@ public:
     s32 func_8006C398();
     void func_800661D8(s32 file);
     void func_8006622C(s32, const char* const* text, s32, s32, s32);
+    void func_800669B8(s32);
     void func_800669C0(s32, s32, s32, s32, s32);
     void func_800668D4(s32); /* of the camera */
     void func_800668E4(s32, s32 n);
