@@ -800,6 +800,7 @@ public:
     s32 func_80064E08(s32 door, s32 area);
     s32 func_80064EF0(s32 door, s32 area, s32);
     s32 func_80067AD4(s32 area, s32); /* flags of the view of another area */
+    s32 func_80067A00(s32 area, Vec3* pos); /* the place is out of view */
     s32 func_80067B58(); /* the area stays loaded */
     s32 func_800677C0(s32, s32, MATRIX* m, s32, s32);
     s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */

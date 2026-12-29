@@ -100,9 +100,9 @@ void Flame::Animate() {
                     if (anim[i] == D_800D07E4[12]) {
                         base = 30;
                     }
-                    s32 width = base + anim[i][frame[i]].w;
+                    s32 width = base + anim[i][frame[i]].width;
                     s16 w = size[i] >= 0 ? width + size[i] * 2 : width - size[i] * 2;
-                    s32 h = base + anim[i][frame[i]].h;
+                    s32 h = base + anim[i][frame[i]].height;
                     if (size[i] >= 0) {
                         h += size[i] * 2;
                     } else {

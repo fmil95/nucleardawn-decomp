@@ -104,8 +104,8 @@ void Fire::Animate() {
             texture.func_8002F074(D_800C765C, anim[frame].texture);
 
             s32 full = scale * 8;
-            s16 w = anim[frame].w * (step->width * 2 + scale) / 50 * 2;
-            s16 h = anim[frame].h * (step->height * full / 100) / 100 * 2;
+            s16 w = anim[frame].width * (step->width * 2 + scale) / 50 * 2;
+            s16 h = anim[frame].height * (step->height * full / 100) / 100 * 2;
             s32 x = w;
             shape[0].Set(-x, -h * 2, 0);
             shape[1].Set(x, -h * 2, 0);

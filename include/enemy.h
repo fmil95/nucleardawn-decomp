@@ -9,6 +9,7 @@
 #include "stage.h"
 #include "skeleton.h"
 #include "enemy_fx.h"
+#include "corpse.h"
 #include <abs.h>
 
 extern Task* D_800CA374; /* parent of the effects */
@@ -34,15 +35,6 @@ public:
 };
 
 /* Body that stays after the death */
-class Corpse : public Task {
-public:
-    u8 unk1C[0xA88];
-
-    Corpse(MATRIX m, s32); /* func_800A9B20 */
-    virtual s32 Update();
-    virtual ~Corpse();
-};
-
 extern "C" {
 void func_80056FA8(void*, s32);
 void func_80078C98(HitInfo* hit);

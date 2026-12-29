@@ -175,7 +175,7 @@ s32 Hisyo::Think(s32 no, Command* cmd) {
             e->body->func_800A8E68(&e->unk44->list.bones[5].model, 7);
             e->body->brightness = 60;
             s32 n = ((BodyInfo*)e->unk184)->unk30;
-            e->body->unk74 = n;
+            e->body->pri = n;
         }
     };
 
@@ -187,7 +187,7 @@ s32 Hisyo::Think(s32 no, Command* cmd) {
         bodyDelay++;
     } else {
         s32 n = ((BodyInfo*)unk184)->unk30;
-        body->unk74 = n;
+        body->pri = n;
         if (flicker >= 3) {
             body->brightness = (rand() & 15) + 40;
             flicker = 0;

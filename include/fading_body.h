@@ -1,20 +1,39 @@
 #ifndef FADING_BODY_H
 #define FADING_BODY_H
 
-#include "game.h"
+#pragma interface
 
-/* Body that disappears */
+#include "prim.h"
+#include "anim_sprite.h"
+
+/* Flames on the parts of a body: animated pictures that follow up to ten models */
 class FadingBody : public Task {
 public:
-    u8 unk1C[0x58];
-    s32 unk74;
-    s16 brightness;
-    u8 unk7A[0x3A6];
+    enum { eCount = 10 };
 
-    FadingBody(World* world, s32, s32 count); /* func_800A86A8 */
-    void func_800A8E68(Ref<Model>* model, s32 no);
-    virtual s32 Update();
-    virtual ~FadingBody();
+    Ref<Model>* models;
+    s32 count;
+    s32 tpage[eCount];
+    s32 clut[eCount];
+    s32 pri;
+    s16 brightness; /* scale of all the pictures, 0: hidden */
+    s16 size[eCount];
+    s8 unk8E;
+    s8 left[eCount];
+    s8 top[eCount];
+    s8 right[eCount];
+    s8 bottom[eCount];
+    QuadPoly polys[eCount][2];
+    AnimFrame* anims[eCount];
+    s8 frame[eCount];
+    s8 time[eCount];
+    u8 color[eCount];
+
+    FadingBody(World* world, s32 id, s32 count); /* func_800A86A8 */
+    virtual s32 Update();                        /* func_800A8B24 */
+    virtual ~FadingBody();                       /* func_800A8E94 */
+    void func_800A88F8();                             /* next pictures */
+    void func_800A8E68(Ref<Model>* model, s32 no);    /* set the model of a picture */
 };
 
 struct BodyInfo {

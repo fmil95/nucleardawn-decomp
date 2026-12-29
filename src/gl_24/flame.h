@@ -2,16 +2,7 @@
 #define GL_24_FLAME_H
 
 #include "game.h"
-
-/* Picture of an animation */
-struct AnimFrame {
-    s32 texture;
-    u8 w, h;
-    s8 time; /* 0: last picture, -1: start again */
-    u8 unk07;
-};
-
-extern AnimFrame* D_800D07E4[]; /* animations */
+#include "anim_sprite.h"
 
 /* Flame thrower */
 class Flame : public Task {

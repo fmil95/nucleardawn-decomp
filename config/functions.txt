@@ -1938,46 +1938,58 @@ main/main_800A3F24
     0x20 func_800A8654
     0x20 func_800A8674
     0x14 func_800A8694
-    0x250 func_800A86A8
-    0x22c func_800A88F8
-    0x344 func_800A8B24
-    0x2c func_800A8E68
-    0xbc func_800A8E94
-    0xc func_800A8F50
-    0xc func_800A8F5C
-    0x10 func_800A8F68
-    0x10 func_800A8F78
-    0x10 func_800A8F88
-    0x74 func_800A8F98
-    0x2ec func_800A900C
-    0x2b4 func_800A92F8
-    0x3e0 func_800A95AC
-    0x20 func_800A998C
-    0xb8 func_800A99AC
-    0x58 func_800A9A64
-    0x64 func_800A9ABC
-    0x128 func_800A9B20
-    0xc func_800A9C48
-    0xc func_800A9C54
-    0xc func_800A9C60
-    0x38 func_800A9C6C
-    0x5ac func_800A9CA4
-    0x364 func_800AA250
-    0x78 func_800AA5B4
+
+main/fading_body
+    0x250 __10FadingBodyP5Worldii
+    0x22c func_800A88F8__10FadingBody
+    0x344 Update__10FadingBody
+    0x2c func_800A8E68__10FadingBodyPt3Ref1Z5Modeli
+    0xbc _._10FadingBody
+    0xc GetHeight__FP11TextureInfo
+    0xc GetWidth__FP11TextureInfo
+    0x10 LoadV2__FUii
+    0x10 LoadV1__FUii
+    0x10 LoadV0__FUii
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/corpse
+    0x2ec InitSmoke__6Corpse
+    0x2b4 MoveSmoke__6Corpse
+    0x3e0 DrawPuff__6CorpseP9SmokePuff
+    0x20 DrawSmoke__6Corpse
+    0xb8 DrawModel__6Corpse
+    0x58 Update__6Corpse
+    0x64 _._6Corpse
+    0x128 __6CorpseG6MATRIXi
+    0xc GetHeight__FP11TextureInfo
+    0xc GetWidth__FP11TextureInfo
+    0xc GetModel__8Resource
+    0x38 MoveTrans__FPC4Vec3
+
+main/lamp
+    0x5ac DrawLight__4Lampi
+    0x364 __4LampP4TaskUiP4Vec3Sc
+    0x78 Update__4Lamp
     0x148 func_800AA62C
-    0x48 func_800AA774
-    0x10 func_800AA7BC
-    0x10 func_800AA7CC
-    0x10 func_800AA7DC
-    0x230 func_800AA7EC
-    0x37c func_800AAA1C
-    0x20 func_800AAD98
-    0x48 func_800AADB8
+    0x48 _._4Lamp
+    0x10 LoadV2__FUii
+    0x10 LoadV1__FUii
+    0x10 LoadV0__FUii
+
+main/signal_lamp
+    0x230 __10SignalLampP4TaskUiiScUiPs
+    0x37c DrawGlow__10SignalLamp
+    0x20 Update__10SignalLamp
+    0x48 _._10SignalLamp
+
+main/wall_lamp
     0x184 func_800AAE00
-    0x50c func_800AAF84
-    0x300 func_800AB490
-    0xa4 func_800AB790
-    0x58 func_800AB834
+    0x50c DrawGlow__8WallLampi
+    0x300 __8WallLampP4TaskUiP4Vec3ScScScScUiSc
+    0xa4 Update__8WallLamp
+    0x58 _._8WallLamp
+
+main/main_800AB88C
     0x1f8 func_800AB88C
     0x454 func_800ABA84
     0x8 func_800ABED8

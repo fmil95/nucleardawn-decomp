@@ -963,7 +963,7 @@ void Boss::Explode(s32) {
     body->func_800A8E68(&unk44->list.bones[4].model, 5);
     body->brightness = 100;
     s32 n = ((BodyInfo*)unk184)->unk30;
-    body->unk74 = n;
+    body->pri = n;
 }
 
 /* The compiled code differs in the order of a few instructions */
