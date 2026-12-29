@@ -28,4 +28,5 @@ src/gl_08/laser.cpp: _._5Laser LoadVertex2__Fii LoadVertex1__Fii LoadVertex0__Fi
 src/gl_14/enemy.cpp: _._7Ezako_A _._7Ezako_E _._5Ezako _._7Ezako_C _._7Ezako_D _._10Ezako_Dead _._8Ezako_07 _._8Ezako_Nt _._8Ezako_28 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
 src/gl_09/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D _._11Ezako_Geki6 Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce
 src/gl_15/enemy.cpp: _._7Ezako_A _._5Ezako _._9Ezako_DNt _._8Ezako_07 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
+src/gl_15/card_writer.cpp: _._16CardWriterScreen GetHeight__11TextureInfo GetWidth__11TextureInfo
 src/gl_15/boss.cpp: Kick__4Boss _._4Boss Get__8BoneListi DebugPrintColor__FiiPCce

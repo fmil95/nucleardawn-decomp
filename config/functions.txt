@@ -3294,23 +3294,25 @@ gl_15/gl_15
     0x8 func_800E05B4
 
 gl_15/terminal
-    0x29c func_800E05BC
-    0xef4 func_800E0858
-    0x244 func_800E174C
-    0x78 func_800E1990
-    0x68 func_800E1A08
-    0x3c func_800E1A70
-    0x44 func_800E1AAC
-    0x4c func_800E1AF0
-    0x88 func_800E1B3C
-    0x3b0 func_800E1BC4
-    0x43c func_800E1F74
-    0x1d0 func_800E23B0
-    0x204 func_800E2580
-    0x19c func_800E2784
-    0x54 func_800E2920
-    0xc func_800E2974
-    0xc func_800E2980
+    0x29c __14TerminalScreeniPi
+    0xef4 Step__14TerminalScreen
+    0x244 DrawKey__14TerminalScreen
+    0x78 Write__14TerminalScreenPCciii
+    0x68 WriteLine__14TerminalScreenPCcii
+    0x3c ClearLine__14TerminalScreeni
+    0x44 Clear__14TerminalScreen
+    0x4c SetColor__14TerminalScreeni
+    0x88 _._14TerminalScreen
+
+gl_15/card_writer
+    0x3b0 __16CardWriterScreeniPi
+    0x43c Step__16CardWriterScreen
+    0x1d0 DrawLamp__16CardWriterScreen
+    0x204 DrawMachine__16CardWriterScreen
+    0x19c DrawCard__16CardWriterScreenP4Vec3
+    0x54 _._16CardWriterScreen
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
 
 gl_15/boss
     0x1ec __4BossPiPP9EnemyWorkP10EnemyParamii
