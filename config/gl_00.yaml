@@ -51,8 +51,10 @@ segments:
     align: 4
     subsegments:
       - [0x0, cpp, gl_00/gl_00]
+      - [0xd3b8, cpp, gl_00/wheel]
       - [0xe084, cpp, gl_00/message_bar]
       - [0xf754, rodata, rodata]
+      - [0x153a8, .rodata, gl_00/wheel]
       - [0x154a8, .rodata, gl_00/message_bar]
       - [0x15608, rodata, text]
 

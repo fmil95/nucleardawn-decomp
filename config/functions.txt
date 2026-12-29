@@ -2224,17 +2224,17 @@ gl_00/gl_00
     0xb4 func_801056B4
     0x14 func_80105768
     0x14 func_8010577C
-    0x488 func_80105790
+    0x488 Update__4Icon
     0x178 func_80105C18
-    0x220 func_80105D90
-    0x4e8 func_80105FB0
-    0x6a4 func_80106498
+    0x220 __6WindowP4Taskssiii
+    0x4e8 Update__6Window
+    0x6a4 Update__5Panel
     0x358 func_80106B3C
     0x1f8 func_80106E94
     0x204 func_8010708C
     0x310 func_80107290
     0x124 func_801075A0
-    0x4c func_801076C4
+    0x4c func_801076C4__4IconP8QuadPolyi
     0x38 func_80107710
     0x34 func_80107748
     0xec func_8010777C
@@ -2243,14 +2243,14 @@ gl_00/gl_00
     0x68 func_801079A4
     0x1c func_80107A0C
     0x7c func_80107A28
-    0x174 func_80107AA4
+    0x174 __5PanelP4Taskssiii
     0x10 func_80107C18
     0x80 func_80107C28
-    0x134 func_80107CA8
-    0x118 func_80107DDC
-    0x128 func_80107EF4
-    0xbc func_8010801C
-    0x7c func_801080D8
+    0x134 __4IconP4Taskssii
+    0x118 __4IconP4Taskssi
+    0x128 __4IconP4Taskiii
+    0xbc func_8010801C__7Stretchsssi
+    0x7c func_801080D8__5Slideiisi
     0x48 func_80108154
     0x48 func_8010819C
     0x48 func_801081E4
@@ -2284,13 +2284,15 @@ gl_00/gl_00
     0x3dc func_8010BDD4
     0x120 func_8010C1B0
     0xe8 func_8010C2D0
-    0x14 func_8010C3B8
-    0x114 func_8010C3CC
-    0x1b4 func_8010C4E0
-    0x624 func_8010C694
-    0x244 func_8010CCB8
-    0x10c func_8010CEFC
-    0x7c func_8010D008
+
+gl_00/wheel
+    0x14 PrintWheel__FiPCce
+    0x114 __5WheelP4Task
+    0x1b4 Update__5Wheel
+    0x624 Open__5Wheel
+    0x244 Turn__5Wheels
+    0x10c Close__5Wheel
+    0x7c _._5Wheel
 
 gl_00/message_bar
     0x38c __10MessageBarP4Task

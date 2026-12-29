@@ -26,7 +26,7 @@ public:
     s16* files;
     s16 unk8C;
     s16 line;     /* first line of the text */
-    u8 changed;
+    s8 changed;
     u8 unk91;
     u8 isLast;    /* the text ends */
     s8 hasNext;   /* wait for a button */
