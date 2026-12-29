@@ -2291,17 +2291,19 @@ gl_00/gl_00
     0x244 func_8010CCB8
     0x10c func_8010CEFC
     0x7c func_8010D008
-    0x38c func_8010D084
-    0x68c func_8010D410
-    0x454 func_8010DA9C
-    0x120 func_8010DEF0
-    0x1d8 func_8010E010
-    0x18c func_8010E1E8
-    0x17c func_8010E374
-    0xa4 func_8010E4F0
-    0x4c func_8010E594
-    0x88 func_8010E5E0
-    0xec func_8010E668
+
+gl_00/message_bar
+    0x38c __10MessageBarP4Task
+    0x68c Show__10MessageBar
+    0x454 ShowText__10MessageBar
+    0x120 ShowDiscard__10MessageBar
+    0x1d8 ShowCheck__10MessageBar
+    0x18c ShowGive__10MessageBar
+    0x17c DrawMarker__10MessageBarssss
+    0xa4 ShowLines__10MessageBarPCPCc
+    0x4c ShowItem__10MessageBar
+    0x88 Update__10MessageBar
+    0xec _._10MessageBar
 
 gl_01/option
     0x1e0 __10OptionMenuP4TaskiP8MenuPageP10OrderTableiP8Settings

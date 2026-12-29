@@ -1,1 +1,13 @@
 // GL.DPF entry 0, loaded at 0x800FF000
+__10MessageBarP4Task = 0x8010D084; // type:func
+Show__10MessageBar = 0x8010D410; // type:func
+ShowText__10MessageBar = 0x8010DA9C; // type:func
+ShowDiscard__10MessageBar = 0x8010DEF0; // type:func
+ShowCheck__10MessageBar = 0x8010E010; // type:func
+ShowGive__10MessageBar = 0x8010E1E8; // type:func
+DrawMarker__10MessageBarssss = 0x8010E374; // type:func
+ShowLines__10MessageBarPCPCc = 0x8010E4F0; // type:func
+ShowItem__10MessageBar = 0x8010E594; // type:func
+Update__10MessageBar = 0x8010E5E0; // type:func
+_._10MessageBar = 0x8010E668; // type:func
+_vt.10MessageBar = 0x801145E8;

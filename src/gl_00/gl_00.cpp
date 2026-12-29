@@ -200,26 +200,4 @@ INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010CEFC);
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010D008);
 
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010D084);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010D410);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010DA9C);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010DEF0);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E010);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E1E8);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E374);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E4F0);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E594);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E5E0);
-
-INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/gl_00", func_8010E668);
-
 } // extern "C"
