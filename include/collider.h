@@ -232,8 +232,9 @@ class EdgeCollider : public ColliderBase {
 public:
     EdgeList* edges;
     s8 unk58;
+    s32 unk5C;
 
-    EdgeCollider(EdgeList* newEdges, s8 newUnk58, s16 area); /* func_8007703C */
+    EdgeCollider(EdgeList* newEdges, s32 newUnk58, s32 area); /* func_8007703C */
     virtual ~EdgeCollider();                               /* func_80077004 */
     virtual s32 GetType();
     virtual s32 IsInside(Vec3* point, Touch* touch); /* func_80070F00 */
@@ -241,7 +242,7 @@ public:
 
 class EdgeCollider2 : public EdgeCollider {
 public:
-    EdgeCollider2(EdgeList* newEdges, s8 newUnk58, s16 area); /* func_80076F40 */
+    EdgeCollider2(EdgeList* newEdges, s32 newUnk58, s32 area); /* func_80076F40 */
     virtual ~EdgeCollider2();                               /* func_80076F08 */
     virtual s32 GetType();
 };

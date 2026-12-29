@@ -1393,9 +1393,9 @@ main/collider
     0x70 _._12AreaCollider
     0x98 __12AreaColliderP8HitModel
     0x38 _._13EdgeCollider2
-    0xc4 __13EdgeCollider2P8EdgeListScs
+    0xc4 __13EdgeCollider2P8EdgeListii
     0x38 _._12EdgeCollider
-    0xb4 __12EdgeColliderP8EdgeListScs
+    0xb4 __12EdgeColliderP8EdgeListii
     0x38 _._16TurnedCollider10
     0x38 _._15TurnedCollider9
     0x38 _._15TurnedCollider8
@@ -1525,16 +1525,18 @@ main/path_walker
     0x104 func_8007B914__10PathWalkerP12ColliderBaseP8WalkPathiP7WalkHit
     0x20 func_8007BA18__10AreaPointsi
 
-main/main_8007BAB8
-    0x100 func_8007BAB8
-    0x234 func_8007BBB8
-    0x27c func_8007BDEC
-    0x188 func_8007C068
-    0x18 func_8007C1F0
-    0x4c func_8007C208
-    0x10 func_8007C254
-    0x5c func_8007C264
-    0xc func_8007C2C0
+main/route_finder
+    0x100 func_8007BAB8__11RouteFinderP9PointList
+    0x234 func_8007BBB8__11RouteFinder
+    0x27c func_8007BDEC__11RouteFinderii
+    0x188 func_8007C068__11RouteFinder
+    0x18 func_8007C1F0__11RouteFinderP4Vec3iPii
+    0x4c func_8007C208__11RouteFinderi
+    0x10 func_8007C254__11RouteFinderiiP8WalkPath
+    0x5c _._11RouteFinder
+    0xc __11RouteFinder
+
+main/main_8007C2CC
     0xe64 func_8007C2CC
     0x220 func_8007D130
     0x158 func_8007D350
@@ -1646,17 +1648,25 @@ main/main_8007BAB8
     0x14 func_8008796C
     0x14 func_80087980
     0x10 func_80087994
-    0x198 func_800879A4
-    0x84 func_80087B3C
-    0x7c func_80087BC0
-    0x18 func_80087C3C
-    0x7c func_80087C54
-    0x214 func_80087CD0
-    0x1d8 func_80087EE4
-    0x94 func_800880BC
-    0x84 func_80088150
-    0xb8 func_800881D4
-    0xc4 func_8008828C
+
+main/stage_walls
+    0x198 __10StageWallsUiiP4TaskUi
+    0x84 Find__8HitShapeP8HitTableUi
+    0x7c Free__8HitShapeP8HitTable
+    0x18 Update__10StageWalls
+    0x7c _._10StageWalls
+
+main/area
+    0x214 __4AreaiP8AreaFile
+    0x1d8 _._4Area
+
+main/message_task
+    0x94 Update__11MessageTask
+    0x84 _._11MessageTask
+    0xb8 __11MessageTaskiiPPCcP10OrderTableiP4TaskUiPUc
+    0xc4 __11MessageTaskiiPPCciP10OrderTableiP4TaskUiPUc
+
+main/main_80088350
     0x288 func_80088350
     0x34c func_800885D8
     0xef4 func_80088924
@@ -1721,28 +1731,40 @@ main/main_8007BAB8
     0xb8 func_8008F648
     0x84 func_8008F700
     0xfc func_8008F784
+
+main/vector_tools
     0x48 func_8008F880
     0x38 func_8008F8C8
     0x74 func_8008F900
     0x3c func_8008F974
     0x38 func_8008F9B0
     0x50 func_8008F9E8
-    0x4a4 func_8008FA38
-    0x160 func_8008FEDC
-    0xe0 func_8009003C
-    0x130 func_8009011C
-    0xd4 func_8009024C
-    0x58 func_80090320
-    0x128 func_80090378
-    0x2cc func_800904A0
-    0xe0 func_8009076C
-    0x11c func_8009084C
-    0xa8 func_80090968
-    0xc func_80090A10
-    0x54 func_80090A1C
-    0x200 func_80090A70
-    0x230 func_80090C70
-    0xec func_80090EA0
+
+main/spline
+    0x4a4 func_8008FA38__6Spline
+    0x160 func_8008FEDC__6SplineiP4SVeciiiT2
+
+main/alert_mark
+    0xe0 func_8009003C__9AlertMark
+    0x130 Update__9AlertMark
+    0xd4 __9AlertMarkP4TaskUi
+    0x58 _._9AlertMark
+
+main/option_screen
+    0x128 __12OptionScreenP10FileLoader
+    0x2cc Update__12OptionScreen
+    0xe0 func_8009076C__12OptionScreen
+    0x11c func_8009084C__12OptionScreens
+    0xa8 _._12OptionScreen
+    0xc Update__8WaitPage
+    0x54 _._8WaitPage
+
+main/ambient_sound
+    0x200 __12AmbientSoundP4TaskUiiiiUi
+    0x230 Update__12AmbientSound
+    0xec _._12AmbientSound
+
+main/main_80090F8C
     0x74 func_80090F8C
     0x748 func_80091000
     0x654 func_80091748
@@ -1902,42 +1924,42 @@ main/texture_poly
     0xc GetHeight__11TextureInfo
     0xc GetWidth__11TextureInfo
 
-main/main_800A3F24
-    0x288 func_800A3F24
-    0x3b0 func_800A41AC
-    0x288 func_800A455C
-    0x158 func_800A47E4
-    0x25c func_800A493C
-    0x398 func_800A4B98
-    0x1dc func_800A4F30
-    0xfc func_800A510C
-    0x29c func_800A5208
-    0x588 func_800A54A4
-    0x19c func_800A5A2C
-    0xc64 func_800A5BC8
-    0x1e4 func_800A682C
-    0x104 func_800A6A10
-    0x19c func_800A6B14
-    0x280 func_800A6CB0
-    0x3e4 func_800A6F30
-    0x3f8 func_800A7314
-    0x130 func_800A770C
-    0x4b4 func_800A783C
-    0x1d0 func_800A7CF0
-    0x3a4 func_800A7EC0
-    0x124 func_800A8264
-    0x8 func_800A8388
-    0x8 func_800A8390
-    0xc0 func_800A8398
-    0x10 func_800A8458
-    0x8 func_800A8468
-    0x90 func_800A8470
-    0x98 func_800A8500
-    0x44 func_800A8598
-    0x78 func_800A85DC
-    0x20 func_800A8654
-    0x20 func_800A8674
-    0x14 func_800A8694
+main/enemy_base
+    0x288 __5EnemyPC10EnemySpawnP9HumanInfoP10EnemyParamP4TaskUi
+    0x3b0 func_800A41AC__5Enemysss
+    0x288 func_800A455C__5Enemy
+    0x158 func_800A47E4__5Enemyi
+    0x25c func_800A493C__5EnemyP7HitInfo
+    0x398 func_800A4B98__5Enemyii
+    0x1dc func_800A4F30__5Enemyi
+    0xfc func_800A510C__5Enemyi
+    0x29c func_800A5208__5Enemyii
+    0x588 func_80056814__5Enemy
+    0x19c func_800A5A2C__5EnemyiP7Command
+    0xc64 func_800A5BC8__5EnemyiP7Command
+    0x1e4 func_800A682C__5EnemyiP7Command
+    0x104 func_800A6A10__5EnemyiP7Command
+    0x19c func_800A6B14__5EnemyiP7Command
+    0x280 func_800A6CB0__5EnemyiP7Command
+    0x3e4 func_800A6F30__5EnemyiP7Command
+    0x3f8 func_800A7314__5EnemyiP7Command
+    0x130 func_800A770C__5EnemyiP7Command
+    0x4b4 func_800A783C__5EnemyiP7Command
+    0x1d0 func_800A7CF0__5Enemyi
+    0x3a4 func_800A7EC0__5Enemyi
+    0x124 func_800A8264__5Enemyi
+    0x8 func_800A8388__5EnemyiP7Command
+    0x8 func_800A8390__5EnemyiP7Command
+    0xc0 func_800A8398__5EnemyiP7Command
+    0x10 func_800A8458__5EnemyiP7Command
+    0x8 Think__5EnemyiP7Command
+    0x90 func_800A8470__5Enemyii
+    0x98 func_800A8500__5Enemy
+    0x44 func_800A8598__5Enemyi
+    0x78 _._5Enemy
+    0x20 Get__8BoneListi
+    0x20 Get__10AreaPointsi
+    0x14 DebugPrint__FiPCce
 
 main/fading_body
     0x250 __10FadingBodyP5Worldii
@@ -2035,25 +2057,25 @@ main/map_input
     0x60 _._8MapInput
     0x50 __8MapInputP4TaskUi
 
-main/main_800AF9A8
-    0x76c func_800AF9A8
-    0x328 func_800B0114
-    0x360 func_800B043C
-    0x114 func_800B079C
-    0x15c func_800B08B0
-    0x848 func_800B0A0C
-    0x148 func_800B1254
-    0x15c func_800B139C
-    0x384 func_800B14F8
-    0x158 func_800B187C
-    0x350 func_800B19D4
-    0x158 func_800B1D24
+main/map_view
+    0x76c __7MapViewUii
+    0x328 func_800B0114__7MapView
+    0x360 func_800B043C__7MapView
+    0x114 GetOrderTable__7MapView
+    0x15c func_800B08B0__7MapView
+    0x848 func_800B0A0C__7MapView
+    0x148 __7MapFadeP4Task
+    0x15c Update__7MapFade
+    0x384 func_800B14F8__7MapView
+    0x158 func_800B187C__7MapViewi
+    0x350 func_800B19D4__7MapView
+    0x158 func_800B1D24__7MapView
     0x96c func_800B1E7C
-    0x80 func_800B27E8
-    0x68 func_800B2868
-    0x48 func_800B28D0
-    0xc func_800B2918
-    0xc func_800B2924
+    0x80 func_800B27E8__7MapViewi
+    0x68 _._7MapView
+    0x48 _._7MapFade
+    0xc GetHeight__11TextureInfo
+    0xc GetWidth__11TextureInfo
 
 main/ray
     0x38c DrawRay__3Ray
@@ -2095,103 +2117,131 @@ main/area_light
     0x20 AddGlow__t4List1Z4LinkP4Link
     0x74 Release__t6RefPtr1Z6RefObj
 
-main/main_800B5618
-    0x1a0 func_800B5618
-    0x240 func_800B57B8
-    0x48 func_800B59F8
-    0x54 func_800B5A40
+main/poison_screen
+    0x1a0 __12PoisonScreenP4TaskUiii
+    0x240 Update__12PoisonScreen
+    0x48 func_800B59F8__12PoisonScreen
+    0x54 _._12PoisonScreen
     0x64 func_800B5A94
-    0x14 func_800B5AF8
-    0x25c func_800B5B0C
-    0x6a8 func_800B5D68
-    0x84 func_800B6410
-    0xd8 func_800B6494
+    0x14 DebugPrint__FiPCce
+
+main/drop_arm
+    0x25c __7DropArmP10SpawnParamP4TaskUi
+    0x6a8 Update__7DropArm
+    0x84 func_800B6410__7DropArm
+    0xd8 _._7DropArm
     0x78 func_800B656C
-    0x29c func_800B65E4
-    0x37c func_800B6880
-    0x84 func_800B6BFC
-    0xd8 func_800B6C80
+
+main/rotor
+    0x29c __5RotorP10SpawnParamP4TaskUi
+    0x37c Update__5Rotor
+    0x84 func_800B6BFC__5Rotor
+    0xd8 _._5Rotor
     0x78 func_800B6D58
-    0x208 func_800B6DD0
-    0x48 func_800B6FD8
-    0x64 func_800B7020
-    0x158 func_800B7084
+
+main/slide_panel
+    0x208 Update__10SlidePanel
+    0x48 func_800B6FD8__10SlidePanel
+    0x64 _._10SlidePanel
+    0x158 __10SlidePanelP10SpawnParamP4TaskUi
     0x78 func_800B71DC
     0xc func_800B7254
-    0x3e4 func_800B7260
-    0x414 func_800B7644
-    0x140 func_800B7A58
-    0x84 func_800B7B98
-    0x7c func_800B7C1C
-    0x48 func_800B7C98
-    0xd0 func_800B7CE0
+
+main/lift_gate
+    0x3e4 __8LiftGateP10SpawnParamP4TaskUi
+    0x414 Update__8LiftGate
+    0x140 func_800B7A58__8LiftGateP6Matrix
+    0x84 Find__8HitShapeP8HitTableUi
+    0x7c Free__8HitShapeP8HitTable
+    0x48 func_800B7C98__8LiftGate
+    0xd0 _._8LiftGate
     0x78 func_800B7DB0
     0xc func_800B7E28
-    0x144 func_800B7E34
-    0x94 func_800B7F78
-    0xf8 func_800B800C
+
+main/frame_model
+    0x144 Update__10FrameModel
+    0x94 _._10FrameModel
+    0xf8 __10FrameModelP10SpawnParamP4TaskUi
     0x78 func_800B8104
-    0x34c func_800B817C
-    0xc60 func_800B84C8
-    0x48 func_800B9128
-    0xa8 func_800B9170
+
+main/breakable
+    0x34c __9BreakableP10SpawnParamP4TaskUi
+    0xc60 Update__9Breakable
+    0x48 func_800B9128__9Breakable
+    0xa8 _._9Breakable
     0x78 func_800B9218
     0xc func_800B9290
-    0x218 func_800B929C
-    0x48 func_800B94B4
-    0x64 func_800B94FC
-    0xc8 func_800B9560
+
+main/moved_model
+    0x218 Update__10MovedModel
+    0x48 func_800B94B4__10MovedModel
+    0x64 _._10MovedModel
+    0xc8 __10MovedModelP10SpawnParamP4TaskUi
     0x78 func_800B9628
     0xc func_800B96A0
-    0x13c func_800B96AC
-    0x1d8 func_800B97E8
-    0x54 func_800B99C0
+
+main/alarm_screen
+    0x13c __11AlarmScreenP4TaskUii
+    0x1d8 Update__11AlarmScreen
+    0x54 _._11AlarmScreen
     0x54 func_800B9A14
-    0x214 func_800B9A68
-    0x44 func_800B9C7C
-    0x68 func_800B9CC0
-    0x38 func_800B9D28
-    0x6c func_800B9D60
-    0xf4 func_800B9DCC
+
+main/sound_spot
+    0x214 func_800B9A68__9SoundSpot
+    0x44 func_800B9C7C__9SoundSpot
+    0x68 func_800B9CC0__9SoundSpot
+    0x38 Update__9SoundSpot
+    0x6c _._9SoundSpot
+    0xf4 __9SoundSpotP10SpawnParamP4TaskUi
     0x78 func_800B9EC0
-    0x144 func_800B9F38
-    0x1d4 func_800BA07C
-    0x48 func_800BA250
-    0x64 func_800BA298
+
+main/clut_model
+    0x144 __9ClutModelP10SpawnParamP4TaskUi
+    0x1d4 Update__9ClutModel
+    0x48 func_800BA250__9ClutModel
+    0x64 _._9ClutModel
     0x78 func_800BA2FC
     0xc func_800BA374
-    0x13c func_800BA380
-    0x668 func_800BA4BC
-    0x48 func_800BAB24
-    0x64 func_800BAB6C
+
+main/falling_board
+    0x13c __12FallingBoardP10SpawnParamP4TaskUi
+    0x668 Update__12FallingBoard
+    0x48 func_800BAB24__12FallingBoard
+    0x64 _._12FallingBoard
     0x78 func_800BABD0
     0xc func_800BAC48
-    0x208 func_800BAC54
-    0xe8 func_800BAE5C
-    0x198 func_800BAF44
-    0x48 func_800BB0DC
+
+main/sinking_model
+    0x208 __12SinkingModelP10SpawnParamP4TaskUi
+    0xe8 _._12SinkingModel
+    0x198 Update__12SinkingModel
+    0x48 func_800BB0DC__12SinkingModel
     0x78 func_800BB124
-    0x20 func_800BB19C
-    0x74 func_800BB1BC
-    0x3e4 func_800BB230
-    0x748 func_800BB614
-    0x558 func_800BBD5C
-    0x80 func_800BC2B4
-    0x58 func_800BC334
-    0xc0 func_800BC38C
+    0x20 Add__t4List1Z4LinkP4Link
+    0x74 Release__t6RefPtr1Z6RefObj
+
+main/blast_box
+    0x3e4 __8BlastBoxP10SpawnParamP4TaskUi
+    0x748 Update__8BlastBox
+    0x558 func_800BBD5C__8BlastBoxs
+    0x80 func_800BC2B4__8BlastBoxi
+    0x58 func_800BC334__8BlastBoxi
+    0xc0 _._8BlastBox
     0x78 func_800BC44C
     0xc func_800BC4C4
-    0x578 func_800BC4D0
-    0x530 func_800BCA48
-    0x48c func_800BCF78
-    0x47c func_800BD404
-    0x6c func_800BD880
-    0x68 func_800BD8EC
-    0x40 func_800BD954
-    0x50 func_800BD994
-    0x40 func_800BD9E4
-    0x78 func_800BDA24
-    0xd8 func_800BDA9C
+
+main/auto_door
+    0x578 __8AutoDoorP10SpawnParamP4TaskUi
+    0x530 Update__8AutoDoor
+    0x48c func_800BCF78__8AutoDoor
+    0x47c func_800BD404__8AutoDoor
+    0x6c func_800BD880__8AutoDoori
+    0x68 func_800BD8EC__8AutoDoori
+    0x40 func_800BD954__8AutoDoor
+    0x50 func_800BD994__8AutoDoori
+    0x40 func_800BD9E4__8AutoDoor
+    0x78 func_800BDA24__8AutoDoor
+    0xd8 _._8AutoDoor
     0x78 func_800BDB74
     0xc func_800BDBEC
 

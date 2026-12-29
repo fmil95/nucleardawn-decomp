@@ -79,11 +79,14 @@ public:
     AreaData();                 /* func_800ADD5C */
     ~AreaData();                /* func_800AD8EC */
     void SetFile(AreaFile* file); /* func_800ADA08 */
+#ifdef AREA_DATA_LIBRARY
+    /* The game does not see it */
     void operator delete(void* ptr) {
         if (ptr != NULL) {
             free3(ptr);
         }
     }
+#endif
 };
 
 #endif /* AREA_DATA_H */

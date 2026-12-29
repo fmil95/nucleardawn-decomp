@@ -194,7 +194,7 @@ inline TurnedCollider8::~TurnedCollider8() {}
 inline TurnedCollider9::~TurnedCollider9() {}
 inline TurnedCollider10::~TurnedCollider10() {}
 
-inline EdgeCollider::EdgeCollider(EdgeList* newEdges, s8 newUnk58, s16 area) {
+inline EdgeCollider::EdgeCollider(EdgeList* newEdges, s32 newUnk58, s32 area) {
     SetKind(-1);
     unk19 = 0;
     edges = newEdges;
@@ -204,7 +204,7 @@ inline EdgeCollider::EdgeCollider(EdgeList* newEdges, s8 newUnk58, s16 area) {
 
 inline EdgeCollider::~EdgeCollider() {}
 
-inline EdgeCollider2::EdgeCollider2(EdgeList* newEdges, s8 newUnk58, s16 area) : EdgeCollider(newEdges, newUnk58, area) {
+inline EdgeCollider2::EdgeCollider2(EdgeList* newEdges, s32 newUnk58, s32 area) : EdgeCollider(newEdges, newUnk58, area) {
     SetKind(-1);
     unk19 = 0;
 }

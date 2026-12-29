@@ -43,7 +43,6 @@ struct MapPoint {
     s8 size : 4;
 };
 
-inline OrderTable* GetScreenTable() { return &D_800C8004->table; }
 
 inline void AddMode(u32* ot, DR_TPAGE* mode) { addPrim(ot, mode); }
 

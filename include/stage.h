@@ -63,6 +63,7 @@ struct SpawnParam {
 
     s32 GetType() { return type; }
     s32 GetVariant() { return unk0A; }
+    s32 GetMap() { return unk10; }
     s32 GetOwner() { return unk04; }
 
     SpawnParam() {}

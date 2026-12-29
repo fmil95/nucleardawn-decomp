@@ -2,17 +2,7 @@
 #define GL_29_SCREEN_FLASH_H
 
 #include "heat.h"
-
-struct DrawMode {
-    u32 tag;
-    u32 code;
-
-    void Set(u32 n) {
-        ((u8*)&tag)[3] = 1;
-        code = n;
-    }
-    void Add(u32* ot) { addPrim(ot, this); }
-};
+#include "draw_mode.h"
 
 /* Brightens the whole screen */
 class ScreenFlash : public Task {

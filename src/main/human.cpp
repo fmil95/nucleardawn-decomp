@@ -1019,12 +1019,12 @@ void Human::func_80056724(const MotionSounds* list) {
     }
 }
 
-void Human::func_80056794(s32 n) {
-    D_800CA2E4->func_80064644(collider.unk1A, n);
+s32 Human::func_80056794(s32 n) {
+    return D_800CA2E4->func_80064644(collider.unk1A, n);
 }
 
-void Human::func_800567C4(s32 n) {
-    D_800CA2E4->func_8006467C(collider.unk1A, n);
+s32 Human::func_800567C4(s32 n) {
+    return D_800CA2E4->func_8006467C(collider.unk1A, n);
 }
 
 s32 Human::func_800567F4() {

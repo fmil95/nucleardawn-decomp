@@ -184,8 +184,8 @@ public:
     void func_80056688(s32 sound);
     void func_800566C4(s32 sound, s32 volume);
     void func_80056724(const MotionSounds* list);
-    void func_80056794(s32 n);
-    void func_800567C4(s32 n);
+    s32 func_80056794(s32 n);
+    s32 func_800567C4(s32 n);
     void func_800568A8(s32 area);         /* to the position in another area */
     s32 func_80056A6C(s32 newSector, s32 to);
     void func_80056A90(s32 bone, s32* steps); /* animate the model of a part */

@@ -12,7 +12,22 @@ struct PrimColor {
     void SetPlain() { code |= 1; } /* texture without the color */
     void Copy(const PrimColor& c) { *(u32*)this = *(u32*)&c; }
     void SetWord(u32 c) { *(u32*)this = c; }
+    void Set(s32 nr, s32 ng, s32 nb) {
+        r = nr;
+        g = ng;
+        b = nb;
+    }
     void SetKeepCode(u32 c) { *(u32*)this = (c & 0xFFFFFF) | (code << 24); }
+};
+
+struct RGB8 {
+    u8 r, g, b;
+
+    void Set(s32 nr, s32 ng, s32 nb) {
+        r = nr;
+        g = ng;
+        b = nb;
+    }
 };
 
 struct PrimXY {

@@ -17,12 +17,13 @@ inline Angle operator-(const Angle& a, const Angle& b) { return Angle(a.value - 
 
 /* Middles of the parts of an area */
 struct PointList {
-    s32 unk00;
+    s32 count;
     ShortPos** points;
 };
 
 struct AreaPoints {
-    u8 unk00[8];
+    s32 count;
+    struct RouteNode* nodes;
     PointList* list;
 
     ShortPos* func_8007BA18(s32 no);

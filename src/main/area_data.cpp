@@ -1,3 +1,4 @@
+#define AREA_DATA_LIBRARY
 #include "area_data.h"
 
 AreaData::~AreaData() {

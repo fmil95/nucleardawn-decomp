@@ -549,7 +549,22 @@ struct Player {
     Vec3 nextPos;
     u8 unk218[0x30];
     s8 unk248;
-    u8 unk249[0x2B];
+    u8 unk249[7];
+    struct {
+        u8 unk00[0x1C];
+        u8 state;
+
+        s32 IsVisible() {
+            u8 n = state;
+            s32 result = 0;
+
+            if (n != 0) {
+                result = n != 1;
+            }
+            return result;
+        }
+    }* light;
+    u8 unk254[0x20];
     s16 unk274;
     u8 unk276[0x24];
     s16 routeIndex;
@@ -612,7 +627,9 @@ public:
     u8 unk2AC[0xE4];
     s32 unk390;
     s32 unk394;
-    u8 unk398[0x34];
+    u8 unk398[0x30];
+    s8 unk3C8;
+    u8 unk3C9[3];
 
     Scenario(Task* parent, s32 id, s32 isDemo); /* func_8005911C */
     ~Scenario();                               /* func_8005952C */
@@ -643,8 +660,8 @@ public:
     void func_80063F30(s32 sound, s32, Vec3* pos);
     void func_80063F90(s32 sound, s32 volume, s32 area, Vec3* pos);
     void func_80064524(Matrix* m, s32 area, Matrix* out, s32 newArea); /* from one area to another */
-    void func_80064644(s32 area, s32);
-    void func_8006467C(s32 area, s32);
+    s32 func_80064644(s32 area, s32);
+    s32 func_8006467C(s32 area, s32);
     s32 func_8005997C(ColliderBase* collider, s32); /* part of the area it is in */
     void func_8005973C(s32 area, s32 from, s32 fromArea, s32 to, struct WalkPath* path); /* find a route */
     void func_80064020(s32 sound, s32 volume);
@@ -726,6 +743,7 @@ public:
     void func_8006C164(s32);
     s32 func_80069C04(); /* health of the player */
     void func_80069BB4();
+    s16* func_80063054(); /* sounds of the enemies */
     void func_8006A168(s32, s32);
     void func_8006A574();
     void func_8006A5A0();
@@ -992,6 +1010,7 @@ extern "C" s32 func_80037138(World* world);
 extern "C" void func_8004EBD0(void* fade, s32 from, s32 to, s32 frames, s32, s32, s32, s32);
 
 inline ObjList* GetObjects() { return &D_800C8004->objects; }
+inline OrderTable* GetScreenTable() { return &D_800C8004->table; }
 
 /* ---- files and disc ---- */
 
