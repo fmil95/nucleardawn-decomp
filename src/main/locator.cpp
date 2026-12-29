@@ -142,7 +142,7 @@ void Locator::DrawAll() {
 s32 Locator::Update() {
     if (D_800C5640->func_8001CD64(0x856) == 0) {
         s8 count = 0;
-        ColliderBase* first = D_800CB61C->colliders->first;
+        ColliderBase* first = (ColliderBase*)D_800CB61C->colliders->child;
         ColliderBase* collider = first;
 
         if (first != NULL) {
@@ -155,7 +155,7 @@ s32 Locator::Update() {
                 if (count > 0) {
                     break;
                 }
-                collider = collider->next;
+                collider = (ColliderBase*)collider->prev;
             } while (collider != first);
         }
         DrawAll();

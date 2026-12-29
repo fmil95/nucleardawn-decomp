@@ -134,7 +134,7 @@ inline BoxPlatform::BoxPlatform() {
 inline BoxPlatform::~BoxPlatform() {
 }
 
-inline s32 BoxPlatform::unkVirtual18() {
+inline s32 BoxPlatform::func_80077B14() {
     return 0;
 }
 

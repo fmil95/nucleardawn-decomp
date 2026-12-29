@@ -54,20 +54,6 @@ public:
     }
 };
 
-struct HitModel {
-    Model* model;
-};
-
-/* Collision model of an area */
-class AreaCollider : public ColliderBase {
-public:
-    HitModel* model;
-    s32 unk58;
-
-    void SetMatrix(Matrix* m) { model->model->local.Copy(m); }
-    void func_80076D98(HitShape* shape);
-};
-
 struct AreaInfo {
     u8 unk00[0x18];
     AreaCollider* collider;

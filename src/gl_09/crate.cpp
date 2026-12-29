@@ -65,7 +65,7 @@ s32 Crate::Update() {
 
 void Crate::MoveCollider(Matrix* m) {
     if (collider != NULL) {
-        collider->unkVirtual5(m);
+        collider->SetMatrix(m);
         collider->model->model->local.Identity();
         *(Vec3*)collider->model->model->local.t = *(Vec3*)m->t;
         collider->SetHeight(height);

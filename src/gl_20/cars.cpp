@@ -76,8 +76,8 @@ void Car::Free() {
         Matrix m;
 
         m.Identity();
-        collider->unkVirtual5(&m);
         collider->SetMatrix(&m);
+        collider->SetModelMatrix(&m);
         collider->Disable();
     }
     if (nearCount != 0) {
@@ -160,8 +160,8 @@ void Car::ShowParts(MATRIX* view) {
 
 void Car::MoveCollider(Matrix* m) {
     if (collider != NULL) {
-        collider->unkVirtual5(m);
         collider->SetMatrix(m);
+        collider->SetModelMatrix(m);
         collider->SetRadius(6000);
         collider->SetHeight(3200);
         collider->SetAngle(0);

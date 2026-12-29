@@ -10,7 +10,7 @@ union FilePlace {
 };
 
 /* 1: the file is in the index of packs */
-static inline s32 IsFound(volatile s32* place) {
+static inline s32 IsFound(s32* place) {
     return *place != 0;
 }
 
@@ -271,4 +271,11 @@ s32 FileLoader::func_8003B848(s32 slot) {
         slots[slot].flags &= ~eAllocated;
     }
     return FreeSlot(this, slot);
+}
+
+/* Not matching yet (tools/nonmatching.py): the original reads the place again after storing it (IsFound) */
+extern "C" {
+INCLUDE_ASM("../asm/main/nonmatchings/main/file_loader", func_8003B934__10FileLoaderiiiii);
+INCLUDE_ASM("../asm/main/nonmatchings/main/file_loader", func_8003BA04__10FileLoaderiiii);
+INCLUDE_ASM("../asm/main/nonmatchings/main/file_loader", func_8003BC08__10FileLoaderi);
 }

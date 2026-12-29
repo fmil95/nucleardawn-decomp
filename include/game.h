@@ -483,6 +483,10 @@ struct HitInfo {
     s16* area;
 
     HitInfo();    /* func_80078CA4 */
+    void SetOwner(Vec3* newPos, s16* newArea) {
+        pos = newPos;
+        area = newArea;
+    }
     s32 GetRange() { return range; }
     s32 GetDamage() { return damage; }
 };
@@ -498,83 +502,7 @@ struct Voice {
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-class ColliderBase {
-public:
-    ColliderBase* next;
-    u8 unk04[0xC];
-    s32 flags; /* 1: enabled */
-    s32 unk14;
-    s8 kind;
-    s8 unk19;
-    s16 unk1A;
-    s16 top;
-    s16 bottom;
-    Vec3 pos;
-    s32 unk2C;
-    HitInfo unk30;
-
-    void SetOwner(s32 n) { unk1A = n; }
-    void AddFlags(s32 n) { flags |= n; }
-    void SetKind(s32 n) { kind = n; }
-    void SetPart(s32 n) { unk19 = n; }
-    void SetPlace(const Vec3* newPos) {
-        pos.x = newPos->x;
-        pos.y = newPos->y;
-        pos.z = newPos->z;
-    }
-    void Enable() { flags |= 1; }
-    void Disable() { flags &= ~1; }
-    void DisableBody() { flags &= ~4; }
-    s32 GetOwner() { return unk1A; }
-    s32 GetTop() { return top; }
-    s32 GetBottom() { return bottom; }
-    virtual ~ColliderBase();
-    virtual s32 GetType();
-    virtual void unkVirtual3();
-    virtual void SetPos(Vec3* pos);
-    virtual void unkVirtual5(Matrix* m);
-    virtual Vec3& GetPos();
-    virtual void SetRadius(s32 radius);
-    virtual void unkVirtual8();
-    virtual void SetHeight(s32 height);
-    virtual void unkVirtual10();
-    virtual void SetAngle(s16 angle);
-    virtual s16 GetAngle();
-};
-
-class Collider : public ColliderBase {
-public:
-    s32 unk54;
-
-    Collider();
-    virtual ~Collider();
-
-    void* operator new(size_t size) { return malloc3(size); }
-};
-
-class BoxCollider : public ColliderBase {
-public:
-    s16 angle;
-    s16 unk56;
-    s16 unk58;
-
-    void SetBox(s32 area, s32 newTop, s32 newBottom) {
-        top = newTop;
-        bottom = newBottom;
-        unk2C = 0;
-        SetOwner(area);
-    }
-    void SetPos(const struct FlyVec* v); /* gl_27 */
-    void SetTurn(s16 n) { angle = n; }
-    void Place(const Vec3* newPos, s16 newAngle) {
-        angle = newAngle;
-        pos.x = newPos->x;
-        pos.y = newPos->y;
-        pos.z = newPos->z;
-    }
-    BoxCollider();
-    virtual ~BoxCollider();
-};
+#include "collider.h"
 
 struct Player {
     u8 unk00[0x24];
@@ -1103,17 +1031,6 @@ struct Cylinder {
     s16 height;
 };
 
-/* Collider with a top that can be stood on */
-class Platform : public ColliderBase {
-public:
-    s32 unk54;
-
-    Platform();
-    virtual ~Platform();
-
-    void* operator new(size_t size) { return malloc3(size); }
-};
-
 class BoxPlatform;
 
 /* Nearest thing on a line */
@@ -1160,21 +1077,67 @@ struct LineHit {
 
 class CollisionManager {
 public:
-    u8 unk00[4];
-    struct {
-        u8 unk00[0xC];
-        ColliderBase* first; /* the player */
-    }* colliders;
-    u8 unk08[0x28];
+    ColliderList* areas;
+    ColliderList* colliders; /* the player and the enemies */
+    ColliderList* unk08;
+    ColliderList* platforms;
+    ColliderList* unk10;
+    ColliderList* unk14;
+    s32 unk18[3];
+    ColliderList* unk24;
+    ColliderList* unk28;
+    ColliderList* boxes;
     Ref<Model> models[7]; /* of the areas */
     Model* root; /* all models hang on it */
+    u8 unk50[0x64];
+    /* what func_80072B40 works with */
+    struct {
+        s32 area;
+        Vec3* from;
+        Vec3* to;
+        LineHit* hit;
+        ColliderBase* self;
+        s32 mask;
+        s32 result;
+    } line;
+    /* func_80074050 */
+    struct {
+        ColliderBase* body;
+        s16 angle;
+        s32 range;
+        LineHit* hit;
+        s32 mask;
+        s32 result;
+    } push;
+    /* func_800717A8 */
+    struct {
+        s32 area;
+        Vec3* pos;
+        s32 depth;
+        LineHit* hit;
+        s32 result;
+    } floor;
 
+    void SetPush(ColliderBase* body, s16 angle, s32 range, LineHit* hit, s32 mask) {
+        push.body = body;
+        push.angle = angle;
+        push.range = range;
+        push.hit = hit;
+        push.mask = mask;
+    }
     Model* GetModel(s32 no) { return models[no]; }
 
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
     void func_80076044(MATRIX* m, MATRIX* out, s32 area); /* from the position in the world */
     void func_80075BD4(Vec3* pos, s32 area, Vec3* out, s32 newArea); /* to the position in another area */
     s32 func_80076830(ColliderBase* collider, LineHit* hit); /* floor */
+    void func_800769EC(ColliderBase* collider); /* remove */
+    void func_80076A0C(ColliderBase* collider); /* add to unk28 */
+    void func_80076A58(ColliderBase* collider); /* remove */
+    void func_80076A78(ColliderBase* collider); /* add to unk24 */
+    void func_80076AC4(ColliderBase* collider); /* remove */
+    void func_80076AE4(ColliderBase* collider); /* add to unk10 */
+    void func_80076CE0(ColliderBase* collider); /* add to unk14 */
     void func_80076C74(ColliderBase* collider); /* remove */
     ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);

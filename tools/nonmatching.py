@@ -62,7 +62,7 @@ def used_elsewhere(lines: list[str], start: int, end: int) -> list[str]:
     return kept
 
 
-def without_tables(lines: list[str], defined: set[str]) -> list[str]:
+def without_tables(lines: list[str], defined: set[str], all_vtables: bool = True) -> list[str]:
     """splat puts the vtables and tables a function uses into its file; the compiled code has them already, so a copy without them is used."""
     result = []
     for line in lines:
@@ -70,7 +70,7 @@ def without_tables(lines: list[str], defined: set[str]) -> list[str]:
         if m and os.path.exists(m[1]):
             with open(m[1]) as file:
                 text = file.read()
-            tables = [name for name in re.findall(r"^dlabel (\S+)$", text, re.M) if name.startswith("_vt.") or name in defined]
+            tables = [name for name in re.findall(r"^dlabel (\S+)$", text, re.M) if (all_vtables and name.startswith("_vt.")) or name in defined]
             if tables:
                 for name in map(re.escape, tables):
                     text = re.sub(rf"^nonmatching {name}$.*?^enddlabel {name}$", "", text, flags=re.M | re.S)
@@ -84,6 +84,7 @@ def without_tables(lines: list[str], defined: set[str]) -> list[str]:
 def main() -> None:
     lines = sys.stdin.read().splitlines()
     defined = {m[1] for line in lines if (m := re.match(r"([A-Za-z_]\w*):$", line))}
+    vtables = {m[1] for line in lines if (m := re.match(r"(_vt\.\w+):$", line))}
     chunks = find(lines)
     with_numbers = find(lines, True)
     skip: set[int] = set()
@@ -94,7 +95,9 @@ def main() -> None:
         real = name[len(HACK):]
         if real not in chunks and real.endswith("__Fv"):
             real = real[:-4]
-        if real not in chunks:
+        if real not in chunks:  # not written yet; its file may bring vtables of classes that are
+            if vtables and not os.environ.get("NON_MATCHING"):
+                lines[a:b] = without_tables(lines[a:b], defined | vtables, False)
             continue
         if os.environ.get("NON_MATCHING"):  # keep the compiled code
             skip.update(range(a, b))

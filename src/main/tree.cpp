@@ -1,4 +1,5 @@
 #pragma implementation "tree.h"
+#define TREE_LIBRARY
 #include "common.h"
 #include "tree.h"
 

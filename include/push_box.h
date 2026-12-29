@@ -1,7 +1,7 @@
 #ifndef PUSH_BOX_H
 #define PUSH_BOX_H
 
-#include "box_shape.h"
+#include "game.h"
 
 #pragma interface
 
@@ -17,7 +17,7 @@ public:
     virtual ~BoxPlatform();
     virtual s32 GetType();
     virtual s32 Push(Vec3* from, s16 angle, s16 unused, s16 distance); /* func_800C3274: move if there is room */
-    virtual s32 unkVirtual18();                                       /* func_800C3850 */
+    virtual s32 func_80077B14();                                       /* func_800C3850 */
 };
 
 /* One that the player can push */

@@ -1341,7 +1341,7 @@ main/vector
     0x54 func_80070270
     0xb4 func_800702C4
 
-main/main_80070698
+main/collider
     0x40c func_80070698
     0x45c func_80070AA4
     0x1b8 func_80070F00
@@ -1375,94 +1375,94 @@ main/main_80070698
     0x118 func_80076830
     0x68 func_80076948
     0x3c func_800769B0
-    0x20 func_800769EC
-    0x4c func_80076A0C
-    0x20 func_80076A58
-    0x4c func_80076A78
-    0x20 func_80076AC4
-    0x4c func_80076AE4
-    0x20 func_80076B30
-    0x4c func_80076B50
-    0x20 func_80076B9C
-    0x4c func_80076BBC
-    0x20 func_80076C08
-    0x4c func_80076C28
-    0x20 func_80076C74
-    0x4c func_80076C94
-    0x4c func_80076CE0
-    0x20 func_80076D2C
-    0x4c func_80076D4C
-    0x68 func_80076D98
-    0x70 func_80076E00
-    0x98 func_80076E70
-    0x38 func_80076F08
-    0xc4 func_80076F40
-    0x38 func_80077004
-    0xb4 func_8007703C
-    0x38 func_800770F0
-    0x38 func_80077128
-    0x38 func_80077160
-    0x38 func_80077198
-    0x108 func_800771D0
-    0x38 func_800772D8
-    0x38 func_80077310
-    0x94 func_80077348
-    0xa8 func_800773DC
-    0x38 func_80077484
-    0x84 func_800774BC
-    0x38 func_80077540
-    0x84 func_80077578
-    0x38 func_800775FC
-    0x84 func_80077634
-    0x38 func_800776B8
-    0x78 func_800776F0
-    0xd8 func_80077768
-    0x64 func_80077840
-    0x84 func_800778A4
-    0x38 func_80077928
-    0x6c func_80077960
-    0x8 func_800779CC
-    0x8 func_800779D4
-    0xc func_800779DC
-    0x8 func_800779E8
-    0xc func_800779F0
-    0x8 func_800779FC
-    0x8 func_80077A04
-    0x24 func_80077A0C
-    0x24 func_80077A30
-    0x24 func_80077A54
-    0x8 func_80077A78
-    0x8 func_80077A80
-    0xc func_80077A88
-    0x8 func_80077A94
-    0x8 func_80077A9C
-    0xc func_80077AA4
-    0x8 func_80077AB0
-    0x8 func_80077AB8
-    0xc func_80077AC0
-    0x8 func_80077ACC
-    0x8 func_80077AD4
-    0xc func_80077ADC
-    0x8 func_80077AE8
-    0x8 func_80077AF0
-    0x8 func_80077AF8
-    0xc func_80077B00
-    0x8 func_80077B0C
-    0x8 func_80077B14
-    0x8 func_80077B1C
-    0x8 func_80077B24
-    0xc func_80077B2C
-    0x8 func_80077B38
-    0x8 func_80077B40
-    0xc func_80077B48
-    0x8 func_80077B54
-    0x8 func_80077B5C
-    0xc func_80077B64
-    0x8 func_80077B70
-    0x8 func_80077B78
-    0x8 func_80077B80
-    0x8 func_80077B88
-    0x8 func_80077B90
+    0x20 func_800769EC__16CollisionManagerP12ColliderBase
+    0x4c func_80076A0C__16CollisionManagerP12ColliderBase
+    0x20 func_80076A58__16CollisionManagerP12ColliderBase
+    0x4c func_80076A78__16CollisionManagerP12ColliderBase
+    0x20 func_80076AC4__16CollisionManagerP12ColliderBase
+    0x4c func_80076AE4__16CollisionManagerP12ColliderBase
+    0x20 func_80076B30__16CollisionManagerP11BoxPlatform
+    0x4c func_80076B50__16CollisionManagerP11BoxPlatform
+    0x20 func_80076B9C__16CollisionManagerP8Platform
+    0x4c func_80076BBC__16CollisionManagerP8Platform
+    0x20 func_80076C08__16CollisionManagerP8Collider
+    0x4c func_80076C28__16CollisionManagerP8Collider
+    0x20 func_80076C74__16CollisionManagerP12ColliderBase
+    0x4c func_80076C94__16CollisionManagerP12ColliderBase
+    0x4c func_80076CE0__16CollisionManagerP12ColliderBase
+    0x20 func_80076D2C__16CollisionManagerP12ColliderBase
+    0x4c func_80076D4C__16CollisionManagerP12ColliderBase
+    0x68 func_80076D98__12AreaColliderP8HitShape
+    0x70 _._12AreaCollider
+    0x98 __12AreaColliderP8HitModel
+    0x38 _._13EdgeCollider2
+    0xc4 __13EdgeCollider2P7SegmentScs
+    0x38 _._12EdgeCollider
+    0xb4 __12EdgeColliderP7SegmentScs
+    0x38 _._16TurnedCollider10
+    0x38 _._15TurnedCollider9
+    0x38 _._15TurnedCollider8
+    0x38 _._14PlacedCollider
+    0x108 __14PlacedColliderP4SVecssssi
+    0x38 _._14TurnedCollider
+    0x38 _._12SpotCollider
+    0x94 __12SpotCollider
+    0xa8 func_800773DC__8BoxShapesss
+    0x38 _._8BoxShape
+    0x84 __8BoxShape
+    0x38 _._8Platform
+    0x84 __8Platform
+    0x38 _._8Collider
+    0x84 __8Collider
+    0x38 _._11BoxCollider
+    0x78 __11BoxCollider
+    0xd8 GetDepth__12ColliderBaseP4Vec3iss
+    0x64 GetSquaredDepth__12ColliderBaseP4Vec3s
+    0x84 IsInside__12ColliderBaseP4Vec3P5Touch
+    0x38 _._12ColliderBase
+    0x6c __12ColliderBase
+    0x8 GetAngle__12ColliderBase
+    0x8 SetAngle__12ColliderBases
+    0xc GetRadius__12ColliderBase
+    0x8 SetRadius__12ColliderBasei
+    0xc GetHeight__12ColliderBase
+    0x8 SetHeight__12ColliderBasei
+    0x8 GetPos__12ColliderBase
+    0x24 SetMatrix__12ColliderBaseP6Matrix
+    0x24 SetPos__12ColliderBaseP4SVec
+    0x24 SetPos__12ColliderBaseP4Vec3
+    0x8 GetType__13EdgeCollider2
+    0x8 GetType__12EdgeCollider
+    0xc GetAngle__16TurnedCollider10
+    0x8 SetAngle__16TurnedCollider10s
+    0x8 GetType__16TurnedCollider10
+    0xc GetAngle__15TurnedCollider9
+    0x8 SetAngle__15TurnedCollider9s
+    0x8 GetType__15TurnedCollider9
+    0xc GetAngle__15TurnedCollider8
+    0x8 SetAngle__15TurnedCollider8s
+    0x8 GetType__15TurnedCollider8
+    0xc GetAngle__14TurnedCollider
+    0x8 SetAngle__14TurnedColliders
+    0x8 GetType__14TurnedCollider
+    0x8 GetType__12SpotCollider
+    0xc GetAngle__8BoxShape
+    0x8 SetAngle__8BoxShapes
+    0x8 func_80077B14__8BoxShape
+    0x8 Push__8BoxShapeP4Vec3sss
+    0x8 GetType__8BoxShape
+    0xc GetAngle__8Platform
+    0x8 SetAngle__8Platforms
+    0x8 GetType__8Platform
+    0xc GetAngle__8Collider
+    0x8 SetAngle__8Colliders
+    0x8 GetType__8Collider
+    0xc GetAngle__11BoxCollider
+    0x8 SetAngle__11BoxColliders
+    0x8 GetType__11BoxCollider
+    0x8 GetType__12AreaCollider
+    0x8 Push__12ColliderBaseP4Vec3sss
+    0x8 GetType__12ColliderBase
     0x48 func_80077B98
     0x74 func_80077BE0
     0x14 func_80077C54
@@ -2258,7 +2258,7 @@ main/push_box
     0x560 Push__11BoxPlatformP4Vec3sss
     0x28 _._7PushBox
     0x54 __7PushBox
-    0x8 unkVirtual18__11BoxPlatform
+    0x8 func_80077B14__11BoxPlatform
     0x28 _._11BoxPlatform
     0x44 __11BoxPlatform
     0x8 GetType__11BoxPlatform
