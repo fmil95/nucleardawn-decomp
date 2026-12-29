@@ -2062,13 +2062,17 @@ main/ray
     0xa0 __3RayP4TaskUiiP6MatrixSci
     0x58 _._3Ray
 
-main/main_800B3160
-    0x2bc func_800B3160
-    0x54 func_800B341C
-    0x94 func_800B3470
-    0x27c func_800B3504
-    0x520 func_800B3780
-    0x64 func_800B3CA0
+main/blast
+    0x2bc Update__5Blast
+    0x54 _._5Blast
+    0x94 __5BlastP4TaskUiiiiP4Vec3
+
+main/debris
+    0x27c __6DebrisP4TaskUiP6Matrixiii
+    0x520 Update__6Debris
+    0x64 _._6Debris
+
+main/main_800B3D04
     0x494 func_800B3D04
     0x22c func_800B4198
     0x104 func_800B43C4

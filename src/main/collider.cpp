@@ -1,5 +1,6 @@
 #pragma implementation "collider.h"
 
+#include "found_list.h"
 #include "game.h"
 #include "collision_mesh.h"
 #include "scratch_stack.h"
@@ -972,32 +973,6 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800732DC);
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80074050);
 
 /* One of the colliders that were found; the nearest one is the first */
-struct FoundCollider {
-    FoundCollider* prev;
-    FoundCollider* next;
-    ColliderBase* collider;
-    s32 distance;
-    s16 angle;
-    s16 unk12;
-    Vec3 pos;
-
-    FoundCollider(ColliderBase* newCollider, s32 newDistance, s16 newAngle, Vec3* newPos, s16 newUnk12) {
-        prev = NULL;
-        next = NULL;
-        collider = newCollider;
-        distance = newDistance;
-        angle = newAngle;
-        pos.Set(newPos->x, newPos->y, newPos->z);
-        unk12 = newUnk12;
-    }
-    void* operator new(size_t size) { return malloc3(size); }
-};
-
-struct FoundList {
-    s32 count;
-    FoundCollider* first;
-    FoundCollider* last;
-};
 
 /* Add a collider; the list is sorted by distance */
 s32 func_80075408(FoundList* list, ColliderBase* collider, s32 distance, s16 angle, Vec3* pos, s16 unk12, s32 isUnsorted) {
