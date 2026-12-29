@@ -67,7 +67,7 @@ Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newState, s32 new
     Create(models[1]);
     Create(models[2]);
     Create(models[3]);
-    models[0]->func_8004F2E0(D_800CB61C->root);
+    models[0]->func_8004F2E0(D_800CB61C->models[7]);
     models[1]->func_8004F2E0(models[0]);
     models[2]->func_8004F2E0(models[0]);
     models[3]->func_8004F2E0(models[0]);

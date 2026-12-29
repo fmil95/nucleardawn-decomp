@@ -17,7 +17,8 @@ struct HitModel {
 /* What a point touches */
 struct Touch {
     s32 isHit;
-    s32 unk04;
+    s16 no; /* in the list */
+    s16 unk06;
     s32 depth; /* squared */
     class ColliderBase* collider;
 };
@@ -68,7 +69,7 @@ public:
     virtual s32 IsInside(Vec3* point, Touch* touch);                 /* 1: the point is inside */
     virtual s32 GetSquaredDepth(Vec3* point, s16 radius);                   /* squared depth, -1: outside */
     virtual s32 GetDepth(Vec3* point, s32 angle, s16 radius, s16 height); /* depth, -1: outside */
-    virtual s32 func_80070698(Vec3* point, s16 angle, s16 radius, s16 height, Vec3* out);
+    virtual s32 func_80070698(Vec3* point, s16 angle, s16 radius);
     virtual s32 Push(Vec3* from, s16 angle, s16 unused, s16 distance); /* func_80077B88 */
 };
 
@@ -225,12 +226,14 @@ public:
 };
 
 /* Side of a face of an area */
+struct EdgeList;
+
 class EdgeCollider : public ColliderBase {
 public:
-    struct Segment* edge;
+    EdgeList* edges;
     s8 unk58;
 
-    EdgeCollider(Segment* newEdge, s8 newUnk58, s16 area); /* func_8007703C */
+    EdgeCollider(EdgeList* newEdges, s8 newUnk58, s16 area); /* func_8007703C */
     virtual ~EdgeCollider();                               /* func_80077004 */
     virtual s32 GetType();
     virtual s32 IsInside(Vec3* point, Touch* touch); /* func_80070F00 */
@@ -238,7 +241,7 @@ public:
 
 class EdgeCollider2 : public EdgeCollider {
 public:
-    EdgeCollider2(Segment* newEdge, s8 newUnk58, s16 area); /* func_80076F40 */
+    EdgeCollider2(EdgeList* newEdges, s8 newUnk58, s16 area); /* func_80076F40 */
     virtual ~EdgeCollider2();                               /* func_80076F08 */
     virtual s32 GetType();
 };

@@ -1075,6 +1075,18 @@ struct LineHit {
     }
 };
 
+/* Model of an area */
+class ModelRef {
+public:
+    Model* ptr;
+
+    ModelRef() { ptr = NULL; }
+    ~ModelRef() { Release(); }
+    void Release(); /* func_80077BE0 */
+    operator Model*() { return ptr; }
+    Model* operator->() { return ptr; }
+};
+
 class CollisionManager {
 public:
     ColliderList* areas;
@@ -1083,13 +1095,13 @@ public:
     ColliderList* platforms;
     ColliderList* unk10;
     ColliderList* unk14;
-    s32 unk18[3];
+    ColliderList* unk18[3];
     ColliderList* unk24;
     ColliderList* unk28;
     ColliderList* boxes;
-    Ref<Model> models[7]; /* of the areas */
-    Model* root; /* all models hang on it */
-    u8 unk50[0x64];
+    ModelRef models[32]; /* of the areas */
+    s16 isInside; /* walls are only searched close to the line */
+    s16 unkB2;
     /* what func_80072B40 works with */
     struct {
         s32 area;
@@ -1137,6 +1149,7 @@ public:
 
     void func_80075E7C(MATRIX* m, MATRIX* out, s32 area); /* to the position in the world */
     void func_80076044(MATRIX* m, MATRIX* out, s32 area); /* from the position in the world */
+    void func_800758C4(MATRIX* m, s32 area, MATRIX* out, s32 newArea); /* from one area to another */
     void func_80075BD4(Vec3* pos, s32 area, Vec3* out, s32 newArea); /* to the position in another area */
     s32 func_80076830(ColliderBase* collider, LineHit* hit); /* floor */
     void func_800769EC(ColliderBase* collider); /* remove */
@@ -1146,6 +1159,12 @@ public:
     void func_80076AC4(ColliderBase* collider); /* remove */
     void func_80076AE4(ColliderBase* collider); /* add to unk10 */
     void func_80076CE0(ColliderBase* collider); /* add to unk14 */
+    ~CollisionManager(); /* func_80071510 */
+    void operator delete(void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
     void func_8007666C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask); /* set the line */
     void func_80076C74(ColliderBase* collider); /* remove */
     s32 func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);

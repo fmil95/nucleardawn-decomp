@@ -369,3 +369,6 @@ _vt.8Collider = 0x800173D8;
 _vt.11BoxCollider = 0x80017468;
 _vt.12AreaCollider = 0x800174F8;
 _vt.12ColliderBase = 0x80017588;
+func_80070698__12ColliderBaseP4Vec3ss = 0x80070698; // type:func
+GetDepth__8ColliderP4Vec3iss = 0x80070AA4; // type:func
+func_800758C4__16CollisionManagerP6MATRIXiT1i = 0x800758C4; // type:func

@@ -10,6 +10,13 @@ struct Segment {
     SVec dir; /* 0x1000 long */
 };
 
+/* Lines around a place */
+struct EdgeList {
+    s16 count;
+    s16 unk02[3];
+    Segment edges[1];
+};
+
 struct CollisionFace {
     enum { QUAD = 0x8000 };
 

@@ -1342,11 +1342,11 @@ main/vector
     0xb4 func_800702C4
 
 main/collider
-    0x40c func_80070698
-    0x45c func_80070AA4
-    0x1b8 func_80070F00
+    0x40c func_80070698__12ColliderBaseP4Vec3ss
+    0x45c GetDepth__8ColliderP4Vec3iss
+    0x1b8 IsInside__12EdgeColliderP4Vec3P5Touch
     0x458 func_800710B8
-    0x298 func_80071510
+    0x298 _._16CollisionManager
     0x140 func_800717A8
     0x668 func_800718E8
     0x190 func_80071F50
@@ -1359,12 +1359,12 @@ main/collider
     0x13b8 func_80074050
     0x19c func_80075408
     0x320 func_800755A4
-    0x310 func_800758C4
+    0x310 func_800758C4__16CollisionManagerP6MATRIXiT1i
     0x18c func_80075BD4__16CollisionManagerP4Vec3iT1i
     0x11c func_80075D60
     0x150 func_80075E7C__16CollisionManagerP6MATRIXT1i
     0x78 func_80075FCC
-    0x1e4 func_80076044
+    0x1e4 func_80076044__16CollisionManagerP6MATRIXT1i
     0x28c func_80076228
     0x5c func_800764B4
     0x58 func_80076510
@@ -1396,9 +1396,9 @@ main/collider
     0x70 _._12AreaCollider
     0x98 __12AreaColliderP8HitModel
     0x38 _._13EdgeCollider2
-    0xc4 __13EdgeCollider2P7SegmentScs
+    0xc4 __13EdgeCollider2P8EdgeListScs
     0x38 _._12EdgeCollider
-    0xb4 __12EdgeColliderP7SegmentScs
+    0xb4 __12EdgeColliderP8EdgeListScs
     0x38 _._16TurnedCollider10
     0x38 _._15TurnedCollider9
     0x38 _._15TurnedCollider8
@@ -1464,7 +1464,7 @@ main/collider
     0x8 Push__12ColliderBaseP4Vec3sss
     0x8 GetType__12ColliderBase
     0x48 func_80077B98
-    0x74 func_80077BE0
+    0x74 Release__8ModelRef
     0x14 func_80077C54
 
 main/body_effect
