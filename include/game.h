@@ -1098,7 +1098,7 @@ public:
         LineHit* hit;
         ColliderBase* self;
         s32 mask;
-        s32 result;
+        ColliderBase* result;
     } line;
     /* func_80074050 */
     struct {
@@ -1118,6 +1118,14 @@ public:
         s32 result;
     } floor;
 
+    void SetLine(s32 area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, s32 mask) {
+        line.area = area;
+        line.from = from;
+        line.to = to;
+        line.hit = hit;
+        line.self = self;
+        line.mask = mask;
+    }
     void SetPush(ColliderBase* body, s16 angle, s32 range, LineHit* hit, s32 mask) {
         push.body = body;
         push.angle = angle;
@@ -1138,10 +1146,11 @@ public:
     void func_80076AC4(ColliderBase* collider); /* remove */
     void func_80076AE4(ColliderBase* collider); /* add to unk10 */
     void func_80076CE0(ColliderBase* collider); /* add to unk14 */
+    void func_8007666C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask); /* set the line */
     void func_80076C74(ColliderBase* collider); /* remove */
-    ColliderBase* func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
+    s32 func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit);
     ColliderBase* func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask);
-    ColliderBase* func_800769B0(s32 area, Vec3* pos, s16 range, LineHit* hit); /* floor under a point */
+    s32 func_800769B0(s32 area, Vec3* pos, s16 range, LineHit* hit); /* floor under a point */
     void func_80076D2C(ColliderBase* collider); /* remove it */
     void func_80076D4C(ColliderBase* collider); /* add the one of an area */
     void func_80076B9C(Platform* platform); /* remove */

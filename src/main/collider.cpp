@@ -238,7 +238,20 @@ inline void AreaCollider::func_80076D98(HitShape* shape) {
     map->func_800A3AE8(list, NULL);
 }
 
+/* Hit on a collider that is in a list */
+struct BodyHit : public LineHit {
+    s32 unk2C;
+    ColliderBase* unk30;
+    Vec3 unk34;
+};
+
+static inline ColliderBase* GetNext(ColliderBase* collider) { return (ColliderBase*)collider->prev; }
+
 extern "C" {
+ColliderBase* func_800723CC(CollisionManager* manager, ColliderBase* first, s32 area, Cylinder* cylinder, s16 height, s16 range, ColliderBase* self);
+s16 func_80093490(s16 from, s16 to);          /* difference of two angles */
+s32 func_8008F974(Vec3 from, Vec3 to);        /* direction */
+s32 func_8008F9E8(const Vec3* a, const Vec3* b); /* distance */
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80070698);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80070AA4);
@@ -249,7 +262,36 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800710B8);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80071510);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800717A8);
+/* Nearest floor under the point of the manager */
+s32 func_800717A8(CollisionManager* manager) {
+    s32 area = manager->floor.area;
+    Vec3* pos = manager->floor.pos;
+    s32 depth = manager->floor.depth;
+    BodyHit* hit = (BodyHit*)manager->floor.hit;
+
+    hit->Clear();
+    hit->unk30 = NULL;
+
+    ColliderBase* collider = (ColliderBase*)manager->areas->GetFirst();
+
+    if (collider != NULL) {
+        ColliderBase* first = collider;
+
+        do {
+            if (collider->flags & 1 && collider->unk1A == area) {
+                CollisionMap* map = ((AreaCollider*)collider)->map;
+
+                if (map->func_800A36C4(pos, depth, hit, NULL, 3)) {
+                    hit->unk34 = hit->pos;
+                    hit->unk30 = collider;
+                }
+            }
+            collider = GetNext(collider);
+        } while (collider != first);
+    }
+    manager->floor.result = hit->unk0C != 0;
+    return hit->unk0C != 0;
+}
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800718E8);
 
@@ -257,9 +299,141 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80071F50);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800720E0);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800723CC);
+static inline s32 IsAtHeight(ColliderBase* collider, Vec3* point, s32 height) {
+    Vec3* pos = &collider->GetPos();
+    s32 result = 0;
+    s32 bottom = pos->y + collider->GetHeight();
+    s32 y = point->y;
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800726AC);
+    if (y >= bottom) {
+        s32 top = y + height;
+
+        result = collider->GetPos().y >= top;
+    }
+    return result;
+}
+
+/* The first one that is in a cylinder */
+ColliderBase* func_800723CC(CollisionManager* manager, ColliderBase* first, s32 area, Cylinder* cylinder, s16 height, s16 range, ColliderBase* self) {
+    ColliderBase* found = NULL;
+
+    if (first != NULL) {
+        ColliderBase* collider = first;
+        s32 distance;
+
+        do {
+            if (collider->flags & 1 && collider != self) {
+                if (collider->unk1A == area) {
+                    Vec3& pos = collider->GetPos();
+                    distance = (pos.x - cylinder->pos.x) * (pos.x - cylinder->pos.x) + (pos.z - cylinder->pos.z) * (pos.z - cylinder->pos.z);
+
+                    s32 size = range + collider->GetRadius();
+
+                    size *= size;
+                    if (distance < size) {
+                        if (IsAtHeight(collider, &cylinder->pos, height)) {
+                            found = collider;
+                            break;
+                        }
+                    }
+                } else {
+                    Vec3 pos;
+
+                    manager->func_80075BD4(&collider->GetPos(), collider->unk1A, &pos, area);
+
+                    distance = (pos.x - cylinder->pos.x) * (pos.x - cylinder->pos.x) + (pos.z - cylinder->pos.z) * (pos.z - cylinder->pos.z);
+
+                    s32 size = range + collider->GetRadius();
+
+                    size *= size;
+                    if (distance < size) {
+                        if (cylinder->pos.y >= pos.y + collider->GetHeight() && pos.y >= cylinder->pos.y + height) {
+                            found = collider;
+                            break;
+                        }
+                    }
+                }
+            }
+            collider = GetNext(collider);
+        } while (collider != first);
+    }
+    return found;
+}
+
+static inline s32 IsSolid(ColliderBase* collider) {
+    s32 result = 0;
+
+    if (collider->flags & 1) {
+s32 f = (u32)collider->flags >> 2 & 1; result = f == 0;
+    }
+    return result;
+}
+
+
+
+static inline s32 GetDistance(SVec* a, Vec3* b) {
+    return SquareRoot0((a->vx - b->x) * (a->vx - b->x) + (a->vy - b->y) * (a->vy - b->y) + (a->vz - b->z) * (a->vz - b->z));
+}
+
+/* The nearest one on a line */
+s32 func_800726AC(CollisionManager* manager, ColliderBase* first, s32 area, Segment* line, s32* distance, ColliderBase** found, ColliderBase* self) {
+    s32 result = 0;
+    ColliderBase* collider = first;
+
+    if (collider != NULL) {
+        do {
+            if (IsSolid(collider) && collider != self) {
+                s32 length;
+                s32 hit;
+
+                if (collider->unk1A == area) {
+                    if (collider->kind == 4) {
+                        hit = func_800A21BC(line, &collider->GetPos(), collider->GetAngle(), collider->GetRadius(), collider->GetHeight(), 120);
+                    } else {
+                        hit = func_800A1E78(line, &collider->GetPos(), collider->GetRadius(), collider->GetHeight());
+                    }
+                    if (hit < 0) {
+                        goto next;
+                    }
+                    length = GetDistance(&line->from, &collider->GetPos());
+                    length -= collider->GetRadius();
+                    if (length < *distance) {
+                        result = 1;
+                        *distance = length;
+                        *found = collider;
+                    }
+                } else {
+                    Vec3 pos;
+
+                    manager->func_80075BD4(&collider->GetPos(), collider->unk1A, &pos, area);
+                    s32 isNear = abs(pos.x) < 0x7FFF && abs(pos.y) < 0x7FFF && abs(pos.z) < 0x7FFF;
+
+                    if (!isNear) {
+                        goto next;
+                    }
+                    if (collider->kind == 4) {
+                        hit = func_800A21BC(line, &pos, collider->GetAngle(), collider->GetRadius(), collider->GetHeight(), 120);
+                    } else {
+                        hit = func_800A1E78(line, &pos, collider->GetRadius(), collider->GetHeight());
+                    }
+                    if (hit == -1) {
+                        goto next;
+                    }
+                    length = GetDistance(&line->from, &pos);
+                    length -= collider->GetRadius();
+                    if (length < *distance) {
+                        result = 1;
+                        *distance = length;
+                        *found = collider;
+                    }
+                }
+            }
+        next:
+            collider = GetNext(collider);
+        } while (collider != first);
+    }
+    return result;
+}
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80072B40);
 
@@ -269,31 +443,26 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800732DC);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80074050);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80075408);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800755A4);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800758C4);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80075BD4);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80075D60);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80075E7C);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80075FCC);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076044);
-
 /* One of the colliders that were found; the nearest one is the first */
 struct FoundCollider {
     FoundCollider* prev;
     FoundCollider* next;
     ColliderBase* collider;
     s32 distance;
-    s16 unk10;
+    s16 angle;
     s16 unk12;
     Vec3 pos;
+
+    FoundCollider(ColliderBase* newCollider, s32 newDistance, s16 newAngle, Vec3* newPos, s16 newUnk12) {
+        prev = NULL;
+        next = NULL;
+        collider = newCollider;
+        distance = newDistance;
+        angle = newAngle;
+        pos.Set(newPos->x, newPos->y, newPos->z);
+        unk12 = newUnk12;
+    }
+    void* operator new(size_t size) { return malloc3(size); }
 };
 
 struct FoundList {
@@ -302,7 +471,198 @@ struct FoundList {
     FoundCollider* last;
 };
 
-void func_800755A4(CollisionManager* manager, ColliderBase* first, s32 area, Vec3* pos, s16 angle, s16 range, s16 width, ColliderBase* self, FoundList* list, s32 mask, s32 isUnsorted);
+/* Add a collider; the list is sorted by distance */
+s32 func_80075408(FoundList* list, ColliderBase* collider, s32 distance, s16 angle, Vec3* pos, s16 unk12, s32 isUnsorted) {
+    FoundCollider* found = new FoundCollider(collider, distance, angle, pos, unk12);
+
+    if (found != NULL) {
+        list->count++;
+        if (!(isUnsorted & 1)) {
+            if (list->first != NULL) {
+                FoundCollider* next = list->first;
+
+                while (1) {
+                    if (next == NULL) {
+                        break;
+                    }
+                    if (distance < next->distance) {
+                        if (next->prev != NULL) {
+                            next->prev->next = found;
+                        }
+                        found->prev = next->prev;
+                        found->next = next;
+                        next->prev = found;
+                        break;
+                    }
+                    next = next->next;
+                }
+                if (next == NULL) {
+                    list->last->next = found;
+                    found->prev = list->last;
+                }
+            }
+        } else if (list->last != NULL) {
+            found->prev = list->last;
+            list->last->next = found;
+        }
+        if (found->prev == NULL) {
+            list->first = found;
+        }
+        if (found->next == NULL) {
+            list->last = found;
+        }
+        return list->count;
+    }
+    return 0;
+}
+
+static inline s32 IsWanted(ColliderBase* collider, ColliderBase* self, u32 parts) {
+    s32 result = 0;
+
+    if (collider->flags & 1 && collider != self) {
+        if (1 << collider->kind & parts) {
+            result = 1;
+        }
+    }
+    return result;
+}
+
+
+
+
+/* Finds the ones of a list in a direction */
+void func_800755A4(CollisionManager* manager, ColliderBase* first, s32 area, Vec3* pos, s16 angle, s16 range, s16 width, ColliderBase* self, FoundList* list, s32 parts, s32 isUnsorted) {
+    if (first != NULL) {
+        ColliderBase* collider = first;
+
+        do {
+            if (IsWanted(collider, self, parts)) {
+                Vec3 place;
+
+                if (collider->unk1A != area) {
+                    manager->func_80075BD4(&collider->GetPos(), collider->unk1A, &place, area);
+                } else {
+                    place = collider->GetPos();
+                }
+
+                Vec3 from = *pos;
+                Vec3 to;
+                {
+                    Vec3 v = place;
+
+                    to = v;
+                }
+
+                s32 isInside = 0;
+                s32 direction = func_8008F974(from, to);
+                s16 turn = func_80093490(angle, direction);
+                s16 radius = collider->GetRadius();
+                s32 distance = func_8008F9E8(pos, &place);
+                s32 half = ratan2(radius, distance);
+                s16 right = func_80093490(angle, direction + half);
+                s16 left = func_80093490(angle, direction - half);
+
+                isInside = abs(right) <= width >> 1 || abs(left) <= width >> 1;
+                if (isInside || (right * left <= 0 && right >= 0)) {
+                    if (range >= distance) {
+                        func_80075408(list, collider, distance, turn, &place, 0, isUnsorted);
+                    }
+                }
+            }
+            collider = GetNext(collider);
+        } while (collider != first);
+    }
+}
+
+INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800758C4);
+
+} // extern "C"
+
+static inline void Add(Vec3* out, const long* a, const Vec3* b) {
+    out->x = a[0] + b->x;
+    out->y = a[1] + b->y;
+    out->z = a[2] + b->z;
+}
+
+void CollisionManager::func_80075BD4(Vec3* pos, s32 area, Vec3* out, s32 newArea) {
+    Vec3 world;
+
+    if (area >= 0) {
+        Matrix m;
+        Vec3 trans;
+
+        m.Copy(&GetModel(area)->local);
+        trans.Set(m.t[0], m.t[1], m.t[2]);
+        m.SetTrans(0, 0, 0);
+        func_80045E88(&m, pos->x, pos->y, pos->z);
+        Add(&world, m.t, &trans);
+    } else {
+        world = *pos;
+    }
+    if (newArea >= 0) {
+        Model* model = GetModel(newArea);
+
+        out->Set(&world);
+        func_80070040(out, &model->local, out);
+    } else {
+        *out = world;
+    }
+}
+
+extern "C" {
+
+/* Position in an area to the one in the world */
+void func_80075D60(CollisionManager* manager, Vec3* pos, Vec3* out, s32 area) {
+    if (area >= 0) {
+        Matrix m;
+        Vec3 trans;
+
+        m.Copy(&manager->GetModel(area)->local);
+        trans.Set(m.t[0], m.t[1], m.t[2]);
+        m.t[0] = 0;
+        m.t[1] = 0;
+        m.t[2] = 0;
+        func_80045E88(&m, pos->x, pos->y, pos->z);
+        Add(out, m.t, &trans);
+    } else {
+        *out = *pos;
+    }
+}
+
+} // extern "C"
+
+void CollisionManager::func_80075E7C(MATRIX* m, MATRIX* out, s32 area) {
+    if (area >= 0) {
+        Vec3 pos;
+
+        ((Matrix*)out)->Copy(&GetModel(area)->local);
+        pos.Set((Vec3*)out->t);
+        ((Matrix*)out)->SetTrans(0, 0, 0);
+        CompMatrix(out, m, out);
+        out->t[0] += pos.x;
+        out->t[1] += pos.y;
+        out->t[2] += pos.z;
+    } else {
+        ((Matrix*)out)->Copy((Matrix*)m);
+    }
+}
+
+extern "C" {
+
+/* Position in the world to the one in an area */
+void func_80075FCC(CollisionManager* manager, Vec3* pos, Vec3* out, s32 area) {
+    if (area >= 0) {
+        Model* model = manager->GetModel(area);
+
+        out->Set(pos);
+        func_80070040(out, &model->local, out);
+    } else {
+        *out = *pos;
+    }
+}
+
+INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076044);
+
 
 inline void ClearFound(FoundList* list) {
     FoundCollider* found = list->first;
@@ -368,12 +728,6 @@ void func_80076510(FoundList* list) {
     ClearFound(list);
 }
 
-/* Hit with one more field */
-struct BodyHit : public LineHit {
-    s32 unk2C;
-    ColliderBase* unk30;
-};
-
 s32 func_800732DC(CollisionManager* manager, ColliderBase* body, s16 angle, s32 range, LineHit* hit);
 void func_80074050(CollisionManager* manager);
 
@@ -400,20 +754,74 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076568);
 
 } // extern "C"
 
-extern "C" {
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_8007666C);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_8007669C);
+extern "C" void func_80072B40(CollisionManager* manager);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076704);
+void CollisionManager::func_8007666C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask) {
+    line.area = area;
+    line.from = from;
+    line.to = to;
+    line.hit = hit;
+    line.self = self;
+    line.mask = mask;
+}
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076830);
+ColliderBase* CollisionManager::func_8007669C(const s32& area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, const s32& mask) {
+    func_8007666C(area, from, to, hit, self, mask);
+    SetScratchStack(SCRATCH_END);
+    func_80072B40(this);
+    ResetScratchStack();
+    return line.result;
+}
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_80076948);
+Collider* CollisionManager::func_80076704(const s32& area, Cylinder* cylinder, const s16& height, const s16& range, Collider* self) {
+    ColliderBase* found = func_800723CC(this, (ColliderBase*)colliders->GetFirst(), area, cylinder, height, range, self);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800769B0);
+    if (found == NULL) {
+        found = func_800723CC(this, (ColliderBase*)unk08->GetFirst(), area, cylinder, height, range, self);
+        if (found == NULL) {
+            found = func_800723CC(this, (ColliderBase*)platforms->GetFirst(), area, cylinder, height, range, self);
+            if (found == NULL) {
+                found = func_800723CC(this, (ColliderBase*)boxes->GetFirst(), area, cylinder, height, range, self);
+            }
+        }
+    }
+    return (Collider*)found;
+}
 
-} // extern "C"
+static inline s32 FindFloor(CollisionManager* manager, const s32& area, Vec3* pos, const s32& range, LineHit* hit) {
+    manager->floor.area = area;
+    manager->floor.pos = pos;
+    manager->floor.depth = range;
+    manager->floor.hit = hit;
+    SetScratchStack(SCRATCH_END);
+    func_800717A8(manager);
+    ResetScratchStack();
+    return manager->floor.result;
+}
+
+s32 CollisionManager::func_80076830(ColliderBase* collider, LineHit* hit) {
+    Vec3 pos = collider->GetPos();
+    s32 depth;
+
+    if (collider->GetType() == 4) {
+        pos.y += ((BoxCollider*)collider)->unk56;
+        depth = -((BoxCollider*)collider)->unk56 * 2;
+    } else {
+        depth = 0x3FFF;
+        pos.y -= 8;
+    }
+    return FindFloor(this, collider->GetOwner(), &pos, depth, hit);
+}
+
+s32 CollisionManager::func_80076948(const s32& area, Vec3* pos, const s32& range, LineHit* hit) {
+    return FindFloor(this, area, pos, range, hit);
+}
+
+s32 CollisionManager::func_800769B0(s32 area, Vec3* pos, s16 range, LineHit* hit) {
+    return func_80076948(area, pos, range, hit);
+}
+
 
 void CollisionManager::func_800769EC(ColliderBase* collider) { collider->func_80044230(); }
 void CollisionManager::func_80076A0C(ColliderBase* collider) { unk28->Add(collider); }

@@ -1360,21 +1360,21 @@ main/collider
     0x19c func_80075408
     0x320 func_800755A4
     0x310 func_800758C4
-    0x18c func_80075BD4
+    0x18c func_80075BD4__16CollisionManagerP4Vec3iT1i
     0x11c func_80075D60
-    0x150 func_80075E7C
+    0x150 func_80075E7C__16CollisionManagerP6MATRIXT1i
     0x78 func_80075FCC
     0x1e4 func_80076044
     0x28c func_80076228
     0x5c func_800764B4
     0x58 func_80076510
     0x104 func_80076568
-    0x30 func_8007666C
-    0x68 func_8007669C
-    0x12c func_80076704
-    0x118 func_80076830
-    0x68 func_80076948
-    0x3c func_800769B0
+    0x30 func_8007666C__16CollisionManagerRCiP4Vec3T2P7LineHitP12ColliderBaseT1
+    0x68 func_8007669C__16CollisionManagerRCiP4Vec3T2P7LineHitP12ColliderBaseT1
+    0x12c func_80076704__16CollisionManagerRCiP8CylinderRCsT3P8Collider
+    0x118 func_80076830__16CollisionManagerP12ColliderBaseP7LineHit
+    0x68 func_80076948__16CollisionManagerRCiP4Vec3T1P7LineHit
+    0x3c func_800769B0__16CollisionManageriP4Vec3sP7LineHit
     0x20 func_800769EC__16CollisionManagerP12ColliderBase
     0x4c func_80076A0C__16CollisionManagerP12ColliderBase
     0x20 func_80076A58__16CollisionManagerP12ColliderBase

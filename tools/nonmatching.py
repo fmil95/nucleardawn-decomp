@@ -96,7 +96,7 @@ def main() -> None:
         if real not in chunks and real.endswith("__Fv"):
             real = real[:-4]
         if real not in chunks:  # not written yet; its file may bring vtables of classes that are
-            if vtables and not os.environ.get("NON_MATCHING"):
+            if vtables:
                 lines[a:b] = without_tables(lines[a:b], defined | vtables, False)
             continue
         if os.environ.get("NON_MATCHING"):  # keep the compiled code
