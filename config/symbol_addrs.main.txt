@@ -377,3 +377,4 @@ MoveSmoke__6Corpse = 0x800A92F8; // type:func
 DrawLight__4Lampi = 0x800A9CA4; // type:func
 DrawGlow__8WallLampi = 0x800AAF84; // type:func
 Update__8WallLamp = 0x800AB790; // type:func
+DrawRing__9ShockWave = 0x800B3D04; // type:func

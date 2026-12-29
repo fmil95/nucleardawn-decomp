@@ -2072,13 +2072,15 @@ main/debris
     0x520 Update__6Debris
     0x64 _._6Debris
 
-main/main_800B3D04
-    0x494 func_800B3D04
-    0x22c func_800B4198
-    0x104 func_800B43C4
-    0xa8 func_800B44C8
-    0xbc func_800B4570
-    0x58 func_800B462C
+main/shock_wave
+    0x494 DrawRing__9ShockWave
+    0x22c Start__9ShockWaveiP4Vec3i
+    0x104 Update__9ShockWave
+    0xa8 __9ShockWaveP4TaskUiiP4Vec3ii
+    0xbc __9ShockWaveP4TaskUiiP4Vec3i
+    0x58 _._9ShockWave
+
+main/main_800B4684
     0x1cc func_800B4684
     0x2c4 func_800B4850
     0x368 func_800B4B14
