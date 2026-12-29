@@ -2191,7 +2191,7 @@ main/main_800C3274
 main/boot
     0x278 func_800E3C98
 
-gl_00/gl_00
+gl_00/item_screen
     0x5d0 func_800FF000
     0x2a0 func_800FF5D0
     0x250 func_800FF870
@@ -2206,24 +2206,24 @@ gl_00/gl_00
     0x1280 func_80101A44
     0x62c func_80102CC4
     0x288 func_801032F0
-    0x180 func_80103578
-    0x104 func_801036F8
+    0x180 CloseCommands__10ItemScreen
+    0x104 AddItem__10ItemScreenUs
     0x1e4 func_801037FC
     0x3f0 func_801039E0
     0xd60 func_80103DD0
-    0x170 func_80104B30
-    0x160 func_80104CA0
-    0x198 func_80104E00
-    0x12c func_80104F98
-    0x240 func_801050C4
-    0x218 func_80105304
-    0x5c func_8010551C
-    0x60 func_80105578
-    0x44 func_801055D8
-    0x98 func_8010561C
-    0xb4 func_801056B4
-    0x14 func_80105768
-    0x14 func_8010577C
+    0x170 LoadPicture__10ItemScreen
+    0x160 UnloadPicture__10ItemScreen
+    0x198 ShowPicture__10ItemScreen
+    0x12c Hide__10ItemScreen
+    0x240 Show__10ItemScreen
+    0x218 UpdateUse__10ItemScreen
+    0x5c SlideIn__10ItemScreen
+    0x60 SlideOut__10ItemScreen
+    0x44 UpdateShow__10ItemScreen
+    0x98 UpdateEffect__10ItemScreen
+    0xb4 _._10ItemScreen
+    0x14 PrintItem__FiPCce
+    0x14 PrintItemModel__FiPCce
 
 gl_00/menu_parts
     0x488 Update__4Icon

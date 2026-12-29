@@ -8,6 +8,7 @@
 #include <stdio.h>
 
 struct MenuModels;
+class Icon;
 
 extern "C" void func_8008D208(MenuModels* models, s16 isVisible); /* show or hide the models */
 
@@ -21,7 +22,8 @@ class MenuWork : public OrderTable {
 public:
     u8 unk28[0x10];
     MenuModels* models;
-    u8 unk3C[0x18];
+    Icon* icons[5];
+    s32 unk50;
     MenuState* state;
     s32 page;     /* open page */
     s32 unk5C;
@@ -46,7 +48,8 @@ public:
     s8 isLast;    /* the text ends */
     s8 hasNext;   /* wait for a button */
     s8 redraw;
-    u8 unk95[2];
+    s8 unk95;
+    u8 unk96;
     s8 unk97;
     s32 unk98;
 };

@@ -1,5 +1,6 @@
 #pragma implementation "menu_parts.h"
 #include "menu_parts.h"
+#include "icon_set.h"
 #include "menu.h"
 #include "gte_ext.h"
 #include <inline_c.h>
@@ -409,11 +410,6 @@ s32 PrimModelTask::Update() {
     func_80046D5C(model.GetModel(), D_800CDEA0, 0, 0);
     D_800C7660->func_80030EFC();
     return 0;
-}
-
-inline void SetPicture(Icon* icon, s32 picture) {
-    icon->picture = picture;
-    icon->loadTime = 2;
 }
 
 inline Icon::Icon(Task* parent, s16 x, s16 y, s32 picture) : Task(parent, 0, 2) {
