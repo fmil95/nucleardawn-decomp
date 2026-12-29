@@ -29,16 +29,18 @@ def find(lines: list[str]) -> dict[str, tuple[int, int]]:
     return chunks
 
 
-def without_vtables(lines: list[str]) -> list[str]:
-    """splat puts the vtables a function uses into its file; the compiled code has them already, so a copy without them is used."""
+def without_tables(lines: list[str], defined: set[str]) -> list[str]:
+    """splat puts the vtables and tables a function uses into its file; the compiled code has them already, so a copy without them is used."""
     result = []
     for line in lines:
         m = re.match(r'\s*\.include\s+"(?:\.\./)*(asm/[^"]+)"', line)
         if m and os.path.exists(m[1]):
             with open(m[1]) as file:
                 text = file.read()
-            if "dlabel _vt." in text:
-                text = re.sub(r"^nonmatching _vt\..*?^enddlabel _vt\.\S+$", "", text, flags=re.M | re.S)
+            tables = [name for name in re.findall(r"^dlabel (\S+)$", text, re.M) if name.startswith("_vt.") or name in defined]
+            if tables:
+                for name in map(re.escape, tables):
+                    text = re.sub(rf"^nonmatching {name}$.*?^enddlabel {name}$", "", text, flags=re.M | re.S)
                 with open(m[1][:-2] + ".text.s", "w") as file:
                     file.write(text)
                 line = line.replace('.s"', '.text.s"')
@@ -48,6 +50,7 @@ def without_vtables(lines: list[str]) -> list[str]:
 
 def main() -> None:
     lines = sys.stdin.read().splitlines()
+    defined = {m[1] for line in lines if (m := re.match(r"([A-Za-z_]\w*):$", line))}
     chunks = find(lines)
     skip: set[int] = set()
     replace: dict[int, list[str]] = {}
@@ -63,7 +66,7 @@ def main() -> None:
             skip.update(range(a, b))
             continue
         c, d = chunks[real]
-        new = ["\t.text", *without_vtables(lines[a:b])]
+        new = ["\t.text", *without_tables(lines[a:b], defined)]
         aligns = re.findall(r"\.rdata\s+\.align\s+(\d)", "\n".join(lines[c:d]))
         if aligns[:1] == ["3"]:  # a jump table comes first
             new = ["\t.rdata", "\t.align\t3", *new]

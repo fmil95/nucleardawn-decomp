@@ -247,9 +247,46 @@ public:
         xy0.Set(x0, y0);
         xy1.Set(x1, y1);
     }
+    void SetXY(const PrimXY& a, const PrimXY& b) {
+        *(u32*)&xy0 = *(u32*)&a;
+        *(u32*)&xy1 = *(u32*)&b;
+    }
     void SetXY(PrimXY* xy) {
         *(u32*)&xy0 = *(u32*)&xy[0];
         *(u32*)&xy1 = *(u32*)&xy[1];
+    }
+    void Add(u32* ot) { addPrim(ot, this); }
+};
+
+/* Three connected lines */
+class FrameLine {
+public:
+    u32 tag;
+    PrimColor color;
+    PrimXY xy0;
+    PrimXY xy1;
+    PrimXY xy2;
+    PrimXY xy3;
+    u32 end;
+
+    void Init(u8 newCode, u32 len) {
+        tag = (len << 24) | 0xFFFFFF;
+        color.code = newCode;
+    }
+    FrameLine() {
+        Init(0x4C, 6);
+        end = 0x55555555;
+    }
+    void SetRGB(s32 r, s32 g, s32 b) {
+        color.r = r;
+        color.g = g;
+        color.b = b;
+    }
+    void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d) {
+        *(u32*)&xy0 = *(u32*)&a;
+        *(u32*)&xy1 = *(u32*)&b;
+        *(u32*)&xy2 = *(u32*)&c;
+        *(u32*)&xy3 = *(u32*)&d;
     }
     void Add(u32* ot) { addPrim(ot, this); }
 };
@@ -298,6 +335,12 @@ public:
         *(u32*)&xy1 = *(u32*)&b;
         *(u32*)&xy2 = *(u32*)&c;
         *(u32*)&xy3 = *(u32*)&d;
+    }
+    void SetXY(PrimXY* xy) {
+        *(u32*)&xy0 = *(u32*)&xy[0];
+        *(u32*)&xy1 = *(u32*)&xy[1];
+        *(u32*)&xy2 = *(u32*)&xy[2];
+        *(u32*)&xy3 = *(u32*)&xy[3];
     }
     void SetXY0(s32 x, s32 y) { xy0.Set(x, y); }
     void SetXY1(s32 x, s32 y) { xy1.Set(x, y); }

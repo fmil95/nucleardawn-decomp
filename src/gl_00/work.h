@@ -10,7 +10,9 @@
 /* State that the parts of the in-game menu share; it is also their ordering table */
 class MenuWork : public OrderTable {
 public:
-    u8 unk28[0x38];
+    u8 unk28[0x30];
+    s32 page;     /* open page */
+    s32 unk5C;
     s32 item;     /* selected item */
     s32 file;     /* place of the ring of files */
     s32 unk68;
@@ -27,10 +29,13 @@ public:
     s16 unk8C;
     s16 line;     /* first line of the text */
     s8 changed;
-    u8 unk91;
+    s8 unk91;
     u8 isLast;    /* the text ends */
     s8 hasNext;   /* wait for a button */
     s8 redraw;
+    u8 unk95[2];
+    s8 unk97;
+    s32 unk98;
 };
 
 extern MenuWork* D_800CDEA0;
