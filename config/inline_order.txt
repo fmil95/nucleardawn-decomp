@@ -73,3 +73,4 @@ src/main/stage_walls.cpp: Find__8HitShapeP8HitTableUi Free__8HitShapeP8HitTable 
 src/main/alert_mark.cpp: _._9AlertMark
 src/main/option_screen.cpp: !Close__8WaitPagei !__8WaitPageP4TaskUi
 src/main/card_menu.cpp: !IsScrolling__8CardMenu !GetFileCount__8CardMenu !GetName__8CardMenu !SetWindow__8CardMenuii !__8CardLine !GetKind__8CardLine
+src/main/stage_map.cpp: !DrawName__8StageMapi

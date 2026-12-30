@@ -165,6 +165,11 @@ public:
         color.code = newCode;
     }
     TrianglePrim() { Init(0x20, 4); }
+    void* operator new(size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
     /* Everything but the tag */
     void operator=(const TrianglePrim& p) {
         color.Copy(p.color);
@@ -183,6 +188,7 @@ public:
         *(u32*)&xy2 = *(u32*)&xy[2];
     }
     void SetSemiTrans() { color.SetSemiTrans(); }
+    void Add(u32* ot) { addPrim(ot, this); }
 };
 
 /* Line of one color */
@@ -198,6 +204,11 @@ public:
         color.code = newCode;
     }
     LinePrim() { Init(0x40, 3); }
+    void* operator new(size_t size, OrderTable* table) {
+        u8* poly = (u8*)table->unk10[0];
+        table->unk10[0] = (s32)(poly + size);
+        return poly;
+    }
     void* operator new[](size_t size, OrderTable* table) {
         u8* poly = (u8*)table->unk10[0];
         table->unk10[0] = (s32)(poly + size);

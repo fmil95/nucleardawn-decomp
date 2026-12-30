@@ -391,3 +391,6 @@ Update__12OptionScreen = 0x800904A0; // type:func
 __12AmbientSoundP4TaskUiiiiUi = 0x80090A70; // type:func
 Update__12AmbientSound = 0x80090C70; // type:func
 func_80094A88__8CardMenu = 0x80094A88; // type:func
+__8StageMapP4Task = 0x80091000; // type:func
+func_80091EB0__8StageMapPCsiUiP10OrderTablei = 0x80091EB0; // type:func
+func_80092424__8StageMapiP10OrderTable = 0x80092424; // type:func

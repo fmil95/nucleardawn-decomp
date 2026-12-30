@@ -1764,18 +1764,20 @@ main/ambient_sound
     0x230 Update__12AmbientSound
     0xec _._12AmbientSound
 
-main/main_80090F8C
+main/light_create
     0x74 func_80090F8C
-    0x748 func_80091000
-    0x654 func_80091748
+
+main/stage_map
+    0x748 __8StageMapP4Task
+    0x654 Update__8StageMap
     0x114 func_80091D9C
-    0x574 func_80091EB0
-    0x738 func_80092424
-    0x338 func_80092B5C
+    0x574 func_80091EB0__8StageMapPCsiUiP10OrderTablei
+    0x738 func_80092424__8StageMapiP10OrderTable
+    0x338 func_80092B5C__8StageMapiiiP10OrderTable
     0x2a4 func_80092E94
-    0xc4 func_80093138
+    0xc4 func_80093138__8StageMapP10OrderTablei
     0xc func_800931FC
-    0xf4 func_80093208
+    0xf4 _._8StageMap
 
 main/create
     0xa4 func_800932FC
