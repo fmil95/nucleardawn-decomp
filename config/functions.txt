@@ -1675,17 +1675,21 @@ main/main_80088350
     0x1c func_80089C70
     0x84 func_80089C8C
     0xa0 func_80089D10
+
+main/travel_text
     0x14 func_80089DB0
-    0x128 func_80089DC4
-    0x110 func_80089EEC
-    0xc0 func_80089FFC
-    0x644 func_8008A0BC
-    0xe0 func_8008A700
-    0xc func_8008A7E0
-    0xbc func_8008A7EC
-    0x60 func_8008A8A8
-    0x28 func_8008A908
-    0x70 func_8008A930
+    0x128 __10TravelTextP4TaskUi
+    0x110 func_80089EEC__10TravelTextP8QuadPolyssi
+    0xc0 func_80089FFC__10TravelTextP8QuadPolyScssUci
+    0x644 func_8008A0BC__10TravelText
+    0xe0 func_8008A700__10TravelTextSc
+    0xc func_8008A7E0__10TravelText
+    0xbc func_8008A7EC__10TravelTextii
+    0x60 Update__10TravelText
+    0x28 func_8008A908__10TravelText
+    0x70 _._10TravelText
+
+main/main_8008A9A0
     0x1ac func_8008A9A0
     0x108 func_8008AB4C
     0x334 func_8008AC54
