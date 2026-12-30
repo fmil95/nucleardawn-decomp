@@ -1543,13 +1543,13 @@ main/player
     0xd0 func_8007D4A8
     0x30 func_8007D578
     0x154 func_8007D5A8
-    0x50 func_8007D6FC
-    0x48 func_8007D74C
-    0x38 func_8007D794
+    0x50 func_8007D6FC__12PlayerWeaponPUsi
+    0x48 func_8007D74C__12PlayerWeaponi
+    0x38 func_8007D794__12PlayerWeaponi
     0xfc func_8007D7CC
-    0x4c func_8007D8C8
+    0x4c func_8007D8C8__12PlayerWeaponi
     0xcc func_8007D914
-    0x58 func_8007D9E0
+    0x58 __12PlayerWeaponiiiPUs
     0x40 func_8007DA38
     0x40 func_8007DA78
     0x33c func_8007DAB8

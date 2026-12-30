@@ -7,6 +7,7 @@
 
 #include "human.h"
 #include "body_effect.h"
+#include "weapon.h"
 
 /* What the player holds, found by its number */
 struct HandInfo {
@@ -21,6 +22,35 @@ extern "C" {
 s32 func_8007DA38(s32 no); /* HandInfo::unk03 */
 s32 func_8007DA78(s32 no); /* HandInfo::unk04 */
 }
+
+/* The weapon of the player and its ammunition; the light of struct Player */
+class PlayerWeapon {
+public:
+    enum { SLOTS = 8 };
+
+    u8 unk00[2];
+    u8 count;
+    u8 unk03;
+    s32 unk04;
+    u16* slots; /* kind << 8 | count */
+    s32 unk0C;
+    u8* unk10; /* 800 bytes of D_800CC698 */
+    struct {
+        u8 unk00[0x20];
+        u8 weapons[1]; /* number, 0x80: flag */
+    }* unk14;
+    WeaponInfo* info;
+    u8 no;
+    u8 flag;
+
+    PlayerWeapon(s32 a, s32 b, s32 c, u16* newSlots); /* func_8007D9E0 */
+    void func_8007D6FC(u16* slot, s32 newCount);      /* set the count */
+    u16* func_8007D74C(s32 kind);                      /* find the slot, NULL: none */
+    void func_8007D794(s32 kind);                      /* store the count */
+    void func_8007D8C8(s32 index);                    /* take a weapon */
+
+    static void SetSlot(u16* slot, s32 kind, s32 count) { *slot = kind << 8 | count; }
+};
 
 /* Mark on what the player can hit */
 class TargetMark : public Task {

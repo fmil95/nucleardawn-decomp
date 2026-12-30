@@ -4,6 +4,7 @@
 #include <abs.h>
 
 extern HandInfo D_800CC628[16];
+extern u8 D_800CC698[];
 
 extern "C" {
 
@@ -19,20 +20,65 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D578);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D5A8);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D6FC);
+}
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D74C);
+void PlayerWeapon::func_8007D6FC(u16* slot, s32 newCount) {
+    if (newCount > 0) {
+        *slot = (*slot & 0xFF00) | (newCount & 0xFF);
+    } else {
+        s32 kind = *slot >> 8;
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D794);
+        if (kind < 0x2B || kind >= 0x3B) {
+            SetSlot(slot, -1, 0);
+        } else {
+            SetSlot(slot, kind, 0);
+        }
+    }
+}
+
+u16* PlayerWeapon::func_8007D74C(s32 kind) {
+    u16* result = NULL;
+
+    for (s32 i = 0; i < SLOTS; i++) {
+        if (slots[i] >> 8 == (u8)kind) {
+            result = &slots[i];
+            break;
+        }
+    }
+    return result;
+}
+
+void PlayerWeapon::func_8007D794(s32 kind) {
+    u16* slot = func_8007D74C(kind);
+
+    if (slot != NULL) {
+        func_8007D6FC(slot, count);
+    }
+}
+
+extern "C" {
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D7CC);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D8C8);
+}
+
+void PlayerWeapon::func_8007D8C8(s32 index) {
+    no = unk14->weapons[index] & 0x7F;
+    flag = unk14->weapons[index] >> 7;
+    info = &D_800CBE30[no];
+}
+
+extern "C" {
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D914);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D9E0);
+}
 
+PlayerWeapon::PlayerWeapon(s32 a, s32 b, s32 c, u16* newSlots) {
+    unk04 = c;
+    unk10 = D_800CC698 + (a * 1600 + b * 800);
+    slots = newSlots;
+    no = 0xFF;
 }
 
 s32 func_8007DA38(s32 no) {
