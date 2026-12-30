@@ -42,7 +42,7 @@ s32 LoadMenu::Update() {
     case eSelect: {
         s32 choice = func_80094A88();
         if (choice > 0) {
-            s32 last = y + height;
+            s32 last = (u16)y + (u16)height;
 
             SetWindow(last - 46, last - 22);
             SetStep(eAsk, 0);
@@ -119,14 +119,14 @@ void LoadMenu::OnEvent(s32 command, s32 error) {
         while (!MemCardReadFile(channel, GetName(), (unsigned long*)D_800C74C0, 0, 0x2000)) {
         }
     } else {
-        func_80095EDC(command, error);
+        CardMenu::OnEvent(command, error);
         if (step == eSelect && IsScrolling() <= 0) {
             if (GetFileCount() < 15) {
                 s32 middle = (top + bottom) / 2;
 
                 SetWindow(middle, middle);
             } else {
-                scroll.func_800935C8(0, 0, 0, 255, 0, unk2494, 0, 0);
+                lines[0].func_800935C8(0, 0, 0, 255, 0, unk2494, 0, NULL);
                 unk2498 = 1;
             }
             func_80095028(D_800165AC, 2, -1);

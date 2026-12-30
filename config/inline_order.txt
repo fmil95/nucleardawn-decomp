@@ -72,3 +72,4 @@ src/main/enemy_base.cpp: func_800A8388__5EnemyiP7Command func_800A8390__5EnemyiP
 src/main/stage_walls.cpp: Find__8HitShapeP8HitTableUi Free__8HitShapeP8HitTable Update__10StageWalls _._10StageWalls
 src/main/alert_mark.cpp: _._9AlertMark
 src/main/option_screen.cpp: !Close__8WaitPagei !__8WaitPageP4TaskUi
+src/main/card_menu.cpp: !IsScrolling__8CardMenu !GetFileCount__8CardMenu !GetName__8CardMenu !SetWindow__8CardMenuii !__8CardLine !GetKind__8CardLine

@@ -1776,23 +1776,29 @@ main/main_80090F8C
     0xc4 func_80093138
     0xc func_800931FC
     0xf4 func_80093208
+
+main/create
     0xa4 func_800932FC
     0xdc func_800933A0
-    0x14 func_8009347C
+    0x14 DebugPrint__FiPCce
+
+main/angle
     0x44 func_80093490
+
+main/card_menu
     0xf4 func_800934D4
-    0x86c func_800935C8
-    0x19c func_80093E34
-    0x520 func_80093FD0
-    0x158 func_800944F0
-    0x440 func_80094648
-    0x458 func_80094A88
-    0x148 func_80094EE0
-    0x2c4 func_80095028
-    0xb08 func_800952EC
-    0xe8 func_80095DF4
-    0xa0 func_80095EDC
-    0x30 func_80095F7C
+    0x86c func_800935C8__8CardLineUiiiiiPCUiiPCc
+    0x19c func_80093E34__8CardLineP10OrderTablei
+    0x520 __8CardMenuP4TaskiP10OrderTablePiPCiPCUiiii
+    0x158 _._8CardMenu
+    0x440 func_80094648__8CardMenu
+    0x458 func_80094A88__8CardMenu
+    0x148 func_80094EE0__8CardMenuii
+    0x2c4 func_80095028__8CardMenuPPCcii
+    0xb08 func_800952EC__8CardMenu
+    0xe8 func_80095DF4__8CardMenu
+    0xa0 OnEvent__8CardMenuii
+    0x30 Update__8CardMenu
     0x64 func_80095FAC
     0x84 func_80096010
     0x10 func_80096094
