@@ -74,14 +74,4 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C420);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C440);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C454);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C564);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C618);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C6E4);
-
-INCLUDE_ASM("../asm/main/nonmatchings/main/main_80088350", func_8008C798);
-
 }

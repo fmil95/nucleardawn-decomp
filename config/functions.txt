@@ -1703,14 +1703,16 @@ main/main_80088350
     0xa0 func_8008C380
     0x20 func_8008C420
     0x14 func_8008C440
+
+main/item_bag
     0x110 func_8008C454
     0xb4 func_8008C564
     0xcc func_8008C618
     0xb4 func_8008C6E4
     0xb0 func_8008C798
+    0x20 func_8008C848
 
 main/game_menu
-    0x20 func_8008C848
     0x12c __8MenuWorkP4Task
     0x4dc __8GameMenu
     0x168 _._8GameMenu

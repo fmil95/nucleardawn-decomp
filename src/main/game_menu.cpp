@@ -14,20 +14,6 @@
 #include "../gl_00/file_screen.h"
 #include "../gl_00/item_screen.h"
 
-struct MenuColor {
-    u8 r, g, b, code;
-};
-
-extern MenuColor D_800CDE9C;
-
-extern "C" s32 func_8008C848(u8 r, u8 g, u8 b, u8 code) {
-    D_800CDE9C.r = r;
-    D_800CDE9C.g = g;
-    D_800CDE9C.b = b;
-    D_800CDE9C.code = code;
-    return 1;
-}
-
 MenuWork::MenuWork(Task* newScreen) : ot(D_800C7654->priority - 2, 16, 62, 30, 62) {
     ot.func_80046990(0x800, 0x800F7000);
     page = D_800C5640->func_8001CD64(0x39);
