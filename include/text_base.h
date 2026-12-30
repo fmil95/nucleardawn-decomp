@@ -54,7 +54,7 @@ public:
     s32 func_8003F9C8(u8 code); /* number of a letter, -1: it is not in the font */
     void func_8003FAC4(s32 letter, s32 color, QuadPoly* poly, QuadPoly* shadow);
     s32 func_8003FD7C(); /* width */
-    void func_8003FDD4(SVec2 size);
+    void func_8003FDD4(SVec2 place, const u16* colors, s32 no); /* palette; does nothing */
     void func_8003FDDC(); /* clear */
     s32 func_8003FDFC(const char* text, s32 color); /* add a text */
     void func_8003FF90(SVec2 size, SVec2 pos);

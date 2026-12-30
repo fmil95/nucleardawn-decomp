@@ -473,3 +473,4 @@ __8CardMenuP4TaskiP10OrderTablePiPCiPCUiiii = 0x80093FD0;
 _._8CardMenu = 0x800944F0;
 OnEvent__8CardMenuii = 0x80095EDC;
 __10ListWindowP4Taski = 0x80106B3C;
+__7CaptioniiiiPPCciiP10OrderTableP4TaskUi = 0x8008F784;

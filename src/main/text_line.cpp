@@ -22,7 +22,7 @@ s32 TextBase::func_8003FD7C() {
     return width;
 }
 
-void TextBase::func_8003FDD4(SVec2 size) {}
+void TextBase::func_8003FDD4(SVec2 place, const u16* colors, s32 no) {}
 
 void TextBase::func_8003FDDC() {
     length = 0;

@@ -521,7 +521,7 @@ main/text_base
 main/text_line
     0x44 __8TextLineiii
     0x58 func_8003FD7C__8TextBase
-    0x8 func_8003FDD4__8TextBaseG5SVec2
+    0x8 func_8003FDD4__8TextBaseG5SVec2PCUsi
     0x20 func_8003FDDC__8TextBase
     0xdc func_8003FDFC__8TextBasePCci
     0xb8 func_8003FED8__8TextBasePCUcii
@@ -1723,14 +1723,16 @@ main/main_80088350
     0x108 func_8008EA24
     0xd4 func_8008EB2C
     0xbc func_8008EC00
-    0x504 func_8008ECBC
-    0x18c func_8008F1C0
-    0x130 func_8008F34C
-    0x168 func_8008F47C
-    0x64 func_8008F5E4
-    0xb8 func_8008F648
-    0x84 func_8008F700
-    0xfc func_8008F784
+
+main/caption
+    0x504 func_8008ECBC__7CaptioniiiiPPCci
+    0x18c Update__7Caption
+    0x130 func_8008F34C__7Captions
+    0x168 func_8008F47C__7Captions
+    0x64 func_8008F5E4__7Caption
+    0xb8 func_8008F648__7Caption
+    0x84 _._7Caption
+    0xfc __7CaptioniiiiPPCciiP10OrderTableP4TaskUi
 
 main/vector_tools
     0x48 func_8008F880
