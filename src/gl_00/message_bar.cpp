@@ -1,4 +1,5 @@
 #include "message_bar.h"
+#include "print_camera.h"
 
 /* The text goes on at this line after a button */
 #define WAIT_FOR_BUTTON(no)       \
@@ -394,7 +395,7 @@ void MessageBar::ShowGive() {
 }
 
 void MessageBar::DrawMarker(s16 x, s16 y, s16 w, s16 h) {
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 on = 0;
     PrimXY xy[4];
 
@@ -431,7 +432,7 @@ void MessageBar::DrawMarker(s16 x, s16 y, s16 w, s16 h) {
     xy[3].y = bottom;
     marker[buffer].SetClut(texture.info->clut + (on << 6));
     marker[buffer].SetXY(xy);
-    marker[buffer].Add(D_800CDEA0->GetTag(0));
+    marker[buffer].Add(D_800CDEA0->ot.GetTag(0));
 }
 
 void MessageBar::ShowLines(const char* const* lines) {
@@ -450,8 +451,8 @@ void MessageBar::ShowItem() {
 s32 MessageBar::Update() {
     if (waitTime == 0) {
         Show();
-        texts[0]->func_8003F898(D_800CDEA0, 0);
-        texts[1]->func_8003F898(D_800CDEA0, 0);
+        texts[0]->func_8003F898(&D_800CDEA0->ot, 0);
+        texts[1]->func_8003F898(&D_800CDEA0->ot, 0);
     } else {
         waitTime--;
     }

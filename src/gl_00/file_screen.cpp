@@ -1,4 +1,5 @@
 #include "file_screen.h"
+#include "print_camera.h"
 
 /* Files on the disc of the pictures: colors and data */
 static const u8 MODEL_FILES[][2] = { { 0xD6, 0xD7 }, { 0xD8, 0xD9 }, { 0xDA, 0xDB } };
@@ -516,8 +517,8 @@ void FileScreen::UpdatePicture() {
     if (pads->pads->IsTriggered(0x40) || pads->pads->IsTriggered(0x20)) {
         if (D_800C5640->func_8001CD64(0x39) == 0) {
             list->window->isVisible = 1;
-            D_800CDEA0->state->unk93 = 0;
-            func_8008D208(D_800CDEA0->models, 1);
+            D_800CDEA0->state->isHidden = 0;
+            D_800CDEA0->menu->func_8008D208(1);
             shown = -1;
             state = LIST;
             if (files[0] != -1) {
@@ -610,7 +611,7 @@ void FileScreen::ShowPicture() {
 }
 
 void FileScreen::DrawArrows(s16 x, s16 y, s16 upX, s16 upY, s16 w, s16 h) {
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 on = 0;
     PrimXY xy[4];
 
@@ -641,7 +642,7 @@ void FileScreen::DrawArrows(s16 x, s16 y, s16 upX, s16 upY, s16 w, s16 h) {
         xy[3].Set((w >> 1) + x - 1, (h >> 1) + y - 1);
         down[buffer].SetClut(texture.info->clut + (on << 6));
         down[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-        down[buffer].Add(D_800CDEA0->GetTag(0));
+        down[buffer].Add(D_800CDEA0->ot.GetTag(0));
     }
     if (showUp) {
         xy[0].Set(upX - (w >> 1), upY - (h >> 1));
@@ -650,13 +651,13 @@ void FileScreen::DrawArrows(s16 x, s16 y, s16 upX, s16 upY, s16 w, s16 h) {
         xy[3].Set(upX + (w >> 1), upY + (h >> 1));
         up[buffer].SetClut(texture.info->clut + (on << 6));
         up[buffer].SetXY(xy[3], xy[2], xy[1], xy[0]);
-        up[buffer].Add(D_800CDEA0->GetTag(0));
+        up[buffer].Add(D_800CDEA0->ot.GetTag(0));
     }
 }
 
 void FileScreen::DrawLast(s16 x, s16 y, s16 w, s16 h) {
     MenuWork* work = D_800CDEA0;
-    s32 buffer = work->buffer & 1;
+    s32 buffer = work->ot.buffer & 1;
     PrimXY xy[4];
 
     if (showLast) {
@@ -665,7 +666,7 @@ void FileScreen::DrawLast(s16 x, s16 y, s16 w, s16 h) {
         xy[2].Set((w >> 1) + x - 1, y - (h >> 1));
         xy[3].Set((w >> 1) + x - 1, (h >> 1) + y - 1);
         last[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-        last[buffer].Add(work->GetTag(0));
+        last[buffer].Add(work->ot.GetTag(0));
     }
 }
 

@@ -52,6 +52,7 @@ public:
     s32 scrollY;
     Viewport viewport;
     PrimList table;
+    u8 unk2C0[0x14]; /* of the list */
 
     FileScreen(Task* parent);
     virtual ~FileScreen();

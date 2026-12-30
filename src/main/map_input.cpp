@@ -38,7 +38,7 @@ MapInput::~MapInput() {
     D_800CDEA0->unk80 = 0;
 }
 
-MapInput::MapInput(Task* parent, u32 id) : Task(parent, 0, eEnabled) {
+MapInput::MapInput(Task* parent) : Task(parent, 0, eEnabled) {
     D_800CDEA0->unk80 = 1;
     result = 0;
 }

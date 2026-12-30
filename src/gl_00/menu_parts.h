@@ -95,6 +95,10 @@ public:
     Icon(Task* parent, s16 x, s16 y, s32 picture);
     virtual s32 Update();
     void func_80105C18(QuadPoly* poly, s32 picture); /* set the picture of a primitive */
+    void SetClut(s32 n) {
+        clut = n;
+        clutTime = 2;
+    }
     void func_801076C4(QuadPoly* polys, s32 picture); /* change the picture */
     void func_80107C18(s32 clut, s32 time); /* blink */
     void func_80107C28(QuadPoly* poly, s32 picture, s32 clut); /* change the colors */

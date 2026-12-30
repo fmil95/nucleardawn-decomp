@@ -30,7 +30,7 @@ src/gl_09/enemy.cpp: _._7Ezako_A _._5Ezako _._7Ezako_C _._7Ezako_D _._11Ezako_Ge
 src/gl_15/enemy.cpp: _._7Ezako_A _._5Ezako _._9Ezako_DNt _._8Ezako_07 __7Ezako_MPiPP9EnemyWorkP10EnemyParamii Get__8BoneListi DebugPrint__FiPCce DebugPrintColor__FiiPCce Think__7Ezako_MiP7Command _._7Ezako_M
 src/gl_15/card_writer.cpp: _._16CardWriterScreen GetHeight__11TextureInfo GetWidth__11TextureInfo
 src/gl_15/boss.cpp: Kick__4Boss _._4Boss Get__8BoneListi DebugPrintColor__FiiPCce
-src/gl_00/menu_parts.cpp: func_80107868__6Digitsii _._13PrimModelTask _._4Grid Update__10ListWindow _._10ListWindow __5PanelP4Taskssiii func_80107C18__4Iconii func_80107C28__4IconP8QuadPolyii __4IconP4Taskssii __4IconP4Taskssi __4IconP4Taskiii func_8010801C__7Stretchssii func_801080D8__5Slideiiii _._5Panel _._6Window _._4Icon GetHeight__11TextureInfo GetWidth__11TextureInfo GetModel__8Resource !Step__7Stretch !Step__5Slide !__nw__6DigitsUi !__5Slide !__7Stretch
+src/gl_00/menu_parts.cpp: func_80107868__6Digitsii _._13PrimModelTask _._4Grid Update__10ListWindow _._10ListWindow __5PanelP4Taskssiii func_80107C18__4Iconii func_80107C28__4IconP8QuadPolyii __4IconP4Taskssii __4IconP4Taskssi __4IconP4Taskiii func_8010801C__7Stretchssii func_801080D8__5Slideiiii _._5Panel _._6Window _._4Icon GetHeight__11TextureInfo GetWidth__11TextureInfo GetModel__8Resource !Step__7Stretch !Step__5Slide !__nw__6DigitsUi !__5Slide !__7Stretch !SetClut__4Iconi
 src/gl_00/file_screen.cpp: UpdateStart__10FileScreen LoadModel__10FileScreen Update__10FileScreen PrintFile__FiPCce PrintFileModel__FiPCce
 src/gl_00/contact_screen.cpp: _._13ContactScreen PrintContact__FiPCce !InitFace__13ContactScreen
 src/gl_00/item_screen.cpp: _._10ItemScreen PrintItem__FiPCce PrintItemModel__FiPCce

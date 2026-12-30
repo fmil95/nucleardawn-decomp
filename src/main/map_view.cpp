@@ -1,6 +1,7 @@
 #pragma implementation
 #include "map_view.h"
 #include "../gl_00/menu_parts.h"
+#include "../gl_00/print_camera.h"
 #include "main_parts.h"
 
 /* Names of the places */
@@ -81,7 +82,7 @@ static inline void SetCorners(T& p, const PrimXY& a, const PrimXY& b, const Prim
 
 template <class T>
 static inline void AddPrim(T* prim, MenuWork* work, s32 pri) {
-    prim->Add(work->GetTag(pri));
+    prim->Add(work->ot.GetTag(pri));
 }
 
 MapView::MapView(u32 priority, s32 mode) : DrawNode(priority) {
@@ -286,7 +287,7 @@ u32* MapView::GetOrderTable() {
 #define LIM(n, a, b) ((n) < (a) ? (a) : (n) > (b) ? (b) : (n))
 void MapView::func_800B08B0() {
     if (mode == 0) {
-        s32 buffer = D_800CDEA0->buffer & 1;
+        s32 buffer = D_800CDEA0->ot.buffer & 1;
         s16 level = light;
         level = level < 0 ? 0 : level > 255 ? 255 : level;
 
@@ -294,14 +295,14 @@ void MapView::func_800B08B0() {
         shades[buffer].SetColor1(level, level, level);
         shades[buffer].SetColor2(level, level, level);
         shades[buffer].SetColor3(level, level, level);
-        shades[buffer].Add(D_800CDEA0->GetTag(52));
-        modes[buffer].Add(D_800CDEA0->GetTag(52));
+        shades[buffer].Add(D_800CDEA0->ot.GetTag(52));
+        modes[buffer].Add(D_800CDEA0->ot.GetTag(52));
     }
 }
 
 void MapView::func_800B0A0C() {
     PrimXY xy[4];
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
 
     if (D_800CDEA0->page == 0) {
         if (isRising == 0) {
@@ -355,10 +356,10 @@ void MapView::func_800B0A0C() {
             links[i][buffer].SetXY(xy[0], xy[1]);
             AddPrim(&links[i][buffer], D_800CDEA0, 52);
         }
-        photo[buffer].Add(D_800CDEA0->GetTag(0));
+        photo[buffer].Add(D_800CDEA0->ot.GetTag(0));
         text->func_8003FDDC();
         text->func_8003FDFC(D_800D8A0C[D_800D8B80[count - 1]].name, -1);
-        text->func_8003F898(D_800CDEA0, 0);
+        text->func_8003F898(&D_800CDEA0->ot, 0);
     }
 
     s32 last = shown < count ? shown : count - 1;
@@ -399,8 +400,8 @@ void MapView::func_800B0A0C() {
         xy[3].Set(x - 1, -94);
         cross[0][buffer].SetXY(xy[0], xy[1]);
         cross[1][buffer].SetXY(xy[2], xy[3]);
-        cross[0][buffer].Add(D_800CDEA0->GetTag(52));
-        cross[1][buffer].Add(D_800CDEA0->GetTag(52));
+        cross[0][buffer].Add(D_800CDEA0->ot.GetTag(52));
+        cross[1][buffer].Add(D_800CDEA0->ot.GetTag(52));
         if (buffer) {
             D_800CEDE0++;
             D_800CEDE0 %= 8;
@@ -411,8 +412,8 @@ void MapView::func_800B0A0C() {
         xy[3].Set(x - D_800CEDE0 - 1, y + D_800CEDE0);
         frame[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
         frameEnd[buffer].SetXY(xy[0], xy[3]);
-        frame[buffer].Add(D_800CDEA0->GetTag(52));
-        frameEnd[buffer].Add(D_800CDEA0->GetTag(52));
+        frame[buffer].Add(D_800CDEA0->ot.GetTag(52));
+        frameEnd[buffer].Add(D_800CDEA0->ot.GetTag(52));
     }
 }
 
@@ -435,7 +436,7 @@ MapFade::MapFade(Task* parent) : Task(parent, 0, eEnabled) {
 
 s32 MapFade::Update() {
     MenuWork* work = D_800CDEA0;
-    s32 buffer = work->buffer & 1;
+    s32 buffer = work->ot.buffer & 1;
 
     if (work->page == 7) {
         level += 17;
@@ -448,8 +449,8 @@ s32 MapFade::Update() {
     level = level < 0 ? 0 : level > 255 ? 255 : level;
     polys[buffer].SetRGB(level, level, level);
     if (level != 0) {
-        polys[buffer].Add(D_800CDEA0->GetTag(0));
-        modes[buffer].Add(D_800CDEA0->GetTag(0));
+        polys[buffer].Add(D_800CDEA0->ot.GetTag(0));
+        modes[buffer].Add(D_800CDEA0->ot.GetTag(0));
     }
     return 0;
 }
@@ -507,7 +508,7 @@ void MapView::func_800B187C(s32) {
         return;
     }
 
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 lines = 40;
 
     if (mode == 0) {
@@ -569,11 +570,11 @@ void MapView::func_800B19D4() {
 
 void MapView::func_800B1D24() {
     if (firstPage != 0) {
-        s32 buffer = D_800CDEA0->buffer & 1;
+        s32 buffer = D_800CDEA0->ot.buffer & 1;
 
-        blacks[buffer].Add(D_800CDEA0->GetTag(52));
+        blacks[buffer].Add(D_800CDEA0->ot.GetTag(52));
         if (D_800CDEA0->unk95 == 0) {
-            parts[0][buffer].Add(D_800CDEA0->GetTag(49));
+            parts[0][buffer].Add(D_800CDEA0->ot.GetTag(49));
         }
         for (s32 i = 1; i < PARTS; i++) {
             AddPrim(&parts[i][buffer], D_800CDEA0, 51);

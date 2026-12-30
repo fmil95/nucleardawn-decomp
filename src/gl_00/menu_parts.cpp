@@ -1,5 +1,6 @@
 #pragma implementation "menu_parts.h"
 #include "menu_parts.h"
+#include "print_camera.h"
 #include "icon_set.h"
 #include "menu.h"
 #include "gte_ext.h"
@@ -110,7 +111,7 @@ s32 Icon::Update() {
     if (D_800CDEA0->page == 5) {
         DrawSync(0);
     }
-    QuadPoly* poly = &polys[D_800CDEA0->buffer & 1];
+    QuadPoly* poly = &polys[D_800CDEA0->ot.buffer & 1];
     slide.Step();
     stretch.Step();
     if (isVisible) {
@@ -158,7 +159,7 @@ s32 Icon::Update() {
         xy[2].Set(x, y + h);
         xy[3].Set(x + w, y + h);
         poly->SetXY(xy[0], xy[1], xy[2], xy[3]);
-        poly->Add(D_800CDEA0->GetTag(pri));
+        poly->Add(D_800CDEA0->ot.GetTag(pri));
     }
     return isDone;
 }
@@ -212,7 +213,7 @@ s32 Window::Update() {
     s16 y = slide.pos.y;
     s16 w = stretch.size.x;
     s16 h = stretch.size.y;
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 n = color;
 
     if (isVisible) {
@@ -233,11 +234,11 @@ s32 Window::Update() {
         polys[buffer].SetColor1(WINDOW_COLORS[n][1][0], WINDOW_COLORS[n][1][1], WINDOW_COLORS[n][1][2]);
         polys[buffer].SetColor2(WINDOW_COLORS[n][2][0], WINDOW_COLORS[n][2][1], WINDOW_COLORS[n][2][2]);
         polys[buffer].SetColor3(WINDOW_COLORS[n][3][0], WINDOW_COLORS[n][3][1], WINDOW_COLORS[n][3][2]);
-        frames[buffer].Add(D_800CDEA0->GetTag(42));
-        lines[buffer].Add(D_800CDEA0->GetTag(42));
-        polys[buffer].Add(D_800CDEA0->GetTag(42));
+        frames[buffer].Add(D_800CDEA0->ot.GetTag(42));
+        lines[buffer].Add(D_800CDEA0->ot.GetTag(42));
+        polys[buffer].Add(D_800CDEA0->ot.GetTag(42));
         if (blend != -1) {
-            modes[buffer].Add(D_800CDEA0->GetTag(42));
+            modes[buffer].Add(D_800CDEA0->ot.GetTag(42));
         }
     }
     return isDone;
@@ -250,7 +251,7 @@ s32 Panel::Update() {
     s16 y = slide.pos.y;
     s16 w = stretch.size.x;
     s16 h = stretch.size.y;
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
 
     if (isVisible) {
         slide.Step();
@@ -296,9 +297,9 @@ s32 Panel::Update() {
         polys[buffer].SetColor1(colors[0][0], colors[0][1], colors[0][2]);
         polys[buffer].SetColor2(colors[1][0], colors[1][1], colors[1][2]);
         polys[buffer].SetColor3(colors[1][0], colors[1][1], colors[1][2]);
-        polys[buffer].Add(D_800CDEA0->GetTag(pri));
+        polys[buffer].Add(D_800CDEA0->ot.GetTag(pri));
         if (blend != -1) {
-            modes[buffer].Add(D_800CDEA0->GetTag(pri));
+            modes[buffer].Add(D_800CDEA0->ot.GetTag(pri));
         }
     }
     return isDone;
@@ -358,7 +359,7 @@ ListWindow::ListWindow(Task* parent, s32 isWide) : Task(parent, 0, 2) {
 
 s32 Grid::Update() {
     PrimXY xy[2];
-    s32 buffer = D_800CDEA0->buffer & 1;
+    s32 buffer = D_800CDEA0->ot.buffer & 1;
     s16 left = x;
     s16 top = y;
     LinePrim* line = &lines[buffer * (columns + rows + 2)];
@@ -372,14 +373,14 @@ s32 Grid::Update() {
             xy[0].Set(left, top + i * 8);
             xy[1].Set(left + width, top + i * 8);
             line->SetXY(xy[0], xy[1]);
-            line->Add(D_800CDEA0->GetTag(42));
+            line->Add(D_800CDEA0->ot.GetTag(42));
             line++;
         }
         for (i = 0; i <= columns; i++) {
             xy[0].Set(left + i * 8, top);
             xy[1].Set(left + i * 8, top + height);
             line->SetXY(xy[0], xy[1]);
-            line->Add(D_800CDEA0->GetTag(42));
+            line->Add(D_800CDEA0->ot.GetTag(42));
             line++;
         }
     }
@@ -407,7 +408,7 @@ s32 PrimModelTask::Update() {
     Negate((MatrixRow*)m.m[1]);
     Negate((MatrixRow*)m.m[2]);
     gte_SetLightMatrix(&m);
-    func_80046D5C(model.GetModel(), (ZTable*)D_800CDEA0, 0, NULL);
+    func_80046D5C(model.GetModel(), (ZTable*)&D_800CDEA0->ot, 0, NULL);
     D_800C7660->func_80030EFC();
     return 0;
 }

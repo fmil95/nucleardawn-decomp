@@ -2,6 +2,8 @@
 #define GL_00_WORK_H
 
 #include "menu_work.h"
+#include "status_panel.h"
+#include "game_menu.h"
 #include "text_line.h"
 #include "text_tools.h"
 #include "game.h"
@@ -9,13 +11,6 @@
 #include "sound.h"
 #include <strings.h>
 #include <stdio.h>
-
-extern "C" void func_8008D208(MenuModels* models, s16 isVisible); /* show or hide the models */
-
-/* Not used; its text is in every source of the menu */
-inline void PrintCamera(const SVECTOR* model, const SVECTOR* cam) {
-    printf("MODEL = (%d,%d,%d)\nCAM = (%d,%d,%d)\n\n", model->vx, model->vy, model->vz, cam->vx, cam->vy, cam->vz);
-}
 
 inline void SetUV0(QuadPoly* poly, s32 u, s32 v) {
     poly->uv0.u = u;

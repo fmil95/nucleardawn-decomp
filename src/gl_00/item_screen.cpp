@@ -1,4 +1,5 @@
 #include "item_screen.h"
+#include "print_camera.h"
 
 /* Nothing is left of it in the game */
 inline void PrintItemModel(s32 level, const char* format, ...) {}
@@ -251,10 +252,10 @@ s32 ItemScreen::Update() {
         }
     }
     if (hasPicture) {
-        s32 buffer = D_800CDEA0->buffer & 1;
+        s32 buffer = D_800CDEA0->ot.buffer & 1;
         for (s32 i = 0; i < 2; i++) {
-            boxes[i][buffer].Add(D_800CDEA0->GetTag(0));
-            modes[i][buffer].Add(D_800CDEA0->GetTag(0));
+            boxes[i][buffer].Add(D_800CDEA0->ot.GetTag(0));
+            modes[i][buffer].Add(D_800CDEA0->ot.GetTag(0));
         }
     }
     return result;
@@ -293,7 +294,7 @@ void ItemScreen::Save(s32* page) {
         count++;
     }
     D_800C5640->func_8001CDEC(0x692, count);
-    new SaveMenu(this, 0, D_800CDEA0, &D_800CDEA0->unk78, page, place, level, 1);
+    new SaveMenu(this, 0, &D_800CDEA0->ot, &D_800CDEA0->unk78, page, place, level, 1);
     state = 11;
 }
 
@@ -1897,7 +1898,7 @@ void ItemScreen::Hide() {
     }
     wheel->window->isVisible = 0;
     messageBar->window->isVisible = 0;
-    D_800CDEA0->state->unk93 = 1;
+    D_800CDEA0->state->isHidden = 1;
     marks[0]->isVisible = 0;
     marks[1]->isVisible = 0;
     for (s16 i = 0; i < ITEMS; i++) {
@@ -1925,7 +1926,7 @@ void ItemScreen::Show() {
     SetClut(D_800CDEA0->icons[2], 1);
     wheel->window->isVisible = 1;
     messageBar->window->isVisible = 1;
-    D_800CDEA0->state->unk93 = 0;
+    D_800CDEA0->state->isHidden = 0;
     for (s16 i = 0; i < ITEMS; i++) {
         s32 count = (u16)items[i];
         s32 item = (u16)count >> 8;

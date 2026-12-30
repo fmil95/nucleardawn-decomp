@@ -1708,14 +1708,16 @@ main/main_80088350
     0xcc func_8008C618
     0xb4 func_8008C6E4
     0xb0 func_8008C798
+
+main/game_menu
     0x20 func_8008C848
-    0x12c func_8008C868
-    0x4dc func_8008C994
-    0x168 func_8008CE70
-    0x230 func_8008CFD8
-    0x60 func_8008D208
-    0x7c func_8008D268
-    0x68 func_8008D2E4
+    0x12c __8MenuWorkP4Task
+    0x4dc __8GameMenu
+    0x168 _._8GameMenu
+    0x230 Update__8GameMenu
+    0x60 func_8008D208__8GameMenus
+    0x7c func_8008D268__8GameMenus
+    0x68 func_8008D2E4__8GameMenu
     0x14 func_8008D34C
 
 main/effect
@@ -2067,7 +2069,7 @@ main/unpacker
 main/map_input
     0x154 Update__8MapInput
     0x60 _._8MapInput
-    0x50 __8MapInputP4TaskUi
+    0x50 __8MapInputP4Task
 
 main/map_view
     0x76c __7MapViewUii

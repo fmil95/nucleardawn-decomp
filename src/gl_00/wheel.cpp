@@ -1,4 +1,5 @@
 #include "wheel.h"
+#include "print_camera.h"
 
 /* Heights of the pictures */
 static const s16 HEIGHTS[Wheel::PLACES] = { 0, 4, 9, 19, 28, 19, 9, 4, 0 };

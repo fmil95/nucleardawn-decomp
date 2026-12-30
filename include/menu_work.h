@@ -3,24 +3,31 @@
 
 #include "game.h"
 
-struct MenuModels;
+#pragma interface
+
+class GameMenu;
 class Icon;
+class StatusPanel;
 
-struct MenuState {
-    u8 unk00[0x93];
-    s8 unk93;
-};
-
-/* State that the parts of the in-game menu share; it is also their ordering table */
-class MenuWork : public OrderTable {
+/* A ZTable */
+class DepthTable : public OrderTable {
 public:
     u8 unk28[8];
+
+    DepthTable(s32 pri, s32 size, s32 count, s32 min, s32 max);
+    virtual ~DepthTable();
+};
+
+/* State that the parts of the in-game menu share; and their ordering table */
+class MenuWork {
+public:
+    DepthTable ot;
     Task* screen;
     s32 unk34;
-    MenuModels* models;
+    GameMenu* menu;
     Icon* icons[5];
-    s32 unk50;
-    MenuState* state;
+    class MapView* map;
+    StatusPanel* state;
     s32 page;     /* open page */
     s32 unk5C;
     s32 item;     /* selected item */
@@ -49,6 +56,9 @@ public:
     s8 unk97;
     s32 unk98;
 
+    MenuWork(Task* newScreen); /* func_8008C868 */
+    void* operator new(size_t size) { return malloc3(size); }
+    void operator delete(void* ptr) { free3(ptr); }
     void NextLine() {
         line++;
         redraw = 1;

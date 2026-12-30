@@ -1,4 +1,5 @@
 #include "contact_screen.h"
+#include "print_camera.h"
 
 /* Nothing is left of it in the game */
 inline void PrintContact(s32 level, const char* format, ...) {}
@@ -282,14 +283,14 @@ void ContactScreen::DrawFace(s16 x, s16 y, s16 w, s16 h) {
         MenuWork* work = D_800CDEA0;
         s32 step = meterStep;
         s32 lamp = lampOn;
-        s32 buffer = work->buffer & 1;
+        s32 buffer = work->ot.buffer & 1;
 
         xy[0].Set(x - (w >> 1), y - (h >> 1));
         xy[1].Set(x - (w >> 1), (h >> 1) + y - 1);
         xy[2].Set((w >> 1) + x - 1, y - (h >> 1));
         xy[3].Set((w >> 1) + x - 1, (h >> 1) + y - 1);
         facePolys[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-        facePolys[buffer].Add(work->GetTag(1));
+        facePolys[buffer].Add(work->ot.GetTag(1));
         if (loadState == 2) {
             xy[0].Set(-75, -47);
             xy[1].Set(-75, 0);
@@ -297,20 +298,20 @@ void ContactScreen::DrawFace(s16 x, s16 y, s16 w, s16 h) {
             xy[3].Set(-44, 0);
             meterPolys[buffer].SetClut(meterTexture.info->clut + (step << 6));
             meterPolys[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-            meterPolys[buffer].Add(work->GetTag(0));
+            meterPolys[buffer].Add(work->ot.GetTag(0));
             xy[0].Set(-2, -60);
             xy[1].Set(-2, -53);
             xy[2].Set(45, -60);
             xy[3].Set(45, -53);
             signPolys[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-            signPolys[buffer].Add(work->GetTag(0));
+            signPolys[buffer].Add(work->ot.GetTag(0));
             xy[0].Set(-17, -28);
             xy[1].Set(-17, -17);
             xy[2].Set(-6, -28);
             xy[3].Set(-6, -17);
             lampPolys[buffer].SetClut(lampTexture.info->clut + (lamp << 6));
             lampPolys[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-            lampPolys[buffer].Add(work->GetTag(0));
+            lampPolys[buffer].Add(work->ot.GetTag(0));
         }
         if (meterStep < 15) {
             meterStep++;
@@ -343,14 +344,14 @@ void ContactScreen::DrawName(s16 x, s16 y, s16 w, s16 h) {
 
     if (isNameVisible) {
         MenuWork* work = D_800CDEA0;
-        s32 buffer = work->buffer & 1;
+        s32 buffer = work->ot.buffer & 1;
 
         xy[0].Set(x - (w >> 1), y - (h >> 1));
         xy[1].Set(x - (w >> 1), (h >> 1) + y - 1);
         xy[2].Set((w >> 1) + x - 1, y - (h >> 1));
         xy[3].Set((w >> 1) + x - 1, (h >> 1) + y - 1);
         namePolys[buffer].SetXY(xy[0], xy[1], xy[2], xy[3]);
-        namePolys[buffer].Add(work->GetTag(0));
+        namePolys[buffer].Add(work->ot.GetTag(0));
     }
 }
 
