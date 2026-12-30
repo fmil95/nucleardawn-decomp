@@ -1483,20 +1483,20 @@ s32 Enemy::func_800A7CF0(s32 weapon) {
             sound = 0x1F;
             break;
         case 22:
-            new MuzzleFlash(0x20, priOffset, collider.GetOwner(), &flash);
-            new MuzzleFlash(0x1E, priOffset, collider.GetOwner(), &smoke);
+            new Effect(0x20, priOffset, collider.GetOwner(), &flash);
+            new Effect(0x1E, priOffset, collider.GetOwner(), &smoke);
             sound = 0x93;
             break;
         case 24:
         case 25:
         case 30:
-            new MuzzleFlash(0x21, priOffset, collider.GetOwner(), &flash);
-            new MuzzleFlash(0x1E, priOffset, collider.GetOwner(), &smoke);
+            new Effect(0x21, priOffset, collider.GetOwner(), &flash);
+            new Effect(0x1E, priOffset, collider.GetOwner(), &smoke);
             sound = 0x8B;
             break;
         case 26:
-            new MuzzleFlash(0x24, priOffset, collider.GetOwner(), &flash);
-            new MuzzleFlash(0x1E, priOffset, collider.GetOwner(), &smoke);
+            new Effect(0x24, priOffset, collider.GetOwner(), &flash);
+            new Effect(0x1E, priOffset, collider.GetOwner(), &smoke);
             sound = 0x8D;
             break;
         }

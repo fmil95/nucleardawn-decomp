@@ -1035,8 +1035,8 @@ s32 Boss::func_800A7CF0(s32 weapon) {
             sound = 0x8F;
             break;
         case 38:
-            new MuzzleFlash(32, unk40, collider.GetOwner(), &flash);
-            new MuzzleFlash(30, unk40, collider.GetOwner(), &smoke);
+            new Effect(32, unk40, collider.GetOwner(), &flash);
+            new Effect(30, unk40, collider.GetOwner(), &smoke);
             if (rand() & 1) {
                 sound = 0x1EC;
             } else {

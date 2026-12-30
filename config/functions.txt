@@ -1717,12 +1717,14 @@ main/main_80088350
     0x7c func_8008D268
     0x68 func_8008D2E4
     0x14 func_8008D34C
-    0x151c func_8008D360
-    0xa0 func_8008E87C
-    0x108 func_8008E91C
-    0x108 func_8008EA24
-    0xd4 func_8008EB2C
-    0xbc func_8008EC00
+
+main/effect
+    0x151c Update__6Effect
+    0xa0 _._6Effect
+    0x108 __6EffectsiiP6MATRIX
+    0x108 __6EffectP4TasksiiiP6MATRIX
+    0xd4 __6EffectP4TasksiiiiG4Vec3
+    0xbc __6EffectP4Tasksiiii
 
 main/caption
     0x504 func_8008ECBC__7CaptioniiiiPPCci

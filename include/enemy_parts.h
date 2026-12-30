@@ -9,29 +9,8 @@
 #include "stage.h"
 #include "skeleton.h"
 #include "enemy_fx.h"
+#include "effect.h"
 #include <abs.h>
-
-extern Task* D_800CA374; /* parent of the effects */
-
-/* Sprite effects */
-class Effect : public Task {
-public:
-    u8 unk1C[0x58];
-
-    Effect(Task* parent, s32 kind, s32, s32, s32, s32, Vec3 pos); /* func_8008EB2C */
-    Effect(Task* parent, s32 kind, s32, s32, s32 area, MATRIX* m);         /* func_8008EA24 */
-    virtual s32 Update();
-    virtual ~Effect();
-};
-
-class MuzzleFlash : public Task {
-public:
-    u8 unk1C[0x58];
-
-    MuzzleFlash(s32 kind, s32, s32 area, MATRIX* m); /* func_8008E91C */
-    virtual s32 Update();
-    virtual ~MuzzleFlash();
-};
 
 /* Body that stays after the death */
 extern "C" {

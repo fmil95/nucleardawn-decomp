@@ -93,7 +93,7 @@ s32 Ezako_RP::func_800A6F30(s32 no, Command* cmd) {
         MATRIX m = unk48->GetBone(0)->model->local;
         func_8004607C(&m, 0x400);
         func_800566C4(0x232, 0);
-        new MuzzleFlash(0x21, unk40, collider.GetOwner(), &m);
+        new Effect(0x21, unk40, collider.GetOwner(), &m);
         if (unk238 == 0) {
             CalcHeadAngle(this);
             if (abs(headAngle) < 255) {
