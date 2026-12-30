@@ -1536,7 +1536,7 @@ main/route_finder
     0x5c _._11RouteFinder
     0xc __11RouteFinder
 
-main/main_8007C2CC
+main/player
     0xe64 func_8007C2CC
     0x220 func_8007D130
     0x158 func_8007D350
@@ -1612,19 +1612,19 @@ main/main_8007C2CC
     0x118 func_800862BC
     0x134 func_800863D4
     0x1c0 func_80086508
-    0x118 func_800866C8
-    0x14 func_800867E0
-    0x38 func_800867F4
-    0x68 func_8008682C
-    0x5c func_80086894
+    0x118 func_800866C8__10TargetMark
+    0x14 func_800867E0__10TargetMarkP12ColliderBase
+    0x38 Update__10TargetMark
+    0x68 _._10TargetMark
+    0x5c __10TargetMarkP4Taski
     0x8 func_800868F0
-    0x24 func_800868F8
+    0x24 func_800868F8__10MainPlayerP12ColliderBase
     0x100 func_8008691C
-    0x118 func_80086A1C
-    0x140 func_80086B34
-    0x8c func_80086C74
-    0x14 func_80086D00
-    0x14 func_80086D14
+    0x118 func_80086A1C__10MainPlayeriP4Vec3s
+    0x140 func_80086B34__10MainPlayerP4Vec3
+    0x8c func_80086C74__10MainPlayers
+    0x14 func_80086D00__10MainPlayer
+    0x14 func_80086D14__10MainPlayer
     0x114 func_80086D28
     0x104 func_80086E3C
     0xac func_80086F40
@@ -1641,8 +1641,8 @@ main/main_8007C2CC
     0xd0 func_80087644
     0x80 func_80087714
     0x68 func_80087794
-    0x38 func_800877FC
-    0x2c func_80087834
+    0x38 func_800877FC__10MainPlayer
+    0x2c func_80087834__10MainPlayers
     0xec func_80087860
     0x20 func_8008794C
     0x14 func_8008796C

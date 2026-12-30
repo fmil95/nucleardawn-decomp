@@ -485,3 +485,4 @@ _._10DepthTable = 0x8004654C;
 __13ContactScreenP4Task = 0x8010A9C4;
 __10FileScreenP4Task = 0x80108250;
 __10ItemScreenP4Taski = 0x800FF000;
+_vt.10TargetMark = 0x80017F64;

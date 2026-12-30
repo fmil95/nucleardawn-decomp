@@ -388,7 +388,7 @@ segments:
       - [0x6a138, asm, psyq/libds/d3_008]
       - [0x6a198, asm, psyq/libds/d3_003]
       - [0x6a1b8, cpp, main/route_finder]
-      - [0x6a9cc, cpp, main/main_8007C2CC]
+      - [0x6a9cc, cpp, main/player]
       - [0x760a4, cpp, main/stage_walls]
       - [0x763d0, cpp, main/area]
       - [0x767bc, cpp, main/message_task]
