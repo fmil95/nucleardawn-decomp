@@ -397,3 +397,5 @@ func_80092424__8StageMapiP10OrderTable = 0x80092424; // type:func
 func_80089EEC__10TravelTextP8QuadPolyssi = 0x80089EEC; // type:func
 func_80089FFC__10TravelTextP8QuadPolyScssUci = 0x80089FFC; // type:func
 func_8008A0BC__10TravelText = 0x8008A0BC; // type:func
+func_80088350__8Panorama = 0x80088350; // type:func
+func_800885D8__8Panorama = 0x800885D8; // type:func

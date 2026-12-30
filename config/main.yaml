@@ -390,7 +390,7 @@ segments:
       - [0x760a4, cpp, main/stage_walls]
       - [0x763d0, cpp, main/area]
       - [0x767bc, cpp, main/message_task]
-      - [0x76a50, cpp, main/main_80088350]
+      - [0x76a50, cpp, main/panorama]
       - [0x784b0, cpp, main/travel_text]
       - [0x790a0, cpp, main/main_8008A9A0]
       - [0x7ab54, cpp, main/item_bag]

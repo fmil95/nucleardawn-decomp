@@ -63,6 +63,7 @@ public:
     QuadPoly() { Init(0x2C, 9); }
     void* operator new[](size_t size) { return malloc3(size); }
     void operator delete[](void* ptr) { free3(ptr); }
+    void* operator new[](size_t size, void* memory) { return memory; }
     void* operator new[](size_t size, OrderTable* table) {
         u8* poly = (u8*)table->unk10[0];
         table->unk10[0] = (s32)(poly + size);
