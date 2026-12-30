@@ -655,6 +655,8 @@ public:
     void func_80063D4C(s32);
     void func_80063D84(s32, s32);
     void func_80063B0C(s32, s32, s32);
+    void func_8006521C();
+    void func_80065A54(void* enemy, s8* state); /* talk to an enemy */
     void func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* pos, s32);
     void func_80063ECC(s32 sound, s32 area, Vec3* pos, s32);
     void func_80063F30(s32 sound, s32, Vec3* pos);

@@ -1689,24 +1689,24 @@ main/travel_text
     0x28 func_8008A908__10TravelText
     0x70 _._10TravelText
 
-main/main_8008A9A0
+main/script_enemy
     0x1ac func_8008A9A0
-    0x108 func_8008AB4C
-    0x334 func_8008AC54
-    0x110 func_8008AF88
-    0x698 func_8008B098
-    0x174 func_8008B730
-    0x380 func_8008B8A4
-    0x348 func_8008BC24
-    0x280 func_8008BF6C
-    0x78 func_8008C1EC
-    0xd4 func_8008C264
-    0x18 func_8008C338
-    0x18 func_8008C350
-    0x18 func_8008C368
-    0xa0 func_8008C380
-    0x20 func_8008C420
-    0x14 func_8008C440
+    0x108 func_8008AB4C__11ScriptEnemy
+    0x334 __11ScriptEnemyP10ScriptInfoP10EnemySpawnP9HumanInfoP10EnemyParamP4TaskUiP4Vec3PP11ScriptEnemyPSc
+    0x110 func_8008AF88__11ScriptEnemy
+    0x698 func_8008B098__11ScriptEnemyiP7Command
+    0x174 func_8008B730__11ScriptEnemyiP7Command
+    0x380 func_8008B8A4__11ScriptEnemyiP7Command
+    0x348 func_8008BC24__11ScriptEnemyiP7Command
+    0x280 Think__11ScriptEnemyiP7Command
+    0x78 func_800567F4__11ScriptEnemy
+    0xd4 _._11ScriptEnemy
+    0x18 func_8008C338__11ScriptEnemyi
+    0x18 func_8008C350__11ScriptEnemyi
+    0x18 func_8008C368__11ScriptEnemyiP11ScriptEnemy
+    0xa0 func_8008C380__11ScriptEnemy
+    0x20 Get__8BoneListi
+    0x14 DebugPrint__FiPCce
 
 main/item_bag
     0x110 func_8008C454

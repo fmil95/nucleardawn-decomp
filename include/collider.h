@@ -46,6 +46,8 @@ public:
         pos.y = newPos->y;
         pos.z = newPos->z;
     }
+    s32 IsUsed() { return ((u32)flags >> 1) & 1; } /* the player examined it */
+    void ClearUsed() { flags &= ~2; }
     void Enable() { flags |= 1; }
     void Disable() { flags &= ~1; }
     void DisableBody() { flags &= ~4; }

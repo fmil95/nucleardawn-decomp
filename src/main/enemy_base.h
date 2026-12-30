@@ -156,20 +156,4 @@ inline s32 Enemy::func_800A8458(s32 no, Command* cmd) {
 
 inline s32 Enemy::Think(s32 no, Command* cmd) { return no; }
 
-inline s32 Enemy::func_800A8598(s32 angle) {
-    if (angle > 0x800) {
-        angle = func_800A8598(angle - 0x1000);
-    } else if (angle < -0x800) {
-        angle = func_800A8598(angle + 0x1000);
-    }
-    return angle;
-}
-
-inline Enemy::~Enemy() {
-    func_80058B48(spawn.slot);
-    if (unk240 != NULL) {
-        free3(unk240);
-    }
-}
-
 #endif /* MAIN_ENEMY_BASE_H */

@@ -39,6 +39,10 @@ struct Command {
     s16 state; /* 0: not finished */
     void* data;
 
+    void SetData(void* newData) {
+        state = 0;
+        data = newData;
+    }
     void Set(s32 newNo, s32 n02, s32 n04) {
         no = newNo;
         unk04 = n04;

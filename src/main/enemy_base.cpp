@@ -3,6 +3,15 @@
 #include "enemy_base.h"
 #include <libgte.h>
 
+inline s32 Enemy::func_800A8598(s32 angle) {
+    if (angle > 0x800) {
+        angle = func_800A8598(angle - 0x1000);
+    } else if (angle < -0x800) {
+        angle = func_800A8598(angle + 0x1000);
+    }
+    return angle;
+}
+
 extern const u8 D_800CEC58[];     /* how likely the player is hit, for each posture */
 extern const s16 D_800CEC8C[][2]; /* motions of the death: hit from the front, from the back */
 extern const s16 D_800CED8C[];    /* strength of the shots in each difficulty */
@@ -1632,4 +1641,11 @@ inline s16* Enemy::func_800A8470(s32 list, s32 no) {
         return NULL;
     }
     return p;
+}
+
+inline Enemy::~Enemy() {
+    func_80058B48(spawn.slot);
+    if (unk240 != NULL) {
+        free3(unk240);
+    }
 }
