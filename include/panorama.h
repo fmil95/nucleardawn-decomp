@@ -12,8 +12,7 @@ struct PanoramaData {
     s16 yMax;
     s16 xMax;
     s16 xMin;
-    s16 unk24;
-    s16 unk26;
+    s32 partCount;
     s32 offsets[1]; /* of the parts, from here */
 };
 
@@ -22,6 +21,26 @@ struct PanoramaData {
 struct PictureBlock {
     u32 size; /* up to the next block */
     s16 x, y, w, h;
+};
+
+/* Part of the scenery that can be in front of the objects */
+struct PanoramaPart {
+    s32 flags; /* bits 16-20 and 21-25: added to the depths, 30-31: Kind */
+    s32 depth; /* 0: far, -1: near, others: from the places */
+    u8 unk08[0x24];
+    s16 middle[4]; /* x, -, z */
+    s16 left[4];
+    s16 right[4];
+    s16 height;
+    s16 top; /* another one: it depends on the angle */
+};
+
+struct PanoramaDepth {
+    enum Kind { eBoth, eNear, eFar, eMiddle };
+
+    s32 middle;
+    s32 left;
+    s32 right;
 };
 
 /* The sky: pictures on the inside of a sphere */
@@ -42,7 +61,9 @@ public:
     s32 unk3C[2];
     u8 unk44[0x1218];
     SVec points[STEPS][STEPS];
-    u8 unk3464[0x1D0];
+    u8 unk3464[0x108];
+    PanoramaDepth depths[16];
+    s32 unk362C[2];
     PanoramaData* newData;
     u8* picture;
     u8 r, g, b;
@@ -63,7 +84,8 @@ public:
     void func_800885D8();              /* load the pictures */
     void func_80088924(SVec* angles);  /* draw */
     void func_80089C5C(void* a, void* b);
-    u8* func_80089C70(s32 no);
+    void func_80089818(SVec* angles); /* depths of the parts */
+    PanoramaPart* func_80089C70(s32 no);
 };
 
 #endif /* PANORAMA_H */

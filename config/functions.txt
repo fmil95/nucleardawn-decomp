@@ -1670,7 +1670,7 @@ main/panorama
     0x288 func_80088350__8Panorama
     0x34c func_800885D8__8Panorama
     0xef4 func_80088924
-    0x444 func_80089818
+    0x444 func_80089818__8PanoramaP4SVec
     0x14 func_80089C5C__8PanoramaPvT1
     0x1c func_80089C70__8Panoramai
     0x84 _._8Panorama

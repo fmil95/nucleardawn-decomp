@@ -1,5 +1,9 @@
 #include "panorama.h"
 #include "unpacker.h"
+#include "gte_ext.h"
+#include "matrix_stack.h"
+#include "menu_work.h"
+#include <inline_c.h>
 
 void Panorama::func_80088350() {
     for (s32 i = 0; i < STEPS; i++) {
@@ -103,8 +107,87 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/panorama", func_800885D8__8Panorama);
 
 extern "C" {
 INCLUDE_ASM("../asm/main/nonmatchings/main/panorama", func_80088924);
+}
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/panorama", func_80089818);
+/* Camera of the world */
+inline void SetView(MATRIX* m) {
+    gte_SetRotMatrix(m);
+    gte_SetTransMatrix(m);
+}
+
+void Panorama::func_80089818(SVec* angles) {
+    D_800C7660->func_80030F54();
+    for (s32 i = 0; i < data->partCount; i++) {
+        PanoramaPart* part = func_80089C70(i);
+        PanoramaDepth depth;
+        s32 kind = (u32)part->flags >> 30;
+        s32 left = (((part->flags >> 16) & 0x1F) - 16) * 32;
+        s32 right = (((part->flags >> 21) & 0x1F) - 16) * 32;
+
+        if (part->depth == 0) {
+            depth.middle = depth.left = depth.right = ((DepthTable*)ot)->max - 1;
+        } else if (part->depth == -1) {
+            depth.middle = depth.left = depth.right = ((DepthTable*)ot)->min;
+        } else {
+            Vec3 place;
+            Vec3 out[3];
+            s16 y;
+            s32 z;
+
+            if (part->top != part->height) {
+                s32 sin = Sin(angles->vx * 2);
+                s32 height = pos.y;
+                s32 lift = (s16)(sin * height >> 12);
+
+                y = (lift * 3 >> 2) + height;
+            } else {
+                y = part->top;
+            }
+            if (kind == PanoramaDepth::eMiddle) {
+                SetView((MATRIX*)&D_800C8004->unkC4[8]);
+                place.Set(part->middle[0], y, part->middle[2]);
+                func_8004DF6C((MATRIX*)&D_800C8004->unkC4[8], place);
+                gte_sttr(&out[0]);
+
+                z = out[0].z;
+
+                depth.left = depth.right = depth.middle = z;
+            } else {
+                SetView((MATRIX*)&D_800C8004->unkC4[8]);
+                place.Set(part->left[0], y, part->left[2]);
+                func_8004DF6C((MATRIX*)&D_800C8004->unkC4[8], place);
+                gte_sttr(&out[1]);
+                SetView((MATRIX*)&D_800C8004->unkC4[8]);
+                place.Set(part->right[0], y, part->right[2]);
+                func_8004DF6C((MATRIX*)&D_800C8004->unkC4[8], place);
+                gte_sttr(&out[2]);
+
+                if (kind == PanoramaDepth::eNear) {
+                    s32 z0 = out[1].z;
+                    s32 z1 = out[2].z;
+
+                    z = z1 >= z0 ? z0 : z1;
+
+                    depth.left = depth.right = depth.middle = z;
+                } else if (kind == PanoramaDepth::eFar) {
+                    s32 z1 = out[2].z;
+                    s32 z0 = out[1].z;
+
+                    z = z0 <= z1 ? z1 : z0;
+
+                    depth.left = depth.right = depth.middle = z;
+                } else {
+                    depth.left = out[1].z;
+                    depth.right = out[2].z;
+                    depth.middle = (depth.left + depth.right) >> 1;
+                }
+            }
+        }
+        depths[i].middle = (depth.middle + ((left + right) >> 1)) >> 1;
+        depths[i].left = depth.left + left;
+        depths[i].right = depth.right + right;
+    }
+    D_800C7660->func_80030EFC();
 }
 
 void Panorama::func_80089C5C(void* a, void* b) {
@@ -114,10 +197,10 @@ void Panorama::func_80089C5C(void* a, void* b) {
     isDark = 0;
 }
 
-u8* Panorama::func_80089C70(s32 no) {
+PanoramaPart* Panorama::func_80089C70(s32 no) {
     s32* table = data->offsets;
 
-    return (u8*)table + data->offsets[no];
+    return (PanoramaPart*)((u8*)table + data->offsets[no]);
 }
 
 Panorama::~Panorama() {

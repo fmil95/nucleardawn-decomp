@@ -12,7 +12,9 @@ class StatusPanel;
 /* A ZTable */
 class DepthTable : public OrderTable {
 public:
-    u8 unk28[8];
+    u8 unk28[4];
+    u16 min; /* depths that are used */
+    u16 max;
 
     DepthTable(s32 pri, s32 size, s32 count, s32 min, s32 max);
     virtual ~DepthTable();
