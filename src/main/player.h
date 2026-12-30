@@ -8,6 +8,20 @@
 #include "human.h"
 #include "body_effect.h"
 
+/* What the player holds, found by its number */
+struct HandInfo {
+    u8 no;
+    u8 unk01[2];
+    u8 unk03;
+    u8 unk04;
+    u8 unk05[2];
+};
+
+extern "C" {
+s32 func_8007DA38(s32 no); /* HandInfo::unk03 */
+s32 func_8007DA78(s32 no); /* HandInfo::unk04 */
+}
+
 /* Mark on what the player can hit */
 class TargetMark : public Task {
 public:
@@ -49,8 +63,17 @@ public:
     s32 action;
     s32 unk1DC;
     s32 unk1E0;
-    u8 unk1E4[0x78];
+    u8 unk1E4[8];
+    s32 time; /* in the step */
+    s32 step; /* of the action */
+    u8 unk1F4[0x68];
     TargetMark* mark;
+    u8 unk260[0x14];
+    s16 unk274;
+    u8 unk276[0x2E];
+    s16 unk2A4;
+    s32 unk2A8;
+    s32 unk2AC;
 
     s32 func_800868F8(ColliderBase* other);                /* it is the target */
     s16 func_80086A1C(s32 toArea, Vec3* to, s16 part);     /* turn to a place, returns what is left */
@@ -58,6 +81,8 @@ public:
     s32 func_80086C74(s16 angle);                          /* turn, 1: finished */
     void func_80086D00();
     void func_80086D14();
+    void func_80087278();         /* counts the time of the step */
+    void func_80087794(s32 no);   /* start something else */
     s32 func_800877FC();
     void func_80087834(s16 n);
 };

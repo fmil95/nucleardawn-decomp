@@ -1632,7 +1632,7 @@ main/player
     0xf8 func_8008704C
     0x70 func_80087144
     0xc4 func_800871B4
-    0x3c func_80087278
+    0x3c func_80087278__10MainPlayer
     0xcc func_800872B4
     0x98 func_80087380
     0x74 func_80087418
@@ -1640,7 +1640,7 @@ main/player
     0xc0 func_80087584
     0xd0 func_80087644
     0x80 func_80087714
-    0x68 func_80087794
+    0x68 func_80087794__10MainPlayeri
     0x38 func_800877FC__10MainPlayer
     0x2c func_80087834__10MainPlayers
     0xec func_80087860

@@ -3,6 +3,8 @@
 #include "vector_tools.h"
 #include <abs.h>
 
+extern HandInfo D_800CC628[16];
+
 extern "C" {
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007C2CC);
@@ -31,9 +33,33 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D914);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007D9E0);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007DA38);
+}
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007DA78);
+s32 func_8007DA38(s32 no) {
+    HandInfo* info = D_800CC628;
+
+    for (s32 i = 0; i < 16; i++) {
+        if (D_800CC628[i].no == no) {
+            info = &D_800CC628[i];
+            break;
+        }
+    }
+    return info->unk03;
+}
+
+s32 func_8007DA78(s32 no) {
+    HandInfo* info = D_800CC628;
+
+    for (s32 i = 0; i < 16; i++) {
+        if (D_800CC628[i].no == no) {
+            info = &D_800CC628[i];
+            break;
+        }
+    }
+    return info->unk04;
+}
+
+extern "C" {
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_8007DAB8);
 
@@ -291,7 +317,22 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_80087144);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_800871B4);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_80087278);
+}
+
+void MainPlayer::func_80087278() {
+    s32 last = step;
+
+    if (last == 0) {
+        action = 4;
+        step = 1;
+    }
+    time++;
+    if (last != step) {
+        time = 0;
+    }
+}
+
+extern "C" {
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_800872B4);
 
@@ -307,8 +348,19 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_80087644);
 
 INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_80087714);
 
-INCLUDE_ASM("../asm/main/nonmatchings/main/player", func_80087794);
+}
 
+void MainPlayer::func_80087794(s32 no) {
+    unk1D0 = no;
+    step = 0;
+    time = 0;
+    unk1E0 = 0;
+    unk2A4 = 0;
+    unk2AC = -1;
+    func_80078C98(&collider.unk30);
+    unk274 = 0;
+    state &= ~0x20000;
+    state &= ~0x40000;
 }
 
 s32 MainPlayer::func_800877FC() { return unk1D0 == 3 && unk1E0 == 0 && weapon >= 11; }
