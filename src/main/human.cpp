@@ -5,7 +5,7 @@
 #include <abs.h>
 #include <libgte.h>
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 /* motions of the damage */
 s16 D_800C9450[2][26][4] = {

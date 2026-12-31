@@ -5,6 +5,11 @@ SVECTOR D_800DBD18 = { 0x50, -0x1B8, 0x1568, 0 };
 
 s16 D_800DBD20[2][3] = { { 0xAA, 0x22, 0 }, { 0xAA, 0x22, 0x400 } };
 
+#ifdef PLATFORM_PC
+/* The sound and the light of the area, which are inside of the next array */
+u8 nd_lever_ambience[4] = { 0x50, 0x50, 0xF0, 0 };
+s16 nd_lever_light[6] = { 0x160B, 0, -0x552, 0, -0x1C83, 0x170C };
+#endif
 s16 D_800DBD2C[] = {
     0, 0, 0x5050, 0xF0, 0x160B, 0, -0x552, 0, -0x1C83, 0x170C, 10, 0, 0,
     -0x7D0, 0x1844, 10, 0, -0x60E, -0xC26, 0, 0, 0,

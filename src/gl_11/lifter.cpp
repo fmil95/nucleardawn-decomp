@@ -2,7 +2,7 @@
 #include "gte_ext.h"
 #include <inline_c.h>
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 inline void SetColor(ModelData* model, s32 r, s32 g, s32 b)
 {

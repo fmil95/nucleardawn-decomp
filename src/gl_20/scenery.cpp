@@ -71,8 +71,8 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
 }
 
 /* The first memory of the scratchpad has the slices, the end a matrix */
-#define SLICES ((ScenerySlice*)0x1F800000)
-#define SLICE_MATRIX ((Matrix33*)0x1F8003DC)
+#define SLICES ((ScenerySlice*)PSX_SPAD(0x1F800000))
+#define SLICE_MATRIX ((Matrix33*)PSX_SPAD(0x1F8003DC))
 
 inline void Rotate(s32 x, s32 y, s32 z, SVec* out)
 {

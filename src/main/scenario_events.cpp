@@ -644,6 +644,9 @@ s32 Scenario::func_8006AB3C(s32 no, s32 kind, s32 isStart)
 
             s32 file = D_800CA444[no][i] & 0xFF;
             u32 address = D_800CA444[no][i] & ~0xFF;
+#ifdef PLATFORM_PC
+            address = address != 0 ? PSX_WORK(address) : 0;
+#endif
 
             if (file != 0 && (kind == 0 || (kind == 1 && address != 0)))
             {
@@ -680,6 +683,9 @@ void Scenario::func_8006AC88(s32 no, s32 kind)
 
         s32 file = D_800CA444[no][i] & 0xFF;
         u32 address = D_800CA444[no][i] & ~0xFF;
+#ifdef PLATFORM_PC
+        address = address != 0 ? PSX_WORK(address) : 0;
+#endif
 
         if (file != 0 && (kind == 0 || (kind == 1 && address != 0)))
         {

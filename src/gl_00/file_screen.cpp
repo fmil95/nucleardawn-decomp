@@ -724,8 +724,8 @@ void FileScreen::LoadPicture()
         if (((D_800C74D8->func_8003B760(MODEL_FILES[model][0]) == 7 || D_800C74D8->func_8003B760(MODEL_FILES[model][0]) == 0) &&
              (D_800C74D8->func_8003B760(MODEL_FILES[model][1]) == 7 || D_800C74D8->func_8003B760(MODEL_FILES[model][1]) == 0))) break;
     }
-    imageData = D_800C74D8->func_8003B3C8(MODEL_FILES[model][0], 1, 0x800EB000);
-    packData = D_800C74D8->func_8003B3C8(MODEL_FILES[model][1], 1, 0x800EB800);
+    imageData = D_800C74D8->func_8003B3C8(MODEL_FILES[model][0], 1, PSX_WORK(0x800EB000));
+    packData = D_800C74D8->func_8003B3C8(MODEL_FILES[model][1], 1, PSX_WORK(0x800EB800));
     loadState = 0;
 }
 

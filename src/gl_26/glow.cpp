@@ -2,6 +2,14 @@
 #include "main/event_screen.h"
 #include "gte_ext.h"
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C"
+{
+int func_800A3B68(...);
+}
+#endif
+
 extern "C" void func_8002F5D0(s32 r, s32 g, s32 b);
 
 inline void MoveView(Vec3* pos);

@@ -22,7 +22,7 @@ RouteMap::RouteMap(Task* parent, s32 id, s32 no, s32* newCount) : Task(parent, i
     file = MAP_PICTURES[no].file;
     texture = MAP_PICTURES[no].texture;
     image = NULL;
-    D_800C74D8->func_8003B3C8(file, 1, 0x800EB000);
+    D_800C74D8->func_8003B3C8(file, 1, PSX_WORK(0x800EB000));
     step = eLoad;
     total = 0;
     frames = 0;
@@ -121,7 +121,7 @@ s32 RouteMap::Update()
     case eLoad:
         if (*count == 1 && D_800C74D8->func_8003B760(file) == 7)
         {
-            image = new PackedImage(0x800EB000, D_800C74D8->func_8003BB30(file));
+            image = new PackedImage(PSX_WORK(0x800EB000), D_800C74D8->func_8003BB30(file));
             MakePrims();
             FadeScreen(255, 0, 60, 0);
             step++;

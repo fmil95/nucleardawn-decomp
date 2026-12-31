@@ -20,13 +20,13 @@ void func_8002FBF8(MATRIX* m);
 }
 
 /* In the scratchpad */
-#define CAR_POS ((Vec3*)0x1F800000)
-#define LAST_POS ((Vec3*)0x1F80000C)
-#define CAR_DIR ((SVec*)0x1F800018)
-#define ORIGIN ((Vec3*)0x1F800020)
-#define CAR_TURN ((MATRIX*)0x1F8003DC)
-#define SAVED_VIEW ((MATRIX*)0x1F800000)
-#define VERTICES ((RailVertex*)0x1F800040)
+#define CAR_POS ((Vec3*)PSX_SPAD(0x1F800000))
+#define LAST_POS ((Vec3*)PSX_SPAD(0x1F80000C))
+#define CAR_DIR ((SVec*)PSX_SPAD(0x1F800018))
+#define ORIGIN ((Vec3*)PSX_SPAD(0x1F800020))
+#define CAR_TURN ((MATRIX*)PSX_SPAD(0x1F8003DC))
+#define SAVED_VIEW ((MATRIX*)PSX_SPAD(0x1F800000))
+#define VERTICES ((RailVertex*)PSX_SPAD(0x1F800040))
 
 inline RailTable::RailTable()
 {
@@ -604,7 +604,7 @@ s32 RailTrack::func_80037DB4(ZTable* table, ViewPoint* view, RailNode* node, Rai
 
         s32 sides = func_8004E0FC(view, 2500);
 
-        gte_SetTransVector((s32*)0x1F800014);
+        gte_SetTransVector((s32*)PSX_SPAD(0x1F800014));
         if (count != 0)
         {
             if (lastSides & sides)

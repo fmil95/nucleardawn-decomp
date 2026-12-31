@@ -9,7 +9,7 @@ ChainInfo D_800E5E90[] = {
     { 0x1011000A, 0x1011000B, { 0, -1152, -600 } },
 };
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 inline void MoveView(s32 x, s32 y, s32 z)
 {

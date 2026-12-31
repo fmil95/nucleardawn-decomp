@@ -228,7 +228,7 @@ void DiscChange::Load()
     {
     }
     textures = loader->func_8003B5A4(3, 1);
-    texData = loader->func_8003B3C8(4, 1, 0x800EB000);
+    texData = loader->func_8003B3C8(4, 1, PSX_WORK(0x800EB000));
     while (loader->func_8003B760(3) != 7)
     {
     }
@@ -690,7 +690,7 @@ DiscChange::~DiscChange()
 DiscChange::DiscChange(s32 disc, s32 skip) : Screen(1)
 {
     ot = new OrderTable(D_800C8004->objects.unk08 - 1, 0x10, 0x100);
-    ot->func_80046990(0x800, 0x8012F000);
+    ot->func_80046990(0x800, PSX_WORK(0x8012F000));
     background = new DebugPrinter(ot);
     if (skip == 0)
     {

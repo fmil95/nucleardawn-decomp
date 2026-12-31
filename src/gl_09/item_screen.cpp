@@ -113,11 +113,11 @@ void ItemScreen::Step()
 
     if ((s8)D_800C5640->func_8001CD64(0x35) == 0)
     {
-        items = D_800C5640->func_8001CE44(140);
+        items = (s16*)D_800C5640->func_8001CE44(140);
     }
     else
     {
-        items = D_800C5640->func_8001CE44(0x2A4);
+        items = (s16*)D_800C5640->func_8001CE44(0x2A4);
     }
     for (s16 i = 0; i < 8; i++)
     {

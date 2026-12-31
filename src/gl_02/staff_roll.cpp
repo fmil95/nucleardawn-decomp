@@ -196,7 +196,7 @@ s32 StaffRoll::Update()
         break;
     case eLoad:
         image = D_800C74D8->func_8003B5A4(imageFile, 1);
-        pack = D_800C74D8->func_8003B3C8(packFile, 1, 0x800EB000);
+        pack = D_800C74D8->func_8003B3C8(packFile, 1, PSX_WORK(0x800EB000));
         step++;
     case eWait:
         func_800DCCC4(64, 0xFF00, "gMenuPackFile Closed?\n");
@@ -205,7 +205,7 @@ s32 StaffRoll::Update()
             func_800DCCC4(64, 0xFF00, "gMenuPackFile %d %d \n", step, *count);
             texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
             image2 = D_800C74D8->func_8003B5A4(imageFile2, 1);
-            pack2 = D_800C74D8->func_8003B3C8(packFile2, 1, 0x800EB000);
+            pack2 = D_800C74D8->func_8003B3C8(packFile2, 1, PSX_WORK(0x800EB000));
             step++;
         }
         break;

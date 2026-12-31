@@ -26,7 +26,7 @@ OptionScreen::OptionScreen(FileLoader* newLoader) : Screen(1)
 {
     loader = newLoader;
     table = new OrderTable(0x7E, 0x10, 0x10);
-    table->func_80046990(0x1000, 0x80123000);
+    table->func_80046990(0x1000, PSX_WORK(0x80123000));
     table->buffer |= 2;
     func_8009076C();
     printer = new DebugPrinter(table);
@@ -67,7 +67,7 @@ s32 OptionScreen::Update()
     {
     case eLoad:
         textureData = loader->func_8003B5A4(0xF4, 1);
-        pictureData = loader->func_8003B3C8(0xF5, 1, 0x800EB000);
+        pictureData = loader->func_8003B3C8(0xF5, 1, PSX_WORK(0x800EB000));
         state++;
     case eWaitFiles:
         {

@@ -4,8 +4,8 @@
 #include "common.h"
 
 /* Bits that were not used yet, in the scratchpad */
-#define BIT_WORD (*(u32*)0x1F800000)
-#define BIT_MASK (*(u32*)0x1F800004)
+#define BIT_WORD (*(u32*)PSX_SPAD(0x1F800000))
+#define BIT_MASK (*(u32*)PSX_SPAD(0x1F800004))
 
 /* Unpacks bytes: most of them are stored as the difference to the last one */
 class Unpacker

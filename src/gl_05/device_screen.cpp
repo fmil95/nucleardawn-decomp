@@ -83,14 +83,14 @@ void DeviceScreen::Step()
         else if (type == 1)
         {
             MessageBox* box = messageBox;
-            text = D_800E31BC;
+            text = (const char**)D_800E31BC;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
             state = 200;
         }
         else
         {
             MessageBox* box = messageBox;
-            text = D_800E3190;
+            text = (const char**)D_800E3190;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
             state = 300;
         }

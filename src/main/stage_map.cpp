@@ -219,7 +219,7 @@ ot(0, 16, 10, 1, 0x100)
 {
     s32 i;
 
-    ot.func_80046990(0x600, 0x800FB000);
+    ot.func_80046990(0x600, PSX_WORK(0x800FB000));
     frame = 0;
     state = eShow;
     time = 0;

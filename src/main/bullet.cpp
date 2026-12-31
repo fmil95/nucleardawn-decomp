@@ -36,6 +36,9 @@ Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 new
 
     maxSteps = -1;
     matrix.GetTrans(&from);
+#ifdef PLATFORM_PC
+    start = from;
+#endif
     end.Copy(&matrix);
     func_80045E88(&end, 0, range, 0);
     to.Set(end.t[0], end.t[1], end.t[2]);

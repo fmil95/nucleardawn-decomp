@@ -6,7 +6,7 @@
 #include <inline_c.h>
 #include "main/gte_turn.h"
 
-#define SCRATCH ((Vec3*)0x1F800000)
+#define SCRATCH ((Vec3*)PSX_SPAD(0x1F800000))
 
 extern "C"
 {

@@ -167,7 +167,7 @@ void Mine::func_800C3DB0()
 
 void Mine::func_800C4010()
 {
-    SVec* v = (SVec*)0x1F800000;
+    SVec* v = (SVec*)PSX_SPAD(0x1F800000);
     DVECTOR xy[4];
     Matrix m;
     long otz;

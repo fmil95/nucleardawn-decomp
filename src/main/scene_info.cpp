@@ -4,8 +4,8 @@
 
 extern ShapeTable* D_800CA5B8;
 
-#define PICTURE_BUFFER 0x800EB000
-#define CAMERA_BUFFER 0x800F8000
+#define PICTURE_BUFFER PSX_WORK(0x800EB000)
+#define CAMERA_BUFFER PSX_WORK(0x800F8000)
 
 static s16 D_800D8904; /* step of the scene */
 static s16 D_800D8906; /* number of files to load */

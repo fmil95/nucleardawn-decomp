@@ -579,7 +579,11 @@ inline void DrawText(OrderTable* ot, s32 pri, s32 x, s32 y, s32 color, const cha
 
 void BloodScreen::DrawBar()
 {
+#ifdef PLATFORM_PC
+    char number[32];
+#else
     char* number; /* never set */
+#endif
     s32 buffer = func_800BE5F8()->buffer & 1;
     s32 max = 300;
 

@@ -106,17 +106,17 @@ struct GroundWork
     s8 stepV;
 };
 
-#define WORK ((GroundWork*)0x1F800000)
-#define TILE_U (*(u8*)0x1F800014)
-#define TILE_V (*(u8*)0x1F800015)
-#define VIEW_DIRS ((Vec3*)0x1F800000)
-#define ORIGIN ((Vec3*)0x1F800000)
-#define VERTICES ((GroundVertex*)0x1F800018)
-#define VIEW_TURN ((MATRIX*)0x1F80003C)
-#define VIEW_INVERSE ((MATRIX*)0x1F800050)
-#define QUADS ((GroundQuad*)0x1F800058)
-#define POINT ((SVECTOR*)0x1F8000C0)
-#define PART_TURN ((MATRIX*)0x1F8003DC)
+#define WORK ((GroundWork*)PSX_SPAD(0x1F800000))
+#define TILE_U (*(u8*)PSX_SPAD(0x1F800014))
+#define TILE_V (*(u8*)PSX_SPAD(0x1F800015))
+#define VIEW_DIRS ((Vec3*)PSX_SPAD(0x1F800000))
+#define ORIGIN ((Vec3*)PSX_SPAD(0x1F800000))
+#define VERTICES ((GroundVertex*)PSX_SPAD(0x1F800018))
+#define VIEW_TURN ((MATRIX*)PSX_SPAD(0x1F80003C))
+#define VIEW_INVERSE ((MATRIX*)PSX_SPAD(0x1F800050))
+#define QUADS ((GroundQuad*)PSX_SPAD(0x1F800058))
+#define POINT ((SVECTOR*)PSX_SPAD(0x1F8000C0))
+#define PART_TURN ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 static SeenTile D_800D5668[0x100];
 static SeenTile* D_800D5E68; /* the end of the list */

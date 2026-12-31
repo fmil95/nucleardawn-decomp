@@ -8,6 +8,15 @@
 #include "main/travel_text.h"
 #include <inline_c.h>
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C"
+{
+int func_80046134(...);
+int func_8004DF6C(...);
+}
+#endif
+
 void Panorama::func_80088350()
 {
     for (s32 i = 0; i < STEPS; i++)

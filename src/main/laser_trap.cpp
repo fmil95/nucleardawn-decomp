@@ -156,7 +156,7 @@ void LaserTrap::func_800C4E18(Vec3* line, PolyG4* poly, Vec3*, s32)
     pri = 0;
     order = D_800CA2E4->func_80059BC0(0, pri, &m, 0, 0, 1);
 
-    SVec* v = (SVec*)0x1F800000;
+    SVec* v = (SVec*)PSX_SPAD(0x1F800000);
     poly = &poly[((OrderTable*)&D_800C8004->objects)->buffer & 1];
     zero.Set(0, 0, 0);
     v[0].Set(&zero);

@@ -22,7 +22,7 @@ struct LightTable
     LightEntry entries[1];
 };
 
-#define SCRATCH ((LightTable*)0x1F800000)
+#define SCRATCH ((LightTable*)PSX_SPAD(0x1F800000))
 
 LightEntry* GlowNode::Shine(LightEntry* entry, const MATRIX* m)
 {

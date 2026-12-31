@@ -11,8 +11,8 @@
 #include <libetc.h>
 #include <libpress.h>
 
-#define CODE_TABLE ((u_short*)0x800F3000)
-#define RING ((u_long*)0x800EB000)
+#define CODE_TABLE ((u_short*)PSX_WORK(0x800F3000))
+#define RING ((u_long*)PSX_WORK(0x800EB000))
 
 struct StreamErrors
 {
@@ -804,11 +804,11 @@ void StreamPlayer::func_8004D2E8(DslLOC* loc, void (*callback)())
 
 void StreamPlayer::func_8004D364(MovieBuffers* movie, s32 x0, s32 y0, s32 x1, s32 y1)
 {
-    movie->codes[0] = (u_long*)0x80104000;
-    movie->codes[1] = (u_long*)0x8010CB00;
+    movie->codes[0] = (u_long*)PSX_WORK(0x80104000);
+    movie->codes[1] = (u_long*)PSX_WORK(0x8010CB00);
     movie->codeNo = 0;
-    movie->images[0] = (u_long*)0x80115600;
-    movie->images[1] = (u_long*)0x80117400;
+    movie->images[0] = (u_long*)PSX_WORK(0x80115600);
+    movie->images[1] = (u_long*)PSX_WORK(0x80117400);
     movie->imageNo = 0;
     movie->frameNo = 0;
     movie->isDone = 0;

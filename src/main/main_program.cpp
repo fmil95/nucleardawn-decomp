@@ -81,7 +81,7 @@ MainProgram::MainProgram() : Game(2)
         func_8003F240(&D_800C7D54, D_800C7D58, (u_long*)data);
         loader->func_8003B848(7);
 
-        s32 file = loader->func_8003B3C8(8, 1, 0x800EB000);
+        s32 file = loader->func_8003B3C8(8, 1, PSX_WORK(0x800EB000));
         while (loader->func_8003B760(8) != 7)
         {
         }
@@ -491,8 +491,14 @@ inline s32 MainProgram::func_8002B110(FileLoader* loader, s32 slot, const char* 
     case 1:
         if (slot != 0)
         {
+#ifdef PLATFORM_PC
+            nd_overlay_load(slot); /* the programs are in the executable */
+            D_800D5122 = 0;
+            result = 1;
+#else
             loader->func_8003B3C8(slot, 1, addr);
             D_800D5122 = 2;
+#endif
         }
         else
         {

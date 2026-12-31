@@ -154,7 +154,7 @@ extern "C" void func_80046D5C(ModelData* model, ZTable* ot, s32 pri, const Mater
         }
 
         u32* packet = ot->packet;
-        PSxModelUnit* unit = model->units != 0 ? (PSxModelUnit*)((u32)model->units | 0x80000000) : NULL;
+        PSxModelUnit* unit = model->units != 0 ? GET_UNITS(model->units) : NULL;
 
         while (1)
         {
@@ -699,7 +699,7 @@ u32* PSxModelUnit4st::RegistPacket(u32* packet, ZTable* ot, const Material* mate
             s32 pri = ot->GetPri(z) + state->pri;
             points = face->normals;
             const SVECTOR* n = state->normals;
-            gte_ldv0((points >> 24) * sizeof(SVECTOR) + (u32)n);
+            gte_ldv0((const SVECTOR*)((points >> 24) * sizeof(SVECTOR) + (u32)n));
             gte_ncs();
             if (pri >= 0 && pri < ot->count)
             {

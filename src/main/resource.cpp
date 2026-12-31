@@ -104,7 +104,7 @@ void* ModelData::func_80031484(void* memory)
         }
         units = unit;
     }
-    units = (PSxModelUnit*)((u32)units & 0x7FFFFFFF);
+    units = NOT_IN_HEAP(units);
     return next;
 }
 
@@ -154,7 +154,11 @@ ModelFile* ResourceTable::func_8003183C(void* data)
     while (model > file->items)
     {
         model--;
+#ifdef PLATFORM_PC
+        if (IS_OFFSET(model->points))
+#else
         if ((s32)model->points >= 0)
+#endif
         {
             model->points = (const SVECTOR*)((u32*)data + (u32)model->points / 4);
             model->normals = (const SVECTOR*)((u32*)data + (u32)model->normals / 4);
@@ -246,7 +250,11 @@ ModelFile* ResourceTable::func_80031D18(ModelFile* file)
         while (model > file->items)
         {
             model--;
+#ifdef PLATFORM_PC
+            if (ARE_IN_HEAP(model->units))
+#else
             if ((u32)model->units & 0x80000000)
+#endif
             {
                 while (model->units != NULL)
                 {
@@ -273,7 +281,11 @@ ResourceTable::ResourceTable() { D_800C7664 = this; }
 
 void ModelData::func_80031E68()
 {
+#ifdef PLATFORM_PC
+    if (ARE_IN_HEAP(units))
+#else
     if ((s32)units < 0)
+#endif
     {
         while (units != NULL)
         {

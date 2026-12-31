@@ -1,6 +1,14 @@
 #pragma implementation
 #include "main/ambient_sound.h"
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C"
+{
+int func_80039FC0(...);
+}
+#endif
+
 /* In the overlays of the stages */
 extern u8 D_800DBD30;
 extern u8 D_800DE2B0;

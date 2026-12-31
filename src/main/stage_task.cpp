@@ -243,6 +243,9 @@ s32 StageTask::Update()
         {
             disc = 1;
         }
+#ifdef PLATFORM_PC
+        nd_change_disc(disc);
+#endif
         if (DsSearchFile(&file, D_800C562C[disc]) == 0)
         {
             D_800D8278 = disc;

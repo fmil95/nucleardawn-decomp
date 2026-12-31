@@ -293,7 +293,7 @@ s32 newCancelSound) : Task(parent, id, eEnabled)
         while (files[n + eCardId] != 0)
         {
             s32 data = D_800C74D8->func_8003B5A4(files[n + eCardTexture], 1);
-            s32 pixels = D_800C74D8->func_8003B3C8(files[n + eCardPixels], 1, 0x800EB000);
+            s32 pixels = D_800C74D8->func_8003B3C8(files[n + eCardPixels], 1, PSX_WORK(0x800EB000));
 
             while (D_800C74D8->func_8003B760(files[n + eCardTexture]) != 7)
             {

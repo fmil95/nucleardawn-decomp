@@ -5,7 +5,7 @@
 #include "gte_ext.h"
 #include <inline_c.h>
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 ObjectView D_800CF6A0[9] = {
     { 0, 0 },

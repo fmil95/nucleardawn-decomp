@@ -17,12 +17,12 @@ PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2)
     D_800E3D40 = this;
     this->loader = loader;
     ot = new PanTable(D_800C7654->priority - 2, 16, 0x1000, 40, 0xFFC);
-    ot->func_80046990(0x2000, 0x80119000);
+    ot->func_80046990(0x2000, PSX_WORK(0x80119000));
     ot->buffer &= ~2;
     view.func_8004D644(0x2AA, 0x1000, 40, 0xFFC);
-    panorama = new Panorama(ot, (void*)0x80129000, 0x2400);
-    buffers[0] = (void*)0x800EB000;
-    buffers[1] = (void*)0x800ED000;
+    panorama = new Panorama(ot, (void*)PSX_WORK(0x80129000), 0x2400);
+    buffers[0] = (void*)PSX_WORK(0x800EB000);
+    buffers[1] = (void*)PSX_WORK(0x800ED000);
     viewPos.Set(0, 0, 0);
     viewAngle.Set(0, 0, 0);
     zoom = 0x400;

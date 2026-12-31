@@ -4,7 +4,7 @@
 #include "gte_matrix.h"
 #include "main/gte_turn.h"
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
 
 
 inline void operator+=(Vec3& a, const Vec3& b)

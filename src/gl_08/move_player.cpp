@@ -15,21 +15,21 @@ void MovePlayer(Scenario* scenario, s16 area, s16 type, Vec3* pos, s16 angle)
     {
         scenario->func_80061600(0);
     }
-    StoreImage(&D_800CA284, (u_long*)0x80117000);
+    StoreImage(&D_800CA284, (u_long*)PSX_WORK(0x80117000));
     DrawSync(0);
-    StoreImage(&D_800CA28C, (u_long*)0x80127000);
-    StoreImage(&D_800CA294, (u_long*)0x80130600);
-    StoreImage(&D_800CA29C, (u_long*)0x80139C00);
-    StoreImage(&D_800CA2A4, (u_long*)0x80139E00);
+    StoreImage(&D_800CA28C, (u_long*)PSX_WORK(0x80127000));
+    StoreImage(&D_800CA294, (u_long*)PSX_WORK(0x80130600));
+    StoreImage(&D_800CA29C, (u_long*)PSX_WORK(0x80139C00));
+    StoreImage(&D_800CA2A4, (u_long*)PSX_WORK(0x80139E00));
     DrawSync(0);
     scenario->func_8005F2AC(0x2B);
     scenario->unk260->func_80087714(area, type, pos, angle);
-    LoadImage(&D_800CA28C, (u_long*)0x80127000);
-    LoadImage(&D_800CA294, (u_long*)0x80130600);
-    LoadImage(&D_800CA29C, (u_long*)0x80139C00);
-    LoadImage(&D_800CA2A4, (u_long*)0x80139E00);
+    LoadImage(&D_800CA28C, (u_long*)PSX_WORK(0x80127000));
+    LoadImage(&D_800CA294, (u_long*)PSX_WORK(0x80130600));
+    LoadImage(&D_800CA29C, (u_long*)PSX_WORK(0x80139C00));
+    LoadImage(&D_800CA2A4, (u_long*)PSX_WORK(0x80139E00));
     DrawSync(0);
-    LoadImage(&D_800CA284, (u_long*)0x80117000);
+    LoadImage(&D_800CA284, (u_long*)PSX_WORK(0x80117000));
     DrawSync(0);
     if (D_800C8280[scenario->func_80064480()].unk01 == 1)
     {

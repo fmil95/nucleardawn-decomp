@@ -9,9 +9,16 @@
 class WindowBody
 {
 public:
+#ifdef PLATFORM_PC
+    void* vtable; /* first here, last in the PS1's */
+#endif
     u8 unk00[0x130];
     s32 flags;
+#ifdef PLATFORM_PC
+    u8 unk134[8];
+#else
     u8 unk134[0xC];
+#endif
 };
 
 class Window : public Screen, public WindowBody

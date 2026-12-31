@@ -34,6 +34,9 @@ struct AreaFiles
 /* Lists of objects and order tables start in the same way */
 struct DrawList
 {
+#ifdef PLATFORM_PC
+    void* vtable; /* first here, last in the PS1's */
+#endif
     u8 unk00[0xA];
     u16 flags;
 

@@ -6,6 +6,19 @@
 #include <inline_c.h>
 #include "gte_ext.h"
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C"
+{
+int func_8004DF6C(...);
+int func_8004E19C(...);
+ColliderBase* func_800764B4(...);
+int func_800701BC(...);
+int func_80044978(...);
+void func_80067CDC(RefPtr<RefObj>* ref);
+}
+#endif
+
 static s16 D_800D8480; /* step of loading a scene */
 static s16 D_800D8482; /* step of the loading of the program */
 static s16 D_800D8484; /* up */
@@ -443,7 +456,11 @@ inline s32 GetScreenDistance()
 {
     s32 h;
 
+#ifdef PLATFORM_PC
+    gte_getH(h);
+#else
     __asm__("cfc2 %0, $26" : "=r"(h));
+#endif
     return h;
 }
 
@@ -4036,7 +4053,7 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options)
             }
         }
         func_8006AAC8(0);
-        StoreImage(&D_800CA2B4, (u_long*)0x8011B000);
+        StoreImage(&D_800CA2B4, (u_long*)PSX_WORK(0x8011B000));
         MoveImage(&D_800CA2BC, D_800CA2C4.x, D_800CA2C4.y);
         MoveImage(&D_800CA2CC, D_800CA2D4.x, D_800CA2D4.y);
         DrawSync(0);
@@ -4089,7 +4106,7 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options)
     {
         s32 isLoud = ((u32)options >> 10) & 1;
 
-        LoadImage(&D_800CA2B4, (u_long*)0x8011B000);
+        LoadImage(&D_800CA2B4, (u_long*)PSX_WORK(0x8011B000));
         MoveImage(&D_800CA2C4, D_800CA2BC.x, D_800CA2BC.y);
         MoveImage(&D_800CA2D4, D_800CA2CC.x, D_800CA2CC.y);
         func_8006A9D8(0, 1);
@@ -5496,43 +5513,43 @@ void Scenario::func_80065550()
 
 void Scenario::func_800655B0()
 {
-    LoadImage(&D_800CA2AC, (u_long*)0x8012B000);
+    LoadImage(&D_800CA2AC, (u_long*)PSX_WORK(0x8012B000));
     DrawSync(0);
 }
 
 void Scenario::func_800655E4()
 {
-    StoreImage(&D_800CA2AC, (u_long*)0x8012B000);
+    StoreImage(&D_800CA2AC, (u_long*)PSX_WORK(0x8012B000));
     DrawSync(0);
 }
 
 void Scenario::func_80065618()
 {
-    LoadImage(&D_800CA28C, (u_long*)0x80127000);
-    LoadImage(&D_800CA294, (u_long*)0x80130600);
-    LoadImage(&D_800CA29C, (u_long*)0x80139C00);
-    LoadImage(&D_800CA2A4, (u_long*)0x80139E00);
+    LoadImage(&D_800CA28C, (u_long*)PSX_WORK(0x80127000));
+    LoadImage(&D_800CA294, (u_long*)PSX_WORK(0x80130600));
+    LoadImage(&D_800CA29C, (u_long*)PSX_WORK(0x80139C00));
+    LoadImage(&D_800CA2A4, (u_long*)PSX_WORK(0x80139E00));
     DrawSync(0);
 }
 
 void Scenario::func_80065688()
 {
-    StoreImage(&D_800CA28C, (u_long*)0x80127000);
-    StoreImage(&D_800CA294, (u_long*)0x80130600);
-    StoreImage(&D_800CA29C, (u_long*)0x80139C00);
-    StoreImage(&D_800CA2A4, (u_long*)0x80139E00);
+    StoreImage(&D_800CA28C, (u_long*)PSX_WORK(0x80127000));
+    StoreImage(&D_800CA294, (u_long*)PSX_WORK(0x80130600));
+    StoreImage(&D_800CA29C, (u_long*)PSX_WORK(0x80139C00));
+    StoreImage(&D_800CA2A4, (u_long*)PSX_WORK(0x80139E00));
     DrawSync(0);
 }
 
 void Scenario::func_800656F8()
 {
-    LoadImage(&D_800CA284, (u_long*)0x80117000);
+    LoadImage(&D_800CA284, (u_long*)PSX_WORK(0x80117000));
     DrawSync(0);
 }
 
 void Scenario::func_8006572C()
 {
-    StoreImage(&D_800CA284, (u_long*)0x80117000);
+    StoreImage(&D_800CA284, (u_long*)PSX_WORK(0x80117000));
     DrawSync(0);
 }
 

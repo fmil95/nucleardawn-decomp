@@ -2,7 +2,9 @@
 #include "main/enemy.h"
 
 /* In the overlays of the stages */
+#ifndef PLATFORM_PC
 extern "C" s32 func_80058D28(EnemyParam*, Task*, s32);
+#endif
 extern "C" s32 func_800D8BCC(EnemyParam*, Task*, s32);
 extern "C" s32 func_800D8CF0(EnemyParam*, Task*, s32);
 extern "C" s32 func_800D8E10(EnemyParam*, Task*, s32);
@@ -58,7 +60,7 @@ EnemyCreator D_800C9A98[44] = {
     { 17, func_800D8CF0 },
     { 18, func_800D8E60 },
     { 19, func_800DAE6C },
-    { -1, func_80058D28 },
+    { -1, (s32 (*)(EnemyParam*, Task*, s32))func_80058D28 },
 };
 
 WeaponSet D_800C9BF8[20] = {

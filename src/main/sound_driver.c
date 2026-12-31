@@ -959,11 +959,15 @@ void func_80022FA8()
 /* Wait a few SPU cycles */
 void func_800239A8(s32 count)
 {
+#ifdef PLATFORM_PC
+    psx_spu_sync(); /* the chip sees what was written up to now */
+#else
     s32 i = count * 0x300;
 
     while (--i != -1)
     {
     }
+#endif
 }
 
 /* Program and volume tables of the bank of a track */
@@ -2487,6 +2491,9 @@ s16 func_80027608(u16 kind, u32 data, u32 size, u32 address)
     *D_800D357C = (blocks << 16) | 0x10;
     control = direction | 0x01000200;
     *D_800D3580 = control;
+#ifdef PLATFORM_PC
+    psx_spu_transfer(kind != 0, (void*)data, size, address);
+#endif
     return blocks;
 }
 
@@ -2516,7 +2523,7 @@ void func_8002778C()
 {
     DriverState* state = &D_800D50BC;
 
-    u16* registers = (u16*)0x1F801C00;
+    u16* registers = (u16*)PSX_IO(0x1F801C00);
     u8 block[16] = { 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7, 7 };
     s16 i;
 
@@ -2524,12 +2531,12 @@ void func_8002778C()
     {
         registers[i] = 0;
     }
-    D_800D35AC = (SpuRegisters*)0x1F801C00;
-    D_800D3578 = (u32*)0x1F8010C0;
-    D_800D357C = (u32*)0x1F8010C4;
-    D_800D3580 = (u32*)0x1F8010C8;
-    D_800D3584 = (u32*)0x1F8010F0;
-    D_800D3588 = (u32*)0x1F801014;
+    D_800D35AC = (SpuRegisters*)PSX_IO(0x1F801C00);
+    D_800D3578 = (u32*)PSX_IO(0x1F8010C0);
+    D_800D357C = (u32*)PSX_IO(0x1F8010C4);
+    D_800D3580 = (u32*)PSX_IO(0x1F8010C8);
+    D_800D3584 = (u32*)PSX_IO(0x1F8010F0);
+    D_800D3588 = (u32*)PSX_IO(0x1F801014);
     D_800D35AC->transferControl = 4;
     ExitCriticalSection();
     func_80026C5C(func_80026C80);
@@ -2882,7 +2889,7 @@ s32 func_80028248(s16 count)
 /* Select the kind of reverberation */
 void func_800282F0(s16 kind)
 {
-    SpuRegisters* spu = (SpuRegisters*)0x1F801C00;
+    SpuRegisters* spu = (SpuRegisters*)PSX_IO(0x1F801C00);
     u16 i;
 
     D_800D50BC.reverbKind = kind;
@@ -2913,7 +2920,7 @@ void func_800282F0(s16 kind)
 void func_800283B4(s16 left, s16 right)
 {
     DriverState* state = &D_800D50BC;
-    SpuRegisters* spu = (SpuRegisters*)0x1F801C00;
+    SpuRegisters* spu = (SpuRegisters*)PSX_IO(0x1F801C00);
     s16 a;
     s16 b;
 
@@ -2933,7 +2940,7 @@ void func_800283B4(s16 left, s16 right)
 /* Delay of the echo */
 void func_80028444(s16 delay)
 {
-    SpuRegisters* spu = (SpuRegisters*)0x1F801C00;
+    SpuRegisters* spu = (SpuRegisters*)PSX_IO(0x1F801C00);
 
     if ((D_800D50BC.reverbKind == 7 || D_800D50BC.reverbKind == 8) && delay < 0x80)
     {
@@ -2952,7 +2959,7 @@ void func_80028444(s16 delay)
 /* Feedback of the echo */
 void func_800284EC(s16 feedback)
 {
-    SpuRegisters* spu = (SpuRegisters*)0x1F801C00;
+    SpuRegisters* spu = (SpuRegisters*)PSX_IO(0x1F801C00);
 
     if ((D_800D50BC.reverbKind == 7 || D_800D50BC.reverbKind == 8) && feedback < 0x80)
     {

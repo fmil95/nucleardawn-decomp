@@ -677,7 +677,7 @@ s32 CollisionMap::func_800A36C4(Vec3* pos, s32 depth, LineHit* hit, MATRIX* m, s
         {                       \
             break; \
         } \
-        if (!((u32)list->meshes[i] & 0x80000000))   \
+        if (IS_OFFSET(list->meshes[i]))             \
         {                                           \
             list->meshes[i] = (CollisionMesh*)((u8*)list + (s32)list->meshes[i]); \
         } \

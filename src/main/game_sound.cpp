@@ -359,7 +359,7 @@ s32 GameSound::func_80036E7C(s32 no, s32 address, s32 buffer)
     }
     if (buffer == 0)
     {
-        bankRequests[bankEnd].buffer = 0x800EB000;
+        bankRequests[bankEnd].buffer = PSX_WORK(0x800EB000);
     }
     else
     {

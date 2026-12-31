@@ -81,8 +81,8 @@ s32 Hatch::Update()
         if (pri >= 0)
         {
             DrawModel(GetObjects(), &models[0], pri);
-            func_800300C4(angle, (MATRIX*)0x1F8003DC);
-            gte_SetRotMatrix(0x1F8003DC);
+            func_800300C4(angle, (MATRIX*)PSX_SPAD(0x1F8003DC));
+            gte_SetRotMatrix((MATRIX*)PSX_SPAD(0x1F8003DC));
             DrawModel(GetObjects(), &models[1], pri);
         }
     }

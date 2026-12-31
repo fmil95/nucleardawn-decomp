@@ -11,7 +11,9 @@ extern "C"
 {
 void func_8003EA64(void* font, OrderTable* ot, s32 x, s32 y, s32 color, const char* text); /* draw a text */
 s32 strcmp(const char* a, const char* b);
+#ifndef PLATFORM_PC
 s32 strlen(const char* text);
+#endif
 }
 
 extern void* D_800C81CC; /* font */

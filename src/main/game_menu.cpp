@@ -19,7 +19,7 @@ MenuWork* D_800CDEA0 = NULL;
 
 MenuWork::MenuWork(Task* newScreen) : ot(D_800C7654->priority - 2, 16, 62, 30, 62)
 {
-    ot.func_80046990(0x800, 0x800F7000);
+    ot.func_80046990(0x800, PSX_WORK(0x800F7000));
     page = D_800C5640->func_8001CD64(0x39);
     unk82 = 0;
     unk80 = 0;
@@ -77,7 +77,7 @@ GameMenu::GameMenu() : Screen(1)
 
     unk30 = 0;
     data = (void*)D_800C74D8->func_8003B5A4(1, 1);
-    pictures = (u32*)D_800C74D8->func_8003B3C8(2, 1, 0x800EB000);
+    pictures = (u32*)D_800C74D8->func_8003B3C8(2, 1, PSX_WORK(0x800EB000));
     while (D_800C74D8->func_8003B760(1) != 7)
     {
     }

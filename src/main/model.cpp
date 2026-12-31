@@ -10,7 +10,7 @@ struct MatrixEntry
     MATRIX matrix;
 };
 
-#define SCRATCH ((MatrixEntry*)0x1F800000)
+#define SCRATCH ((MatrixEntry*)PSX_SPAD(0x1F800000))
 
 extern "C" void func_8004DF6C(MATRIX* view, Vec3 pos);
 
@@ -108,7 +108,7 @@ void Model::func_8004F0E0(MATRIX* out, Model* base)
     }
     else
     {
-        MATRIX** entry = (MATRIX**)0x1F800000;
+        MATRIX** entry = (MATRIX**)PSX_SPAD(0x1F800000);
         MATRIX** first = entry;
         Model* model = this;
 

@@ -10,6 +10,17 @@
 #include "main/gte_turn.h"
 #include "gte_ext.h"
 
+#ifdef PLATFORM_PC
+/* Called before their definition, which old versions of g++ allow */
+extern "C"
+{
+void func_80075D60(CollisionManager* manager, Vec3* pos, Vec3* out, s32 area);
+void func_80077C54(s32 level, const char* format, ...);
+s32 func_80077B98(const Segment* line, const Vec3* point, s16 radius);
+void func_80070040(Vec3* out, const MATRIX* m, const Vec3* pos);
+}
+#endif
+
 /* The compiler writes the inline functions at the end, see config/inline_order.txt */
 
 CollisionManager* D_800CB61C = NULL;

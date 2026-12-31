@@ -46,11 +46,11 @@ EventScreen::EventScreen(s32 newType, s32* result) : Screen(2)
     loader = NULL;
     func_800BE420(EventScreen::func_800BE4BC());
     ot = new PanTable(D_800C8004->objects.unk08 - 1, 16, 0x100, 40, 0x1FFC);
-    ot->func_80046990(0x1000, 0x80133000);
+    ot->func_80046990(0x1000, PSX_WORK(0x80133000));
     ot->buffer &= ~2;
     picture = new PictureView(D_800C7654->priority - 2);
     picture->flags &= ~2;
-    pictureAddr = 0x800EB000;
+    pictureAddr = PSX_WORK(0x800EB000);
     view.func_8004D644(0x2AA, 0x1000, 40, 0x1FFC);
     camera.Create();
     lights.ambient.Set(0x1000, 0x1000, 0x1000);

@@ -7,9 +7,9 @@ inline PictureView::PictureView(s32 priority) : DrawNode(priority)
     height = 240;
     width = 320;
     data = 0;
-    pixels = (u32*)0x8010B000;
-    codes = (u32*)0x800F3000;
-    table = (u32*)0x8010B000;
+    pixels = (u32*)PSX_WORK(0x8010B000);
+    codes = (u32*)PSX_WORK(0x800F3000);
+    table = (u32*)PSX_WORK(0x8010B000);
     stripSize = height * 8;
     DecDCTReset(0);
     DecDCTvlcBuild((u16*)table);
@@ -37,7 +37,7 @@ inline u32* PictureView::GetOrderTable()
 inline void PictureView::func_800BE764(s32 addr)
 {
     data = addr;
-    if (DecDCTvlc2((u_long*)addr, (u_long*)codes, (DECDCTTAB)table))
+    if (DecDCTvlc2((u_long*)addr, (u_long*)codes, (u_short*)table))
     {
         PrintDebug(1, "DecDCTvlc2 Error\n");
         return;

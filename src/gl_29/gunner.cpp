@@ -10,6 +10,15 @@
 #include "main/sound_player.h"
 #include "menu.h"
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C"
+{
+int func_80039F94(...);
+int func_80039FC0(...);
+}
+#endif
+
 inline Task* GetRoot() { return D_800CA2E4->unk48; }
 
 Target D_800E9920[2] = { 0 };

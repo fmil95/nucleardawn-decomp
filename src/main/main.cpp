@@ -13,6 +13,17 @@ GameState* D_800C5634 = NULL;
 s32 D_800C5638 = 0;
 s32 D_800C563C = 0;
 
+#ifdef PLATFORM_PC
+/* What the screen for changing the disc does once the other one is there */
+extern "C" void nd_change_disc(int disc)
+{
+    if (psx_insert_disc(D_800C562C[disc]))
+    {
+        D_800C81B4->func_8003B1E8("\\TRAIN\\IDL.DAT");
+    }
+}
+#endif
+
 extern "C"
 {
 
@@ -41,7 +52,7 @@ int main()
     ExitCriticalSection();
     InitHeap3((unsigned long*)HEAP_START, HEAP_SIZE);
     EnterCriticalSection();
-    D_800C5634 = (GameState*)0x80010000;
+    D_800C5634 = (GameState*)PSX_LOW_RAM(0x80010000);
     if (!func_8001C5E4())
     {
         func_8001C6B8();

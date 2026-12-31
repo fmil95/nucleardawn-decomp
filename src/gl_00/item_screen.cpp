@@ -2342,8 +2342,8 @@ void ItemScreen::LoadPicture()
                 break;
             }
         }
-        imageData = D_800C74D8->func_8003B3C8(D_800D0AB4[item][0], 1, 0x800EB000);
-        packData = D_800C74D8->func_8003B3C8(D_800D0AB4[item][1], 1, 0x800EB800);
+        imageData = D_800C74D8->func_8003B3C8(D_800D0AB4[item][0], 1, PSX_WORK(0x800EB000));
+        packData = D_800C74D8->func_8003B3C8(D_800D0AB4[item][1], 1, PSX_WORK(0x800EB800));
         loadState = 0;
         pictureItem = item;
     }

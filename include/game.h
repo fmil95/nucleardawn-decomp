@@ -290,10 +290,17 @@ class DrawObj;
 
 struct ObjList
 {
+#ifdef PLATFORM_PC
+    void* vtable; /* first here, last in the PS1's */
+#endif
     u8 unk00[8];
     u16 unk08;
     u16 flags;
+#ifdef PLATFORM_PC
+    u8 unk0C[0x20];
+#else
     u8 unk0C[0x24];
+#endif
     Link link;
 
     void Hide() { flags |= 8; flags &= ~2; }

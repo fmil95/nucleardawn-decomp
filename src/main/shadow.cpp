@@ -11,10 +11,17 @@ inline void LoadVertex2(s32 xy, s32 z);
 inline s32 Pack(s32 x, s32 y) { return (x & 0xFFFF) | y << 16; }
 
 /* Depths of the last vertices */
+#ifdef PLATFORM_PC
+inline u32 GetZ0() { return psx_gte_mfc2(16); }
+inline u32 GetZ1() { return psx_gte_mfc2(17); }
+inline u32 GetZ2() { return psx_gte_mfc2(18); }
+inline u32 GetZ3() { return psx_gte_mfc2(19); }
+#else
 inline u32 GetZ0() { u32 z; __asm__ volatile("mfc2 %0, $16" : "=r"(z)); return z; }
 inline u32 GetZ1() { u32 z; __asm__ volatile("mfc2 %0, $17" : "=r"(z)); return z; }
 inline u32 GetZ2() { u32 z; __asm__ volatile("mfc2 %0, $18" : "=r"(z)); return z; }
 inline u32 GetZ3() { u32 z; __asm__ volatile("mfc2 %0, $19" : "=r"(z)); return z; }
+#endif
 
 template <class T>
 inline void AddPrim(OrderTable* table, T* prim, s32 z, s32 offset)

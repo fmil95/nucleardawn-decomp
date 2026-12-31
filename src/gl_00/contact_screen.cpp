@@ -72,8 +72,8 @@ ContactScreen::ContactScreen(Task* parent) : Task(parent, 0, 2)
         isCalled = 1;
         func_8009E298(area, isCalled, &talk1, &talk2, &talk3);
     }
-    imageData = D_800C74D8->func_8003B3C8(0xD2, 1, 0x800EB000);
-    packData = D_800C74D8->func_8003B3C8(0xD3, 1, 0x800EB800);
+    imageData = D_800C74D8->func_8003B3C8(0xD2, 1, PSX_WORK(0x800EB000));
+    packData = D_800C74D8->func_8003B3C8(0xD3, 1, PSX_WORK(0x800EB800));
     new MessageBar(this);
     new ListWindow(this, 1);
     D_800CDEA0->isEvent = isCalled;

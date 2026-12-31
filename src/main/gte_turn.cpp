@@ -2,8 +2,8 @@
 #include "sin_cos.h"
 #include "gte_matrix.h"
 
-#define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
-#define SCRATCH_TRANS ((s32*)0x1F8003F0)
+#define SCRATCH_MATRIX ((MATRIX*)PSX_SPAD(0x1F8003DC))
+#define SCRATCH_TRANS ((s32*)PSX_SPAD(0x1F8003F0))
 
 extern "C"
 {

@@ -329,14 +329,14 @@ s32 Panel::Update()
             colors[0][0] = 100;
             colors[0][1] = -26;
             colors[0][2] = -1;
-            colors[1] = colors[0];
+            COPY_ARRAY(colors[1], colors[0]);
         }
         if (y == -42 && !D_800CDEA0->unk91)
         {
             colors[0][0] = 0;
             colors[0][1] = 75;
             colors[0][2] = -128;
-            colors[1] = colors[0];
+            COPY_ARRAY(colors[1], colors[0]);
         }
         if (y + h < -42)
         {

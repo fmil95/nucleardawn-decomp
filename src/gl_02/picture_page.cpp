@@ -225,7 +225,7 @@ PicturePage::PicturePage(Task* parent, s32 id, s32 newNo, s32* newCount) : Task(
     imageFile = info->imageFile;
     packFile = info->packFile;
     image = D_800C74D8->func_8003B5A4(imageFile, 1);
-    pack = D_800C74D8->func_8003B3C8(packFile, 1, 0x800EB000);
+    pack = D_800C74D8->func_8003B3C8(packFile, 1, PSX_WORK(0x800EB000));
     step = eLoad;
     total = 0;
     frames = 0;

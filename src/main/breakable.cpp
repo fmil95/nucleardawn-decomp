@@ -157,7 +157,7 @@ s32 Breakable::Update()
 
                 Move(&q, rot.vy + 0x400, (rand() - 0x3FFF) % GetWidth(D_800CF8A4[param.GetType()]) / 3);
                 q.y += (rand() - 0x3FFF) % GetHeight(D_800CF8A4[param.GetType()]) / 3;
-                new Effect(GetParent(), 20, view, GetId(), 0, 0, ({ Vec3 place = q; place; }));
+                new Effect(GetParent(), 20, view, GetId(), 0, 0, COPY_OF(Vec3, q));
                 Move(&p, rot.vy + 0x400, GetWidth(D_800CF8A4[param.GetType()]) / 3);
             }
             p.y += GetHeight(D_800CF8A4[param.GetType()]) / 3;

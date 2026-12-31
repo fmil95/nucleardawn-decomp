@@ -1,6 +1,11 @@
 #include "gl_17/hatch.h"
 #include <inline_c.h>
 
+#ifdef PLATFORM_PC
+/* Called without a declaration, which old versions of g++ allow */
+extern "C" int func_8002FDD8(...);
+#endif
+
 Hatch::Hatch(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2)
 {
     param = *p;
@@ -87,8 +92,8 @@ s32 Hatch::Update()
         if (pri >= 0)
         {
             DrawModel(GetObjects(), &models[0], pri);
-            func_8002FDD8(angle, (MATRIX*)0x1F8003DC);
-            gte_SetRotMatrix(0x1F8003DC);
+            func_8002FDD8(angle, (MATRIX*)PSX_SPAD(0x1F8003DC));
+            gte_SetRotMatrix((MATRIX*)PSX_SPAD(0x1F8003DC));
             DrawModel(GetObjects(), &models[1], pri);
         }
     }

@@ -1,6 +1,10 @@
 #ifndef GTE_EXT_H
 #define GTE_EXT_H
 
+#ifdef PLATFORM_PC
+#include "nd_gte.h"
+#else
+
 /* GTE register access that inline_c.h of this SDK does not have; the game loads vertices from registers with it */
 
 #define gte_ldVXY0(r0) __asm__ volatile("mtc2 %0, $0" : : "r"(r0))
@@ -133,5 +137,7 @@
     "ctc2 $12, $2;" \
     "ctc2 $12, $4" \
     : : : "$12")
+
+#endif /* PLATFORM_PC */
 
 #endif /* GTE_EXT_H */

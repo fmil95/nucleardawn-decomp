@@ -156,7 +156,7 @@ void Corpse::DrawPuff(SmokePuff* puff)
     DVECTOR xy[4];
     Matrix m;
     long otz;
-    SVec* v = (SVec*)0x1F800000;
+    SVec* v = (SVec*)PSX_SPAD(0x1F800000);
 
     SetView(&D_800CB61C->models[0]->local);
     m.Copy(&matrix);

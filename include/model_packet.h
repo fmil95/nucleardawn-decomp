@@ -13,7 +13,7 @@ struct ScreenPoint
     u16 pad;
 };
 
-#define SCREEN_POINTS ((ScreenPoint*)0x1F800000)
+#define SCREEN_POINTS ((ScreenPoint*)PSX_SPAD(0x1F800000))
 
 /* What the units need to draw */
 struct UnitState
@@ -25,7 +25,7 @@ struct UnitState
     const SVECTOR* GetNormal(u32 no) const { return (const SVECTOR*)(no * sizeof(SVECTOR) + (u32)normals); }
 };
 
-#define UNIT_STATE ((UnitState*)0x1F8003F0)
+#define UNIT_STATE ((UnitState*)PSX_SPAD(0x1F8003F0))
 
 /* The highest byte is the code of the primitive */
 union PacketColor

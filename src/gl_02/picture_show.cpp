@@ -108,7 +108,7 @@ s32 PictureShow::Update()
                 packFile = info->packFile;
                 s32 error =
                     (this->image = D_800C74D8->func_8003B5A4(imageFile, 1)) == 0 ||
-                    (pack = D_800C74D8->func_8003B3C8(packFile, 1, 0x800EB000)) == 0;
+                    (pack = D_800C74D8->func_8003B3C8(packFile, 1, PSX_WORK(0x800EB000))) == 0;
                 if (error)
                 {
                     state = eNoFile;

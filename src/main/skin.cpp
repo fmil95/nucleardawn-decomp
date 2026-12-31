@@ -13,8 +13,9 @@ struct SkinCorner
     s32 z;
 };
 
-#define CORNERS ((SkinCorner*)0x1F800000)
+#define CORNERS ((SkinCorner*)PSX_SPAD(0x1F800000))
 
+#ifndef PLATFORM_PC
 #define gte_getSXY0(r0) __asm__ volatile("mfc2 %0, $12" : "=r"(r0))
 #define gte_getSXY1(r0) __asm__ volatile("mfc2 %0, $13" : "=r"(r0))
 #define gte_getSXY2(r0) __asm__ volatile("mfc2 %0, $14" : "=r"(r0))
@@ -24,6 +25,7 @@ struct SkinCorner
 #define gte_getRGB0(r0) __asm__ volatile("mfc2 %0, $20" : "=r"(r0))
 #define gte_getRGB1(r0) __asm__ volatile("mfc2 %0, $21" : "=r"(r0))
 #define gte_getRGB2(r0) __asm__ volatile("mfc2 %0, $22" : "=r"(r0))
+#endif
 
 inline void SetTexture(PacketGT3* poly, u16 uv0, u16 uv1, u16 uv2, s32 tpage, s32 clut)
 {

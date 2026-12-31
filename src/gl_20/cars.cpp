@@ -3,6 +3,12 @@
 #include "main/event_screen.h"
 #include "gte_ext.h"
 
+#ifdef PLATFORM_PC
+/* The main program calls them, so they have to be somewhere */
+void (PlayerTrain::*nd_free_all)() = &PlayerTrain::FreeAll;
+void (PlayerTrain::*nd_reload)(s32) = &PlayerTrain::Reload;
+#endif
+
 void Car::Init(const CarInfo* info, s32 newArea, World* world, s32 bank)
 {
     Free();

@@ -31,9 +31,13 @@ s32 func_800D8BCC(Scenario* scenario, s32 disc, s32 flags)
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
+#ifdef PLATFORM_PC
+    nd_change_disc(disc);
+#else
     DiscChange* screen = new DiscChange(disc, 0);
     screen->func_8001FD9C();
     delete screen;
+#endif
     func_80067B8C();
     D_800CA398 = malloc3(0x8000);
     D_800CC5FC->func_8007ACD0();

@@ -222,7 +222,7 @@ static inline void WriteSigned(u32 value, u8* text, u32 base, s32 isSigned)
         {
             *text++ = '-';
         }
-        value = abs(value);
+        value = abs((s32)value);
     }
 
     u8* start = text;
@@ -268,6 +268,11 @@ static inline s32 IsDigit(u8 letter)
 {
     return letter >= '0' && letter <= '9';
 }
+
+#ifdef PLATFORM_PC
+#undef va_arg /* args is a void*, as va_list on the PS1 */
+#define va_arg(list, type) (*(type*)(((char*&)(list) += 4) - 4))
+#endif
 
 s8* DebugPrinter::func_80039024(s8* text, const s8* format, void* args)
 {

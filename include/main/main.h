@@ -14,8 +14,13 @@
 #include <libpad.h>
 #include <strings.h>
 
+#ifdef PLATFORM_PC
+#define HEAP_START nd_heap
+#define HEAP_SIZE ND_HEAP_SIZE
+#else
 #define HEAP_START 0x8013B000
 #define HEAP_SIZE 0xC3000
+#endif
 
 extern s32 D_800C561C; /* size of the stack */
 extern s32 D_800C5620; /* start of the stack */
