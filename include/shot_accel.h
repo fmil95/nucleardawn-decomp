@@ -5,8 +5,6 @@
 
 #include "game.h"
 
-inline void DebugPrint(s32 x, s32 color, const char* format, ...);
-
 /* Shot that gets faster, like a rocket */
 class ShotAccel : public Task {
 public:
@@ -32,21 +30,7 @@ public:
     s32 pri;
 
     ShotAccel(Matrix* m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 newModel); /* func_800AB88C */
-    virtual s32 Update() { /* func_800ABFA4 */
-        Move();
-        DrawModel();
-        if (alive == 0) {
-            return 2;
-        }
-        hitKind = FindHit();
-        if (hitKind != -1) {
-            alive = 0;
-        }
-        matrix.GetTrans(&last);
-        steps++;
-        DebugPrint(1, 0xFF, "ShotAccel %d\n", steps);
-        return 0;
-    }
+    virtual s32 Update(); /* func_800ABFA4 */
     virtual ~ShotAccel() {} /* func_800AC084 */
     virtual void Move() {   /* func_800ABF44 */
         func_80045E88(&matrix, 0, 0, speed);

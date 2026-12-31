@@ -55,7 +55,7 @@ public:
     static void func_8003B060(); /* reset the count */
     void func_8003AE88(); /* stop and end */
     s32 func_8003AE74();  /* ended */
-    void func_8003AE58(); /* start */
+    void func_8003AE58(s32 unused); /* start */
     void func_8003AE10(s32); /* stop */
 };
 

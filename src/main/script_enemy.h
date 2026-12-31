@@ -23,12 +23,6 @@ struct MotionStep {
     u8 time; /* in seconds */
 };
 
-/* Human with the models of both halves as a table */
-struct HumanBodies {
-    s32 unk00[17];
-    Skeleton* bodies[2];
-};
-
 /* The rest of an enemy of a stage */
 struct ScriptInfo {
     MotionStep* motionList; /* while it waits, NULL: none */

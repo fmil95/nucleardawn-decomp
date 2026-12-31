@@ -4,6 +4,7 @@
 # MASPSX_FLAGS: extra maspsx options, e.g. --expand-div for checked divisions.
 # MOVE_VTABLES=1: put every vtable behind the code of its class (tools/vtables.py).
 # MOVE_VTABLES=2: put them before the inline functions at the end of the file.
+# MOVE_VTABLES=<function>: put them behind this function.
 # NON_MATCHING=1: keep the compiled code of functions that also have an INCLUDE_ASM (tools/nonmatching.py).
 # The flag -mtext-rodata (removed here) moves .data to .rodata: text tables that were linked among the read-only data.
 # With PREPROCESSED=1 the input is already preprocessed (used by the permuter).

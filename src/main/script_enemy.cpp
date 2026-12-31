@@ -61,8 +61,8 @@ void ScriptEnemy::func_8008AB4C() {
         skin->flags |= 8;
     }
     skin = NULL;
-    skin = new Skin((Task*)D_800C8004, 0, (Model*)lower->list.At(skinParts[0])->model, (Model*)lower->list.At(skinParts[1])->model,
-    (Model*)lower->list.At(skinParts[2])->model, (ModelNode*)lower->list.At(skinParts[3])->node, skinData);
+    skin = new Skin((Task*)D_800C8004, 0, (Model*)halves[0]->list.At(skinParts[0])->model, (Model*)halves[0]->list.At(skinParts[1])->model,
+    (Model*)halves[0]->list.At(skinParts[2])->model, (ModelNode*)halves[0]->list.At(skinParts[3])->node, skinData);
 }
 
 ScriptEnemy::ScriptEnemy(ScriptInfo* newScript, EnemySpawn* newSpawn, HumanInfo* newInfo, EnemyParam* newParam,
@@ -104,9 +104,9 @@ Task* parent, u32 id, Vec3* newPos, ScriptEnemy** newSlot, s8* newState)
             s32 no = models[i].no;
             s32 model = models[i].model;
             if (model != 0) {
-                ((HumanBodies*)this)->bodies[half]->list.SetModel(no, model);
+                halves[half]->list.SetModel(no, model);
             } else {
-                ((HumanBodies*)this)->bodies[half]->list.At(no)->state |= 0x80;
+                halves[half]->list.At(no)->state |= 0x80;
             }
             i++;
             models = newScript->models;
@@ -119,7 +119,7 @@ Task* parent, u32 id, Vec3* newPos, ScriptEnemy** newSlot, s8* newState)
     }
     isDead = 1;
     for (s32 i = 0; 1; i++) {
-        BoneList* list = &upper->list;
+        BoneList* list = &halves[1]->list;
 
         if (i >= list->GetCount()) {
             break;
@@ -130,7 +130,7 @@ Task* parent, u32 id, Vec3* newPos, ScriptEnemy** newSlot, s8* newState)
         list->func_80052B18();
     }
     for (s32 i = 0; 1; i++) {
-        BoneList* list = &lower->list;
+        BoneList* list = &halves[0]->list;
 
         if (i >= list->GetCount()) {
             break;

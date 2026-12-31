@@ -57,6 +57,11 @@
 #define gte_getIR3(r0) __asm__ volatile("mfc2 %0, $11" : "=r"(r0))
 #define gte_ldRot(r0, r1, r2, r3, r4) __asm__ volatile( \
     "ctc2 %0, $0\n\tctc2 %1, $1\n\tctc2 %2, $2\n\tctc2 %3, $3\n\tctc2 %4, $4" : : "r"(r0), "r"(r1), "r"(r2), "r"(r3), "r"(r4))
+/* The result of a product becomes the translation */
+#define gte_MoveToTrans() __asm__ volatile( \
+    "mfc2 $12, $25;mfc2 $13, $26;mfc2 $14, $27;ctc2 $12, $5;ctc2 $13, $6;ctc2 $14, $7" : : : "$12", "$13", "$14")
+/* Only the wait */
+#define gte_wait() __asm__ volatile("nop;nop")
 /* The wait comes after the command: used when it is mixed with other work */
 #define gte_rtir_wait() __asm__ volatile("c2 0x049E012;nop")
 #define gte_rtps_now() __asm__ volatile("c2 0x0180001")

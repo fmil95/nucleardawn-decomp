@@ -17,6 +17,7 @@ public:
 
     DataPack* func_8003C1A0(s32* newFile, u32 size, s32* buffer);
     ~DataPack();
+    void* operator new(size_t size) { return malloc3(size); }
     void operator delete(void* ptr) { if (ptr != NULL) free3(ptr); }
     void func_8003BF54();
     void func_8003C0C4();
@@ -53,6 +54,7 @@ public:
 
     ShortReader();
     ~ShortReader();
+    void* operator new(size_t size) { return malloc3(size); }
     void operator delete(void* ptr) { if (ptr != NULL) free3(ptr); }
     s16 func_8003C600(const s16* data);
 };

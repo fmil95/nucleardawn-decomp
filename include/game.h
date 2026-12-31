@@ -578,43 +578,134 @@ struct Player {
     void func_80087714(s16 area, s16 type, Vec3* pos, s16 angle);
 };
 
+/* A place for the camera in the current part of the area */
+struct CameraSpot {
+    s8 sector; /* -1: none */
+    s8 zoom;
+};
+
+struct FoundCollider;
+struct FoundList;
+
+extern "C" void func_80076510(FoundList* list); /* clear */
+
+/* Colliders that were found around a place: found_list.h */
+struct FoundList {
+    s32 count;
+    FoundCollider* first;
+    FoundCollider* last;
+
+    FoundList() {
+        count = 0;
+        last = NULL;
+        first = NULL;
+    }
+    ~FoundList() { func_80076510(this); }
+};
+
 /* Runs the script of a stage; its error messages call it "Scenario" */
 class Scenario {
 public:
-    u8 unk00[0x10];
+    u32 unk00;
+    Task* unk04;
+    u32 unk08;
+    s32 unk0C;
     s16 unk10;
     s16 step;     /* step the script is testing, -1: any */
     u8 unk14[2];
     s16 event;
     s16 mode;
-    u8 unk1A[0xA];
+    s16 unk1A;
+    s32 unk1C; /* scene that is loaded */
+    s32 unk20;
     s16 unk24;
     u8 unk26[6];
     s32 frame; /* counts the frames */
     s32 unk30;
     s32 unk34;
-    u8 unk38[0x10];
+    s32 unk38;
+    s32 unk3C;
+    s16 unk40;
+    s16 unk42;
+    s32 unk44;
     Task* unk48; /* parent of the objects */
     s32 unk4C;
-    u8 unk50[2];
+    s16 unk50;
     s16 cameraArea;
     Matrix camera;
     s8 unk74;
     s8 unk75;
     s8 unk76;
-    u8 unk77[0xE1];
+    s8 unk77;
+    s8 unk78;
+    s8 unk79;
+    s8 unk7A;
+    s8 unk7B;
+    s16 unk7C;
+    s16 unk7E;
+    Vec3 unk80;
+    Vec3 unk8C;
+    Vec3 unk98;
+    CameraSpot spots[2]; /* places for the camera */
+    u8 unkA8[0x54]; /* Spline of the camera */
+    u8 unkFC[0x54]; /* Spline of its target */
+    u8 unk150[4];
+    s16 unk154;
+    s8 unk156;
+    u8 unk157;
     s32 unk158;
-    s32 unk15C;
-    u8 unk160[0x1C];
+    class EdgeCollider* unk15C; /* floor of the player */
+    ColliderBase* unk160;
+    ColliderBase* unk164;
+    s32 unk168;
+    s32 unk16C;
+    s32 unk170;
+    s16 unk174;
+    s16 unk176;
+    s16 unk178;
+    s16 unk17A;
     s32 unk17C;
     s32 unk180;
-    u8 unk184[0xDC];
+    Vec3 unk184;
+    s16 unk190;
+    s16 unk192;
+    s32 unk194;
+    s32 unk198;
+    s32 unk19C;
+    s32 unk1A0;
+    s32 unk1A4;
+    s32 unk1A8;
+    s32 unk1AC;
+    s32 unk1B0;
+    s32 unk1B4;
+    s32 unk1B8;
+    s32 unk1BC;
+    s32 unk1C0;
+    s32 unk1C4;
+    s32 unk1C8;
+    s32 unk1CC;
+    s32 unk1D0;
+    s32 unk1D4;
+    s32 unk1D8;
+    s8 unk1DC;
+    s8 unk1DD[4];
+    s8 unk1E1;
+    s8 unk1E2;
+    u8 unk1E3[0x11];
+    const void* unk1F4;
+    u8 unk1F8[0x68];
     Player* unk260;
-    u8 unk264[0x44];
-    struct {
+    s32 unk264[2];
+    u8 unk26C[0x18];
+    void* unk284[2];
+    u8 unk28C[0x18];
+    class TravelText* unk2A4;
+    struct OutsideView {
         u8 unk00[0x58];
         struct {
-            u8 unk00[0x30];
+            u8 unk00[0x10];
+            u32 flags;
+            u8 unk14[0x1C];
             struct {
                 u8 unk00[0x16C];
                 struct {
@@ -624,16 +715,47 @@ public:
             }* unk30;
         }* unk58;
     }* unk2A8;
-    u8 unk2AC[0xE4];
+    u8 unk2AC[0x4];
+    s16 unk2B0;
+    u8 unk2B2[0x2];
+    ColliderBase* unk2B4;
+    FoundList found;
+    s32 unk2C4[4];
+    s32 unk2D4[2];
+    s32 unk2DC[8];
+    s32 unk2FC;
+    s32 unk300;
+    s8 unk304;
+    s8 unk305;
+    s8 unk306;
+    s8 unk307;
+    s16 unk308;
+    s16 unk30A;
+    class NumberPanel* unk30C;
+    s32 enemies[16]; /* flags of the active ones, 0: end */
+    s32 enemyStates[16];
     s32 unk390;
     s32 unk394;
-    u8 unk398[0x30];
+    s32 unk398; /* wait before a movie */
+    s32 unk39C;
+    s16 unk3A0;
+    RefPtr<RefObj>* unk3A4;
+    Vec3 unk3A8;
+    s32 unk3B4;
+    u16 unk3B8;
+    s16 unk3BA;
+    Vec3 unk3BC;
     s8 unk3C8;
     u8 unk3C9[3];
 
     Scenario(Task* parent, s32 id, s32 isDemo); /* func_8005911C */
     ~Scenario();                               /* func_8005952C */
     void* operator new(size_t size) { return malloc3(size); }
+    void operator delete(void* ptr) {
+        if (ptr != NULL) {
+            free3(ptr);
+        }
+    }
     void func_800657AC(); /* close */
     s32 func_800657FC();
     void func_80067140(s32 area, s32 door, s32, s32);
@@ -651,6 +773,7 @@ public:
     void func_80061600(s32);
     void func_80061690(s32);
     void func_8005F2AC(s32);
+    s32 func_8005F3F8(s32 person, s32 hand, s32 clothes, s32 isStart); /* load the files of the hands, 1: done */
     s32 func_80063D14();
     void func_80063D4C(s32);
     void func_80063D84(s32, s32);
@@ -660,18 +783,20 @@ public:
     void func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* pos, s32);
     void func_80063ECC(s32 sound, s32 area, Vec3* pos, s32);
     void func_80063F30(s32 sound, s32, Vec3* pos);
-    void func_80063F90(s32 sound, s32 volume, s32 area, Vec3* pos);
+    void func_80063F90(s32 sound, s16 volume, s32 area, Vec3* pos);
+    s32 func_8006487C(s32 n);
+    s32 func_800648EC(s32 n);
     void func_80064524(Matrix* m, s32 area, Matrix* out, s32 newArea); /* from one area to another */
     s32 func_80064644(s32 area, s32);
     s32 func_8006467C(s32 area, s32);
     s32 func_8005997C(ColliderBase* collider, s32); /* part of the area it is in */
-    void func_8005973C(s32 area, s32 from, s32 fromArea, s32 to, struct WalkPath* path); /* find a route */
+    void func_8005973C(s32 area, s32 from, s32 toArea, s32 to, struct WalkPath* path); /* find a route */
     void func_80064020(s32 sound, s32 volume);
     void func_80064050(s32);
     void func_800635D0(s32);
     void func_800636E8(s32);
     void func_80063664(s32);
-    void func_80064800(s32);
+    s32 func_80064800(s32 n);
     s32 func_800643C8();
     s32 func_800647BC(s32);
     void func_80066E94(const s16* path, s32, s32, s32, s32 angle, Vec3* pos, s32);
@@ -688,6 +813,8 @@ public:
     s32 func_800647E4(s32);
     s32 func_80064A50();
     s32 func_80064A68(s32);
+    void func_80064BC4(s32);
+    void func_80064BE0(ColliderBase* item);
     void func_80064CD0(s32, s32, s32, s32, s32, s32, s32);
     void func_80064D8C(const void*);
     s32 func_80064D94(s32, s32, s32);
@@ -696,7 +823,7 @@ public:
     s32 func_80064F7C(s32, s32, s32);
     s32 func_800650BC(s32, s32, s32);
     s32 func_8006515C(s32, s32);
-    void func_80065280(s32);
+    s32 func_80065280(s32 n);
     void func_80065334(s32, s32);
     void func_80065358(s32, s32);
     s32 func_800653E8(s32, s32, s32);
@@ -714,18 +841,21 @@ public:
     s32 func_80065E14(s32);
     void func_80065E7C(s32);
     void func_80065ECC(s32);
-    void func_80066038(s32, s32, Vec3* pos, s32, s32, s32);
+    s32 func_80066038(s32, s32, Vec3* pos, s32, s32, s32);
     void func_800664DC(s32);
     void func_80066FFC(const void*, s32, s32, s32, s32);
     s32 func_8006ADEC();
     s32 func_8006BC58();
-    void func_80065F7C(s32, s32, s32, s32, s32, s32);
-    void func_80065B9C(s32);
+    s32 func_80065F7C(s32, s32, s32 sector, s32 area, s32, s32); /* put a thing on the floor, 1: done */
+    s32 func_80065B58();
+    s32 func_80065B78();
+    void func_80064B38(s32 n);
+    s32 func_80065B9C(s32 n);
     void func_80065CD4(s32, s32, s32);
     void func_80065F18(s32, s32, s32);
     void func_8006647C(s32);
     s32 func_8006676C(s32, s32, s32, s32);
-    void func_8006697C(s32, s32, s32, s32);
+    void func_8006697C(s32 kind, s16 time, s16 level, s16 step); /* shake the camera */
     void func_80066954(s32);
     void func_800668FC(s32 r, s32 g, s32 b); /* light of the objects */
     void func_80064A20(s32);
@@ -734,18 +864,33 @@ public:
     void func_80066ADC(s32, s32);
     s32 func_80066840(); /* part of the area where the player is */
     void func_80066BD0(s32, s32);
+    void func_8006635C(s32);
+    s32 func_80066AE8(s32);
+    s32 func_800646B4(s32 area, s32 sector); /* number of the next parts */
+    s32 func_800645F8(s32 area, s32 sector, s32 no); /* one of them */
+    s32 IsPlayerReady();
+    void SetFloor(struct CameraPlace* place, s32 a, s16 b, s32 c, s16 d);
+    void GetHands();
+    void StartTown();
+    s32 IsPlayerBusy();
+    void SetUsed(s32 n);
+    void StartScene();
+    void SetCameraMode(s32 newMode, s16 n);
+    void ChangeCameraMode(s32 newMode, s16 n);
+    void SetLook(s32 x, s32 y, s32 z, s16 kind, s32 time);
+    void StartPath(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, Vec3* pos);
     void func_80066DA0(const s16* path, s32, s32, s32, s32, s32);
     void func_80066CC4(s32, s32);
     void func_800670CC(s32);
-    void func_80067208(s32, s32);
-    void func_800672E8(s32, s32, s32);
+    s32 func_80067208(s32, s32);
+    s32 func_800672E8(s32, s32, s32);
     void func_800673E8(s32);
     void func_80069A98(s32);
     void func_80063AD4(s32);
     void func_8006C164(s32);
     s32 func_80069C04(); /* health of the player */
     void func_80069BB4();
-    s16* func_80063054(); /* sounds of the enemies */
+    const s16* func_80063054(); /* sounds of the enemies */
     void func_8006A168(s32, s32);
     void func_8006A574();
     void func_8006A5A0();
@@ -753,7 +898,8 @@ public:
     void func_8006A6F8(s32 time);
     s32 func_8006771C(s32, s32, MATRIX* m, Resource* resources);
     s32 func_800677F0(s32, s32, MATRIX* m, Resource* resources, s32 count);
-    s32 func_800678A0(s32 area, s32, Vec3* pos, s32, s32, s32); /* priority of a point, <0: not visible */
+    s32 func_800678A0(s32 area, s32, Vec3* pos, s16 radius, s32, s32); /* priority of a point, <0: not visible */
+    s32 IsAway(s32 area, Vec3* pos);
     s16 func_80067920(s32, MATRIX* m);
     s32 func_800675A0();
     void func_800675E8(s32);
@@ -766,7 +912,7 @@ public:
     void func_8005EB9C(const void* from, const void* to, s32);
     void func_80065DC8(s32 flag);
     void func_80065D78(s32 flag);
-    void func_80066A9C(s32 x, s32 y, s32 z, s32, s32, s32);
+    void func_80066A9C(s32 x, s32 y, s32 z, s32, s16 time, s32 n);
     void func_8006B218(s32, s32, s32, s32);
     void func_8006B230(s32, s32, s32, s32);
     void func_8006B23C(s32, s32, s32, s32, s32, s32, s32, s32);
@@ -776,7 +922,7 @@ public:
     void func_800661D8(s32 file);
     void func_8006622C(s32, const char* const* text, s32, s32, s32);
     void func_800669B8(s32);
-    void func_800669C0(s32, s32, s32, s32, s32);
+    void func_800669C0(s32 area, s32 sector, s32, s16 time, s32 n);
     void func_800668D4(s32); /* of the camera */
     void func_800668E4(s32, s32 n);
     void func_80067688(s32, s32, s32, s32);
@@ -786,27 +932,54 @@ public:
     s32 func_80064B68();
     void func_80064B94(s32);
     void func_80067570(s32);
+    s32 func_80067460();
+    s16 func_800674C8(s16 n); /* add to the energy */
+    s16 func_80067544();       /* energy */
     void func_80062E08(s32, s32, s32);
     s32 func_80063A8C();
     void func_8006A108(s32, s32);
     void func_80064C1C(s32, s32, s32);
-    s32 func_800617B8(const char* const* text, s32);
-    void func_80061954(s32, s32, s32);
+    s32 func_800617B8(const char* const* text, s32 kind); /* a message, the result is the answer */
+    void func_80061954(s32 no, s32 scene, s32 options); /* play a movie */
     s32 func_8006692C();
     void func_8005CE44();
-    void func_800660DC(s32, s32, Vec3* pos, SVec* rot, s32, s32, s32);
+    s32 IsAiming();
+    void FollowZoom(s16 zoom, s16 speed);
+    void func_8005ABE4(s32 isStart); /* follow the player */
+    void func_8005B9D0(s32 isStart); /* look around */
+    s32 HasTargets(FoundList* list);
+    s32 func_800660DC(s32, s32, Vec3* pos, SVec* rot, s32, s32, s32);
     s32 func_8006501C(s32, s32);
     void func_80063500(s32);
-    void func_8005A920(s32, s32, s32, s32, s32);
+    void func_8005A920(s32 area, s32 sector, s32 height, s16 kind, s32 time); /* look at a place */
     void func_800637D4(s32, s32);
+    s32 func_8006281C(ColliderBase* collider, s32 door, s32 area, s32, s32);
+    s32 func_800626A0(ColliderBase* collider, s32, s32, s32);
+    s32 func_80062458(ColliderBase* collider, s32, s32, s32);
+    s32 func_80062298(ColliderBase* collider, s32 door, s32 area, s32);
+    void func_80063160();
+    s32 func_80060F14();
+    s32 func_8005A148(s32 isStart);
+    void func_8006346C();
+    s32 func_8006C354();
+    void func_8006B750();
+    void func_8006B880();
+    void func_8005FDD4();
+    void func_800607A4();
+    void func_800629E0();
+    void func_80060AB4();
+    void func_80069DA4();
+    void func_8006A6B0();
+    void func_8006A6B8();
     void SetCamera(s32 area, Matrix* m) {
         cameraArea = area;
         camera.Copy(m);
     }
     Task* GetObjects() { return unk48; }
+    class MainPlayer* GetPlayer() { return (class MainPlayer*)unk260; }
     void func_80063E08(Voice* voice);
     void func_80063FF8(s32 sound, Voice* voice);
-    void func_8005A364(s32, Vec3* pos, s32, s16*, s16*, s32, s32);
+    void func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* right, s32, s32); /* volume of a sound at a place */
     s32 func_80064424();
     s32 func_80062204();
     s32 func_80064EB8(s32, s32, s32);
@@ -815,11 +988,12 @@ public:
     s32 func_8006A9D8(s32, s32);
     void func_8006AAC8(s32);
     s32 func_8006BCE0(s32 type, s32 no);
-    void func_8005AA1C(s32, s32);
+    void func_8005AA1C(s32 kind, s32 n); /* start or stop something of the camera */
+    s32 func_8005CC50(Vec3* pos, s16* zoom); /* the closest place for the camera, 0: none */
     void func_8005E5F0();
     s32 func_80064DD0(s32, s32);
     void func_800644F0(Vec3* pos, s32 area, Vec3* out, s32);
-    void func_8005A6C4(s32, s32, const s16*, s32);
+    class PlacedCollider* func_8005A6C4(s16 sector, s16 no, const s16* way, s32 area); /* a mark on a way */
     void func_80066534(s32);
     void func_80066580();
     s32 func_80064E08(s32 door, s32 area);
@@ -828,9 +1002,104 @@ public:
     s32 func_80067A00(s32 area, Vec3* pos); /* the place is out of view */
     s32 func_80067B58(); /* the area stays loaded */
     s32 func_800677C0(s32, s32, MATRIX* m, s32, s32);
-    s32 func_80059BC0(s32 area, s32, MATRIX* m, s32, s32, s32); /* prepare the GTE to draw, <0: not visible */
+    s32 func_80059BC0(s32 area, s32, MATRIX* m, s16 radius, s32 center, s32 flag); /* prepare the GTE to draw, <0: not visible */
     void func_80064580(MATRIX*, MATRIX*, s32);
     ShortPos* func_800646FC(s32 area, s32 sector); /* middle of a part of an area */
+    s32 func_800637A8(s32 id);
+    void func_8006385C(s32 id, s32 n);
+    void func_80063BA0();
+    s32 func_80063C00();
+    void func_80063C84(s32 n);
+    void func_80063CB4(s32 n);
+    void func_80063CE4(s32 n);
+    void func_80064078(s32 n);
+    s32 func_800640BC();
+    void func_800640F8(s32 n);
+    void func_80064168(s32 no, s32 time, s32 volume);
+    void func_8006419C(s32 no, s32 time);
+    void func_800641D0(s32 no, s32 time, s32 volume);
+    s32 func_8006420C(s32 no);
+    s32 func_80064244(s32 no, s32 second);
+    s32 func_80064274(s32 no);
+    s32 func_800642AC(s32 no);
+    void func_800642E4(s32 no);
+    s32 func_80064334();
+    void func_80064370(s32 no);
+    void func_800643C0(s32 n);
+    void func_800644B4(s32 n);
+    void func_800644E8(s32 n);
+    void func_80064558(Vec3* pos, Vec3* out, s32 area);
+    void func_800645A8(Vec3* pos, Vec3* out, s32 area);
+    s32 func_8006495C(s32 n);
+    void func_800649CC(s32 n);
+    s32 func_800649F8();
+    void func_80064A88();
+    void func_80064AB4();
+    s32 func_80064B0C();
+    void func_80064BD4();
+    void func_80064C04();
+    void func_80064E44();
+    void func_80064E98();
+    void func_80064F5C();
+    void func_800651FC();
+    void func_80065238();
+    s32 func_80065364(s32 n);
+    void func_80065550();
+    void func_800655B0();
+    void func_800655E4();
+    void func_80065618();
+    void func_80065688();
+    void func_800656F8();
+    void func_8006572C();
+    void func_80065760();
+    void func_800657A0();
+    void func_800659BC();
+    void func_80065B88();
+    void func_80066634(s32 area, s32 sector);
+    void func_80066694();
+    void func_80066704();
+    void func_80066854();
+    void func_800671A4();
+    void func_80067370(s32 n, Vec3* pos, SVec* rot);
+    void func_800673A4();
+    void func_80067498(s32 n);
+    void func_8005F1D8(s32);
+    void func_800658C8();
+    void func_8005E4D8();
+    void func_800670AC();
+    void func_8006765C();
+    void func_80069BA8();
+    s32 func_80069BC4();
+    void func_80069BD4();
+    void func_80069CB4(s32 n);
+    void func_80069CE4();
+    void func_80069D04();
+    void func_80069D24();
+    void func_80069D54();
+    s32 func_8006A22C(s32 isStart);
+    s32 func_8006A340(s32 no, s32 flags, s32 isStart);
+    void func_8006A68C();
+    void func_8006A740();
+    void func_8006A77C(s32 slots, s32 time);
+    void func_8006A7CC();
+    void func_8006A814();
+    void func_8006A890(s32 no);
+    void func_8006A934(s32 no);
+    s32 func_8006AB3C(s32 no, s32 kind, s32 isStart);
+    void func_8006AC88(s32 no, s32 kind);
+    s32 func_8006AEB8(s32* kinds, s32 isStart);
+    void func_8006B0CC(s32* kinds);
+    void func_8006B1B4();
+    s32 func_8006B284(s32 isStart);
+    void func_8006B57C();
+    void func_8006B68C();
+    s32 func_8006B930(s32 stage);
+    s32 func_80059FD8(s32 isStart);
+    void func_8005F6E4(s32 person, s32 hand, s32 clothes);
+    void func_8005F998(s32 area, s32 no);
+    void func_80060C50();
+    s32 func_8006138C();
+    s32 func_8005FC4C(s32 isStart);
 };
 
 extern Scenario* D_800CA2E4;
@@ -847,6 +1116,8 @@ inline s32 GetLevel() { return D_800CA2E4->func_80064A50(); } /* difficulty */
 struct PlayerFlags {
     u8 unk0;
     u8 isLocked : 1;
+    u8 unk1 : 6;
+    u8 isLastShot : 1; /* it has to reload */
 };
 
 inline s32 CanLockPlayer() {
@@ -1186,7 +1457,9 @@ public:
     void func_80076AC4(ColliderBase* collider); /* remove */
     void func_80076AE4(ColliderBase* collider); /* add to unk10 */
     void func_80076CE0(ColliderBase* collider); /* add to unk14 */
+    CollisionManager();  /* func_800710B8 */
     ~CollisionManager(); /* func_80071510 */
+    void* operator new(size_t size) { return malloc3(size); }
     void operator delete(void* ptr) {
         if (ptr != NULL) {
             free3(ptr);

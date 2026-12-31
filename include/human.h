@@ -121,8 +121,7 @@ public:
     u8 motionEnd; /* 1: lower body, 2: upper body */
     s32 moveMode;
     s32 priOffset;
-    Skeleton* lower;
-    Skeleton* upper;
+    Skeleton* halves[2]; /* lower and upper body */
     Vec3 pos;
     Vec3 upperPos;
     SVec rot;
@@ -252,19 +251,19 @@ public:
 
         switch (step) {
         case 0:
-            frame = upper->frame;
+            frame = halves[1]->frame;
             if (frame == info->soundTimes[0] && (u8)frame != 0) {
                 result = 1;
             }
             break;
         case 1:
-            frame = lower->frame;
+            frame = halves[0]->frame;
             if (frame == info->soundTimes[1] && (u8)frame != 0) {
                 result = 1;
             }
             break;
         case 2:
-            frame = lower->frame;
+            frame = halves[0]->frame;
             if (frame == info->soundTimes[2] && (u8)frame != 0) {
                 result = 1;
             }

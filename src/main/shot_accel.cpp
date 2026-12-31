@@ -3,6 +3,24 @@
 #include "enemy.h"
 #include "play_camera.h"
 
+inline void DebugPrint(s32 x, s32 color, const char* format, ...);
+
+inline s32 ShotAccel::Update() {
+    Move();
+    DrawModel();
+    if (alive == 0) {
+        return 2;
+    }
+    hitKind = FindHit();
+    if (hitKind != -1) {
+        alive = 0;
+    }
+    matrix.GetTrans(&last);
+    steps++;
+    DebugPrint(1, 0xFF, "ShotAccel %d\n", steps);
+    return 0;
+}
+
 ShotAccel::ShotAccel(Matrix* m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 newModel) :
     Task(D_800CA2E4->unk48, 17, eEnabled) {
     owner = newOwner;

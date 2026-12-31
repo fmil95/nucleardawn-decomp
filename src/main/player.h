@@ -8,49 +8,9 @@
 #include "human.h"
 #include "body_effect.h"
 #include "weapon.h"
-
-/* What the player holds, found by its number */
-struct HandInfo {
-    u8 no;
-    u8 unk01[2];
-    u8 unk03;
-    u8 unk04;
-    u8 unk05[2];
-};
-
-extern "C" {
-s32 func_8007DA38(s32 no); /* HandInfo::unk03 */
-s32 func_8007DA78(s32 no); /* HandInfo::unk04 */
-}
-
-/* The weapon of the player and its ammunition; the light of struct Player */
-class PlayerWeapon {
-public:
-    enum { SLOTS = 8 };
-
-    u8 unk00[2];
-    u8 count;
-    u8 unk03;
-    s32 unk04;
-    u16* slots; /* kind << 8 | count */
-    s32 unk0C;
-    u8* unk10; /* 800 bytes of D_800CC698 */
-    struct {
-        u8 unk00[0x20];
-        u8 weapons[1]; /* number, 0x80: flag */
-    }* unk14;
-    WeaponInfo* info;
-    u8 no;
-    u8 flag;
-
-    PlayerWeapon(s32 a, s32 b, s32 c, u16* newSlots); /* func_8007D9E0 */
-    void func_8007D6FC(u16* slot, s32 newCount);      /* set the count */
-    u16* func_8007D74C(s32 kind);                      /* find the slot, NULL: none */
-    void func_8007D794(s32 kind);                      /* store the count */
-    void func_8007D8C8(s32 index);                    /* take a weapon */
-
-    static void SetSlot(u16* slot, s32 kind, s32 count) { *slot = kind << 8 | count; }
-};
+#include "player_weapon.h"
+#include "fading_body.h"
+#include "skin.h"
 
 /* Mark on what the player can hit */
 class TargetMark : public Task {
@@ -66,20 +26,9 @@ public:
     virtual ~TargetMark();            /* func_8008682C */
     void func_800866C8();             /* draw */
     s32 func_800867E0(ColliderBase* other); /* it is the target */
-
-    ColliderBase* GetTarget() {
-        ColliderBase* result = NULL;
-
-        if (target != NULL) {
-            s32 kind = target->kind;
-
-            if (kind == 2 || kind == 3) {
-                result = target;
-            }
-        }
-        return result;
-    }
 };
+
+struct PlayerClothes;
 
 class MainPlayer : public Human {
 public:
@@ -87,24 +36,122 @@ public:
 
     s32 unk1C4;
     s32 unk1C8;
-    s32 weapon;
+    s32 frames; /* counts them */
     s32 unk1D0;
     s32 state; /* flags */
     s32 action;
     s32 unk1DC;
     s32 unk1E0;
-    u8 unk1E4[8];
+    s32 unk1E4;
+    s32 unk1E8;
     s32 time; /* in the step */
     s32 step; /* of the action */
-    u8 unk1F4[0x68];
+    const u16* unk1F4; /* motions of the direction */
+    s32 unk1F8;
+    s16 power;   /* of the buttons, to get up again */
+    s16 hand;    /* what it holds, -1: nothing */
+    s16 unk200;
+    s16 unk202;
+    s16 unk204;
+    s16 unk206;
+    s16 nextArea;
+    s16 nextAngle;
+    Vec3 nextPos;
+    s16 routeAngle;
+    Vec3 routePos;
+    u8 unk228[0x20];
+    s8 unk248;
+    s8 unk249;
+    s16 unk24A;
+    ColliderBase* unk24C;
+    PlayerWeapon* gun;
+    s16 unk254;
+    s16 unk256;
+    s16 unk258;
+    s16 unk25A;
     TargetMark* mark;
-    u8 unk260[0x14];
+    s8 unk260;
+    ColliderBase* unk264;
+    Voice* voice2;
+    s16 lockTime; /* <0: until it is unlocked */
+    s32 lockedMode;
     s16 unk274;
-    u8 unk276[0x2E];
+    s16 damageLight;    /* the body is red for this time */
+    FadingBody* body;   /* pictures of the clothes */
+    s16 unk27C;
+    s16 unk27E;
+    s32 unk280;
+    ColliderBase* box;  /* it can push */
+    s32 unk288;
+    s32 unk28C;
+    s32 unk290;
+    s16 unk294;
+    s16 unk296;
+    s16 unk298;
+    s16 routeIndex;
+    s16 routeStart;
+    s32 route;
     s16 unk2A4;
-    s32 unk2A8;
+    Skin* skin;
     s32 unk2AC;
+    s32 unk2B0;
+    s32 unk2B4;
 
+    MainPlayer(EnemyParam* newParam, Task* parent, u32 id); /* func_80080008 */
+    void func_800803AC(struct PlayerClothes* clothes);      /* change the clothes */
+    void func_80080630(Vec3* out);                          /* where it aims from */
+    s32 func_8008691C(s32 area, Vec3* from, s16 angle, ColliderBase** target, s16* found); /* look for a target */
+    s32 func_80084A14(s32 area, Vec3* from, s16 angle, s16 distance, s16 width, ColliderBase** target, s16* found);
+    s32 func_80086D28(s32 area, Vec3* from, s16 angle, const s16 range, const s16 width, ColliderBase** found); /* look for a thing to use */
+    s32 func_80086E3C();                                    /* start to climb */
+    s32 func_80086F40();                                    /* it is at a place with a route */
+    s32 func_80086FEC(s16 angle, s16 distance);             /* push the box */
+    s32 func_80084DEC(); /* damage; 1: motion, -1: dead */
+    void func_80085220(s32 no); /* effect of the damage */
+    void func_80085A04(ColliderBase* target, s32 area, Vec3* from, s32 weaponNo, s32 isHit); /* attack */
+    void func_80085DB8(s32 weaponNo, Matrix* place); /* effects of a shot */
+    void func_80080E80(); /* choose the mode and do its action */
+    void func_80081708(); /* walk and shoot */
+    void func_800868F0(); /* nothing */
+    s32 func_800841E0(s32 no);                              /* it can climb down there */
+    ColliderBase* func_800844FC();                          /* the box in front, NULL: none */
+    ColliderBase* func_800847B0();                          /* somebody to talk to */
+    s32 func_800848B0();                                    /* 1: a ladder, 2: a door */
+    ColliderBase* func_800857E0();                          /* somebody with the back to it */
+    s16 func_800862BC(s32 ground, s32 foot, s32 kind);      /* sound of a step */
+    s16 func_800863D4(s32 no, s32 foot, s32 unused);                  /* sound of a motion */
+    s32 func_80086508();                                    /* direction to the nearest part of the area */
+    /* the actions */
+    void func_800824D0(); /* dead */
+    void func_80082800();
+    void func_800829A8();
+    void func_80082AF8();
+    void func_80082EFC();
+    void func_80083044();
+    void func_800831B4();
+    void func_800832F4();
+    void func_80083418();
+    void func_80083538();
+    void func_80083674();
+    void func_800837A4();
+    void func_800838D4();
+    void func_80083A04();
+    void func_80083B88();
+    void func_80083D4C();
+    void func_80083EAC();
+    void func_80083FF4();
+    void func_8008704C();
+    void func_80087144();
+    void func_800871B4();
+    void func_800872B4();
+    void func_80087380();
+    void func_80087418();
+    void func_8008748C();
+    void func_80087584();
+    void func_80087714(s16 angle, s16 start, s32 newRoute, s16 newArea);
+    virtual s32 func_80056814(); /* func_800806F8 */
+    virtual s32 func_800567F4(); /* func_80087644 */
+    virtual ~MainPlayer(); /* func_80087860 */
     s32 func_800868F8(ColliderBase* other);                /* it is the target */
     s16 func_80086A1C(s32 toArea, Vec3* to, s16 part);     /* turn to a place, returns what is left */
     s32 func_80086B34(Vec3* to);                           /* one step to a place, 1: it is there */

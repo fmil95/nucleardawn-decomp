@@ -20,8 +20,8 @@ static const Hint hints[] = {
 
 void func_80040390(Task* program) {
     new GameSound(program, 0x7FFF);
-    D_800CA5B8 = new HitTable;
-    D_800CA5B4 = new ModelTable;
+    D_800CA5B8 = new ShapeTable;
+    D_800CA5B4 = new HitModelTable;
     new Fade(D_800C7650, 0x7FFF);
     new TimeLimit(D_800C7650, 0x7FFF);
     new Vibrator(D_800C7650, 0x7FFF);

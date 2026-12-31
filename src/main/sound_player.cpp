@@ -234,7 +234,7 @@ inline s32 SoundPlayer::func_80036550(s32 no, s32 second) {
     return second != 0 ? tunes[no].unk37 : tunes[no].unk32;
 }
 
-inline s16 SoundPlayer::func_800364F4(s32 no) {
+inline s32 SoundPlayer::func_800364F4(s32 no) {
     SoundSequence* sequence = sequences[tunes[no].slot];
 
     return sequence != NULL ? sequence->func_800399A8() : 0;

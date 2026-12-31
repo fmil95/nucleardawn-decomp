@@ -24,13 +24,7 @@ public:
 
     /* func_800AC7C4 */
     ShotHand(Matrix* m, s16 newHeight, s16 newDirection, s16 newArea, s16 newWeapon, Collider* newOwner, u32 newModel);
-    virtual s32 Update() { /* func_800AD388 */
-        DebugPrint(64, 0xFF, "Bomb Timer %d\n", time);
-        Move();
-        func_800C24B8();
-        DrawTrail();
-        return time < 0 ? 2 : 0;
-    }
+    virtual s32 Update(); /* func_800AD388 */
     virtual ~ShotHand() { /* func_800AD42C */
         delete body;
         delete trail;

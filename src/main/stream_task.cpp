@@ -70,7 +70,7 @@ inline s32 MusicTask::func_8003AE74() {
     return state >= eEnd;
 }
 
-inline void MusicTask::func_8003AE58() {
+inline void MusicTask::func_8003AE58(s32 unused) {
     if (state == eIdle) {
         state = eWait;
     }
@@ -351,7 +351,7 @@ s32 func_8003A94C(s32 no, s32 options) {
 
 void func_8003AC14(s32 no, s32 unk28, Task* parent, s32 id) {
     D_800D5E70 = new MusicTask(no, unk28, parent, id);
-    D_800D5E70->func_8003AE58();
+    D_800D5E70->func_8003AE58(0);
 }
 
 s32 func_8003AD88(void) {

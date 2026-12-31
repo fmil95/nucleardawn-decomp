@@ -207,6 +207,7 @@ rule configure
               f"  cflags = {' '.join(t.cflags + (t.cxxflags if src.endswith('.cpp') else []) + t.file_cflags.get(str(rel), []))}\n"
               + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else "")
               + ("  move_vtables = 2\n" if str(rel) == "main/human" else "")
+              + ("  move_vtables = func_80063160__8Scenario\n" if str(rel) == "main/scenario" else "")
               + ("  move_vtables = 1\n" if str(rel).endswith(("/enemy", "/enemy1", "/enemy2", "/enemy3", "/enemy4", "/boss")) else ""))
         ld = f"linker/{t.name}.ld"
         elf, binary = f"build/{t.name}/{t.name}.elf", f"build/{t.name}/{Path(t.original).name}"

@@ -46,35 +46,31 @@ TravelText::TravelText(Task* parent, u32 id) : Task(parent, id, eEnabled) {
     func_8008A908();
 }
 
-void TravelText::func_80089EEC(QuadPoly* poly, s16 x, s16 y, s32 clut) {
+void TravelText::func_80089EEC(QuadPoly* poly, s16 x, s16 y, const s32 clut) {
+    RECT rect;
+
     poly->tpage = noises.info->tpage;
     poly->clut = noises.GetClut(clut);
-    poly->color.Set(128, 128, 128);
+    poly->SetRGB(0x80, 0x80, 0x80);
     poly->ClearSemiTrans();
 
     s16 u = (noises.info->GetX() & 0x3F) << (2 - noises.info->mode);
     s16 v = noises.info->v;
     s16 w = noises.GetWidth() - 1;
-    s16 h = noises.info->h - 1;
+    s16 h = noises.GetHeight() - 1;
 
-    poly->xy0.Set(x, y);
-    poly->xy1.Set(x, y + h);
-    poly->xy2.Set(x + w, y);
-    poly->xy3.Set(x + w, y + h);
-    poly->uv0.Set(u, v);
-    poly->uv1.Set(u, v + h);
-    poly->uv2.Set(u + w, v);
-    poly->uv3.Set(u + w, v + h);
+    poly->SetUV(u, v, u, v + h, u + w, v, u + w, v + h);
+    poly->SetXY(x, y, x, y + h, x + w, y, x + w, y + h);
 }
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" {
 INCLUDE_ASM("../asm/main/nonmatchings/main/travel_text", func_80089EEC__10TravelTextP8QuadPolyssi);
 }
 
-void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, s16 y, u8 light, s32 clut) {
+void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, const s16 y, u8 light, const s32 clut) {
     poly->tpage = font.info->tpage | 0x20;
     poly->clut = font.GetClut(clut);
-    poly->color.Set(light, light, light);
+    poly->SetRGB(light, light, light);
     poly->SetSemiTrans();
 
     u8 u = (letter & 0xF) * 16;
@@ -89,11 +85,6 @@ void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, s16 y, u8 light
     poly->xy2.Set(x + 15, y);
     poly->xy3.Set(x + 15, y + 15);
 }
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/main/nonmatchings/main/travel_text", func_80089FFC__10TravelTextP8QuadPolyScssUci);
-}
-
 void TravelText::func_8008A0BC() {
     char text[64];
     s32 buffer = frame & 1;

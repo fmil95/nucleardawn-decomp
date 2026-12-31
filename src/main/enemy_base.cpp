@@ -217,10 +217,10 @@ s32 Enemy::func_800A455C() {
 
         Set(&to, GetPlayerPos());
         if (IsOnTrain(this)) {
-            from.y = upper->GetBone(0)->model->local.t[1];
+            from.y = halves[1]->GetBone(0)->model->local.t[1];
             to.y = GetPlayerMatrix().t[1];
         } else {
-            from.y = upper->GetBone(0)->model->local.t[1] + height * 2 / 3;
+            from.y = halves[1]->GetBone(0)->model->local.t[1] + height * 2 / 3;
             s32 h = D_800CA2E4->unk260->height;
             to.y = GetPlayerMatrix().t[1] + h * 2 / 3;
         }
@@ -1521,7 +1521,7 @@ s32 Enemy::func_800A7CF0(s32 weapon) {
 s32 Enemy::func_800A7EC0(s32 count) {
     Vec3 dir;
     Vec3 p;
-    Vec3 body = *(Vec3*)upper->GetBone(0)->model->local.t;
+    Vec3 body = *(Vec3*)halves[1]->GetBone(0)->model->local.t;
     Vec3 eye;
 
     eye = GetCameraPos();
@@ -1537,9 +1537,9 @@ s32 Enemy::func_800A7EC0(s32 count) {
             dir.x += ((rand() >> 12) - 8) * collider.unk30.GetRange();
             dir.y += -(rand() >> 12) * collider.unk30.GetRange();
             dir.z += ((rand() >> 12) - 8) * collider.unk30.GetRange();
-            p.x = upper->GetBone(0)->model->local.t[0] + Scale(&collider.unk30, dir.x);
-            p.y = upper->GetBone(0)->model->local.t[1] + Scale(&collider.unk30, dir.y);
-            p.z = upper->GetBone(0)->model->local.t[2] + Scale(&collider.unk30, dir.z);
+            p.x = halves[1]->GetBone(0)->model->local.t[0] + Scale(&collider.unk30, dir.x);
+            p.y = halves[1]->GetBone(0)->model->local.t[1] + Scale(&collider.unk30, dir.y);
+            p.z = halves[1]->GetBone(0)->model->local.t[2] + Scale(&collider.unk30, dir.z);
             new Effect(D_800CA374, 0x1C, priOffset, 0x91, c->GetOwner(), 0, p);
         }
     }

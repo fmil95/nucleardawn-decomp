@@ -192,7 +192,7 @@ public:
     s16 unk5C;
     s32 unk60;
 
-    PlacedCollider(SVec* newPos, s16 radius, s16 newAngle, s16 area, s16 newUnk5C, s32 newUnk60); /* func_800771D0 */
+    PlacedCollider(SVec* newPos, s16 radius, s16 newAngle, s32 area, s16 newUnk5C, s32 newUnk60); /* func_800771D0 */
     virtual ~PlacedCollider(); /* func_80077198 */
 };
 
@@ -234,7 +234,13 @@ class EdgeCollider : public ColliderBase {
 public:
     EdgeList* edges;
     s8 unk58;
-    s32 unk5C;
+    s8 unk59; /* picture of the camera */
+    s8 unk5A;
+    s8 unk5B;
+    s8 unk5C;
+    s8 unk5D;
+    s8 unk5E;
+    s8 unk5F; /* file of the camera */
 
     EdgeCollider(EdgeList* newEdges, s32 newUnk58, s32 area); /* func_8007703C */
     virtual ~EdgeCollider();                               /* func_80077004 */

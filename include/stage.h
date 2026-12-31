@@ -37,6 +37,17 @@ struct EnemyParam {
     s16 unk0A;
     EnemyStat stat;
 
+    void Clear() {
+        unk00 = 0;
+        no = unk06[0] = unk06[1] = unk0A = 0;
+        stat.unk00[0] = 0;
+        stat.unk00[1] = 0;
+        stat.unk00[3] = 0;
+        stat.type = 0;
+        stat.unk00[4] = 0;
+        stat.unk00[2] = 0;
+    }
+
     s32 GetWeapon() { return stat.unk00[3]; }
 };
 

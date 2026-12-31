@@ -12,14 +12,14 @@
 struct BankInfo {
     u32 slot : 4;
     u32 kind : 8;
-    u32 : 8;
+    u32 file : 8; /* 0: none */
     u32 address : 12; /* 256 bytes */
 };
 
 struct TuneInfo {
     u32 slot : 8;
     u32 bank : 8;
-    u32 : 8;
+    u32 file : 8;
     u32 unk24 : 4;
     u32 unk28 : 4;
     s32 unk32 : 5;
@@ -87,9 +87,9 @@ public:
     virtual s32 func_80036E7C(s32, s32, s32) { return 0; }
     virtual s32 func_80036E74() { return 1; } /* finished */
     virtual void func_80036E6C(s32) {}
-    virtual s32 func_80036E64() { return 0; }
+    virtual s32 func_80036E64(s32, s32) { return 0; }
     virtual s32 func_80036E5C() { return 1; }
-    virtual void func_80036E54() {}
+    virtual void func_80036E54(s32) {}
     virtual s32 func_80036E4C(s32) { return 0; }
     virtual void func_80036E44() {}
 
@@ -120,7 +120,7 @@ public:
     s32 func_800365B0(s32 no);
     s32 func_80036598(s32 no);
     s32 func_80036550(s32 no, s32 second);
-    s16 func_800364F4(s32 no); /* state of a sequence */
+    s32 func_800364F4(s32 no); /* state of a sequence */
     void func_80036414(s32 no, SequenceHeader* data); /* open a sequence */
     void func_800363C0(s32 no); /* close */
     void func_8003636C(s32 no, s16 time, s16 volume); /* play */

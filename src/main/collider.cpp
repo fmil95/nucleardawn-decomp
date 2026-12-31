@@ -182,7 +182,7 @@ inline TurnedCollider::TurnedCollider(SVec* newPos, s16 radius, s16 newAngle, s1
 
 inline TurnedCollider::~TurnedCollider() {}
 
-inline PlacedCollider::PlacedCollider(SVec* newPos, s16 radius, s16 newAngle, s16 area, s16 newUnk5C, s32 newUnk60)
+inline PlacedCollider::PlacedCollider(SVec* newPos, s16 radius, s16 newAngle, s32 area, s16 newUnk5C, s32 newUnk60)
     : TurnedCollider(newPos, radius, newAngle, area) {
     unk58 = 0;
     unk5C = newUnk5C;

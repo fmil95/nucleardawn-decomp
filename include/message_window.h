@@ -39,6 +39,7 @@ public:
     s32 flags;      /* LINE_NOSKIP: it can not be canceled */
 
     MessageWindow(s32 mode, s32 shadeType, const char** text, s32 wait, OrderTable* ot, s32 pri); /* func_8009765C */
+    MessageWindow() {}
     virtual s32 Update();     /* func_80096A9C; 2: it ended */
     virtual ~MessageWindow(); /* func_80096978 */
     void func_800963C4(s32 mode, s32 shadeType, const char** text, s32 wait, OrderTable* ot, s32 pri, s32 lineCount); /* start */

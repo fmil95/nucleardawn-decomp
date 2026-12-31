@@ -362,9 +362,9 @@ main/sound_player
     0x168 _._11SoundPlayer
     0x8 func_80036E44__11SoundPlayer
     0x8 func_80036E4C__11SoundPlayeri
-    0x8 func_80036E54__11SoundPlayer
+    0x8 func_80036E54__11SoundPlayeri
     0x8 func_80036E5C__11SoundPlayer
-    0x8 func_80036E64__11SoundPlayer
+    0x8 func_80036E64__11SoundPlayerii
     0x8 func_80036E6C__11SoundPlayeri
     0x8 func_80036E74__11SoundPlayer
     0x8 func_80036E7C__11SoundPlayeriii
@@ -440,7 +440,7 @@ main/stream_task
     0x3c func_8003AD88
     0x4c func_8003ADC4
     0x48 func_8003AE10__9MusicTaski
-    0x1c func_8003AE58__9MusicTask
+    0x1c func_8003AE58__9MusicTaski
     0x14 func_8003AE74__9MusicTask
     0x30 func_8003AE88__9MusicTask
     0x64 _._9MusicTask
@@ -914,9 +914,9 @@ main/human
     0x14 DebugPrint__FiPCce
     0x10 DebugPrintColor__FiiPCce
 
-main/main_80058AD8
+main/enemy_create
     0x1c func_80058AD8
-    0x54 func_80058AF4
+    0x54 func_80058AF4__5EnemyPCv
     0x30 func_80058B48
     0x34 func_80058B78
     0x58 func_80058BAC
@@ -925,287 +925,291 @@ main/main_80058AD8
     0x24 func_80058D04
     0x8 func_80058D28
     0x14 func_80058D30
-    0xc4 func_80058D44
-    0x190 func_80058E08
-    0x100 func_80058F98
-    0x84 func_80059098
-    0x410 func_8005911C
-    0x210 func_8005952C
-    0x240 func_8005973C
-    0x244 func_8005997C
-    0x418 func_80059BC0
-    0x170 func_80059FD8
-    0x21c func_8005A148
-    0x360 func_8005A364
-    0x25c func_8005A6C4
-    0xfc func_8005A920
-    0x1c8 func_8005AA1C
-    0xdec func_8005ABE4
-    0x1280 func_8005B9D0
-    0x1f4 func_8005CC50
-    0x1694 func_8005CE44
-    0x118 func_8005E4D8
-    0x5ac func_8005E5F0
-    0x24c func_8005EB9C
-    0x230 func_8005EDE8
-    0x1c0 func_8005F018
-    0xd4 func_8005F1D8
-    0x14c func_8005F2AC
-    0x2ec func_8005F3F8
-    0x2b4 func_8005F6E4
-    0x138 func_8005F998
-    0x17c func_8005FAD0
-    0x188 func_8005FC4C
-    0x9d0 func_8005FDD4
-    0x310 func_800607A4
-    0x19c func_80060AB4
-    0x2c4 func_80060C50
-    0x478 func_80060F14
-    0x274 func_8006138C
-    0x90 func_80061600
-    0x128 func_80061690
-    0x19c func_800617B8
-    0x5c0 func_80061954
-    0x2f0 func_80061F14
-    0x94 func_80062204
-    0x1c0 func_80062298
-    0x248 func_80062458
-    0x17c func_800626A0
-    0x1c4 func_8006281C
-    0x428 func_800629E0
-    0xf0 func_80062E08
-    0x15c func_80062EF8
-    0x10c func_80063054
-    0x148 func_80063160
+
+main/line_player
+    0xc4 _._10LinePlayer
+    0x190 Update__10LinePlayer
+    0x100 func_80058F98__10LinePlayer
+    0x84 func_80059098__10LinePlayerPCUsi
+
+main/scenario
+    0x410 __8ScenarioP4Taskii
+    0x210 _._8Scenario
+    0x240 func_8005973C__8ScenarioiiiiP8WalkPath
+    0x244 func_8005997C__8ScenarioP12ColliderBasei
+    0x418 func_80059BC0__8ScenarioiiP6MATRIXsii
+    0x170 func_80059FD8__8Scenarioi
+    0x21c func_8005A148__8Scenarioi
+    0x360 func_8005A364__8ScenarioiP4Vec3iPsT4ii
+    0x25c func_8005A6C4__8ScenariossPCsi
+    0xfc func_8005A920__8Scenarioiiisi
+    0x1c8 func_8005AA1C__8Scenarioii
+    0xdec func_8005ABE4__8Scenarioi
+    0x1280 func_8005B9D0__8Scenarioi
+    0x1f4 func_8005CC50__8ScenarioP4Vec3Ps
+    0x1694 func_8005CE44__8Scenario
+    0x118 func_8005E4D8__8Scenario
+    0x5ac func_8005E5F0__8Scenario
+    0x24c func_8005EB9C__8ScenarioPCvT1i
+    0x230 func_8005EDE8__8Scenario
+    0x1c0 func_8005F018__8Scenarioi
+    0xd4 func_8005F1D8__8Scenarioi
+    0x14c func_8005F2AC__8Scenarioi
+    0x2ec func_8005F3F8__8Scenarioiiii
+    0x2b4 func_8005F6E4__8Scenarioiii
+    0x138 func_8005F998__8Scenarioii
+    0x17c func_8005FAD0__8Scenarioii
+    0x188 func_8005FC4C__8Scenarioi
+    0x9d0 func_8005FDD4__8Scenario
+    0x310 func_800607A4__8Scenario
+    0x19c func_80060AB4__8Scenario
+    0x2c4 func_80060C50__8Scenario
+    0x478 func_80060F14__8Scenario
+    0x274 func_8006138C__8Scenario
+    0x90 func_80061600__8Scenarioi
+    0x128 func_80061690__8Scenarioi
+    0x19c func_800617B8__8ScenarioPCPCci
+    0x5c0 func_80061954__8Scenarioiii
+    0x2f0 func_80061F14__8Scenarioiii
+    0x94 func_80062204__8Scenario
+    0x1c0 func_80062298__8ScenarioP12ColliderBaseiii
+    0x248 func_80062458__8ScenarioP12ColliderBaseiii
+    0x17c func_800626A0__8ScenarioP12ColliderBaseiii
+    0x1c4 func_8006281C__8ScenarioP12ColliderBaseiiii
+    0x428 func_800629E0__8Scenario
+    0xf0 func_80062E08__8Scenarioiii
+    0x15c func_80062EF8__8Scenarioiii
+    0x10c func_80063054__8Scenario
+    0x148 func_80063160__8Scenario
     0x1bc func_800632A8
     0x8 func_80063464
-    0x94 func_8006346C
-    0xd0 func_80063500
-    0x94 func_800635D0
-    0x84 func_80063664
-    0x84 func_800636E8
-    0x3c func_8006376C
-    0x2c func_800637A8
-    0x88 func_800637D4
-    0x78 func_8006385C
-    0x3c func_800638D4
-    0x2c func_80063910
-    0x84 func_8006393C
-    0x88 func_800639C0
-    0x30 func_80063A48
-    0x14 func_80063A78
-    0x48 func_80063A8C
-    0x38 func_80063AD4
-    0x50 func_80063B0C
-    0x44 func_80063B5C
-    0x30 func_80063BA0
-    0x30 func_80063BD0
-    0x2c func_80063C00
-    0x2c func_80063C2C
-    0x2c func_80063C58
-    0x30 func_80063C84
-    0x30 func_80063CB4
-    0x30 func_80063CE4
-    0x38 func_80063D14
-    0x38 func_80063D4C
-    0x84 func_80063D84
-    0x44 func_80063E08
-    0x80 func_80063E4C
-    0x64 func_80063ECC
-    0x60 func_80063F30
-    0x68 func_80063F90
-    0x28 func_80063FF8
-    0x30 func_80064020
-    0x28 func_80064050
-    0x44 func_80064078
-    0x3c func_800640BC
-    0x44 func_800640F8
-    0x2c func_8006413C
-    0x34 func_80064168
-    0x34 func_8006419C
-    0x3c func_800641D0
-    0x38 func_8006420C
-    0x30 func_80064244
-    0x38 func_80064274
-    0x38 func_800642AC
-    0x50 func_800642E4
-    0x3c func_80064334
-    0x50 func_80064370
-    0x8 func_800643C0
-    0x2c func_800643C8
-    0x30 func_800643F4
-    0x2c func_80064424
-    0x30 func_80064450
-    0x34 func_80064480
-    0x34 func_800644B4
-    0x8 func_800644E8
-    0x34 func_800644F0
-    0x34 func_80064524
-    0x28 func_80064558
-    0x28 func_80064580
-    0x28 func_800645A8
-    0x28 func_800645D0
-    0x4c func_800645F8
-    0x38 func_80064644
-    0x38 func_8006467C
-    0x48 func_800646B4
-    0x40 func_800646FC
-    0x80 func_8006473C
-    0x8 func_800647BC
-    0x8 func_800647C4
-    0x18 func_800647CC
-    0x1c func_800647E4
-    0x7c func_80064800
-    0x70 func_8006487C
-    0x70 func_800648EC
-    0x70 func_8006495C
-    0x2c func_800649CC
-    0x28 func_800649F8
-    0x30 func_80064A20
-    0x18 func_80064A50
-    0x20 func_80064A68
-    0x2c func_80064A88
-    0x2c func_80064AB4
-    0x2c func_80064AE0
-    0x2c func_80064B0C
-    0x30 func_80064B38
-    0x2c func_80064B68
-    0x30 func_80064B94
-    0x10 func_80064BC4
-    0xc func_80064BD4
-    0x24 func_80064BE0
-    0x18 func_80064C04
-    0xb4 func_80064C1C
-    0xbc func_80064CD0
-    0x8 func_80064D8C
-    0x3c func_80064D94
-    0x38 func_80064DD0
-    0x3c func_80064E08
-    0x20 func_80064E44
-    0x34 func_80064E64
-    0x20 func_80064E98
-    0x38 func_80064EB8
-    0x38 func_80064EF0
-    0x34 func_80064F28
-    0x20 func_80064F5C
-    0xa0 func_80064F7C
-    0xa0 func_8006501C
-    0xa0 func_800650BC
-    0xa0 func_8006515C
-    0x20 func_800651FC
-    0x1c func_8006521C
-    0x48 func_80065238
-    0xb4 func_80065280
-    0x24 func_80065334
-    0xc func_80065358
-    0x84 func_80065364
-    0x108 func_800653E8
-    0x60 func_800654F0
-    0x60 func_80065550
-    0x34 func_800655B0
-    0x34 func_800655E4
-    0x70 func_80065618
-    0x70 func_80065688
-    0x34 func_800656F8
-    0x34 func_8006572C
-    0x40 func_80065760
-    0xc func_800657A0
-    0x50 func_800657AC
-    0xac func_800657FC
-    0x20 func_800658A8
-    0x98 func_800658C8
-    0x5c func_80065960
-    0x1c func_800659BC
-    0x14 func_800659D8
-    0x68 func_800659EC
-    0x80 func_80065A54
-    0x84 func_80065AD4
-    0x20 func_80065B58
-    0x10 func_80065B78
-    0x14 func_80065B88
-    0x30 func_80065B9C
-    0xa4 func_80065BCC
-    0x64 func_80065C70
-    0xa4 func_80065CD4
-    0x50 func_80065D78
-    0x4c func_80065DC8
-    0x68 func_80065E14
-    0x50 func_80065E7C
-    0x4c func_80065ECC
-    0x64 func_80065F18
-    0xbc func_80065F7C
-    0xa4 func_80066038
-    0x98 func_800660DC
-    0x20 func_80066174
-    0x20 func_80066194
-    0x24 func_800661B4
-    0x54 func_800661D8
-    0x130 func_8006622C
-    0xd8 func_8006635C
-    0x48 func_80066434
-    0x60 func_8006647C
-    0x58 func_800664DC
-    0x4c func_80066534
-    0xb4 func_80066580
-    0x60 func_80066634
-    0x70 func_80066694
-    0x68 func_80066704
-    0xd4 func_8006676C
-    0x14 func_80066840
-    0x80 func_80066854
-    0x10 func_800668D4
-    0x18 func_800668E4
-    0x30 func_800668FC
-    0x28 func_8006692C
-    0x28 func_80066954
-    0x3c func_8006697C
-    0x8 func_800669B8
-    0xdc func_800669C0
-    0x40 func_80066A9C
-    0xc func_80066ADC
-    0xe8 func_80066AE8
-    0xf4 func_80066BD0
-    0xdc func_80066CC4
-    0xf4 func_80066DA0
-    0xe8 func_80066E94
-    0x80 func_80066F7C
-    0xb0 func_80066FFC
-    0x20 func_800670AC
-    0x74 func_800670CC
-    0x64 func_80067140
-    0x64 func_800671A4
-    0xe0 func_80067208
-    0x88 func_800672E8
-    0x34 func_80067370
-    0x44 func_800673A4
-    0x78 func_800673E8
-    0xc func_80067460
-    0x2c func_8006746C
-    0x30 func_80067498
-    0x7c func_800674C8
-    0x2c func_80067544
-    0x30 func_80067570
-    0x48 func_800675A0
-    0x74 func_800675E8
-    0x2c func_8006765C
-    0x30 func_80067688
-    0x64 func_800676B8
-    0xa4 func_8006771C
-    0x30 func_800677C0
-    0xb0 func_800677F0
-    0x80 func_800678A0
-    0xe0 func_80067920
-    0xd4 func_80067A00
-    0x84 func_80067AD4
-    0x34 func_80067B58
+    0x94 func_8006346C__8Scenario
+    0xd0 func_80063500__8Scenarioi
+    0x94 func_800635D0__8Scenarioi
+    0x84 func_80063664__8Scenarioi
+    0x84 func_800636E8__8Scenarioi
+    0x3c func_8006376C__8Scenarioi
+    0x2c func_800637A8__8Scenarioi
+    0x88 func_800637D4__8Scenarioii
+    0x78 func_8006385C__8Scenarioii
+    0x3c func_800638D4__8Scenarioi
+    0x2c func_80063910__8Scenarioi
+    0x84 func_8006393C__8Scenarioiii
+    0x88 func_800639C0__8Scenarioi
+    0x30 func_80063A48__8Scenarioii
+    0x14 func_80063A78__8Scenarioi
+    0x48 func_80063A8C__8Scenario
+    0x38 func_80063AD4__8Scenarioi
+    0x50 func_80063B0C__8Scenarioiii
+    0x44 func_80063B5C__8Scenarioii
+    0x30 func_80063BA0__8Scenario
+    0x30 func_80063BD0__8ScenarioP12ColliderBase
+    0x2c func_80063C00__8Scenario
+    0x2c func_80063C2C__8Scenario
+    0x2c func_80063C58__8Scenario
+    0x30 func_80063C84__8Scenarioi
+    0x30 func_80063CB4__8Scenarioi
+    0x30 func_80063CE4__8Scenarioi
+    0x38 func_80063D14__8Scenario
+    0x38 func_80063D4C__8Scenarioi
+    0x84 func_80063D84__8Scenarioii
+    0x44 func_80063E08__8ScenarioP5Voice
+    0x80 func_80063E4C__8ScenarioiP5VoiceiP4Vec3i
+    0x64 func_80063ECC__8ScenarioiiP4Vec3i
+    0x60 func_80063F30__8ScenarioiiP4Vec3
+    0x68 func_80063F90__8ScenarioisiP4Vec3
+    0x28 func_80063FF8__8ScenarioiP5Voice
+    0x30 func_80064020__8Scenarioii
+    0x28 func_80064050__8Scenarioi
+    0x44 func_80064078__8Scenarioi
+    0x3c func_800640BC__8Scenario
+    0x44 func_800640F8__8Scenarioi
+    0x2c func_8006413C__8Scenarioi
+    0x34 func_80064168__8Scenarioiii
+    0x34 func_8006419C__8Scenarioii
+    0x3c func_800641D0__8Scenarioiii
+    0x38 func_8006420C__8Scenarioi
+    0x30 func_80064244__8Scenarioii
+    0x38 func_80064274__8Scenarioi
+    0x38 func_800642AC__8Scenarioi
+    0x50 func_800642E4__8Scenarioi
+    0x3c func_80064334__8Scenario
+    0x50 func_80064370__8Scenarioi
+    0x8 func_800643C0__8Scenarioi
+    0x2c func_800643C8__8Scenario
+    0x30 func_800643F4__8Scenarioi
+    0x2c func_80064424__8Scenario
+    0x30 func_80064450__8Scenarioi
+    0x34 func_80064480__8Scenario
+    0x34 func_800644B4__8Scenarioi
+    0x8 func_800644E8__8Scenarioi
+    0x34 func_800644F0__8ScenarioP4Vec3iT1i
+    0x34 func_80064524__8ScenarioP6MatrixiT1i
+    0x28 func_80064558__8ScenarioP4Vec3T1i
+    0x28 func_80064580__8ScenarioP6MATRIXT1i
+    0x28 func_800645A8__8ScenarioP4Vec3T1i
+    0x28 func_800645D0__8ScenarioP6MATRIXT1i
+    0x4c func_800645F8__8Scenarioiii
+    0x38 func_80064644__8Scenarioii
+    0x38 func_8006467C__8Scenarioii
+    0x48 func_800646B4__8Scenarioii
+    0x40 func_800646FC__8Scenarioii
+    0x80 func_8006473C__8Scenarioiiii
+    0x8 func_800647BC__8Scenarioi
+    0x8 func_800647C4__8Scenarioii
+    0x18 func_800647CC__8Scenarioi
+    0x1c func_800647E4__8Scenarioi
+    0x7c func_80064800__8Scenarioi
+    0x70 func_8006487C__8Scenarioi
+    0x70 func_800648EC__8Scenarioi
+    0x70 func_8006495C__8Scenarioi
+    0x2c func_800649CC__8Scenarioi
+    0x28 func_800649F8__8Scenario
+    0x30 func_80064A20__8Scenarioi
+    0x18 func_80064A50__8Scenario
+    0x20 func_80064A68__8Scenarioi
+    0x2c func_80064A88__8Scenario
+    0x2c func_80064AB4__8Scenario
+    0x2c func_80064AE0__8Scenario
+    0x2c func_80064B0C__8Scenario
+    0x30 func_80064B38__8Scenarioi
+    0x2c func_80064B68__8Scenario
+    0x30 func_80064B94__8Scenarioi
+    0x10 func_80064BC4__8Scenarioi
+    0xc func_80064BD4__8Scenario
+    0x24 func_80064BE0__8ScenarioP12ColliderBase
+    0x18 func_80064C04__8Scenario
+    0xb4 func_80064C1C__8Scenarioiii
+    0xbc func_80064CD0__8Scenarioiiiiiii
+    0x8 func_80064D8C__8ScenarioPCv
+    0x3c func_80064D94__8Scenarioiii
+    0x38 func_80064DD0__8Scenarioii
+    0x3c func_80064E08__8Scenarioii
+    0x20 func_80064E44__8Scenario
+    0x34 func_80064E64__8Scenarioii
+    0x20 func_80064E98__8Scenario
+    0x38 func_80064EB8__8Scenarioiii
+    0x38 func_80064EF0__8Scenarioiii
+    0x34 func_80064F28__8Scenarioii
+    0x20 func_80064F5C__8Scenario
+    0xa0 func_80064F7C__8Scenarioiii
+    0xa0 func_8006501C__8Scenarioii
+    0xa0 func_800650BC__8Scenarioiii
+    0xa0 func_8006515C__8Scenarioii
+    0x20 func_800651FC__8Scenario
+    0x1c func_8006521C__8Scenario
+    0x48 func_80065238__8Scenario
+    0xb4 func_80065280__8Scenarioi
+    0x24 func_80065334__8Scenarioii
+    0xc func_80065358__8Scenarioii
+    0x84 func_80065364__8Scenarioi
+    0x108 func_800653E8__8Scenarioiii
+    0x60 func_800654F0__8Scenario
+    0x60 func_80065550__8Scenario
+    0x34 func_800655B0__8Scenario
+    0x34 func_800655E4__8Scenario
+    0x70 func_80065618__8Scenario
+    0x70 func_80065688__8Scenario
+    0x34 func_800656F8__8Scenario
+    0x34 func_8006572C__8Scenario
+    0x40 func_80065760__8Scenario
+    0xc func_800657A0__8Scenario
+    0x50 func_800657AC__8Scenario
+    0xac func_800657FC__8Scenario
+    0x20 func_800658A8__8Scenario
+    0x98 func_800658C8__8Scenario
+    0x5c func_80065960__8Scenario
+    0x1c func_800659BC__8Scenario
+    0x14 func_800659D8__8Scenario
+    0x68 func_800659EC__8ScenarioPPCci
+    0x80 func_80065A54__8ScenarioPvPSc
+    0x84 func_80065AD4__8ScenarioPCPCci
+    0x20 func_80065B58__8Scenario
+    0x10 func_80065B78__8Scenario
+    0x14 func_80065B88__8Scenario
+    0x30 func_80065B9C__8Scenarioi
+    0xa4 func_80065BCC__8ScenarioiiP4Vec3iii
+    0x64 func_80065C70__8Scenarioiii
+    0xa4 func_80065CD4__8Scenarioiii
+    0x50 func_80065D78__8Scenarioi
+    0x4c func_80065DC8__8Scenarioi
+    0x68 func_80065E14__8Scenarioi
+    0x50 func_80065E7C__8Scenarioi
+    0x4c func_80065ECC__8Scenarioi
+    0x64 func_80065F18__8Scenarioiii
+    0xbc func_80065F7C__8Scenarioiiiiii
+    0xa4 func_80066038__8ScenarioiiP4Vec3iii
+    0x98 func_800660DC__8ScenarioiiP4Vec3P4SVeciii
+    0x20 func_80066174__8Scenarioi
+    0x20 func_80066194__8Scenarioi
+    0x24 func_800661B4__8ScenarioiPCPCc
+    0x54 func_800661D8__8Scenarioi
+    0x130 func_8006622C__8ScenarioiPCPCciii
+    0xd8 func_8006635C__8Scenarioi
+    0x48 func_80066434__8Scenarioii
+    0x60 func_8006647C__8Scenarioi
+    0x58 func_800664DC__8Scenarioi
+    0x4c func_80066534__8Scenarioi
+    0xb4 func_80066580__8Scenario
+    0x60 func_80066634__8Scenarioii
+    0x70 func_80066694__8Scenario
+    0x68 func_80066704__8Scenario
+    0xd4 func_8006676C__8Scenarioiiii
+    0x14 func_80066840__8Scenario
+    0x80 func_80066854__8Scenario
+    0x10 func_800668D4__8Scenarioi
+    0x18 func_800668E4__8Scenarioii
+    0x30 func_800668FC__8Scenarioiii
+    0x28 func_8006692C__8Scenario
+    0x28 func_80066954__8Scenarioi
+    0x3c func_8006697C__8Scenarioisss
+    0x8 func_800669B8__8Scenarioi
+    0xdc func_800669C0__8Scenarioiiisi
+    0x40 func_80066A9C__8Scenarioiiiisi
+    0xc func_80066ADC__8Scenarioii
+    0xe8 func_80066AE8__8Scenarioi
+    0xf4 func_80066BD0__8Scenarioii
+    0xdc func_80066CC4__8Scenarioii
+    0xf4 func_80066DA0__8ScenarioPCsiiiii
+    0xe8 func_80066E94__8ScenarioPCsiiiiP4Vec3i
+    0x80 func_80066F7C__8Scenarioii
+    0xb0 func_80066FFC__8ScenarioPCviiii
+    0x20 func_800670AC__8Scenario
+    0x74 func_800670CC__8Scenarioi
+    0x64 func_80067140__8Scenarioiiii
+    0x64 func_800671A4__8Scenario
+    0xe0 func_80067208__8Scenarioii
+    0x88 func_800672E8__8Scenarioiii
+    0x34 func_80067370__8ScenarioiP4Vec3P4SVec
+    0x44 func_800673A4__8Scenario
+    0x78 func_800673E8__8Scenarioi
+    0xc func_80067460__8Scenario
+    0x2c func_8006746C__8Scenario
+    0x30 func_80067498__8Scenarioi
+    0x7c func_800674C8__8Scenarios
+    0x2c func_80067544__8Scenario
+    0x30 func_80067570__8Scenarioi
+    0x48 func_800675A0__8Scenario
+    0x74 func_800675E8__8Scenarioi
+    0x2c func_8006765C__8Scenario
+    0x30 func_80067688__8Scenarioiiii
+    0x64 func_800676B8__8Scenario
+    0xa4 func_8006771C__8ScenarioiiP6MATRIXP8Resource
+    0x30 func_800677C0__8ScenarioiiP6MATRIXii
+    0xb0 func_800677F0__8ScenarioiiP6MATRIXP8Resourcei
+    0x80 func_800678A0__8ScenarioiiP4Vec3sii
+    0xe0 func_80067920__8ScenarioiP6MATRIX
+    0xd4 func_80067A00__8ScenarioiP4Vec3
+    0x84 func_80067AD4__8Scenarioii
+    0x34 func_80067B58__8Scenario
     0x38 func_80067B8C
-    0xc func_80067BC4
-    0x5c func_80067BD0
+    0xc Update__9SceneRoot
+    0x5c _._9SceneRoot
     0xc func_80067C2C
     0x8 func_80067C38
     0x20 func_80067C40
-    0x8 func_80067C60
-    0x20 func_80067C68
+    0x8 GetType__10CameraBody
+    0x20 _._10CameraBody
     0x10 func_80067C88
     0xc func_80067C98
     0x38 func_80067CA4
@@ -1213,122 +1217,136 @@ main/main_80058AD8
     0x14 func_80067D50
     0x14 func_80067D64
     0x10 func_80067D78
-    0x84 func_80067D88
-    0x7c func_80067E0C
-    0x398 func_80067E88
-    0x394 func_80068220
-    0x5d4 func_800685B4
-    0x214 func_80068B88
-    0x2a4 func_80068D9C
-    0x8 func_80069040
-    0x7c func_80069048
-    0xf0 func_800690C4
+    0x84 Set__t11ResourceRef1Z12HitModelItemPt12ResourceList1Z12HitModelItemUi
+    0x7c Release__t11ResourceRef1Z12HitModelItemPt12ResourceList1Z12HitModelItem
+
+main/save_menu
+    0x398 Update__8SaveMenu
+    0x394 OnEvent__8SaveMenuii
+    0x5d4 func_800685B4__8SaveMenu
+    0x214 func_80068B88__8SaveMenuii
+    0x2a4 func_80068D9C__8SaveMenu
+    0x8 func_80069040__8SaveMenu
+    0x7c _._8SaveMenu
+    0xf0 __8SaveMenuP4TaskiP10OrderTablePiT4iii
+
+main/key_lock
     0x2e8 func_800691B4
-    0x24 func_8006949C
-    0x24 func_800694C0
-    0x24 func_800694E4
-    0x84 func_80069508
-    0x6c func_8006958C
-    0x2c func_800695F8
-    0x30 func_80069624
-    0x2c func_80069654
-    0x64 func_80069680
-    0xac func_800696E4
-    0xf4 func_80069790
-    0x104 func_80069884
-    0x110 func_80069988
-    0x110 func_80069A98
-    0xc func_80069BA8
-    0x10 func_80069BB4
-    0x10 func_80069BC4
-    0x30 func_80069BD4
-    0xb0 func_80069C04
-    0x30 func_80069CB4
-    0x20 func_80069CE4
-    0x20 func_80069D04
-    0x30 func_80069D24
-    0x50 func_80069D54
-    0x364 func_80069DA4
-    0x60 func_8006A108
-    0xc4 func_8006A168
-    0x114 func_8006A22C
-    0x234 func_8006A340
-    0x2c func_8006A574
-    0x2c func_8006A5A0
-    0x48 func_8006A5CC
-    0x3c func_8006A614
-    0x3c func_8006A650
-    0x24 func_8006A68C
-    0x8 func_8006A6B0
-    0x40 func_8006A6B8
-    0x48 func_8006A6F8
-    0x3c func_8006A740
-    0x28 func_8006A77C
-    0x28 func_8006A7A4
-    0x48 func_8006A7CC
-    0x7c func_8006A814
-    0xa4 func_8006A890
-    0xa4 func_8006A934
-    0xf0 func_8006A9D8
-    0x74 func_8006AAC8
-    0x14c func_8006AB3C
-    0xb4 func_8006AC88
-    0xb0 func_8006AD3C
-    0xcc func_8006ADEC
-    0x214 func_8006AEB8
-    0xe8 func_8006B0CC
-    0x64 func_8006B1B4
-    0x18 func_8006B218
-    0xc func_8006B230
-    0x38 func_8006B23C
-    0x8 func_8006B274
-    0x8 func_8006B27C
-    0x2f8 func_8006B284
-    0x110 func_8006B57C
-    0xc4 func_8006B68C
-    0x130 func_8006B750
-    0xb0 func_8006B880
-    0x328 func_8006B930
-    0x88 func_8006BC58
-    0x484 func_8006BCE0
-    0x1f0 func_8006C164
-    0x44 func_8006C354
-    0x2c func_8006C398
+    0x24 func_8006949C__4Locki
+    0x24 func_800694C0__4Locki
+    0x24 func_800694E4__4Locki
+    0x84 func_80069508__4Locki
+    0x6c func_8006958C__4Lock
+    0x2c func_800695F8__4Locki
+    0x30 _._4Lock
+    0x2c __4Lock
+
+main/item_message
+    0x64 Update__13MessageScreen
+    0xac _._13MessageScreen
+    0xf4 func_80069790__13MessageScreenPPCcii
+    0x104 __13MessageScreenPPCci
+    0x110 __13MessageScreenPPCcii
+
+main/scenario_events
+    0x110 func_80069A98__8Scenarioi
+    0xc func_80069BA8__8Scenario
+    0x10 func_80069BB4__8Scenario
+    0x10 func_80069BC4__8Scenario
+    0x30 func_80069BD4__8Scenario
+    0xb0 func_80069C04__8Scenario
+    0x30 func_80069CB4__8Scenarioi
+    0x20 func_80069CE4__8Scenario
+    0x20 func_80069D04__8Scenario
+    0x30 func_80069D24__8Scenario
+    0x50 func_80069D54__8Scenario
+    0x364 func_80069DA4__8Scenario
+    0x60 func_8006A108__8Scenarioii
+    0xc4 func_8006A168__8Scenarioii
+    0x114 func_8006A22C__8Scenarioi
+    0x234 func_8006A340__8Scenarioiii
+    0x2c func_8006A574__8Scenario
+    0x2c func_8006A5A0__8Scenario
+    0x48 func_8006A5CC__8Scenarioi
+    0x3c func_8006A614__8Scenario
+    0x3c func_8006A650__8Scenario
+    0x24 func_8006A68C__8Scenario
+    0x8 func_8006A6B0__8Scenario
+    0x40 func_8006A6B8__8Scenario
+    0x48 func_8006A6F8__8Scenarioi
+    0x3c func_8006A740__8Scenario
+    0x28 func_8006A77C__8Scenarioii
+    0x28 func_8006A7A4__8Scenarioii
+    0x48 func_8006A7CC__8Scenario
+    0x7c func_8006A814__8Scenario
+    0xa4 func_8006A890__8Scenarioi
+    0xa4 func_8006A934__8Scenarioi
+    0xf0 func_8006A9D8__8Scenarioii
+    0x74 func_8006AAC8__8Scenarioi
+    0x14c func_8006AB3C__8Scenarioiii
+    0xb4 func_8006AC88__8Scenarioii
+    0xb0 func_8006AD3C__8Scenario
+    0xcc func_8006ADEC__8Scenario
+    0x214 func_8006AEB8__8ScenarioPii
+    0xe8 func_8006B0CC__8ScenarioPi
+    0x64 func_8006B1B4__8Scenario
+    0x18 func_8006B218__8Scenarioiiii
+    0xc func_8006B230__8Scenarioiiii
+    0x38 func_8006B23C__8Scenarioiiiiiiii
+    0x8 func_8006B274__8Scenarioi
+    0x8 func_8006B27C__8Scenarioi
+    0x2f8 func_8006B284__8Scenarioi
+    0x110 func_8006B57C__8Scenario
+    0xc4 func_8006B68C__8Scenario
+    0x130 func_8006B750__8Scenario
+    0xb0 func_8006B880__8Scenario
+    0x328 func_8006B930__8Scenarioi
+    0x88 func_8006BC58__8Scenario
+    0x484 func_8006BCE0__8Scenarioii
+    0x1f0 func_8006C164__8Scenarioi
+    0x44 func_8006C354__8Scenario
+    0x2c func_8006C398__8Scenario
     0x14 func_8006C3C4
     0x8 func_8006C3D8
-    0x54 func_8006C3E0
-    0x28 func_8006C434
-    0x98 func_8006C45C
-    0x30 func_8006C4F4
-    0xc func_8006C524
-    0x6c func_8006C530
-    0x20 func_8006C59C
-    0x7c func_8006C5BC
-    0x54 func_8006C638
-    0x28 func_8006C68C
-    0x98 func_8006C6B4
-    0x30 func_8006C74C
-    0xc func_8006C77C
-    0x6c func_8006C788
-    0x20 func_8006C7F4
-    0x7c func_8006C814
-    0x178 func_8006C890
-    0x198 func_8006CA08
-    0x264 func_8006CBA0
-    0x1a4 func_8006CE04
-    0x44 func_8006CFA8
-    0x34 func_8006CFEC
-    0x24 func_8006D020
-    0x98 func_8006D044
-    0x9c func_8006D0DC
-    0x24 func_8006D178
-    0x70 func_8006D19C
-    0x11c func_8006D20C
-    0xb0 func_8006D328
-    0x10 func_8006D3D8
-    0x20 func_8006D3E8
-    0x20 func_8006D408
-    0x14 func_8006D428
+
+main/hit_models
+    0x54 _._11HitModelRef
+    0x28 __11HitModelRef
+    0x98 func_8006C45C__13HitModelTablePt12ResourceList1Z12HitModelItem
+    0x30 __13HitModelTable
+    0xc __t11ResourceRef1Z12HitModelItem
+    0x6c Add__t12ResourceList1Z12HitModelItemPt12ResourceList1Z12HitModelItem
+    0x20 __t12ResourceList1Z12HitModelItem
+    0x7c Release__t11ResourceRef1Z12HitModelItemPt12ResourceList1Z12HitModelItem
+
+main/hit_shapes
+    0x54 _._8HitShape
+    0x28 __8HitShape
+    0x98 func_8006C6B4__10ShapeTablePt12ResourceList1Z9ShapeItem
+    0x30 __10ShapeTable
+    0xc __t11ResourceRef1Z9ShapeItem
+    0x6c Add__t12ResourceList1Z9ShapeItemPt12ResourceList1Z9ShapeItem
+    0x20 __t12ResourceList1Z9ShapeItem
+    0x7c Release__t11ResourceRef1Z9ShapeItemPt12ResourceList1Z9ShapeItem
+
+main/game_sound
+    0x178 __9GameSoundP4Taski
+    0x198 _._9GameSound
+    0x264 func_8006CBA0__9GameSound
+    0x1a4 func_8006CE04__9GameSound
+    0x44 Update__9GameSound
+    0x34 func_80036E44__9GameSound
+    0x24 func_8006D020__9GameSound
+    0x98 func_80036E54__9GameSoundi
+    0x9c func_80036E64__9GameSoundii
+    0x24 func_8006D178__9GameSound
+    0x70 func_80036E6C__9GameSoundi
+    0x11c func_80036E7C__9GameSoundiii
+    0xb0 func_80036CC4__9GameSoundiPvN22
+    0x10 func_80036E4C__9GameSoundi
+    0x20 func_80036E5C__9GameSound
+    0x20 func_80036E74__9GameSound
+    0x14 PrintDebug__FiPCce
     0x10 func_8006D43C
 
 main/vector
@@ -1400,7 +1418,7 @@ main/collider
     0x38 _._15TurnedCollider9
     0x38 _._15TurnedCollider8
     0x38 _._14PlacedCollider
-    0x108 __14PlacedColliderP4SVecssssi
+    0x108 __14PlacedColliderP4SVecssisi
     0x38 _._14TurnedCollider
     0x38 _._12SpotCollider
     0x94 __12SpotCollider
@@ -1536,117 +1554,129 @@ main/route_finder
     0x5c _._11RouteFinder
     0xc __11RouteFinder
 
-main/player
+main/stage_things
     0xe64 func_8007C2CC
-    0x220 func_8007D130
-    0x158 func_8007D350
-    0xd0 func_8007D4A8
-    0x30 func_8007D578
-    0x154 func_8007D5A8
+
+main/number_panel
+    0x220 __11NumberPanel
+    0x158 func_8007D350__11NumberPaneliiiiii
+    0xd0 func_8007D4A8__11NumberPanelP8QuadPolyssUcP7Texturei
+    0x30 _._11NumberPanel
+
+main/player_weapon
+    0x154 func_8007D5A8__12PlayerWeaponii
     0x50 func_8007D6FC__12PlayerWeaponPUsi
     0x48 func_8007D74C__12PlayerWeaponi
     0x38 func_8007D794__12PlayerWeaponi
-    0xfc func_8007D7CC
+    0xfc func_8007D7CC__12PlayerWeapon
     0x4c func_8007D8C8__12PlayerWeaponi
-    0xcc func_8007D914
+    0xcc func_8007D914__12PlayerWeaponi
     0x58 __12PlayerWeaponiiiPUs
     0x40 func_8007DA38
     0x40 func_8007DA78
-    0x33c func_8007DAB8
-    0xee8 func_8007DDF4
-    0x180 func_8007ECDC
-    0x318 func_8007EE5C
-    0x1ac func_8007F174
-    0x74 func_8007F320
-    0x40 func_8007F394
-    0x40 func_8007F3D4
-    0x74 func_8007F414
-    0xd4 func_8007F488
-    0x58 func_8007F55C
-    0x58 func_8007F5B4
-    0xa8 func_8007F60C
-    0x74 func_8007F6B4
-    0x2c func_8007F728
-    0x14 func_8007F754
-    0x308 func_8007F768
-    0x1e0 func_8007FA70
-    0x208 func_8007FC50
-    0x40 func_8007FE58
-    0x70 func_8007FE98
-    0xf4 func_8007FF08
-    0xc func_8007FFFC
-    0x3a4 func_80080008
-    0x284 func_800803AC
-    0xc8 func_80080630
-    0x788 func_800806F8
-    0x888 func_80080E80
-    0xdc8 func_80081708
-    0x330 func_800824D0
-    0x1a8 func_80082800
-    0x150 func_800829A8
-    0x404 func_80082AF8
-    0x148 func_80082EFC
-    0x170 func_80083044
-    0x140 func_800831B4
-    0x124 func_800832F4
-    0x120 func_80083418
-    0x13c func_80083538
-    0x130 func_80083674
-    0x130 func_800837A4
-    0x130 func_800838D4
-    0x184 func_80083A04
-    0x1c4 func_80083B88
-    0x160 func_80083D4C
-    0x148 func_80083EAC
-    0x1ec func_80083FF4
-    0x31c func_800841E0
-    0x2b4 func_800844FC
-    0x100 func_800847B0
-    0x164 func_800848B0
-    0x3d8 func_80084A14
-    0x434 func_80084DEC
-    0x5c0 func_80085220
-    0x224 func_800857E0
-    0x3b4 func_80085A04
-    0x504 func_80085DB8
-    0x118 func_800862BC
-    0x134 func_800863D4
-    0x1c0 func_80086508
+
+main/scene_info
+    0x33c func_8007DAB8__9SceneInfoii
+    0xee8 func_8007DDF4__9SceneInfoiPiiPUi
+    0x180 func_8007ECDC__9SceneInfo
+    0x318 func_8007EE5C__9SceneInfoiPii
+    0x1ac func_8007F174__9SceneInfo
+    0x74 RemoveId__t12ResourceList1Z9RailTrackUi
+    0x40 Remove__t12ResourceList1Z12HitModelItemPt12ResourceList1Z12HitModelItem
+    0x40 Remove__t12ResourceList1Z9ShapeItemPt12ResourceList1Z9ShapeItem
+    0x74 func_8007F414__9SceneInfo
+    0xd4 func_8007F488__9SceneInfo
+    0x58 func_8007F55C__9SceneInfo
+    0x58 func_8007F5B4__9SceneInfo
+    0xa8 func_8007F60C__9SceneInfoi
+    0x74 _._9SceneInfo
+    0x2c __9SceneInfoi
+    0x14 func_8007F754__FiPCce
+
+main/pickup
+    0x308 __6PickupiP4Vec3P4SVeciiii
+    0x1e0 Update__6Pickup
+    0x208 func_8007FC50__6Pickup
+    0x40 func_8007FE58__6Pickup
+    0x70 func_8007FE98__6Pickup
+    0xf4 _._6Pickup
+    0xc GetModel__8Resource
+
+main/player
+    0x3a4 __10MainPlayerP10EnemyParamP4TaskUi
+    0x284 func_800803AC__10MainPlayerP13PlayerClothes
+    0xc8 func_80080630__10MainPlayerP4Vec3
+    0x788 func_80056814__10MainPlayer
+    0x888 func_80080E80__10MainPlayer
+    0xdc8 func_80081708__10MainPlayer
+    0x330 func_800824D0__10MainPlayer
+    0x1a8 func_80082800__10MainPlayer
+    0x150 func_800829A8__10MainPlayer
+    0x404 func_80082AF8__10MainPlayer
+    0x148 func_80082EFC__10MainPlayer
+    0x170 func_80083044__10MainPlayer
+    0x140 func_800831B4__10MainPlayer
+    0x124 func_800832F4__10MainPlayer
+    0x120 func_80083418__10MainPlayer
+    0x13c func_80083538__10MainPlayer
+    0x130 func_80083674__10MainPlayer
+    0x130 func_800837A4__10MainPlayer
+    0x130 func_800838D4__10MainPlayer
+
+main/player_actions
+    0x184 func_80083A04__10MainPlayer
+    0x1c4 func_80083B88__10MainPlayer
+    0x160 func_80083D4C__10MainPlayer
+    0x148 func_80083EAC__10MainPlayer
+    0x1ec func_80083FF4__10MainPlayer
+    0x31c func_800841E0__10MainPlayeri
+    0x2b4 func_800844FC__10MainPlayer
+    0x100 func_800847B0__10MainPlayer
+    0x164 func_800848B0__10MainPlayer
+    0x3d8 func_80084A14__10MainPlayeriP4Vec3sssPP12ColliderBasePs
+    0x434 func_80084DEC__10MainPlayer
+    0x5c0 func_80085220__10MainPlayeri
+    0x224 func_800857E0__10MainPlayer
+    0x3b4 func_80085A04__10MainPlayerP12ColliderBaseiP4Vec3ii
+    0x504 func_80085DB8__10MainPlayeriP6Matrix
+    0x118 func_800862BC__10MainPlayeriii
+    0x134 func_800863D4__10MainPlayeriii
+    0x1c0 func_80086508__10MainPlayer
     0x118 func_800866C8__10TargetMark
     0x14 func_800867E0__10TargetMarkP12ColliderBase
     0x38 Update__10TargetMark
     0x68 _._10TargetMark
     0x5c __10TargetMarkP4Taski
-    0x8 func_800868F0
+    0x8 func_800868F0__10MainPlayer
     0x24 func_800868F8__10MainPlayerP12ColliderBase
-    0x100 func_8008691C
+    0x100 func_8008691C__10MainPlayeriP4Vec3sPP12ColliderBasePs
     0x118 func_80086A1C__10MainPlayeriP4Vec3s
     0x140 func_80086B34__10MainPlayerP4Vec3
     0x8c func_80086C74__10MainPlayers
     0x14 func_80086D00__10MainPlayer
     0x14 func_80086D14__10MainPlayer
-    0x114 func_80086D28
-    0x104 func_80086E3C
-    0xac func_80086F40
-    0x60 func_80086FEC
-    0xf8 func_8008704C
-    0x70 func_80087144
-    0xc4 func_800871B4
+    0x114 func_80086D28__10MainPlayeriP4Vec3sssPP12ColliderBase
+    0x104 func_80086E3C__10MainPlayer
+    0xac func_80086F40__10MainPlayer
+    0x60 func_80086FEC__10MainPlayerss
+    0xf8 func_8008704C__10MainPlayer
+    0x70 func_80087144__10MainPlayer
+    0xc4 func_800871B4__10MainPlayer
     0x3c func_80087278__10MainPlayer
-    0xcc func_800872B4
-    0x98 func_80087380
-    0x74 func_80087418
-    0xf8 func_8008748C
-    0xc0 func_80087584
-    0xd0 func_80087644
-    0x80 func_80087714
+    0xcc func_800872B4__10MainPlayer
+    0x98 func_80087380__10MainPlayer
+    0x74 func_80087418__10MainPlayer
+    0xf8 func_8008748C__10MainPlayer
+    0xc0 func_80087584__10MainPlayer
+    0xd0 func_800567F4__10MainPlayer
+    0x80 func_80087714__10MainPlayerssis
     0x68 func_80087794__10MainPlayeri
     0x38 func_800877FC__10MainPlayer
     0x2c func_80087834__10MainPlayers
-    0xec func_80087860
+    0xec _._10MainPlayer
     0x20 func_8008794C
     0x14 func_8008796C
-    0x14 func_80087980
+    0x14 PrintState__FiPCce
     0x10 func_80087994
 
 main/stage_walls

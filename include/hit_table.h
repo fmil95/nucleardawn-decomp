@@ -55,8 +55,14 @@ public:
 };
 
 struct AreaInfo {
-    u8 unk00[0x18];
+    u8 unk00[0xC];
+    struct AreaPlaces* floorCount;
+    u8 unk10[4];
+    class RouteFinder* finder;
     AreaCollider* collider;
+    u8 unk1C[0x10];
+    EdgeCollider** floors;
+    EdgeCollider** walls;
 };
 
 extern "C" {

@@ -4,6 +4,14 @@
 #include "path_walker.h"
 #include "play_camera.h"
 
+inline s32 ShotHand::Update() {
+    DebugPrint(64, 0xFF, "Bomb Timer %d\n", time);
+    Move();
+    func_800C24B8();
+    DrawTrail();
+    return time < 0 ? 2 : 0;
+}
+
 extern "C" s32 func_80076568(CollisionManager* manager, ColliderBase* body, const s16& angle, const s32& range, LineHit* hit, const s32& mask);
 
 ShotHand::ShotHand(Matrix* m, s16 newHeight, s16 newDirection, s16 newArea, s16 newWeapon, Collider* newOwner, u32 newModel) :

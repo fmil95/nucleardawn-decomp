@@ -172,7 +172,7 @@ inline HumanView::HumanView(Task* parent, u32 id) : Task(parent, id, 2) {
 }
 
 Human::Human(Task* parent, u32 id) : Task(parent, id, 2) {
-    lower = upper = NULL;
+    halves[0] = halves[1] = NULL;
     lowerMotion = upperMotion = 0xFF;
     param = NULL;
     walker = NULL;
@@ -300,13 +300,13 @@ s32 Human::func_80053908(HumanInfo* newInfo, EnemyParam* newParam) {
         D_800CB61C->func_80076C94(c);
     }
     view->height = info->height * scale;
-    lower = upper = NULL;
+    halves[0] = halves[1] = NULL;
     if (func_80054034(info->model)) {
         DebugPrint(4, "HuBase Anime Init Error!! \n");
         return 1;
     }
-    MATRIX* a = &lower->GetBone(0)->model->local;
-    MATRIX* b = &upper->GetBone(0)->model->local;
+    MATRIX* a = &halves[0]->GetBone(0)->model->local;
+    MATRIX* b = &halves[1]->GetBone(0)->model->local;
 
     height = a->t[1] + -info->height * scale - b->t[1];
     walker = NULL;
@@ -328,20 +328,20 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/human", func_80053908__5HumanP9HumanI
 
 s32 Human::func_80053EC4(s32 lowerMotions, s32 lowerModel, s32 upperMotions, s32 upperModel, s32 waist) {
     func_80056F50();
-    lower = new Skeleton;
-    upper = new Skeleton;
-    if (lower->func_800520D4(lowerMotions, lowerModel)) {
+    halves[0] = new Skeleton;
+    halves[1] = new Skeleton;
+    if (halves[0]->func_800520D4(lowerMotions, lowerModel)) {
         DebugPrint(4, "Hu_U No Index Error %d %d\n", lowerMotions, lowerModel);
         return 1;
     }
-    if (upper->func_800520D4(upperMotions, upperModel)) {
+    if (halves[1]->func_800520D4(upperMotions, upperModel)) {
         DebugPrint(4, "Hu_T No Index Error %d %d\n", upperMotions, upperMotions);
         return 1;
     }
-    upper->list.Attach(&lower->list, waist);
-    upper->list.bones[0].state &= ~2;
-    lower->list.bones[0].state &= ~2;
-    lower->list.bones[0].state &= ~1;
+    halves[1]->list.Attach(&halves[0]->list, waist);
+    halves[1]->list.bones[0].state &= ~2;
+    halves[0]->list.bones[0].state &= ~2;
+    halves[0]->list.bones[0].state &= ~1;
     return 0;
 }
 
@@ -351,8 +351,8 @@ s32 Human::func_80054034(HumanModel* model) {
     }
     s32 clothes = model->clothes;
     if (clothes != 0xFFFF) {
-        upper->list.func_80052934(model->clothes);
-        lower->list.func_80052934(model->clothes);
+        halves[1]->list.func_80052934(model->clothes);
+        halves[0]->list.func_80052934(model->clothes);
     }
     if (model->motions != 0xFF) {
         motions = (MotionList*)GetFile(D_800C944C, model->motions);
@@ -365,10 +365,10 @@ s32 Human::func_80054034(HumanModel* model) {
     }
     func_8005423C(0, 0);
     if (model->weapons[0] != -1) {
-        upper->list.SetModel(model->hands[0], model->weapons[0]);
+        halves[1]->list.SetModel(model->hands[0], model->weapons[0]);
     }
     if (model->weapons[1] != -1) {
-        upper->list.SetModel(model->hands[1], model->weapons[1]);
+        halves[1]->list.SetModel(model->hands[1], model->weapons[1]);
     }
     func_80056240(0);
     if (model != info->model) {
@@ -390,28 +390,28 @@ s32 Human::func_8005423C(s32 no, s32 blend) {
     motion = no;
     if (lowerMotion != m->lower || !(m->flags & MotionInfo::eLowerLoop)) {
         if (blend < 0) {
-            lower->func_80051F48(m->lower, m->blend);
+            halves[0]->func_80051F48(m->lower, m->blend);
         } else {
-            lower->func_80051F48(m->lower, blend);
+            halves[0]->func_80051F48(m->lower, blend);
         }
         lowerMotion = m->lower;
     }
     if (blend < 0) {
         if ((m->flags & MotionInfo::eWaitLower) && !(oldFlags & MotionInfo::eNoWait)) {
-            upperStart = lower->GetLength() - m->blend;
+            upperStart = halves[0]->GetLength() - m->blend;
             if (upperStart < 0) {
-                upperStart = lower->GetLength() - lower->GetFrame();
-                upper->func_80051F48(m->upper, upperStart);
+                upperStart = halves[0]->GetLength() - halves[0]->GetFrame();
+                halves[1]->func_80051F48(m->upper, upperStart);
                 upperStart = 0x7FFF;
             }
         } else {
-            upper->func_80051F48(m->upper, m->blend);
+            halves[1]->func_80051F48(m->upper, m->blend);
             upperMotion = m->upper;
             upperStart = 0x7FFF;
             motionEnd &= ~2;
         }
     } else {
-        upper->func_80051F48(m->upper, blend);
+        halves[1]->func_80051F48(m->upper, blend);
         upperMotion = m->upper;
     }
     motionEnd &= ~3;
@@ -463,13 +463,13 @@ Matrix Human::func_80054530(s32 hand, s32 weapon, s32 kind) {
     switch (hand) {
     case 0:
         if (info->model->weapons[0] != -1) {
-            m.Copy(&upper->GetBone(info->model->hands[0])->model->local);
+            m.Copy(&halves[1]->GetBone(info->model->hands[0])->model->local);
             func_80045E88(&m, offset.x, offset.y, offset.z);
         }
         break;
     case 1:
         if (info->model->weapons[1] != -1) {
-            m.Copy(&upper->GetBone(info->model->hands[1])->model->local);
+            m.Copy(&halves[1]->GetBone(info->model->hands[1])->model->local);
             func_80045E88(&m, offset.x, offset.y, offset.z);
         }
         break;
@@ -584,7 +584,7 @@ s32 Human::func_800547B8() {
     case 68:
     case 69:
     case 70:
-        isLow = lower->frame >= 0;
+        isLow = halves[0]->frame >= 0;
         break;
     default:
         isLow = 0;
@@ -652,7 +652,7 @@ s32 Human::Update() {
     if (animation != NULL) {
         s32 bone = animationBone;
 
-        upper->list.SetModel(bone, animation->func_80078CE4());
+        halves[1]->list.SetModel(bone, animation->func_80078CE4());
     }
     func_8005601C();
     func_80056240(0);
@@ -672,20 +672,20 @@ s32 Human::func_80054EDC() {
         return result;
     }
     if ((m->flags & MotionInfo::eLowerLoop) || IsMotionEnd(0) != 1) {
-        lower->func_80051EC4();
+        halves[0]->func_80051EC4();
     }
     if ((m->flags & MotionInfo::eUpperLoop) || IsMotionEnd(1) != 1) {
-        upper->func_80051EC4();
-        if (lower->GetFrame() == upperStart) {
-            upper->func_80051F48(m->upper, m->blend);
+        halves[1]->func_80051EC4();
+        if (halves[0]->GetFrame() == upperStart) {
+            halves[1]->func_80051F48(m->upper, m->blend);
             upperStart = 0x7FFF;
             motionEnd &= ~2;
         }
     }
-    if (lower->IsLastFrame()) {
+    if (halves[0]->IsLastFrame()) {
         motionEnd |= 1;
     }
-    if (upper->IsLastFrame()) {
+    if (halves[1]->IsLastFrame()) {
         motionEnd |= 2;
     }
     return 0;
@@ -743,7 +743,7 @@ void Human::func_800553EC() {
     MotionInfo* m = GetMotion();
     s32 a = rot.vy + (m->turn << 4);
 
-    if ((m->flags & MotionInfo::eLowerLoop) || !lower->IsLastFrame()) {
+    if ((m->flags & MotionInfo::eLowerLoop) || !halves[0]->IsLastFrame()) {
         if (m->speed != 0) {
             obstacle = walker->func_8007B158(&collider, a, m->speed, &hit, 1, 0);
         }
@@ -814,7 +814,7 @@ s32 Human::func_80055950(s32 no) {
     s32 result = 0;
     MotionInfo* m = FindMotion(no);
 
-    targetTime = m->blend + lower->func_80051E88(m->lower);
+    targetTime = m->blend + halves[0]->func_80051E88(m->lower);
     s32 a = rot.vy;
     a += m->turn << 4;
     s32 length = targetTime * m->speed;
@@ -855,7 +855,7 @@ s32 Human::func_80055D10(s32 no, s16 area, s16 point) {
     s32 result = 0;
     MotionInfo* m = FindMotion(no);
 
-    targetTime = m->blend + lower->func_80051E88(m->lower);
+    targetTime = m->blend + halves[0]->func_80051E88(m->lower);
     Vec3 from = pos;
     ShortPos* p = D_800CA2E4->func_800646FC(area, point);
     target.Set(p);
@@ -893,18 +893,18 @@ void Human::func_8005601C() {
 
 void Human::func_80056240(s32) {
     if (func_800567FC() == 0) {
-        lower->GetBone(0)->pos = pos;
-        lower->GetBone(0)->rot.Copy(&rot);
-        upper->GetBone(0)->pos = upperPos;
-        upper->GetBone(0)->rot.Copy(&angle);
+        halves[0]->GetBone(0)->pos = pos;
+        halves[0]->GetBone(0)->rot.Copy(&rot);
+        halves[1]->GetBone(0)->pos = upperPos;
+        halves[1]->GetBone(0)->rot.Copy(&angle);
         BoxCollider* c = &collider;
         c->Place(&pos, rot.vy);
         if (c->unk1A != -1) {
-            lower->list.func_80052A14(D_800CB61C->GetModel(c->unk1A));
-            upper->list.func_80052A14(D_800CB61C->GetModel(c->unk1A));
+            halves[0]->list.func_80052A14(D_800CB61C->GetModel(c->unk1A));
+            halves[1]->list.func_80052A14(D_800CB61C->GetModel(c->unk1A));
         }
-        lower->list.func_800526E4(NULL);
-        upper->list.func_800526E4(NULL);
+        halves[0]->list.func_800526E4(NULL);
+        halves[1]->list.func_800526E4(NULL);
     }
 }
 
@@ -933,8 +933,8 @@ void Human::func_800563CC() {
     }
     BoxCollider* c = &collider;
     c->unk2C = kind;
-    MATRIX* a = &upper->GetBone(0)->model->local;
-    MATRIX* b = &lower->GetBone(0)->model->local;
+    MATRIX* a = &halves[1]->GetBone(0)->model->local;
+    MATRIX* b = &halves[0]->GetBone(0)->model->local;
     s32 d = a->t[1] - b->t[1];
     if (d > 0) {
         d = 0;
@@ -1050,7 +1050,7 @@ s32 Human::func_80056814() {
 void Human::func_8005681C(s32 pri) {
     do {
         if (func_800567F4() == 0) {
-            view->Set(&lower, pri + priOffset, collider.unk1A);
+            view->Set(halves, pri + priOffset, collider.unk1A);
         }
     } while (0);
 }
@@ -1147,19 +1147,19 @@ s32 Human::func_80056CAC(s32 step) {
 
         switch (step) {
         case 0:
-            frame = upper->frame;
+            frame = halves[1]->frame;
             if (frame == info->soundTimes[0] && (u8)frame != 0) {
                 result = 1;
             }
             break;
         case 1:
-            frame = lower->frame;
+            frame = halves[0]->frame;
             if (frame == info->soundTimes[1] && (u8)frame != 0) {
                 result = 1;
             }
             break;
         case 2:
-            frame = lower->frame;
+            frame = halves[0]->frame;
             if (frame == info->soundTimes[2] && (u8)frame != 0) {
                 result = 1;
             }
@@ -1175,9 +1175,9 @@ s32 Human::func_80056DB8(s32 half) {
 
 s32 Human::func_80056E34(s32 half) {
     if (half != 0) {
-        return upper->frame;
+        return halves[1]->frame;
     }
-    return lower->frame;
+    return halves[0]->frame;
 }
 
 s32 Human::func_80056E64() {
@@ -1203,13 +1203,13 @@ MotionInfo* Human::func_80056EDC(s32 no) {
 }
 
 void Human::func_80056F50() {
-    if (lower != NULL) {
-        delete lower;
+    if (halves[0] != NULL) {
+        delete halves[0];
     }
-    if (upper != NULL) {
-        delete upper;
+    if (halves[1] != NULL) {
+        delete halves[1];
     }
-    lower = upper = NULL;
+    halves[0] = halves[1] = NULL;
 }
 
 inline void HumanView::func_80056FA8(u32 command) {

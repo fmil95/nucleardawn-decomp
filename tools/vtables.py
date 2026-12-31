@@ -35,6 +35,11 @@ if tables and os.environ.get("MOVE_VTABLES") == "2":
     end = text.index("\n", end) + 1
     text = text[:end] + "\t.rdata\n" + "".join(m[0].replace("\t.rdata\n", "") for m in tables) + "\t.text\n" + text[end:]
     tables = []
+elif tables and len(os.environ.get("MOVE_VTABLES", "")) > 1:
+    # They are together behind the function with this name
+    end = re.search(rf"^\t\.end\t(?:__maspsx_include_asm_hack_)?{os.environ['MOVE_VTABLES']}\n", text, flags=re.M).end()
+    text = text[:end] + "\t.rdata\n" + "".join(m[0].replace("\t.rdata\n", "") for m in tables) + "\t.text\n" + text[end:]
+    tables = []
 for m in tables:
     # Inline functions come last, starting with the destructors; they don't count
     dtor = re.search(r"^\t\.ent\t_\._\w+\n", text, flags=re.M)
