@@ -625,6 +625,12 @@ void MapView::func_800B19D4()
 
 void MapView::func_800B1D24()
 {
+#ifdef PLATFORM_PC
+    if (mode == 0)
+    {
+        return; /* the key for the map opens the menu at a page that has none of this: it was never made */
+    }
+#endif
     if (firstPage != 0)
     {
         s32 buffer = D_800CDEA0->ot.buffer & 1;

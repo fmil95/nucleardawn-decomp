@@ -57,6 +57,9 @@ void func_8002FCD0(s32 x, s32 y, s32 z)
     s32 r;
     s32 tx, ty, tz;
 
+#ifdef PLATFORM_PC
+    s32 byX = x, byY = y, byZ = z;
+#endif
     SPLIT(x, lowX, highX);
     SPLIT(y, lowY, highY);
     SPLIT(z, lowZ, highZ);
@@ -75,7 +78,12 @@ void func_8002FCD0(s32 x, s32 y, s32 z)
     gte_getMAC3(r);
     z += r;
     gte_getTR(tx, ty, tz);
+#ifdef PLATFORM_PC
+    psx_exact_movetr(x + tx, y + ty, z + tz);
+    nd_exact_place(byX, byY, byZ);
+#else
     gte_ldtr(x + tx, y + ty, z + tz);
+#endif
 }
 inline void TurnX(s32 sin, s32 cos, MATRIX* out)
 {

@@ -351,6 +351,9 @@ void TitleScreen::MakeGlobe()
 
 void TitleScreen::DrawGlobe()
 {
+#ifdef PLATFORM_PC
+    static /* a model is known by where it is, for the pictures between two steps */
+#endif
     SVECTOR points[COLUMNS + 1][ROWS + 1];
     PrimXY xy[4];
     Matrix matrix;
@@ -359,6 +362,10 @@ void TitleScreen::DrawGlobe()
 
     s16 height = 0x200;
     s32 row, column;
+#ifdef PLATFORM_PC
+    /* The camera is in its middle, so a bigger one looks the same, and its corners are rounded less */
+    const s32 GLOBE_RADIUS = ::GLOBE_RADIUS * 16;
+#endif
     for (row = 0; row <= ROWS; row++)
     {
         s16 angle = 0;
@@ -374,9 +381,33 @@ void TitleScreen::DrawGlobe()
 
     matrix.Identity();
     func_80045F84(&matrix, angleX, angleY, 0);
+#ifdef PLATFORM_PC
+    /* angleX is a 32nd of this, cut to a whole number: what was cut turns the camera part of the way to the next one */
+    s32 rest = frames > 0 && psx_exact_enabled() ? Sin((frames - 1) * 10) & 31 : 0;
+    Matrix next;
+    next.Identity();
+    func_80045F84(&next, angleX + 1, angleY, 0);
+    for (s32 i = 0; i < 9; i++)
+    {
+        matrix.m[i / 3][i % 3] += ((next.m[i / 3][i % 3] - matrix.m[i / 3][i % 3]) * rest + 16) >> 5;
+    }
+#endif
     func_80046134(&matrix);
     gte_SetRotMatrix(&matrix);
     gte_SetTransMatrix(&matrix);
+#ifdef PLATFORM_PC
+    /* The GTE moves the picture up, and not what comes after it, or the corners lose their exact places */
+    long middleX, middleY;
+    gte_ReadGeomOffset(&middleX, &middleY);
+    gte_SetGeomOffset(middleX, middleY - 32);
+    psx_exact_scale(PSX_EXACT_TILES);
+
+    /* it is the globe that turns, and not the camera */
+    static const long CENTER[3] = {0, 0, 0};
+    Matrix still;
+    still.Identity();
+    psx_tween_view(&still, CENTER);
+#endif
 
     row = 0;
     SVECTOR (*grid)[ROWS + 1] = points;
@@ -385,7 +416,11 @@ void TitleScreen::DrawGlobe()
     {
         for (column = 0; column < COLUMNS; column++)
         {
+#ifdef PLATFORM_PC
+            static const PrimXY OFFSET = {0, 0};
+#else
             static const PrimXY OFFSET = {0, -32};
+#endif
             QuadPoly* poly = &globe[buffer][column][row];
 
             SVECTOR* v0 = &grid[column][row];
@@ -408,6 +443,10 @@ void TitleScreen::DrawGlobe()
             xy[3].x += OFFSET.x;
             xy[3].y += OFFSET.y;
             poly->SetXY(xy);
+            KEEP_XY(poly->xy0, xy[0]);
+            KEEP_XY(poly->xy1, xy[1]);
+            KEEP_XY(poly->xy2, xy[2]);
+            KEEP_XY(poly->xy3, xy[3]);
             gte_avsz4();
             gte_stszotz(&depth);
             gte_stflg(&flag);
@@ -417,6 +456,12 @@ void TitleScreen::DrawGlobe()
             }
         }
     }
+#ifdef PLATFORM_PC
+    psx_exact_scale(0);
+    nd_turning = 1;
+    gte_SetGeomOffset(middleX, middleY);
+    psx_tween_task(this); /* what is drawn after it, the buttons, does not turn with it */
+#endif
     angleX = Sin(frames * 10) >> 5;
     angleY += GLOBE_SPEED;
 }

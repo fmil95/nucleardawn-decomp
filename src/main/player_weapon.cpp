@@ -1,6 +1,9 @@
 #include "main/player_weapon.h"
 
 extern u8 D_800CC698[];
+#ifdef PLATFORM_PC
+extern u8 D_800C74E7;
+#endif
 
 HandInfo D_800CC628[16] = {
     { 255, 255, 0, 0, 0, 1, 16 },
@@ -171,6 +174,49 @@ s32 PlayerWeapon::func_8007D7CC()
     shots = 0;
     return left;
 }
+
+#ifdef PLATFORM_PC
+s32 PlayerWeapon::Refill()
+{
+    u16* to = slot != NULL && ammo != 0xFF ? func_8007D74C(kind) : NULL;
+
+    if (to == NULL || *(u8*)to >= count)
+    {
+        return 0;
+    }
+
+    s32 had = *(u8*)to;
+    s32 now = had;
+
+    if (D_800C74E7 & 0x20) /* ammunition without end */
+    {
+        now = count;
+    }
+    while (now < count)
+    {
+        u16* from = func_8007D74C(ammo);
+        s32 left = from != NULL ? *(u8*)from : 0;
+
+        if (left == 0)
+        {
+            break;
+        }
+
+        s32 taken = left < count - now ? left : count - now;
+
+        func_8007D6FC(from, left - taken);
+        now += taken;
+    }
+    if (now == had)
+    {
+        return 0;
+    }
+    func_8007D6FC(to, now);
+    slot = to;
+    shots = 0;
+    return 1;
+}
+#endif
 
 void PlayerWeapon::func_8007D8C8(s32 index)
 {

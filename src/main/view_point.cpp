@@ -166,6 +166,7 @@ void func_8004D9D4(ViewPoint* view, Matrix* camera, s32)
     gte_SetGteTrans();
     gte_ReadRotMatrix(view);
 #ifdef PLATFORM_PC
+    nd_turn_view(view);
     psx_tween_view(view, (const long*)&view->pos);
 #endif
 }
@@ -216,7 +217,12 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z)
         gte_getMAC3(n);
         z += n;
         gte_getTR(lowX, lowY, n);
+#ifdef PLATFORM_PC
+        psx_exact_movetr(x + lowX, y + lowY, z + n);
+        nd_exact_place(fromX, fromY, fromZ);
+#else
         gte_ldtr(x + lowX, y + lowY, z + n);
+#endif
     }
     else
     {
@@ -224,9 +230,6 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z)
         gte_rtirtr();
         gte_SetGteTrans();
     }
-#ifdef PLATFORM_PC
-    nd_exact_place(fromX, fromY, fromZ);
-#endif
 }
 
 /* Sides of the view that a ball crosses */

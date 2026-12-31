@@ -1287,6 +1287,31 @@ void MainPlayer::func_80081708()
         D_800C8014->func_80038BC8(0xFFFF, 0xFFFF, "PLY CMP= %d, KME= %d, MT= %d, RD= %d\n", step, unk27C, unk1E8, unk2A4);
     }
 
+#ifdef PLATFORM_PC
+    /* The key that reloads, while nothing else is being done: the same as when the weapon is found empty (below) */
+    if (step == 0 && unk1E0 == 0 && unk274 == 0 && !(state & 0x2D800) && psx_reload_pressed() && gun->Refill())
+    {
+        s32 index = D_800CD3FC[crouch & 1][0][2] & 0xFF;
+
+        if (index != 0xFF)
+        {
+            gun->func_8007D8C8(index);
+        }
+        newAction = (crouch & 1) == 0 ? 0x36 : 0x37;
+        blend = -1;
+        list = NULL;
+        unk1F4 = NULL;
+        fireHeld = firePressed = 0;
+
+        s16 sound = func_800862BC(gun->no, param->unk0A, 1);
+
+        if (sound != -1)
+        {
+            D_800CA2E4->func_80063F30(sound, collider.unk1A, &pos);
+        }
+    }
+    else
+#endif
     switch (step)
     {
     case 0:

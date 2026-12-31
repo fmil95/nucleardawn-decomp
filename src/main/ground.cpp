@@ -972,10 +972,6 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos)
             gte_ldIR(partX + D_800D5E68->pos.x, (s32)part->y, partZ + D_800D5E68->pos.z);
             gte_rtirtr();
             gte_SetGteTrans();
-#ifdef PLATFORM_PC
-            nd_exact_place(middleX, y, middleZ);
-            nd_exact_place(partX + D_800D5E68->pos.x, part->y, partZ + D_800D5E68->pos.z);
-#endif
             func_8002FF50(part->angle, PART_TURN);
             gte_SetRotMatrix(PART_TURN);
             func_80046D5C(&models->items[tile->parts[count].model], (ZTable*)objects, 0, 0);

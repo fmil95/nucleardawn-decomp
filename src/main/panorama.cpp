@@ -195,6 +195,9 @@ s32 Panorama::func_80088924(SVec* angles)
     func_80045F84(&m, angles->vx, angles->vy, angles->vz);
     func_80046134(&m);
     SetView(&m);
+#ifdef PLATFORM_PC
+    nd_turn_panorama(&m, &angles->vx, &rot.vx);
+#endif
 
     s32 isStill = data->isStill;
     s32 i;
@@ -398,6 +401,9 @@ s32 Panorama::func_80088924(SVec* angles)
         i++;
     }
 
+#ifdef PLATFORM_PC
+    nd_turn_panorama_end();
+#endif
     s32 shadeCount = 0;
     s32 polyCount = 0;
 

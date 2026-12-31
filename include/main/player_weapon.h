@@ -53,6 +53,9 @@ public:
     void func_8007D8C8(s32 index);                    /* take a weapon */
     s32 func_8007D5A8(s32 isFirst, s32 isHeld);        /* use a shot; 1: fired, 2: the last of a burst, -1: empty */
     s32 func_8007D7CC();                               /* reload, returns what is left, -1: nothing */
+#ifdef PLATFORM_PC
+    s32 Refill(); /* the key for it: fills what is missing; 0: nothing was, or there is nothing to */
+#endif
     void func_8007D914(s32 newKind);                   /* choose the weapon, -1: the knife */
 
     void* operator new(size_t size) { return malloc3(size); }

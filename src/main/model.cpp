@@ -57,6 +57,9 @@ Model* func_8004ECC4(Model* model, MATRIX* view)
             if (GetParent(node) == model)
             {
                 PlaceAt(view, (Vec3*)node->local.t);
+#ifdef PLATFORM_PC
+                psx_exact_moved_tr(node->local.t);
+#endif
                 func_8002FBF8(&node->local);
             }
             else

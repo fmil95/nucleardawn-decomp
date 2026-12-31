@@ -1687,6 +1687,30 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_8005ABE4__8Scenarioi)
 }
 
 /* The player looks around: at the things that were found, or freely. While the area is loaded the head only turns a bit */
+#ifdef PLATFORM_PC
+/* The mouse turns the view through an opening. Returns whether it moved. */
+static s32 LookWithMouse(const Player* player, s32 isApplied)
+{
+    static int restX, restY;
+    int dx, dy;
+
+    if (!psx_mouse_moved(&dx, &dy) || !(player->unk1D4 & 0x40000))
+    {
+        return 0;
+    }
+    if (isApplied)
+    {
+        restX += dx;
+        restY += dy;
+        D_800CC604.vy += restX / 2;
+        D_800CC604.vx -= restY / 2; /* up looks up; it is the other way around with the pad */
+        restX %= 2;
+        restY %= 2;
+    }
+    return 1;
+}
+#endif
+
 void Scenario::func_8005B9D0(s32 isStart)
 {
     SVec rot;
@@ -1712,6 +1736,9 @@ void Scenario::func_8005B9D0(s32 isStart)
         D_800D8488 = 0;
         D_800D848C = 0;
         func_8005AA1C(4, 0);
+#ifdef PLATFORM_PC
+        LookWithMouse(unk260, 0); /* what it moved before is no matter */
+#endif
     }
     pos.x = D_800CC5FC->pos.x;
     pos.y = D_800CC5FC->pos.y;
@@ -1802,6 +1829,12 @@ void Scenario::func_8005B9D0(s32 isStart)
             {
                 D_800D8488 = 20;
             }
+#ifdef PLATFORM_PC
+            if (LookWithMouse(unk260, 0))
+            {
+                D_800D8488 = 20;
+            }
+#endif
             break;
         }
         case 20:
@@ -1829,6 +1862,9 @@ void Scenario::func_8005B9D0(s32 isStart)
                 isTurning = 1;
                 D_800CC604.vx += D_800D848A >> 4;
             }
+#ifdef PLATFORM_PC
+            LookWithMouse(unk260, 1);
+#endif
             if (D_800CC604.vx < D_800CC5FC->xMin + 0x1C0)
             {
                 D_800CC604.vx = D_800CC5FC->xMin + 0x1C0;
@@ -1985,6 +2021,9 @@ void Scenario::func_8005B9D0(s32 isStart)
             {
                 D_800CC604.vx += 40;
             }
+#ifdef PLATFORM_PC
+            LookWithMouse(unk260, 1);
+#endif
             if (D_800CC604.vx >= 0)
             {
                 if (D_800CC604.vx > 0x40)

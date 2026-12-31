@@ -67,7 +67,8 @@ extern "C" void func_8002EF44()
     /* one more picture between two steps when there are 30 of them a second */
     int isHalf = D_800C6904 != NULL && D_800C6904->delay == 1;
 
-    psx_pictures_begin(nd_wide || (isHalf && D_800C6904->previous != NULL && !nd_movie), isHalf);
+    psx_pictures_begin(nd_wide || (isHalf && (D_800C6904->previous != NULL || nd_turning) && !nd_movie), isHalf);
+    nd_turning = 0;
 #endif
     if (node != NULL)
     {

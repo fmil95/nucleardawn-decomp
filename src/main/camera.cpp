@@ -8,6 +8,9 @@
 #include "main/event_screen.h"
 #include "scratch_stack.h"
 #include <libgte.h>
+#ifdef PLATFORM_PC
+#include <math.h>
+#endif
 
 struct ShakeKind
 {
@@ -111,6 +114,9 @@ inline void PlayCamera::func_8007B010()
     if (!isFixed)
     {
         func_80045694(&view, rot.vx, rot.vy, rot.vz);
+#ifdef PLATFORM_PC
+        nd_view_angles = &rot.vx;
+#endif
         view.SetTrans(&pos);
     }
     else
@@ -298,6 +304,49 @@ void PlayCamera::func_80079A48()
     }
 }
 
+#ifdef PLATFORM_PC
+/* Turns it along d. What the angles are short of is kept: far away it is a lot, and the pictures around it
+ * and what is in them would go in jumps. */
+static void LookAlong(SVec* rot, const Vec3* d, s32 distance)
+{
+    double rest;
+
+    rot->vy = nd_ratan2(d->x, d->z, &nd_turn_rest[1]);
+    rot->vx = -ratan2(d->y, distance);
+    nd_ratan2(d->y, distance, &rest);
+    nd_turn_rest[0] = -rest;
+    if (d->x != 0 || d->z != 0)
+    {
+        /* the distance is a whole number too */
+        double level = sqrt((double)d->x * d->x + (double)d->z * d->z);
+
+        rest = -atan2((double)d->y, level) * (2048 / 3.14159265358979323846) - rot->vx;
+        if (rest > -2 && rest < 2)
+        {
+            nd_turn_rest[0] = rest;
+        }
+    }
+    nd_turn_rest[2] = 0;
+}
+
+/* The angle was put at an end of what there is to see: nothing further than it. */
+static void KeepRest(s32 axis, s32 isThere, s32 side)
+{
+    if (!isThere || nd_turn_rest[axis] * side < 0)
+    {
+        nd_turn_rest[axis] = 0;
+    }
+}
+
+/* It went a quarter of `way`, rounded down. */
+static void EaseRest(s32 axis, double old, s32 way)
+{
+    double rest = old + (way + nd_turn_rest[axis] - old) / 4 - (way >> 2);
+
+    nd_turn_rest[axis] = rest > 8 || rest < -8 ? 0 : rest;
+}
+#endif
+
 inline void PlayCamera::func_8007AE84()
 {
 }
@@ -313,8 +362,12 @@ inline void PlayCamera::func_8007AD9C()
 
         s32 distance = SquareRoot0(d.x * d.x + d.z * d.z);
 
+#ifdef PLATFORM_PC
+        LookAlong(&rot, &d, distance);
+#else
         rot.vy = ratan2(d.x, d.z);
         rot.vx = -ratan2(d.y, distance);
+#endif
         rot.vz = roll & 0xFFF;
     }
     D_800C7660->func_80030EFC();
@@ -353,8 +406,12 @@ void PlayCamera::func_8007A180()
 
         s32 distance = SquareRoot0(d.x * d.x + d.z * d.z);
 
+#ifdef PLATFORM_PC
+        LookAlong(&rot, &d, distance);
+#else
         rot.vy = ratan2(d.x, d.z);
         rot.vx = -ratan2(d.y, distance);
+#endif
         rot.vz = roll & 0xFFF;
     }
     D_800C7660->func_80030EFC();
@@ -416,8 +473,14 @@ void PlayCamera::func_8007A408()
 
             s32 distance = SquareRoot0(d.x * d.x + d.z * d.z);
 
+#ifdef PLATFORM_PC
+            double oldRest[3] = { nd_turn_rest[0], nd_turn_rest[1], nd_turn_rest[2] };
+
+            LookAlong(&rot, &d, distance);
+#else
             rot.vy = ratan2(d.x, d.z);
             rot.vx = -ratan2(d.y, distance);
+#endif
             rot.vz = roll;
 
             s16 xEdge = 0x1C0;
@@ -442,6 +505,9 @@ void PlayCamera::func_8007A408()
             if (angle <= low + xEdge)
             {
                 rot.vx = xEdge + (middle + lowAngle);
+#ifdef PLATFORM_PC
+                KeepRest(0, angle == low + xEdge, 1);
+#endif
                 PrintDebug(1, 255, "CAMERA X UNDER\n");
             }
             else
@@ -451,6 +517,9 @@ void PlayCamera::func_8007A408()
                 if (angle >= high - xEdge)
                 {
                     rot.vx = middle + highAngle - xEdge;
+#ifdef PLATFORM_PC
+                    KeepRest(0, angle == high - xEdge, -1);
+#endif
                     PrintDebug(1, 255, "CAMERA X OVER\n");
                 }
             }
@@ -461,6 +530,9 @@ void PlayCamera::func_8007A408()
             if (angle <= low + yEdge)
             {
                 rot.vy = yEdge + (middle + lowAngle);
+#ifdef PLATFORM_PC
+                KeepRest(1, angle == low + yEdge, 1);
+#endif
                 PrintDebug(1, 255, "CAMERA Y UNDER\n");
             }
             else
@@ -470,6 +542,9 @@ void PlayCamera::func_8007A408()
                 if (angle >= high - yEdge)
                 {
                     rot.vy = middle + highAngle - yEdge;
+#ifdef PLATFORM_PC
+                    KeepRest(1, angle == high - yEdge, -1);
+#endif
                     PrintDebug(1, 255, "CAMERA Y OVER\n");
                 }
             }
@@ -482,6 +557,12 @@ void PlayCamera::func_8007A408()
                 rot.vx = old.vx + ((s16)x >> 2);
                 rot.vy = old.vy + ((s16)y >> 2);
                 rot.vz = old.vz + ((s16)z >> 2);
+#ifdef PLATFORM_PC
+                /* the quarter of the way, with what the angles before and those to go to are short of */
+                EaseRest(0, oldRest[0], (s16)x);
+                EaseRest(1, oldRest[1], (s16)y);
+                EaseRest(2, oldRest[2], (s16)z);
+#endif
             }
             D_800CC5F4 = 20;
             if (!(frame & 0x7F))
@@ -510,6 +591,9 @@ void PlayCamera::func_8007A408()
     {
         s32 x = panorama->rot.vx;
 
+#ifdef PLATFORM_PC
+        nd_turn_rest[0] = nd_turn_rest[1] = nd_turn_rest[2] = 0;
+#endif
         rot.vx = D_800CC600 - x;
         rot.vy = panorama->rot.vy;
         rot.vz = panorama->rot.vz;
@@ -606,6 +690,9 @@ inline s32 CameraEnd::Update()
     if (camera->mode == PlayCamera::ePanorama && camera->panorama != NULL && camera->panorama->loaded)
     {
         SetScratchStack(SCRATCH_END);
+#ifdef PLATFORM_PC
+        nd_view_angles = &rot.vx;
+#endif
         camera->panorama->func_80088924(&rot);
         ResetScratchStack();
     }
