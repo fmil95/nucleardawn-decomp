@@ -94,6 +94,9 @@ void PanTable::func_80046B84()
 
         if ((obj->flags & 1) && obj->resource.info != NULL && obj->model != NULL)
         {
+#ifdef PLATFORM_PC
+            psx_tween_task(obj);
+#endif
             if (obj->node != NULL)
             {
                 Matrix33 light;

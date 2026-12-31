@@ -165,6 +165,9 @@ void func_8004D9D4(ViewPoint* view, Matrix* camera, s32)
     gte_rtirtr();
     gte_SetGteTrans();
     gte_ReadRotMatrix(view);
+#ifdef PLATFORM_PC
+    psx_tween_view(view, (const long*)&view->pos);
+#endif
 }
 
 #define SPLIT(value, high, low)              \

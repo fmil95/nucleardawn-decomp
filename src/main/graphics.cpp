@@ -37,6 +37,20 @@ extern "C" void func_8002DB28(RECT* area, u8 r, u8 g, u8 b)
         ClearImage(&wide, r, g, b);
     }
 #endif
+#ifdef PLATFORM_PC
+    if (psx_tween_on() && area->x == 0 && area->y == 0 && area->w == 320)
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            RECT picture;
+            int x, y;
+
+            psx_wide_buffer(i, &x, &y);
+            setRECT(&picture, x, y, WIDE_W(320), 240);
+            ClearImage(&picture, r, g, b);
+        }
+    }
+#endif
     if (area->h < 0x200)
     {
         ClearImage(area, r, g, b);

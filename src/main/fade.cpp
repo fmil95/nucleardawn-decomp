@@ -69,6 +69,9 @@ void Fade::func_800447B4()
     DRAWENV draw;
     DRAWENV old;
 
+#ifdef PLATFORM_PC
+    psx_pictures_over();
+#endif
     GetDispEnv(&disp);
     GetDrawEnv(&draw);
     old = draw;

@@ -119,6 +119,9 @@ inline MovieTask::MovieTask(s32 newNo, s32 newOptions) : Screen(2)
     no = newNo;
     options = newOptions;
     D_800C81AE++;
+#ifdef PLATFORM_PC
+    nd_movie++;
+#endif
     file = D_800C8024[D_800C8034[newNo].file];
     start = D_800C8034[newNo].start;
     length = D_800C8034[newNo].length;
@@ -132,6 +135,9 @@ inline MovieTask::MovieTask(s32 newNo, s32 newOptions) : Screen(2)
 inline MovieTask::~MovieTask()
 {
     D_800C81AE--;
+#ifdef PLATFORM_PC
+    nd_movie--;
+#endif
     D_800C7654->Show();
 }
 

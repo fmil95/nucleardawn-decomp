@@ -1,6 +1,10 @@
 #pragma implementation "draw_node.h"
 
 #include "main/draw_node.h"
+#ifdef PLATFORM_PC
+#include "main/system.h"
+#include "main/screen.h"
+#endif
 
 DrawNode* D_800C7658 = NULL;
 
@@ -59,6 +63,12 @@ extern "C" void func_8002EF44()
     DrawNode* node = D_800C7658;
     DrawNode* first = node;
 
+#ifdef PLATFORM_PC
+    /* one more picture between two steps when there are 30 of them a second */
+    int isHalf = D_800C6904 != NULL && D_800C6904->delay == 1;
+
+    psx_pictures_begin(nd_wide || (isHalf && D_800C6904->previous != NULL && !nd_movie), isHalf);
+#endif
     if (node != NULL)
     {
         do
@@ -72,6 +82,9 @@ extern "C" void func_8002EF44()
             node = (DrawNode*)node->prev;
         } while (node != first);
     }
+#ifdef PLATFORM_PC
+    psx_pictures_end();
+#endif
 }
 
 DrawNode::~DrawNode()

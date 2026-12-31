@@ -9,6 +9,10 @@ Task* Task::func_8002D1A8(Task* task, u32 newId)
     {
         Task* first = GetChild();
 
+#ifdef PLATFORM_PC
+        psx_tween_new(task);
+#endif
+
         if (first != NULL)
         {
             Task* p = first;
@@ -63,6 +67,9 @@ s32 Task::func_8002D2C0()
     {
         if (IsEnabled())
         {
+#ifdef PLATFORM_PC
+            psx_tween_task(this);
+#endif
             state = Update();
             func_8002D470();
             if (state != 0)
@@ -148,6 +155,9 @@ void Task::func_8002D470()
                 break;
             }
         }
+#ifdef PLATFORM_PC
+        psx_tween_task(this); /* it may draw more */
+#endif
     }
 }
 

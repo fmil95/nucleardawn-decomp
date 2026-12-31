@@ -35,6 +35,9 @@ void Screen::func_8001FD9C()
 #endif
     previous = D_800C6904;
     D_800C6904 = this;
+#ifdef PLATFORM_PC
+    psx_tween_stop();
+#endif
     if (previous != NULL)
     {
         previous->func_80020288();
@@ -54,8 +57,14 @@ void Screen::func_8001FD9C()
         {
             flags |= 1;
         }
+#ifdef PLATFORM_PC
+        psx_tween_begin();
+#endif
         updateResult = Update();
         func_8002D470();
+#ifdef PLATFORM_PC
+        psx_tween_end();
+#endif
         DrawSync(0);
         isDrawing = 1;
         while (isDrawing)
@@ -89,6 +98,7 @@ void Screen::func_8001FD9C()
     D_800C6904 = previous;
 #ifdef PLATFORM_PC
     nd_wide_set(wasWide);
+    psx_tween_stop();
 #endif
 }
 

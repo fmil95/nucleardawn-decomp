@@ -130,6 +130,12 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view)
         slice->corners[2].vy += y;
         slice->corners[3].vx += x;
         slice->corners[3].vy += y;
+#ifdef PLATFORM_PC
+        for (s32 i = 0; i < 4; i++)
+        {
+            psx_tween_far(*(u32*)&slice->corners[i], h);
+        }
+#endif
         slice++;
     }
     slice--;

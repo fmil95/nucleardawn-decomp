@@ -440,22 +440,22 @@ inline s32 GroundQuad::IsVisible()
         s32 sides = ((*(s32*)&vertex->near.z & 0xFFFF) < 0x45) << 4;
         s32 x = vertex->screen.x;
 
-        if (x < WIDE_X(-160))
+        if (x < WIDE_X(-160) - SEEN_MORE)
         {
             sides |= 1;
         }
-        else if (x > WIDE_X(160))
+        else if (x > WIDE_X(160) + SEEN_MORE)
         {
             sides |= 2;
         }
 
         s32 y = vertex->screen.y;
 
-        if (y < -120)
+        if (y < -120 - SEEN_MORE)
         {
             sides |= 4;
         }
-        else if (y > 120)
+        else if (y > 120 + SEEN_MORE)
         {
             sides |= 8;
         }
@@ -726,6 +726,9 @@ static inline void Turn(const Vec3& v, Vec3* out)
 
 void Ground::func_80034888(ObjList* objects, Vec3* pos)
 {
+#ifdef PLATFORM_PC
+    psx_pictures_cover();
+#endif
     gte_ReadRot(VIEW_TURN);
     TransposeMatrix(VIEW_TURN, VIEW_INVERSE);
 

@@ -20,6 +20,7 @@ typedef unsigned int u32;
 #define PSX_WORK(addr) (addr)
 /* Places at the edges of the screen, that a wider one has further out */
 #define WIDE_X(x) x
+#define SEEN_MORE 0
 #define WIDE_XY(xy) xy
 #define WIDE_W(w) w
 #define SIDE_X(x) x
