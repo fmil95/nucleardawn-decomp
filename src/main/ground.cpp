@@ -430,11 +430,11 @@ inline s32 GroundQuad::IsVisible()
         s32 sides = ((*(s32*)&vertex->near.z & 0xFFFF) < 0x45) << 4;
         s32 x = vertex->screen.x;
 
-        if (x < -160)
+        if (x < WIDE_X(-160))
         {
             sides |= 1;
         }
-        else if (x > 160)
+        else if (x > WIDE_X(160))
         {
             sides |= 2;
         }

@@ -112,6 +112,10 @@ void HeartMonitor::DrawLines()
         PrimXY xy[2];
         xy[0] = beats[i][0];
         xy[1] = beats[i][1];
+#ifdef PLATFORM_PC
+        xy[0].x = SIDE_X(xy[0].x);
+        xy[1].x = SIDE_X(xy[1].x);
+#endif
         LinePrim* line = &lines[i][D_800C8004->table.buffer & 1];
         HealthColor* color = &D_800CEA54[health];
         line->SetRGB(color->r * (u8)lights[i] >> 7, color->g * (u8)lights[i] >> 7, color->b * (u8)lights[i] >> 7);
@@ -150,9 +154,9 @@ void HeartMonitor::DrawParts()
     }
     half = (s8)heights[MAIN] * scale >> 12;
     s32 y = places[MAIN].y + ((0x1000 - scale) * 9 >> 12);
-    xy[0].x = xy[2].x = places[MAIN].x;
+    xy[0].x = xy[2].x = SIDE_X(places[MAIN].x);
     xy[0].y = xy[1].y = y - half;
-    xy[1].x = xy[3].x = places[MAIN].x + (s8)widths[MAIN];
+    xy[1].x = xy[3].x = SIDE_X(places[MAIN].x) + (s8)widths[MAIN];
     xy[2].y = xy[3].y = y;
     poly->SetXY(xy);
     OrderTable* table = &D_800C8004->table;
@@ -174,8 +178,8 @@ void HeartMonitor::DrawParts()
     for (s32 i = BACK; i < MAX_PARTS; i++)
     {
         half = (s8)heights[i] * scale >> 12;
-        xy[0].x = xy[2].x = places[i].x;
-        xy[1].x = xy[3].x = places[i].x + (s8)widths[i];
+        xy[0].x = xy[2].x = SIDE_X(places[i].x);
+        xy[1].x = xy[3].x = SIDE_X(places[i].x) + (s8)widths[i];
         xy[0].y = xy[1].y = places[i].y - half;
         xy[2].y = xy[3].y = places[i].y + half;
         if (i == BACK)

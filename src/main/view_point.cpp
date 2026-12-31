@@ -38,6 +38,9 @@ void ViewPoint::func_8004D644(u32 zoom, u32 newDistance, s32 newNear, s32 newFar
     SVec origin;
     SVec corners[4];
 
+#ifdef PLATFORM_PC
+    x = x * WIDE_W(320) / 320;
+#endif
     origin.Set(0, 0, 0);
     corners[1].vx = corners[0].vx = -x;
     corners[3].vx = corners[2].vx = x;

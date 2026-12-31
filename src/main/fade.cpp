@@ -155,8 +155,8 @@ Fade::Fade(Task* parent, s32 id) : Task(parent, id, 2)
     D_800C8BD4 = 0;
     buffer = 0;
     setTile(&tiles[0]);
-    setXY0(&tiles[0], -160, -120);
-    setWH(&tiles[0], 320, 240);
+    setXY0(&tiles[0], WIDE_X(-160), -120);
+    setWH(&tiles[0], WIDE_W(320), 240);
     setRGB0(&tiles[0], 0, 0, 0);
     setSemiTrans(&tiles[0], 1);
     tiles[1] = tiles[0];

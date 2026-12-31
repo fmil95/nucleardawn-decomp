@@ -18,6 +18,12 @@ typedef unsigned int u32;
 #define PSX_LOW_RAM(addr) (addr)
 /* The memory of the programs of the stages, which is for buffers when none of it is needed */
 #define PSX_WORK(addr) (addr)
+/* Places at the edges of the screen, that a wider one has further out */
+#define WIDE_X(x) x
+#define WIDE_XY(xy) xy
+#define WIDE_W(w) w
+#define SIDE_X(x) x
+#define YAW_EDGE(min, max) 0x240
 /* A pointer that is still a place in its file */
 #define IS_OFFSET(value) (!((u32)(value) & 0x80000000))
 #endif

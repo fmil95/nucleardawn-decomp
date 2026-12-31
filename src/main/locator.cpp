@@ -165,6 +165,9 @@ void Locator::DrawAll()
     }
     s32 x = out.t[0] / 140 - 136;
     s32 y = out.t[2] / range - 74;
+#ifdef PLATFORM_PC
+    x += SIDE_X(-136) + 136;
+#endif
     xy[0].x += x;
     xy[1].x += x;
     xy[2].x += x;
@@ -180,9 +183,9 @@ void Locator::DrawAll()
 
     for (s32 i = 0; i < 2; i++)
     {
-        xy[0].x = xy[2].x = places[i].x;
+        xy[0].x = xy[2].x = SIDE_X(places[i].x);
         xy[0].y = xy[1].y = places[i].y - (s8)heights[i];
-        xy[1].x = xy[3].x = places[i].x + (s8)widths[i];
+        xy[1].x = xy[3].x = SIDE_X(places[i].x) + (s8)widths[i];
         xy[2].y = xy[3].y = places[i].y;
         if (i <= PICTURE)
         {
@@ -224,10 +227,10 @@ void Locator::DrawAll()
         name = D_800CE93C[D_800CA2E4->func_80064480()];
     }
     SetDebugTable(&D_800C8004->table, 10);
-    s32 left = -143;
+    s32 left = SIDE_X(-143);
     if (name[2] != 0)
     {
-        left = -147;
+        left = SIDE_X(-147);
     }
     if (D_800C8014 != NULL)
     {

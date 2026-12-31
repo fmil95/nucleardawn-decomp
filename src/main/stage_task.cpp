@@ -806,6 +806,9 @@ void StageTask::func_8003E5A4(s32 no)
 
 StageTask::~StageTask()
 {
+#ifdef PLATFORM_PC
+    nd_wide_set(0);
+#endif
     if (demoData != NULL)
     {
         free3(demoData);
@@ -817,6 +820,9 @@ StageTask::~StageTask()
 StageTask::StageTask(MainProgram* program, s32 id, s32 kind, s32 demo) : Task(program, id, 2)
 {
     D_800CA2E4 = NULL;
+#ifdef PLATFORM_PC
+    nd_wide_set(1);
+#endif
     this->program = program;
     program->stageState = 0;
     this->kind = kind;

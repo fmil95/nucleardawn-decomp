@@ -118,6 +118,10 @@ void ScreenFade::func_8004E5A0(s16 inner, s16 outer, s32 x, s32 top, s32 bottom)
     s16 y0 = top - 120;
     s16 x1 = 160 - x;
     s16 y1 = 120 - bottom;
+#ifdef PLATFORM_PC
+    x0 = x0 * WIDE_W(320) / 320;
+    x1 = x1 * WIDE_W(320) / 320;
+#endif
 
     for (s32 i = 0; i < 4; i++)
     {
@@ -136,23 +140,23 @@ void ScreenFade::func_8004E5A0(s16 inner, s16 outer, s32 x, s32 top, s32 bottom)
             poly = polys2[1];
             break;
         }
-        poly[0].SetXY0(-160, -120);
-        poly[0].SetXY1(160, -120);
+        poly[0].SetXY0(WIDE_X(-160), -120);
+        poly[0].SetXY1(WIDE_X(160), -120);
         poly[0].SetXY2(x0, y0);
         poly[0].SetXY3(x1, y0);
         poly[0].SetSemiTrans();
-        poly[1].SetXY0(160, 120);
-        poly[1].SetXY1(-160, 120);
+        poly[1].SetXY0(WIDE_X(160), 120);
+        poly[1].SetXY1(WIDE_X(-160), 120);
         poly[1].SetXY2(x1, y1);
         poly[1].SetXY3(x0, y1);
         poly[1].SetSemiTrans();
-        poly[2].SetXY0(-160, 120);
-        poly[2].SetXY1(-160, -120);
+        poly[2].SetXY0(WIDE_X(-160), 120);
+        poly[2].SetXY1(WIDE_X(-160), -120);
         poly[2].SetXY2(x0, y1);
         poly[2].SetXY3(x0, y0);
         poly[2].SetSemiTrans();
-        poly[3].SetXY0(160, -120);
-        poly[3].SetXY1(160, 120);
+        poly[3].SetXY0(WIDE_X(160), -120);
+        poly[3].SetXY1(WIDE_X(160), 120);
         poly[3].SetXY2(x1, y0);
         poly[3].SetXY3(x1, y1);
         poly[3].SetSemiTrans();

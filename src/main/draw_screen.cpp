@@ -7,6 +7,17 @@ static s32 D_800D52E4; /* half picture that is not shown, for the tall screens *
 
 DrawScreen* D_800C7654 = NULL;
 
+#ifdef PLATFORM_PC
+/* The place of the pictures is another (port: wide.c) */
+extern "C" void nd_screen_changed(void)
+{
+    if (D_800C7654 != NULL)
+    {
+        D_800C7654->changed = 2;
+    }
+}
+#endif
+
 inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h)
 {
     area->x = x;
@@ -47,6 +58,14 @@ void Viewport::func_8002E7F4(s32 no)
     env->b0 = back.b;
     env->dtd = IsDithered();
     env->dfe = IsDrawnOnScreen();
+#ifdef PLATFORM_PC
+    if (nd_wide && width <= 320 && height <= 240)
+    {
+        nd_wide_area(offset[no].y >= 240, &env->clip);
+        env->ofs[0] = env->clip.x + env->clip.w / 2;
+        env->ofs[1] = env->clip.y + env->clip.h / 2;
+    }
+#endif
 }
 
 inline s32 DrawScreen::NeedsBothFields()
@@ -72,6 +91,12 @@ inline void DrawScreen::SetDisplay(s32 no)
     env->screen.h = area.h;
     env->isinter = NeedsBothFields();
     env->isrgb24 = Is24Bit();
+#ifdef PLATFORM_PC
+    if (nd_wide && width == 320 && height == 240)
+    {
+        nd_wide_area(offset[no ^ 1].y >= 240, &env->disp);
+    }
+#endif
 }
 
 u32* DrawScreen::GetOrderTable()

@@ -157,6 +157,21 @@ extern const s8 D_800180C4[4][2];
         n = 0; \
     }
 
+#ifdef PLATFORM_PC
+/* Columns more at each side, for a wider picture */
+inline s32 WiderColumns(s32 width)
+{
+    if (nd_side != 0)
+    {
+        width += nd_side <= 96 ? 2 : 4;
+        width = width > 16 ? 16 : width;
+    }
+    return width;
+}
+#else
+#define WiderColumns(width) width
+#endif
+
 s32 Panorama::func_80088924(SVec* angles)
 {
     enum { PIECES = 64 };
@@ -214,7 +229,7 @@ s32 Panorama::func_80088924(SVec* angles)
                 break;
             }
 
-            s32 width = D_80018044[isStill][row];
+            s32 width = WiderColumns(D_80018044[isStill][row]);
 
             for (s32 k = -width; k <= width; k++)
             {
@@ -239,7 +254,7 @@ s32 Panorama::func_80088924(SVec* angles)
                 break;
             }
 
-            s32 width = D_80018044[isStill][row];
+            s32 width = WiderColumns(D_80018044[isStill][row]);
 
             for (s32 k = -width; k <= width; k++)
             {
@@ -259,7 +274,7 @@ s32 Panorama::func_80088924(SVec* angles)
             break;
         }
 
-        s32 width = D_80018044[isStill][row];
+        s32 width = WiderColumns(D_80018044[isStill][row]);
 
         for (s32 k = -width; k <= width; k++)
         {
@@ -273,6 +288,46 @@ s32 Panorama::func_80088924(SVec* angles)
 
     /* Places on the screen of the points that are visible */
     i = 0;
+#ifdef PLATFORM_PC
+    if (nd_side != 0)
+    {
+        /* One by one: below, three go together, and one of them that is behind the camera
+         * takes away pieces that a wider picture shows */
+        u32 before = 0;
+        u32 lost[STEPS + 1];
+
+        rows[STEPS - 1] = 0;
+        for (i = 0; i < STEPS; i++)
+        {
+            u32 used = rows[i] | before;
+
+            before = rows[i];
+            used |= used << 1 | used >> 31;
+            lost[i] = 0;
+            for (s32 j = 0; j < STEPS - 1; j++)
+            {
+                if (used >> j & 1)
+                {
+                    gte_ldv0(&points[i][j]);
+                    gte_rtps();
+                    gte_stsxy(&screen[i][j]);
+                    gte_stflg(&flag);
+                    if (flag < 0)
+                    {
+                        lost[i] |= 1u << j;
+                    }
+                }
+            }
+            screen[i][STEPS - 1] = screen[i][0];
+            lost[i] |= lost[i] >> 1 | lost[i] << 31;
+        }
+        for (i = 0; i < STEPS - 1; i++)
+        {
+            rows[i] &= ~(lost[i] | lost[i + 1]);
+        }
+        i = STEPS;
+    }
+#endif
     while (1)
     {
         if (!(i < STEPS))
@@ -703,6 +758,9 @@ Panorama::Panorama(OrderTable* newOt, void* newBuffer, s32 newSize)
     if (buffer == NULL)
     {
         count = 620;
+#ifdef PLATFORM_PC
+        count *= 2; /* for a wider picture */
+#endif
     }
     else
     {

@@ -46,6 +46,9 @@ void PacketTable::func_80046990(s32 size, u32* memory)
 void PacketTable::func_80046A00(s32 size)
 {
     func_80046934();
+#ifdef PLATFORM_PC
+    size *= 2; /* a wider view has more in it */
+#endif
     packets[0] = (u32*)malloc3(size * 2 * sizeof(u32));
     packets[1] = packets[0] + size;
     packet = packets[GetBuffer()];

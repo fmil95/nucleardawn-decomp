@@ -58,9 +58,9 @@ void TextRoll::Init(s32 a, s32 ncolorNo, const char** nlines, s32 nduration)
     }
 
     {
-        s16 left = -(D_800E3B40.x / 2);
+        s16 left = WIDE_X(-(D_800E3B40.x / 2));
         s16 top = -(D_800E3B40.y / 2);
-        s16 right = left + D_800E3B40.x;
+        s16 right = left + WIDE_W(D_800E3B40.x);
         s16 end = top + D_800E3B40.y;
         SetRect(v[0], v[1], v[2], v[3], left, top, right, end);
         for (s32 i = 0; i < 2; i++)
@@ -71,9 +71,9 @@ void TextRoll::Init(s32 a, s32 ncolorNo, const char** nlines, s32 nduration)
         }
     }
     {
-        s16 left = -(D_800E3B40.x / 2);
+        s16 left = WIDE_X(-(D_800E3B40.x / 2));
         s16 top = -(D_800E3B40.y / 2);
-        s16 right = left + D_800E3B40.x;
+        s16 right = left + WIDE_W(D_800E3B40.x);
         s16 end = top + D_800E3B30.y;
         SetRect(v[0], v[1], v[2], v[3], left, top, right, end);
         for (s32 i = 0; i < 2; i++)
@@ -84,9 +84,9 @@ void TextRoll::Init(s32 a, s32 ncolorNo, const char** nlines, s32 nduration)
         }
     }
     {
-        s16 left = -(D_800E3B40.x / 2);
+        s16 left = WIDE_X(-(D_800E3B40.x / 2));
         s16 bottom = D_800E3B40.y / 2;
-        s16 right = left + D_800E3B40.x;
+        s16 right = left + WIDE_W(D_800E3B40.x);
         s16 end = D_800E3B30.y * 2 - bottom;
         SetRect(v[0], v[1], v[2], v[3], left, bottom, right, end);
         for (s32 i = 0; i < 2; i++)
@@ -97,10 +97,10 @@ void TextRoll::Init(s32 a, s32 ncolorNo, const char** nlines, s32 nduration)
         }
     }
     {
-        v[0].Set(-160, -120);
-        v[1].Set(-160, 120);
-        v[2].Set(160, -120);
-        v[3].Set(160, 120);
+        v[0].Set(WIDE_X(-160), -120);
+        v[1].Set(WIDE_X(-160), 120);
+        v[2].Set(WIDE_X(160), -120);
+        v[3].Set(WIDE_X(160), 120);
         for (s32 i = 0; i < 2; i++)
         {
             fade[i].SetXY(v[0], v[1], v[2], v[3]);

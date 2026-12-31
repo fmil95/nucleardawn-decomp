@@ -27,6 +27,12 @@ inline void Screen::func_80020280() {}
 
 void Screen::func_8001FD9C()
 {
+#ifdef PLATFORM_PC
+    int wasWide = nd_wide;
+
+    nd_wide_set(nd_wide && nd_wide_next);
+    nd_wide_next = 0;
+#endif
     previous = D_800C6904;
     D_800C6904 = this;
     if (previous != NULL)
@@ -81,6 +87,9 @@ void Screen::func_8001FD9C()
         previous->func_80020280();
     }
     D_800C6904 = previous;
+#ifdef PLATFORM_PC
+    nd_wide_set(wasWide);
+#endif
 }
 
 Game::Game(s32 frames) : Screen(frames)

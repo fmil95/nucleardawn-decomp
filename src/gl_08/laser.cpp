@@ -224,11 +224,11 @@ void Laser::DrawBeam()
                 }
                 else
                 {
-                    if (xy[0].x > -160 && xy[0].x < 160)
+                    if (xy[0].x > WIDE_X(-160) && xy[0].x < WIDE_X(160))
                     {
                         isOpen = 0;
                     }
-                    else if (xy[1].x > -160 && xy[1].x < 160)
+                    else if (xy[1].x > WIDE_X(-160) && xy[1].x < WIDE_X(160))
                     {
                         isOpen = 0;
                     }

@@ -123,10 +123,10 @@ void MessageWindow::func_800963C4(s32 newMode, s32 newShadeType, const char** ne
         SetDrawTPage(&blend[i], 0, 1, 0x40);
         i++;
     }
-    xy[0].Set(-160, -120);
-    xy[1].Set(-160, 120);
-    xy[2].Set(160, -120);
-    xy[3].Set(160, 120);
+    xy[0].Set(WIDE_X(-160), -120);
+    xy[1].Set(WIDE_X(-160), 120);
+    xy[2].Set(WIDE_X(160), -120);
+    xy[3].Set(WIDE_X(160), 120);
     s32 j = 0;
     while (1)
     {

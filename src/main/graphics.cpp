@@ -24,6 +24,19 @@ extern "C" void func_8002DA2C(RECT* area, u8 r, u8 g, u8 b)
 
 extern "C" void func_8002DB28(RECT* area, u8 r, u8 g, u8 b)
 {
+#ifdef PLATFORM_PC
+    if (nd_wide && area->x == 0 && area->y == 0 && area->w == 320)
+    {
+        RECT wide;
+
+        setRECT(&wide, 0, 0, 320, 240);
+        nd_wide_area(0, &wide);
+        ClearImage(&wide, r, g, b);
+        setRECT(&wide, 0, 240, 320, 240);
+        nd_wide_area(1, &wide);
+        ClearImage(&wide, r, g, b);
+    }
+#endif
     if (area->h < 0x200)
     {
         ClearImage(area, r, g, b);

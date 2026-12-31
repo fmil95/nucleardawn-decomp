@@ -739,6 +739,9 @@ void CardMenu::func_800952EC()
         SVec2 offset;
 
         offset.Set(0, (D_800C7654->flags & 1) * 240 + height + 65);
+#ifdef PLATFORM_PC
+        nd_wide_place(D_800C7654->flags & 1, &offset.x, &offset.y);
+#endif
 
         OffsetPrim* offsetPrim = new (ot) OffsetPrim;
         SetDrawOffset(offsetPrim, (u_short*)&offset);
@@ -759,6 +762,9 @@ void CardMenu::func_800952EC()
         area.y = (D_800C7654->flags & 1) * 240 + top + 105;
         area.w = 320;
         area.h = bottom - top;
+#ifdef PLATFORM_PC
+        nd_wide_area(D_800C7654->flags & 1, &area);
+#endif
         SetDrawArea(areaPrim, &area);
 
         areaPrim->Add(ot->GetTag(0));

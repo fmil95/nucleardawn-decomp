@@ -74,17 +74,17 @@ PlayCamera::PlayCamera(Task* parent, s32 id, s32 endId) : Task(parent, id, 2)
     func_8007B010();
     end = new CameraEnd(this, parent, endId);
     func_8007AF14();
-    *(s32*)&light[0].xy0 = PackXY(-160, -120);
-    *(s32*)&light[0].xy1 = PackXY(160, -120);
-    *(s32*)&light[0].xy2 = PackXY(-160, 120);
-    *(s32*)&light[0].xy3 = PackXY(160, 120);
+    *(s32*)&light[0].xy0 = PackXY(WIDE_X(-160), -120);
+    *(s32*)&light[0].xy1 = PackXY(WIDE_X(160), -120);
+    *(s32*)&light[0].xy2 = PackXY(WIDE_X(-160), 120);
+    *(s32*)&light[0].xy3 = PackXY(WIDE_X(160), 120);
     light[0].SetRGB(32, 32, 32);
     light[0].SetSemiTrans();
     light[1] = light[0];
-    *(s32*)&dark[0].xy0 = PackXY(-160, -120);
-    *(s32*)&dark[0].xy1 = PackXY(160, -120);
-    *(s32*)&dark[0].xy2 = PackXY(-160, 120);
-    *(s32*)&dark[0].xy3 = PackXY(160, 120);
+    *(s32*)&dark[0].xy0 = PackXY(WIDE_X(-160), -120);
+    *(s32*)&dark[0].xy1 = PackXY(WIDE_X(160), -120);
+    *(s32*)&dark[0].xy2 = PackXY(WIDE_X(-160), 120);
+    *(s32*)&dark[0].xy3 = PackXY(WIDE_X(160), 120);
     dark[0].SetRGB(0, 0, 0);
     dark[0].SetSemiTrans();
     dark[1] = dark[0];
@@ -421,7 +421,7 @@ void PlayCamera::func_8007A408()
             rot.vz = roll;
 
             s16 xEdge = 0x1C0;
-            s16 yEdge = 0x240;
+            s16 yEdge = YAW_EDGE(panorama->data->yMin, panorama->data->yMax);
 
             if (abs(panorama->data->yMin) + abs(panorama->data->yMax) >= 0x1000)
             {

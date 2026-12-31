@@ -127,9 +127,9 @@ void StatusPanel::func_80097B58()
         {
             down = -24;
         }
-        xy[0].x = xy[2].x = pos[i].x;
+        xy[0].x = xy[2].x = SIDE_X(pos[i].x);
         xy[0].y = xy[1].y = pos[i].y + down;
-        xy[1].x = xy[3].x = pos[i].x + w;
+        xy[1].x = xy[3].x = SIDE_X(pos[i].x) + w;
         xy[2].y = xy[3].y = pos[i].y + heights[i] + down;
         if (i >= 11)
         {

@@ -7,10 +7,10 @@ ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2)
     s32 i;
 
     D_800E9AB8 = this;
-    *(u32*)&polys[0].xy0 = 0xFF88FF60;
-    *(u32*)&polys[0].xy1 = 0xFF8800A0;
-    *(u32*)&polys[0].xy2 = 0x0078FF60;
-    *(u32*)&polys[0].xy3 = 0x007800A0;
+    *(u32*)&polys[0].xy0 = WIDE_XY(0xFF88FF60);
+    *(u32*)&polys[0].xy1 = WIDE_XY(0xFF8800A0);
+    *(u32*)&polys[0].xy2 = WIDE_XY(0x0078FF60);
+    *(u32*)&polys[0].xy3 = WIDE_XY(0x007800A0);
     polys[0].SetSemiTrans();
     polys[1] = polys[0];
     for (i = 0; i < 2; i++)

@@ -1847,13 +1847,13 @@ void Scenario::func_8005B9D0(s32 isStart)
                 isTurning = 1;
                 D_800CC604.vy += D_800D848A >> 4;
             }
-            if (D_800CC604.vy < D_800CC5FC->yMin + 0x240)
+            if (D_800CC604.vy < D_800CC5FC->yMin + YAW_EDGE(D_800CC5FC->yMin, D_800CC5FC->yMax))
             {
-                D_800CC604.vy = D_800CC5FC->yMin + 0x240;
+                D_800CC604.vy = D_800CC5FC->yMin + YAW_EDGE(D_800CC5FC->yMin, D_800CC5FC->yMax);
             }
-            else if (D_800CC604.vy > D_800CC5FC->yMax - 0x240)
+            else if (D_800CC604.vy > D_800CC5FC->yMax - YAW_EDGE(D_800CC5FC->yMin, D_800CC5FC->yMax))
             {
-                D_800CC604.vy = D_800CC5FC->yMax - 0x240;
+                D_800CC604.vy = D_800CC5FC->yMax - YAW_EDGE(D_800CC5FC->yMin, D_800CC5FC->yMax);
             }
             if (isTurning == 1)
             {
@@ -4006,6 +4006,9 @@ s32 Scenario::func_800617B8(const char* const* text, s32 kind)
     s32 frames = VSync(-1);
     MessageScreen* screen = new MessageScreen((const char**)text, kind);
 
+#ifdef PLATFORM_PC
+    nd_wide_next = 1; /* the game is still there behind it */
+#endif
     screen->func_8001FD9C();
     delete screen;
     frames = VSync(-1) - frames;

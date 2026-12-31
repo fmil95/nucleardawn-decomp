@@ -175,7 +175,7 @@ void Panel::Draw2D()
     {
         poly = &polys[5][GetScreenTable()->buffer & 1];
         poly->SetRGB(color.r, color.g, color.b);
-        SetWords(poly, 0xFF88FF60, 0xFF8800A0, 0x0078FF60, 0x007800A0);
+        SetWords(poly, WIDE_XY(0xFF88FF60), WIDE_XY(0xFF8800A0), WIDE_XY(0x0078FF60), WIDE_XY(0x007800A0));
         poly->Add(GetScreenTable()->GetTag(8));
         if (color.r == 0)
         {
@@ -195,10 +195,10 @@ void Panel::Draw2D()
     SetBox(poly, -120, -98, -40, -74);
     poly->Add(table->GetTag(10));
     poly = &polys[0][prims->buffer & 1];
-    SetWords(poly, 0xFF880000, 0xFF8800A0, 0x00780000, 0x007800A0);
+    SetWords(poly, 0xFF880000, WIDE_XY(0xFF8800A0), 0x00780000, WIDE_XY(0x007800A0));
     poly->Add(table->GetTag(10));
     poly = &polys[1][prims->buffer & 1];
-    SetWords(poly, 0xFF88FF60, 0xFF880000, 0x0078FF60, 0x00780000);
+    SetWords(poly, WIDE_XY(0xFF88FF60), 0xFF880000, WIDE_XY(0x0078FF60), 0x00780000);
     poly->Add(table->GetTag(10));
     if (time == 0)
     {
