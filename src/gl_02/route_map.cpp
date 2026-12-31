@@ -1,4 +1,4 @@
-#include "route_map.h"
+#include "gl_02/route_map.h"
 
 const MapPicture MAP_PICTURES[] = {{249, 0x284C0000}};
 
@@ -17,7 +17,8 @@ const PrimXY MAP_BORDER[] = {{-120, -96}, {-108, -84}, {-120, 80}, {-108, 68}, {
 /* From the value to its double in 32 frames */
 inline s32 Pulse(s32 time, s32 value) { return time * value / 31 + value; }
 
-RouteMap::RouteMap(Task* parent, s32 id, s32 no, s32* newCount) : Task(parent, id, 2) {
+RouteMap::RouteMap(Task* parent, s32 id, s32 no, s32* newCount) : Task(parent, id, 2)
+{
     file = MAP_PICTURES[no].file;
     texture = MAP_PICTURES[no].texture;
     image = NULL;
@@ -28,7 +29,8 @@ RouteMap::RouteMap(Task* parent, s32 id, s32 no, s32* newCount) : Task(parent, i
     count = newCount;
 }
 
-void RouteMap::MakePrims() {
+void RouteMap::MakePrims()
+{
     Texture image;
 
     image.Load(texture);
@@ -59,7 +61,8 @@ void RouteMap::MakePrims() {
 
     const s8* route = (const s8*)D_800C5640->func_8001CE44(0x5C0);
     pointCount = D_800C5640->func_8001CD64(0x6A1);
-    for (s32 i = 0; i < pointCount; i++) {
+    for (s32 i = 0; i < pointCount; i++)
+    {
         PrimXY xy[4];
         const MapPoint* point = &MAP_POINTS[route[i]];
         s32 x = point->x;
@@ -74,7 +77,8 @@ void RouteMap::MakePrims() {
         points[i][0].SetRGB(0, 20, 31);
         points[i][1] = points[i][0];
     }
-    for (s32 i = 0; i < pointCount - 1; i++) {
+    for (s32 i = 0; i < pointCount - 1; i++)
+    {
         PrimXY xy[2];
         s32 from = route[i];
         s32 to = route[i + 1];
@@ -87,7 +91,8 @@ void RouteMap::MakePrims() {
         lines[i][0].SetRGB(0, 20, 31);
         lines[i][1] = lines[i][0];
     }
-    for (s32 i = 0; i < BORDERS; i++) {
+    for (s32 i = 0; i < BORDERS; i++)
+    {
         s32 next = (i * 2 + 2) & 7;
 
         borders[i][0].SetXY0(MAP_BORDER[i * 2].x, MAP_BORDER[i * 2].y);
@@ -105,14 +110,17 @@ void RouteMap::MakePrims() {
     modes[1] = modes[0];
 }
 
-s32 RouteMap::Update() {
+s32 RouteMap::Update()
+{
     s32 result = 0;
     s32 old = step;
     PadManager* pads = D_800C7634;
 
-    switch (old) {
+    switch (old)
+    {
     case eLoad:
-        if (*count == 1 && D_800C74D8->func_8003B760(file) == 7) {
+        if (*count == 1 && D_800C74D8->func_8003B760(file) == 7)
+        {
             image = new PackedImage(0x800EB000, D_800C74D8->func_8003BB30(file));
             MakePrims();
             FadeScreen(255, 0, 60, 0);
@@ -121,7 +129,8 @@ s32 RouteMap::Update() {
         break;
     case eShow:
         Show();
-        if (pads->pads->IsTriggered(0x800) || pads->pads->IsTriggered(0x40)) {
+        if (pads->pads->IsTriggered(0x800) || pads->pads->IsTriggered(0x40))
+        {
             step++;
         }
         break;
@@ -130,44 +139,54 @@ s32 RouteMap::Update() {
         step++;
     case eClose:
         Show();
-        if (frames >= 59) {
+        if (frames >= 59)
+        {
             result = 2;
         }
         break;
     }
-    if (old != step) {
+    if (old != step)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     total++;
     return result;
 }
 
-void RouteMap::Show() {
+void RouteMap::Show()
+{
     s32 buffer = total & 1;
 
-    for (s32 i = 0; i < pointCount; i++) {
+    for (s32 i = 0; i < pointCount; i++)
+    {
         s32 time = total & 31;
         s16 g = Pulse(time, 160);
         s16 b = Pulse(time, 255);
 
-        if (g > 255) {
+        if (g > 255)
+        {
             g = 255;
         }
-        if (b > 255) {
+        if (b > 255)
+        {
             b = 255;
         }
         points[i][buffer].SetRGB(0, g, b);
         points[i][buffer].Add(GetScreenTable()->GetTag(2));
     }
-    for (s32 i = 0; i < pointCount - 1; i++) {
+    for (s32 i = 0; i < pointCount - 1; i++)
+    {
         lines[i][buffer].SetRGB(0, 160, 255);
         lines[i][buffer].Add(GetScreenTable()->GetTag(2));
     }
     {
         OrderTable* table = GetScreenTable();
-        for (s32 i = 0; i < BORDERS; i++) {
+        for (s32 i = 0; i < BORDERS; i++)
+        {
             borders[i][buffer].Add(table->GetTag(2));
         }
     }
@@ -177,7 +196,8 @@ void RouteMap::Show() {
     pictures[1][buffer].Add(table->GetTag(2));
 }
 
-RouteMap::~RouteMap() {
+RouteMap::~RouteMap()
+{
     delete image;
     D_800C74D8->func_8003B848(file);
     ++*count;

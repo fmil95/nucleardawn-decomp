@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_08/talk.h"
 
 char D_800E72E8[] = "Don't shoot! I got some";
 char D_800E7300[] = "information. Someone";

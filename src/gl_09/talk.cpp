@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_09/talk.h"
 
 const char* D_800E73A0[] = { "What can I do to help?", NULL };
 const char* D_800E73C0[] = { "Where's the ambassador?", NULL };

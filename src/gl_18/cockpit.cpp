@@ -1,4 +1,4 @@
-#include "cockpit.h"
+#include "gl_18/cockpit.h"
 
 void LoadVertex(s32 xy, s32 z);
 inline s32 PackXY(s16 x, s16 y) { return (u16)x | y << 16; }
@@ -6,7 +6,8 @@ inline s32 PackXY(s16 x, s16 y) { return (u16)x | y << 16; }
 inline s32 PackXY(PrimXY* p) { return (u16)p->x | (u16)p->y << 16; }
 
 inline void SetCorners(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3, PrimXY& a, PrimXY& b, PrimXY& c,
-                       PrimXY& d) {
+                       PrimXY& d)
+{
     a.Set(x0, y0);
     b.Set(x1, y1);
     c.Set(x2, y2);
@@ -14,7 +15,8 @@ inline void SetCorners(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s
 }
 
 inline void SetCorners(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3, s16& ax, s16& ay, s16& bx, s16& by,
-                       s16& cx, s16& cy, s16& dx, s16& dy) {
+                       s16& cx, s16& cy, s16& dx, s16& dy)
+{
     ax = x0;
     ay = y0;
     bx = x1;
@@ -40,7 +42,8 @@ inline void SetCorners(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s
     }
 
 /* View of a model that is moved and turned */
-inline void SetModelView(MATRIX* view, Matrix* m) {
+inline void SetModelView(MATRIX* view, Matrix* m)
+{
     SetView(view);
     func_8004DF6C(view, *(Vec3*)m->t);
     func_8002FBF8(m);
@@ -48,14 +51,16 @@ inline void SetModelView(MATRIX* view, Matrix* m) {
 
 inline void WriteLine(TextLine* line, const char* text) { line->func_8003FDFC(text, -1); }
 
-inline void Move(PrimXY* xy, s32 x, s32 y) {
+inline void Move(PrimXY* xy, s32 x, s32 y)
+{
     xy->x += x;
     xy->y += y;
 }
 
 inline void AddPoly(PrimList& table, QuadPoly& poly, s32 pri) { poly.Add(table.GetTag(pri)); }
 
-struct PictureRect {
+struct PictureRect
+{
     s16 x;
     s16 y;
     s16 w;
@@ -77,7 +82,8 @@ static s32 trainFrame = 0;
 static s32 D_800E6ED4 = 0;
 
 CockpitScreen::CockpitScreen(s32 type, s32* resultPtr)
-    : EventScreen(type, resultPtr), viewport(255, 0, 0, 0, 240, 320, 240), list(254, 0x4000, 255, 16, 0xFFFB) {
+    : EventScreen(type, resultPtr), viewport(255, 0, 0, 0, 240, 320, 240), list(254, 0x4000, 255, 16, 0xFFFB)
+{
     viewport.SetMode(2);
     viewport.SetColor(32, 128, 128);
     viewport.SetPri(2);
@@ -109,9 +115,12 @@ CockpitScreen::CockpitScreen(s32 type, s32* resultPtr)
     cameraPos.y = -13527;
     cameraPos.z = -16128;
     isBeside = 1;
-    if (!D_800C5640->func_8001CD04(0x5E0)) {
+    if (!D_800C5640->func_8001CD04(0x5E0))
+    {
         time = 5400;
-    } else {
+    }
+    else
+    {
         time = D_800C5640->func_8001CD04(0x5E0);
     }
     LoadPictures();
@@ -120,7 +129,8 @@ CockpitScreen::CockpitScreen(s32 type, s32* resultPtr)
     SVec2 clut;
     clut.Set(0x240, 0x187);
     lines = (TextLine**)malloc3(sizeof(TextLine*) * LINES);
-    for (s32 i = 0; i < LINES; i++) {
+    for (s32 i = 0; i < LINES; i++)
+    {
         pos.x = 0x240;
         pos.y = 0x100 + i * 16;
         lines[i] = new TextLine(pos.x, pos.y, 15);
@@ -135,28 +145,37 @@ CockpitScreen::CockpitScreen(s32 type, s32* resultPtr)
     s16 right[BACKS] = { 120, 160, 160, 160 };
     s16 top[BACKS] = { 40, -120, -120, 78 };
     s16 bottom[BACKS] = { 104, 120, -82, 120 };
-    for (s32 no = 0; no < BACKS; no++) {
+    for (s32 no = 0; no < BACKS; no++)
+    {
         xy[0].Set(left[no], top[no]);
         xy[1].Set(left[no], bottom[no]);
         xy[2].Set(right[no], top[no]);
         xy[3].Set(right[no], bottom[no]);
-        for (s32 i = 0; i < 2; i++) {
-            if (no == 0) {
+        for (s32 i = 0; i < 2; i++)
+        {
+            if (no == 0)
+            {
                 backs[no][i].SetColor0(0, 0, 0);
                 backs[no][i].SetColor1(48, 80, 48);
                 backs[no][i].SetColor2(0, 0, 0);
                 backs[no][i].SetColor3(48, 80, 48);
-            } else if (no == 1) {
+            }
+            else if (no == 1)
+            {
                 backs[no][i].SetColor0(0, 0, 0);
                 backs[no][i].SetColor1(0, 0, 0);
                 backs[no][i].SetColor2(0, 0, 0);
                 backs[no][i].SetColor3(0, 0, 0);
-            } else if (no == 2) {
+            }
+            else if (no == 2)
+            {
                 backs[no][i].SetColor0(198, 198, 198);
                 backs[no][i].SetColor1(0, 0, 0);
                 backs[no][i].SetColor2(198, 198, 198);
                 backs[no][i].SetColor3(0, 0, 0);
-            } else {
+            }
+            else
+            {
                 backs[no][i].SetColor0(0, 0, 0);
                 backs[no][i].SetColor1(198, 198, 198);
                 backs[no][i].SetColor2(0, 0, 0);
@@ -173,53 +192,68 @@ CockpitScreen::CockpitScreen(s32 type, s32* resultPtr)
 inline s32 IsPressed(PadManager* pad, s32 key) { return pad->pads[0].trigger & key; }
 inline s32 IsConfirmed(PadManager* pad) { return IsPressed(pad, 0x20) || IsPressed(pad, 0x40); }
 
-void CockpitScreen::Step() {
+void CockpitScreen::Step()
+{
     static s32 helpState = 0; /* 1: shown, 2: done */
     static s32 helpTime = 0;
     s32 oldState = state;
     s16 oldNeedle = needle;
     PadManager* pad = D_800C7634;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         state = 1;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         DrawBack(1, brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (count > 30) {
+        if (count > 30)
+        {
             state = 3;
         }
         break;
-    case 3: {
+    case 3:
+    {
         s32 oldStep = demoStep;
         s32 oldGear = gear;
 
         lines[0]->func_8003FDDC();
         lines[1]->func_8003FDDC();
         lines[2]->func_8003FDDC();
-        switch (demoStep) {
+        switch (demoStep)
+        {
         case 0:
             gear = 0;
-            if (demoTime > 180) {
+            if (demoTime > 180)
+            {
                 gear = 0;
                 demoStep++;
-            } else if (demoTime > 30) {
+            }
+            else if (demoTime > 30)
+            {
                 gear = 3;
                 acceleration += 16;
-            } else if (demoTime > 20) {
+            }
+            else if (demoTime > 20)
+            {
                 gear = 2;
                 acceleration += 8;
-            } else if (demoTime > 10) {
+            }
+            else if (demoTime > 10)
+            {
                 gear = 1;
                 acceleration += 2;
             }
@@ -228,16 +262,23 @@ void CockpitScreen::Step() {
             break;
         case 1:
             gear = 0;
-            if (demoTime > 180) {
+            if (demoTime > 180)
+            {
                 gear = 0;
                 demoStep++;
-            } else if (demoTime > 30) {
+            }
+            else if (demoTime > 30)
+            {
                 gear = -3;
                 acceleration -= 16;
-            } else if (demoTime > 20) {
+            }
+            else if (demoTime > 20)
+            {
                 gear = -2;
                 acceleration -= 8;
-            } else if (demoTime > 10) {
+            }
+            else if (demoTime > 10)
+            {
                 gear = -1;
                 acceleration -= 2;
             }
@@ -245,66 +286,82 @@ void CockpitScreen::Step() {
             trainZ += 20;
             break;
         case 2:
-            if (demoTime > 90) {
+            if (demoTime > 90)
+            {
                 demoStep++;
             }
             SetText(D_800E6650);
             needle = 0x5000;
             break;
         case 3:
-            if (demoTime > 90) {
+            if (demoTime > 90)
+            {
                 demoStep++;
             }
             SetText(D_800E668C);
             break;
         case 4:
-            if (demoTime > 90) {
+            if (demoTime > 90)
+            {
                 demoStep++;
                 state = 5;
             }
             SetText(D_800E66C0);
             break;
         }
-        for (s32 i = 0; i < LINES; i++) {
+        for (s32 i = 0; i < LINES; i++)
+        {
             SetTextPos(lines[i], -128, 48 + i * 19);
             lines[i]->func_8003F898(&list, 0);
         }
-        if (oldGear != gear) {
-            if (oldGear < gear) {
+        if (oldGear != gear)
+        {
+            if (oldGear < gear)
+            {
                 D_800C8000->func_80035C20(0x188);
-            } else {
+            }
+            else
+            {
                 D_800C8000->func_80035C20(0x18C);
             }
         }
         needle += acceleration >> 6;
-        if (pad->pads[0].trigger & 0x20) {
+        if (pad->pads[0].trigger & 0x20)
+        {
             MessageBox* box = messageBox;
             question = D_800E66E8;
             box->func_800BEC2C(-128, 64, 2, 15, question, 0);
             state++;
         }
         demoTime++;
-        if (demoStep != oldStep) {
+        if (demoStep != oldStep)
+        {
             demoTime = 0;
         }
         break;
     }
     case 4:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             messageBox->func_800BF9D4();
             state++;
-        } else if (messageBox->answer == 1) {
+        }
+        else if (messageBox->answer == 1)
+        {
             messageBox->func_800BF9D4();
             state = 3;
         }
         break;
-    case 5: {
+    case 5:
+    {
         s16 brightness = count * 16;
-        if (brightness > 255) {
+        if (brightness > 255)
+        {
             brightness = 255;
         }
         DrawBack(1, brightness);
-        if (count > 16) {
+        if (count > 16)
+        {
             state++;
         }
         break;
@@ -325,33 +382,45 @@ void CockpitScreen::Step() {
         cameraPos.z = -16128;
         state++;
         break;
-    case 7: {
+    case 7:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         DrawBack(1, brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state = 10;
         }
         break;
     }
     case 10:
-        if (pad->pads[0].trigger & 0x1000) {
-            if (++gear > 4) {
+        if (pad->pads[0].trigger & 0x1000)
+        {
+            if (++gear > 4)
+            {
                 gear = 4;
-            } else {
+            }
+            else
+            {
                 D_800C8000->func_80035C20(0x188);
             }
         }
-        if (pad->pads[0].trigger & 0x4000) {
-            if (--gear < -4) {
+        if (pad->pads[0].trigger & 0x4000)
+        {
+            if (--gear < -4)
+            {
                 gear = -4;
-            } else {
+            }
+            else
+            {
                 D_800C8000->func_80035C20(0x18C);
             }
         }
-        switch (gear) {
+        switch (gear)
+        {
         case 4:
             acceleration += 32;
             break;
@@ -364,10 +433,12 @@ void CockpitScreen::Step() {
         case 1:
             acceleration += 2;
             break;
-        case 0: {
+        case 0:
+        {
             s16 old = acceleration;
             acceleration -= acceleration / 8;
-            if (old == acceleration) {
+            if (old == acceleration)
+            {
                 acceleration = 0;
             }
             break;
@@ -386,37 +457,45 @@ void CockpitScreen::Step() {
             break;
         }
         needle += acceleration >> 6;
-        if (steadyTime == 0) {
+        if (steadyTime == 0)
+        {
             needle -= slip;
         }
-        if (needle > 0x7800) {
+        if (needle > 0x7800)
+        {
             needle = 0x7800;
             acceleration = 0;
             steadyTime = 210;
         }
-        if (needle < 0x1E00) {
+        if (needle < 0x1E00)
+        {
             needle = 0x1E00;
             acceleration = 0;
             steadyTime = 210;
         }
-        if (helpState == 0 && distance < 75) {
+        if (helpState == 0 && distance < 75)
+        {
             helpState = 1;
             state = 10;
         }
-        if ((distance >= -25 && distance <= 22) && (needle >> 8 >= 75 && needle >> 8 <= 85)) {
+        if ((distance >= -25 && distance <= 22) && (needle >> 8 >= 75 && needle >> 8 <= 85))
+        {
             isBeside = 1;
             angleX = -857;
             cameraPos.x = -106;
             cameraPos.y = -13527;
             cameraPos.z = -16128;
-        } else {
+        }
+        else
+        {
             isBeside = 0;
             angleX = -828;
             cameraPos.x = -683;
             cameraPos.y = -23516;
             cameraPos.z = -16128;
         }
-        if ((distance >= -5 && distance <= 3) && (needle >> 8 >= 79 && needle >> 8 <= 82) && steadyTime - 150 < 150) {
+        if ((distance >= -5 && distance <= 3) && (needle >> 8 >= 79 && needle >> 8 <= 82) && steadyTime - 150 < 150)
+        {
             D_800C8000->func_80035C20(0x18A);
             lines[0]->func_8003FDDC();
             lines[1]->func_8003FDDC();
@@ -426,41 +505,55 @@ void CockpitScreen::Step() {
             state = 20;
             break;
         }
-        if (needle >> 8 >= 60 && needle >> 8 <= 90) {
+        if (needle >> 8 >= 60 && needle >> 8 <= 90)
+        {
             arrows |= 0x20;
-        } else {
+        }
+        else
+        {
             arrows &= ~0x10;
         }
-        if (oldNeedle == needle) {
+        if (oldNeedle == needle)
+        {
             steadyTime--;
-        } else {
+        }
+        else
+        {
             steadyTime = 210;
         }
-        if (steadyTime < 0) {
+        if (steadyTime < 0)
+        {
             steadyTime = 0;
         }
-        if (needle >> 8 < 78 || needle >> 8 > 82) {
-            if (steadyTime == 0) {
+        if (needle >> 8 < 78 || needle >> 8 > 82)
+        {
+            if (steadyTime == 0)
+            {
                 slip = 256;
-            } else {
+            }
+            else
+            {
                 slip = 0;
             }
         }
         break;
-    case 20: {
+    case 20:
+    {
         MessageBox* box = messageBox;
         box->func_800BEC2C(-128, 64, 2, 15, question, 0);
         state++;
         break;
     }
     case 21:
-        if (messageBox->answer != -1 || count >= 90) {
+        if (messageBox->answer != -1 || count >= 90)
+        {
             state = 999;
             result = 1;
             messageBox->func_800BF9D4();
         }
         break;
-    case 30: {
+    case 30:
+    {
         MessageBox* box = messageBox;
         box->func_800BEC2C(-128, 64, 2, 15, question, 0);
         arrows |= 8;
@@ -468,19 +561,24 @@ void CockpitScreen::Step() {
         break;
     }
     case 31:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             state = 10;
             messageBox->func_800BF9D4();
         }
         break;
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness > 255) {
+        if (brightness > 255)
+        {
             brightness = 255;
         }
         DrawBack(1, brightness);
-        if (count > 16) {
-            if (result == 0) {
+        if (count > 16)
+        {
+            if (result == 0)
+            {
                 time = 0;
             }
             SetScreenResult(this, result);
@@ -490,10 +588,13 @@ void CockpitScreen::Step() {
     }
     }
 
-    if (state >= 10) {
+    if (state >= 10)
+    {
         trainFrame++;
         trainZ = trainFrame * 32000 / 59 + 238400;
-    } else {
+    }
+    else
+    {
         trainZ += (needle >> 8) * 400 / 59;
     }
     z += (needle >> 8) * 400 / 59;
@@ -506,34 +607,44 @@ void CockpitScreen::Step() {
     SetCamera(newZ + 12600);
     DrawGround(newZ);
     DrawOwnTrain(newZ);
-    if (distance >= -124 && distance <= 469) {
+    if (distance >= -124 && distance <= 469)
+    {
         DrawTrain(newTrainZ);
     }
     DrawGear();
     DrawDistance();
-    if (state > 5) {
+    if (state > 5)
+    {
         DrawTime();
         DrawNeedle();
         DrawArrows();
         CheckArrows();
     }
-    if (state < 5) {
+    if (state < 5)
+    {
         s32 buffer = func_800BE5F8()->buffer & 1;
 
-        for (s32 i = 2; i < BACKS; i++) {
+        for (s32 i = 2; i < BACKS; i++)
+        {
             backs[i][buffer].Add(list.GetTag(0));
             ((TPagePrim*)backModes[i][buffer])->Add(list.GetTag(0));
         }
-        if ((frame & 31) < 24 && D_800C8014 != NULL) {
+        if ((frame & 31) < 24 && D_800C8014 != NULL)
+        {
             D_800C8014->func_8003899C(0, -48, 0, 0xFFFFFF, "DEMONSTRATION");
         }
     }
-    if (helpState == 1) {
-        if (IsConfirmed(pad) || helpTime >= 120) {
+    if (helpState == 1)
+    {
+        if (IsConfirmed(pad) || helpTime >= 120)
+        {
             helpState = 2;
-        } else {
+        }
+        else
+        {
             SetText(D_800E6574);
-            for (s32 i = 0; i < LINES; i++) {
+            for (s32 i = 0; i < LINES; i++)
+            {
                 SetTextPos(lines[i], -128, 48 + i * 19);
                 lines[i]->func_8003F898(&list, 0);
             }
@@ -541,10 +652,12 @@ void CockpitScreen::Step() {
         }
     }
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
-    if (time == 0) {
+    if (time == 0)
+    {
         state = 999;
         result = 0;
     }
@@ -552,7 +665,8 @@ void CockpitScreen::Step() {
 }
 
 /* The rails and the land beside them */
-void CockpitScreen::DrawGround(s32 z) {
+void CockpitScreen::DrawGround(s32 z)
+{
     static const u32 parts[6][2] = {
         { 0x28030004, 0x28030015 }, { 0x28030005, 0x28030016 }, { 0x28030006, 0x28030017 },
         { 0x28030007, 0x28030018 }, { 0x28030004, 0x28030015 }, { 0x28030004, 0x28030016 },
@@ -568,14 +682,17 @@ void CockpitScreen::DrawGround(s32 z) {
     m.Identity();
     func_80045F84(&m, 0, 0, 0);
     m.SetTrans(0, 0, start);
-    if (no != lastNo) {
+    if (no != lastNo)
+    {
         changes++;
-        if (changes >= 4) {
+        if (changes >= 4)
+        {
             changes = 0;
         }
     }
     lastNo = no;
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < 6; i++)
+    {
         model.func_80031C04(D_800C7664, parts[i][0]);
         SetModelView(GetScreenView(this), &m);
         DrawModel(&list, &model, -40);
@@ -604,14 +721,16 @@ void CockpitScreen::DrawGround(s32 z) {
     DrawModel(&list, &end, 0);
 }
 
-inline void MoveView(const SVec* v) {
+inline void MoveView(const SVec* v)
+{
     gte_ldv0(v);
     gte_rtv0tr();
     gte_mvlvtr();
 }
 
 /* The train that is driven */
-void CockpitScreen::DrawOwnTrain(s32 z) {
+void CockpitScreen::DrawOwnTrain(s32 z)
+{
     static const u32 cars[] = { 0x28030003, 0x28030008, 0x28030009, 0 };
     Resource model;
     Matrix m;
@@ -620,7 +739,8 @@ void CockpitScreen::DrawOwnTrain(s32 z) {
     m.Identity();
     func_80045F84(&m, 0, 0, 0);
     m.SetTrans(1152, 0, z);
-    for (s32 i = 0; cars[i] != 0; i++) {
+    for (s32 i = 0; cars[i] != 0; i++)
+    {
         model.func_80031C04(D_800C7664, cars[i]);
         Resource* car = &model;
         s16 radius = car->GetModel()->radius;
@@ -639,7 +759,8 @@ void CockpitScreen::DrawOwnTrain(s32 z) {
 }
 
 /* The other train, with car 4 */
-void CockpitScreen::DrawTrain(s32 z) {
+void CockpitScreen::DrawTrain(s32 z)
+{
     static const u32 cars[17] = {
         0x2803000A, 0x2803000D, 0x2803000D, 0x2803000D, 0x2803000C, 0x2803000B, 0x2803000E, 0x2803000D, 0x2803000E,
         0x2803000B, 0x2803000C, 0x2803000D, 0x2803000D, 0x28030010, 0x2803000D, 0x2803000A, 0x28030000,
@@ -652,51 +773,69 @@ void CockpitScreen::DrawTrain(s32 z) {
 
     m.Identity();
     m.SetTrans(-1152, 0, z);
-    for (s32 i = 0; i < 16; i++) {
-        if (i == 8 || i == 15) {
+    for (s32 i = 0; i < 16; i++)
+    {
+        if (i == 8 || i == 15)
+        {
             func_80045F84(&m, 0, 0x800, 0);
         }
-        if (i == 3 && isLit) {
+        if (i == 3 && isLit)
+        {
             model.func_80031C04(D_800C7664, cars[16]);
-        } else {
+        }
+        else
+        {
             model.func_80031C04(D_800C7664, cars[i]);
         }
         SetModelView(&view, &m);
         DrawModel(&list, &model, pri);
-        if (i == 6 || i == 8) {
+        if (i == 6 || i == 8)
+        {
             model.func_80031C04(D_800C7664, 0x2803000F);
             pri -= 5;
             DrawModel(&list, &model, pri);
-            if (i == 8) {
+            if (i == 8)
+            {
                 func_80045F84(&m, 0, -0x800, 0);
             }
         }
-        if (i == 13) {
+        if (i == 13)
+        {
             model.func_80031C04(D_800C7664, 0x28030011);
             pri -= 5;
             DrawModel(&list, &model, pri);
         }
-        if (i == 0) {
+        if (i == 0)
+        {
             func_80045E88(&m, 0, 0, -11700);
-        } else if (i == 14) {
+        }
+        else if (i == 14)
+        {
             func_80045E88(&m, 0, 0, -12000);
-        } else {
+        }
+        else
+        {
             func_80045E88(&m, 0, 0, -12400);
         }
         pri -= 5;
     }
-    if (blinkTime > 1) {
+    if (blinkTime > 1)
+    {
         blinkTime = 0;
         isLit++;
-        if (isLit > 1) {
+        if (isLit > 1)
+        {
             isLit = 0;
         }
-    } else {
+    }
+    else
+    {
         blinkTime++;
     }
 }
 
-void CockpitScreen::LoadPictures() {
+void CockpitScreen::LoadPictures()
+{
     static const u32 pictures[PICTURES] = {
         0x2803003B, 0x2803003A, 0x28030039, 0x28030038, 0x28030044, 0x2803003C, 0x2803003D,
         0x2803003E, 0x2803003F, 0x28030043, 0x28030054, 0x28030050, 0x28030045, 0x28030045,
@@ -705,15 +844,19 @@ void CockpitScreen::LoadPictures() {
     };
     Texture texture;
 
-    for (s32 i = 0; i < PICTURES; i++) {
+    for (s32 i = 0; i < PICTURES; i++)
+    {
         texture.func_8002F074(D_800C765C, pictures[i]);
         polys[i][0].SetTPage(texture.info->tpage);
         polys[i][0].SetClut(texture.info->clut);
         SET_TEXTURE(polys[i][0], texture);
         polys[i][0].SetColor(128, 128, 128);
-        if (i == 24 || i == 17 || i == 25 || i == 26 || i == 27) {
+        if (i == 24 || i == 17 || i == 25 || i == 26 || i == 27)
+        {
             polys[i][0].SetSemiTrans();
-        } else {
+        }
+        else
+        {
             polys[i][0].ClearSemiTrans();
         }
         polys[i][1] = polys[i][0];
@@ -724,7 +867,8 @@ void CockpitScreen::LoadPictures() {
 }
 
 /* Lever; the pictures from the middle to its place are lit */
-void CockpitScreen::DrawGear() {
+void CockpitScreen::DrawGear()
+{
     static const u32 pictures[9] = {
         0x2803003B, 0x2803003A, 0x28030039, 0x28030038, 0x28030044, 0x2803003C, 0x2803003D, 0x2803003E, 0x2803003F,
     };
@@ -740,23 +884,31 @@ void CockpitScreen::DrawGear() {
     s32 no = 4 - gear;
     s32 i;
 
-    if (no < 4) {
+    if (no < 4)
+    {
         from = no;
         to = 4;
-    } else if (no == 4) {
+    }
+    else if (no == 4)
+    {
         from = 4;
         to = 5;
-    } else if (no > 4) {
+    }
+    else if (no > 4)
+    {
         from = 5;
         to = 5 - gear;
     }
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < 9; i++)
+    {
         isDark[i] = 1;
     }
-    for (i = from; i < to; i++) {
+    for (i = from; i < to; i++)
+    {
         isDark[i] = 0;
     }
-    for (i = 0, from = 0; i < 9; i++, from++) {
+    for (i = 0, from = 0; i < 9; i++, from++)
+    {
         SET_CENTER(CORNER_COORDS, x, places[from], w, h);
         texture.Load(pictures[from]);
         polys[i][frame & 1].SetClut(texture.info->clut + (isDark[from] << 6));
@@ -765,7 +917,8 @@ void CockpitScreen::DrawGear() {
     }
 }
 
-void CockpitScreen::DrawNeedle() {
+void CockpitScreen::DrawNeedle()
+{
     static s16 angle = 0;
     PrimXY corners[4];
     PrimXY xy[4];
@@ -785,7 +938,8 @@ void CockpitScreen::DrawNeedle() {
     SetView(&m);
     s32 i = 0;
 loop:
-    if (i < 4) {
+    if (i < 4)
+    {
         PrimXY* p = &corners[i];
         LoadVertex(PackXY(p), 0);
         gte_rtpt();
@@ -809,7 +963,8 @@ loop:
     polys[9][frame & 1].Add(list.GetTag(0));
 }
 
-void CockpitScreen::DrawDistance() {
+void CockpitScreen::DrawDistance()
+{
     static const PictureRect rects[8] = {
         { -102, 14, 64, 28 }, { -116, 37, 8, 10 }, { -108, 37, 8, 10 }, { -100, 37, 8, 10 },
         { -92, 37, 8, 10 }, { -84, 37, 8, 10 }, { -71, 37, 12, 10 }, { -100, 20, 80, 54 },
@@ -825,13 +980,16 @@ void CockpitScreen::DrawDistance() {
     s32 i;
     s32 no;
 
-    if (distance > 9999) {
+    if (distance > 9999)
+    {
         distance = 9999;
     }
-    if (distance < -9999) {
+    if (distance < -9999)
+    {
         distance = -9999;
     }
-    if (distance >= 0) {
+    if (distance >= 0)
+    {
         numbers[0] = distance / 1000;
         numbers[1] = distance % 1000 / 100;
         numbers[2] = distance % 1000 % 100 / 10;
@@ -839,7 +997,9 @@ void CockpitScreen::DrawDistance() {
         texture.Load(0x28030054);
         isNegative = 0;
         palette = 0;
-    } else {
+    }
+    else
+    {
         numbers[0] = -(distance / 1000);
         numbers[1] = -(distance % 1000 / 100);
         numbers[2] = -(distance % 1000 % 100) / 10;
@@ -852,28 +1012,35 @@ void CockpitScreen::DrawDistance() {
     SET_TEXTURE(polys[10][frame & 1], texture);
     texture.Load(0x28030056);
     polys[17][frame & 1].SetClut(texture.info->clut + (palette << 6));
-    for (i = 10, no = 0; i < 18; i++, no++) {
+    for (i = 10, no = 0; i < 18; i++, no++)
+    {
         SET_CENTER(CORNERS, rects[no].x, rects[no].y, rects[no].w, rects[no].h);
         polys[i][frame & 1].SetXY(xy[0], xy[1], xy[2], xy[3]);
-        if (no >= 2 && no < 6) {
+        if (no >= 2 && no < 6)
+        {
             texture.func_8002F074(D_800C765C, digits[numbers[no - 2]]);
             polys[i][frame & 1].SetTPage(texture.info->tpage);
             SET_TEXTURE(polys[i][frame & 1], texture);
             polys[i][frame & 1].SetColor(128, 128, 128);
             polys[i][frame & 1].ClearSemiTrans();
         }
-        if ((no != 0 || blink != 0 || isNegative == 0) && (no != 1 || isNegative != 0)) {
+        if ((no != 0 || blink != 0 || isNegative == 0) && (no != 1 || isNegative != 0))
+        {
             AddPoly(list, polys[i][frame & 1], 0);
         }
     }
-    if (blink > 1) {
+    if (blink > 1)
+    {
         blink = 0;
-    } else {
+    }
+    else
+    {
         blink++;
     }
 }
 
-void CockpitScreen::DrawTime() {
+void CockpitScreen::DrawTime()
+{
     static const PictureRect rects[7] = {
         { -126, -93, 8, 10 }, { -118, -93, 8, 10 }, { -104, -93, 8, 10 }, { -96, -93, 8, 10 },
         { -82, -93, 8, 10 }, { -74, -93, 8, 10 }, { -100, -92, 80, 20 },
@@ -889,25 +1056,34 @@ void CockpitScreen::DrawTime() {
     s32 no;
     s32 digit;
 
-    if (state < 10) {
+    if (state < 10)
+    {
         step = 0;
-    } else if (time == time / 30 * 30) {
+    }
+    else if (time == time / 30 * 30)
+    {
         D_800C8000->func_80035C20(0x18B);
     }
     Texture texture;
     time += step;
-    if (time < 0) {
+    if (time < 0)
+    {
         time = 0;
     }
     numbers[0] = time / 1800;
     numbers[1] = time % 1800 / 30;
     numbers[2] = time % 1800 % 30 * 100 / 30;
-    for (i = 18, no = 0; i < 25; i++, no++) {
+    for (i = 18, no = 0; i < 25; i++, no++)
+    {
         SET_CENTER(CORNERS, rects[no].x, rects[no].y, rects[no].w, rects[no].h);
-        if (no < 6) {
-            if (no & 1) {
+        if (no < 6)
+        {
+            if (no & 1)
+            {
                 digit = numbers[no / 2] % 10;
-            } else {
+            }
+            else
+            {
                 digit = numbers[no / 2] / 10;
             }
             texture.Load(digits[digit]);
@@ -923,7 +1099,8 @@ void CockpitScreen::DrawTime() {
 }
 
 /* Arrows that show where car 4 is */
-void CockpitScreen::DrawArrows() {
+void CockpitScreen::DrawArrows()
+{
     static const s16 places[2][3] = { { -69, -85, -101 }, { 22, 38, 54 } };
     static s32 arrowTime = 0;
     static s32 palette = 0;
@@ -931,7 +1108,8 @@ void CockpitScreen::DrawArrows() {
     s32 i;
     s32 no;
 
-    if (distance > -12 && distance < 12) {
+    if (distance > -12 && distance < 12)
+    {
         arrows &= ~3;
         return;
     }
@@ -940,43 +1118,58 @@ void CockpitScreen::DrawArrows() {
     s16 x = 7;
     s16 w = 28;
     s16 h = 16;
-    for (i = 25, no = 0; i < count + 25; i++, no++) {
+    for (i = 25, no = 0; i < count + 25; i++, no++)
+    {
         s16 y;
 
-        if (distance > 0) {
+        if (distance > 0)
+        {
             y = places[0][no];
-        } else {
+        }
+        else
+        {
             y = places[1][no];
         }
         SET_CENTER(CORNERS, x, y, w, h);
-        if (distance > 0) {
+        if (distance > 0)
+        {
             polys[i][frame & 1].SetXY(xy[0], xy[1], xy[2], xy[3]);
             arrows |= 1;
-        } else {
+        }
+        else
+        {
             polys[i][frame & 1].SetXY(xy[3], xy[2], xy[1], xy[0]);
             arrows |= 2;
         }
         texture.Load(0x28030040);
-        if (no == count - 1) {
+        if (no == count - 1)
+        {
             palette = 0;
-        } else {
+        }
+        else
+        {
             palette = 1;
         }
         polys[i][frame & 1].SetClut(texture.info->clut + (palette << 6));
         AddPoly(list, polys[i][frame & 1], 0);
     }
-    if (arrowTime > 1) {
+    if (arrowTime > 1)
+    {
         arrowTime = 0;
         count++;
-        if (count > 3) {
+        if (count > 3)
+        {
             count = 0;
         }
-    } else {
+    }
+    else
+    {
         arrowTime++;
     }
 }
 
-void CockpitScreen::DrawBack(s32 no, s16 brightness) {
+void CockpitScreen::DrawBack(s32 no, s16 brightness)
+{
     s32 buffer = func_800BE5F8()->buffer & 1;
 
     backs[no][buffer].SetColor0(brightness, brightness, brightness);
@@ -987,12 +1180,15 @@ void CockpitScreen::DrawBack(s32 no, s16 brightness) {
     ((TPagePrim*)backModes[no][buffer])->Add(list.GetTag(no == 0));
 }
 
-void CockpitScreen::SetText(const char** text) {
+void CockpitScreen::SetText(const char** text)
+{
     lines[0]->func_8003FDDC();
     lines[1]->func_8003FDDC();
     lines[2]->func_8003FDDC();
-    for (s8 i = 0; i < LINES; i++) {
-        if (text[i] == NULL) {
+    for (s8 i = 0; i < LINES; i++)
+    {
+        if (text[i] == NULL)
+        {
             break;
         }
         WriteLine(lines[i], text[i]);
@@ -1000,13 +1196,16 @@ void CockpitScreen::SetText(const char** text) {
     DrawBack(0, 224);
 }
 
-void CockpitScreen::CheckArrows() {
-    if (distance >= -99 && distance < 100) {
+void CockpitScreen::CheckArrows()
+{
+    if (distance >= -99 && distance < 100)
+    {
         arrows |= 0x10;
     }
 }
 
-void CockpitScreen::SetCamera(s32 z) {
+void CockpitScreen::SetCamera(s32 z)
+{
     Matrix m;
 
     func_80045694(&m, angleX, angleY, 0);
@@ -1014,20 +1213,25 @@ void CockpitScreen::SetCamera(s32 z) {
     func_8004D9D4(&view, &m, 0);
 }
 
-CockpitScreen::~CockpitScreen() {
+CockpitScreen::~CockpitScreen()
+{
     D_800C5640->func_8001CDC0(0x5E0, time);
-    if (lines != NULL) {
-        for (s32 i = 0; i < LINES; i++) {
+    if (lines != NULL)
+    {
+        for (s32 i = 0; i < LINES; i++)
+        {
             delete lines[i];
         }
-        if (lines != NULL) {
+        if (lines != NULL)
+        {
             free3(lines);
         }
         lines = NULL;
     }
 }
 
-inline void LoadVertex(s32 xy, s32 z) {
+inline void LoadVertex(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }

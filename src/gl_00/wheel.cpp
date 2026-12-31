@@ -1,5 +1,5 @@
-#include "wheel.h"
-#include "print_camera.h"
+#include "gl_00/wheel.h"
+#include "gl_00/print_camera.h"
 
 /* Heights of the pictures */
 static const s16 HEIGHTS[Wheel::PLACES] = { 0, 4, 9, 19, 28, 19, 9, 4, 0 };
@@ -13,7 +13,8 @@ static const s16 PANEL_H_2[Wheel::PLACES] = { 0, -4, -5, -10, -9, 9, 10, 5, 4 };
 static const s16 ICON_Y_2[Wheel::PLACES] = { 0, 0, -6, -12, -24, -33, -22, -11, 0 };
 static const s16 ICON_H_2[Wheel::PLACES] = { 0, -4, -5, -10, -9, 9, 10, 5, 4 };
 
-Wheel::Wheel(Task* parent) : Task(parent, 0, 2) {
+Wheel::Wheel(Task* parent) : Task(parent, 0, 2)
+{
     unkA0 = -1;
     items = D_800CDEA0->files;
     cursor = 0;
@@ -21,44 +22,59 @@ Wheel::Wheel(Task* parent) : Task(parent, 0, 2) {
     isFast = 0;
     window = new Window(this, 128, 136, 13, 4, 2);
     window->slide.func_801080D8(-64, -68, 0, 0);
-    for (s16 i = 0; i < MARKS; i++) {
+    for (s16 i = 0; i < MARKS; i++)
+    {
         marks[i] = NULL;
     }
-    for (s16 i = 0; i < PLACES; i++) {
+    for (s16 i = 0; i < PLACES; i++)
+    {
         panels[i] = NULL;
         icons[i] = NULL;
     }
 }
 
-s32 Wheel::Update() {
+s32 Wheel::Update()
+{
     s32 file = D_800CDEA0->file;
 
-    if (panels[3]->slide.phase == Slide::END || D_800CDEA0->changed) {
-        if (D_800CDEA0->changed) {
+    if (panels[3]->slide.phase == Slide::END || D_800CDEA0->changed)
+    {
+        if (D_800CDEA0->changed)
+        {
             D_800CDEA0->changed = 0;
         }
-        for (s16 i = 0, place = -4; i < PLACES; i++, place++) {
+        for (s16 i = 0, place = -4; i < PLACES; i++, place++)
+        {
             u16 item = (u16)items[(file + place) & 31] >> 8;
             QuadPoly* polys = icons[i]->polys;
-            if (item == 255) {
+            if (item == 255)
+            {
                 icons[i]->func_801076C4(polys, 0x2000003B);
-            } else if (item == 53 || item == 56) {
+            }
+            else if (item == 53 || item == 56)
+            {
                 icons[i]->func_801076C4(polys, 0x20000029);
-            } else if (item == 54 || item == 55 || item == 57 || item == 58) {
+            }
+            else if (item == 54 || item == 55 || item == 57 || item == 58)
+            {
                 icons[i]->func_801076C4(polys, 0x2000002B);
-            } else {
+            }
+            else
+            {
                 icons[i]->func_801076C4(polys, D_800D0894[item]);
             }
         }
         cursor = file;
     }
-    if (marks[8] != NULL) {
+    if (marks[8] != NULL)
+    {
         marks[8]->slide.pos.y = file * 109 / 31 - 86;
     }
     return 0;
 }
 
-void Wheel::Open() {
+void Wheel::Open()
+{
     s32 file = D_800CDEA0->file;
 
     marks[0] = new Icon(this, 1, 0x2000003E, 80);
@@ -82,15 +98,23 @@ void Wheel::Open() {
     panels[6] = new Panel(this, 100, 9, 46, 1, 1);
     panels[7] = new Panel(this, 100, 4, 47, 1, 1);
     panels[8] = new Panel(this, 100, 0, 48, 1, 1);
-    for (s16 i = 0, place = -4; i < PLACES; i++, place++) {
+    for (s16 i = 0, place = -4; i < PLACES; i++, place++)
+    {
         u16 item = (u16)items[(place + file) & 31] >> 8;
-        if (item == 255) {
+        if (item == 255)
+        {
             icons[i] = new Icon(this, 40, HEIGHTS[i], 0x2000003B, i + 40);
-        } else if (item == 53 || item == 56) {
+        }
+        else if (item == 53 || item == 56)
+        {
             icons[i] = new Icon(this, 40, HEIGHTS[i], 0x20000029, i + 40);
-        } else if (item == 54 || item == 55 || item == 57 || item == 58) {
+        }
+        else if (item == 54 || item == 55 || item == 57 || item == 58)
+        {
             icons[i] = new Icon(this, 40, HEIGHTS[i], 0x2000002B, i + 40);
-        } else {
+        }
+        else
+        {
             icons[i] = new Icon(this, 40, HEIGHTS[i], D_800D0894[item], i + 40);
         }
         icons[i]->unk98 = 1;
@@ -105,37 +129,48 @@ void Wheel::Open() {
 }
 
 /* 1: up, 2: down */
-void Wheel::Turn(s16 dir) {
+void Wheel::Turn(s16 dir)
+{
     time = 12;
-    if (isFast == 0) {
+    if (isFast == 0)
+    {
         time = 20;
     }
-    if (dir == 1) {
-        for (s16 i = 0; i < PLACES; i++) {
+    if (dir == 1)
+    {
+        for (s16 i = 0; i < PLACES; i++)
+        {
             panels[i]->slide.func_801080D8(0, PANEL_Y_1[i], time, 0);
             panels[i]->stretch.func_8010801C(0, PANEL_H_1[i], time, 0);
             icons[i]->slide.func_801080D8(0, ICON_Y_1[i], time, 0);
             icons[i]->stretch.func_8010801C(0, ICON_H_1[i], time, 0);
         }
-    } else if (dir == 2) {
-        for (s16 i = 0; i < PLACES; i++) {
+    }
+    else if (dir == 2)
+    {
+        for (s16 i = 0; i < PLACES; i++)
+        {
             panels[i]->slide.func_801080D8(0, PANEL_Y_2[i], time, 0);
             panels[i]->stretch.func_8010801C(0, PANEL_H_2[i], time, 0);
             icons[i]->slide.func_801080D8(0, ICON_Y_2[i], time, 0);
             icons[i]->stretch.func_8010801C(0, ICON_H_2[i], time, 0);
         }
     }
-    if (unkA0 == -1) {
+    if (unkA0 == -1)
+    {
         unkA0 = time;
     }
 }
 
-void Wheel::Close() {
-    for (s16 i = 0; i < MARKS; i++) {
+void Wheel::Close()
+{
+    for (s16 i = 0; i < MARKS; i++)
+    {
         delete marks[i];
         marks[i] = NULL;
     }
-    for (s16 i = 0; i < PLACES; i++) {
+    for (s16 i = 0; i < PLACES; i++)
+    {
         delete panels[i];
         panels[i] = NULL;
         delete icons[i];
@@ -143,6 +178,7 @@ void Wheel::Close() {
     }
 }
 
-Wheel::~Wheel() {
+Wheel::~Wheel()
+{
     delete window;
 }

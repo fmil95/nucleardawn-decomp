@@ -1,9 +1,9 @@
 #pragma implementation
-#include "lamp.h"
-#include "main_program.h"
+#include "main/lamp.h"
+#include "main/main_program.h"
 #include "gte_ext.h"
-#include "flag_table.h"
-#include "texture_poly.h"
+#include "main/flag_table.h"
+#include "main/texture_poly.h"
 
 #include <inline_c.h>
 
@@ -12,12 +12,15 @@ inline void LoadV1(u32 xy, s32 z);
 inline void LoadV2(u32 xy, s32 z);
 
 /* Adds a primitive at a depth of the world */
-static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset) {
+static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset)
+{
     s32 n = table->func_80046ACC(z);
 
-    if (n >= 0) {
+    if (n >= 0)
+    {
         n += offset;
-        if (n >= 0 && n < table->unk24) {
+        if (n >= 0 && n < table->unk24)
+        {
             u32* tag = table->GetTag(n);
 
             addPrim(tag, prim);
@@ -25,7 +28,8 @@ static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset) {
     }
 }
 
-void Lamp::DrawLight(s32) {
+void Lamp::DrawLight(s32)
+{
     PrimXY xy[4];
     Matrix m;
     long otz;
@@ -33,25 +37,33 @@ void Lamp::DrawLight(s32) {
     FindArea();
     func_80045694(&m, 0, 0x3DE, 0);
     m.SetTrans(&pos);
-    if (D_800CA2E4->unk74 != 0) {
-        if (D_800CA2E4->func_80067A00(0, (Vec3*)m.t)) {
+    if (D_800CA2E4->unk74 != 0)
+    {
+        if (D_800CA2E4->func_80067A00(0, (Vec3*)m.t))
+        {
             hidden = 0;
-        } else {
+        }
+        else
+        {
             hidden = -1;
         }
     }
-    if (hidden < 0) {
+    if (hidden < 0)
+    {
         return;
     }
 
     s32 order = D_800CA2E4->func_800677C0(0, area, &m, 200, 0);
-    if (order < 0) {
+    if (order < 0)
+    {
         return;
     }
-    if (type != eCone) {
+    if (type != eCone)
+    {
         s32 y = -370;
 
-        for (s32 i = 0; i < 2; i++) {
+        for (s32 i = 0; i < 2; i++)
+        {
             LoadV2(((scroll + y + 250) & 0xFFFF) | (160 << 16), 0);
             gte_rtpt();
             gte_stsxy3c(&xy[1]);
@@ -70,11 +82,14 @@ void Lamp::DrawLight(s32) {
     }
 
     s32 isOn = 0;
-    if (type != eWalls && rand() > 1000) {
+    if (type != eWalls && rand() > 1000)
+    {
         isOn = D_800C5640->func_8001CD64(0x857) == 0;
     }
-    if (isOn) {
-        for (s32 i = 0; i < 4; i++) {
+    if (isOn)
+    {
+        for (s32 i = 0; i < 4; i++)
+        {
             u16 y = i * 50 + 10;
             s32 y2 = i * 50 + 210;
 
@@ -99,10 +114,12 @@ void Lamp::DrawLight(s32) {
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/lamp", DrawLight__4Lampi); }
 
-Lamp::Lamp(Task* parent, u32 id, Vec3* newPos, s8 newType) : Task(parent, id, eEnabled) {
+Lamp::Lamp(Task* parent, u32 id, Vec3* newPos, s8 newType) : Task(parent, id, eEnabled)
+{
     s32 i;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < 4; i++)
+    {
         setDrawTPage(&modes[i][0], 0, 1, 0x28);
         setDrawTPage(&modes[i][1], 0, 1, 0x28);
         cone[i][0].SetColor0(0, 0, 0);
@@ -115,9 +132,11 @@ Lamp::Lamp(Task* parent, u32 id, Vec3* newPos, s8 newType) : Task(parent, id, eE
 
     Texture texture;
     texture.Load(0xC000000);
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++)
+    {
         func_800A3B68(&texture, walls[i], 0x1FE0, 1, 1, 0, 0);
-        for (s32 j = 0; j < 2; j++) {
+        for (s32 j = 0; j < 2; j++)
+        {
             TextureInfo* info = texture.info;
 
             walls[i][j].SetClut(info->clut + (D_800C5640->func_8001CD64(0x857) << 6));
@@ -135,19 +154,22 @@ Lamp::Lamp(Task* parent, u32 id, Vec3* newPos, s8 newType) : Task(parent, id, eE
     hidden = 0;
 }
 
-s32 Lamp::Update() {
+s32 Lamp::Update()
+{
     speed += -angle >> 6;
     angle += speed;
     x = angle >> 2;
     scroll += 55;
-    if (scroll > 250) {
+    if (scroll > 250)
+    {
         scroll = 0;
     }
     DrawLight(0);
     return 0;
 }
 
-Lamp* func_800AA62C(Task* parent, u32 id, u16 no, s32 type) {
+Lamp* func_800AA62C(Task* parent, u32 id, u16 no, s32 type)
+{
     LampPlace places[] = {
         { -1200, -680, 3040 },
         { -1200, -680, 1040 },

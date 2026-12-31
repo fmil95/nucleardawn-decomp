@@ -1,4 +1,4 @@
-#include "bomb_screen.h"
+#include "gl_05/bomb_screen.h"
 
 /* Models of each device: cutter, cutter closed, the wires (whole and cut) */
 u32 D_800E3950[52] = {
@@ -48,7 +48,8 @@ u8 D_800E3B5C[3][3] = { { 0x02, 0x0A, 0x1A }, { 0x20, 0x28, 0x2C }, { 0x08, 0x28
 s32 D_800E3B68 = 0; /* added to the time every frame */
 s32 D_800E3B6C = 0;
 
-BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen(type, resultPtr, loader) {
+BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen(type, resultPtr, loader)
+{
     s32 i;
 
     this->type = type;
@@ -74,7 +75,8 @@ BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen
     angles[1] = angles[0];
     visible[1] = 0;
     s32 no = 0;
-    for (i = 2; i < 2 + WIRES * 2; i += 2, no++) {
+    for (i = 2; i < 2 + WIRES * 2; i += 2, no++)
+    {
         positions[i].x = D_800E3A80[no].x;
         positions[i].y = D_800E3A80[no].y;
         positions[i].z = D_800E3A80[no].z;
@@ -99,22 +101,28 @@ BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen
     panel = NULL;
     unk948 = 0;
     running = 0;
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < 3; i++)
+    {
         unk936 += D_800C5640->func_8001CD64(D_800E3A48[i]);
     }
     u8 flags = D_800C5640->func_8001CD64(D_800E3A48[this->type]);
     u8 cut = flags & 0x3F;
     cutCount = flags >> 6;
     wires = cut;
-    for (i = 0, no = 12; i < WIRES; i++, no -= 2) {
-        if (cut >> i & 1) {
+    for (i = 0, no = 12; i < WIRES; i++, no -= 2)
+    {
+        if (cut >> i & 1)
+        {
             visible[no] = 0;
             visible[no + 1] = 1;
         }
     }
-    if (!D_800C5640->func_8001CD04(0x5E0)) {
+    if (!D_800C5640->func_8001CD04(0x5E0))
+    {
         timeLeft = 480 * 30;
-    } else {
+    }
+    else
+    {
         timeLeft = D_800C5640->func_8001CD04(0x5E0);
     }
     panel = new StatusPanel(this, 2, 0, 0x872);
@@ -122,16 +130,21 @@ BombScreen::BombScreen(s32 type, s32* resultPtr, FileLoader* loader) : PanScreen
     D_800C5640->func_8001CE18(0x872, 0);
 }
 
-BombScreen::~BombScreen() {
+BombScreen::~BombScreen()
+{
     u8 flags = wires;
 
-    if (result == 0) {
+    if (result == 0)
+    {
         wires = 0;
-        for (s32 i = 0; i < 3; i++) {
+        for (s32 i = 0; i < 3; i++)
+        {
             s8 value = wires;
             D_800C5640->func_8001CE18(D_800E3A48[i], value);
         }
-    } else {
+    }
+    else
+    {
         wires = flags | cutCount << 6;
         D_800C5640->func_8001CE18(D_800E3A48[type], wires);
     }
@@ -143,41 +156,54 @@ inline void ShowText(MessageBox* box, const char** const& text) { box->func_800B
 
 inline void SetResult(s32 result, s32* to) { *to = result; }
 
-void BombScreen::Step() {
+void BombScreen::Step()
+{
     s32 oldState = state;
     PadManager* pad = D_800C7634;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
-        if (type == 0) {
+        if (type == 0)
+        {
             Load(27, 29);
             firstModel = 0;
-        } else if (type == 1) {
+        }
+        else if (type == 1)
+        {
             Load(30, 32);
             firstModel = 14;
-        } else {
+        }
+        else
+        {
             Load(33, 35);
             firstModel = 28;
         }
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         DrawFade(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             D_800C8000->func_80035D24(220, &voice0);
             state++;
         }
         break;
     }
     case 2:
-        if (cutCount == 0 && unk936 == 0) {
+        if (cutCount == 0 && unk936 == 0)
+        {
             text = D_800E327C;
             state = 4;
-        } else {
+        }
+        else
+        {
             text = D_800E3340;
             state = 5;
         }
@@ -188,82 +214,114 @@ void BombScreen::Step() {
         state++;
         break;
     case 4:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             ShowText(messageBox, text = D_800E3340);
             state++;
         }
         break;
     case 5:
-        if (messageBox->answer != -1) {
-            if (messageBox->answer == 0) {
+        if (messageBox->answer != -1)
+        {
+            if (messageBox->answer == 0)
+            {
                 messageBox->func_800BF9D4();
                 state = 3;
-            } else if (messageBox->answer == 1) {
+            }
+            else if (messageBox->answer == 1)
+            {
                 messageBox->func_800BF9D4();
                 running = 1;
                 state = 6;
             }
-        } else if (pad->pads[0].trigger & 0x20) {
+        }
+        else if (pad->pads[0].trigger & 0x20)
+        {
             messageBox->func_800BF9D4();
             ShowText(messageBox, text = D_800E3340);
         }
         break;
     case 6:
-        if (pad->pads[0].held & 0x8000) {
-            if (aimZoomTarget < 700) {
+        if (pad->pads[0].held & 0x8000)
+        {
+            if (aimZoomTarget < 700)
+            {
                 aimTarget.vy -= 4;
-            } else {
+            }
+            else
+            {
                 aimTarget.vy -= 16;
             }
-            if (aimTarget.vy < -0x480) {
+            if (aimTarget.vy < -0x480)
+            {
                 aimTarget.vy = -0x480;
             }
         }
-        if (pad->pads[0].held & 0x2000) {
-            if (aimZoomTarget < 700) {
+        if (pad->pads[0].held & 0x2000)
+        {
+            if (aimZoomTarget < 700)
+            {
                 aimTarget.vy += 4;
-            } else {
+            }
+            else
+            {
                 aimTarget.vy += 16;
             }
-            if (aimTarget.vy > 0x480) {
+            if (aimTarget.vy > 0x480)
+            {
                 aimTarget.vy = 0x480;
             }
         }
-        if (pad->pads[0].held & 0x1000) {
-            if (aimZoomTarget < 700) {
+        if (pad->pads[0].held & 0x1000)
+        {
+            if (aimZoomTarget < 700)
+            {
                 aimTarget.vx -= 4;
-            } else {
+            }
+            else
+            {
                 aimTarget.vx -= 16;
             }
-            if (aimTarget.vx < -0x200) {
+            if (aimTarget.vx < -0x200)
+            {
                 aimTarget.vx = -0x200;
             }
         }
-        if (pad->pads[0].held & 0x4000) {
-            if (aimZoomTarget < 700) {
+        if (pad->pads[0].held & 0x4000)
+        {
+            if (aimZoomTarget < 700)
+            {
                 aimTarget.vx += 4;
-            } else {
+            }
+            else
+            {
                 aimTarget.vx += 16;
             }
-            if (aimTarget.vx > 0x200) {
+            if (aimTarget.vx > 0x200)
+            {
                 aimTarget.vx = 0x200;
             }
         }
-        if (pad->pads[0].held & 4) {
+        if (pad->pads[0].held & 4)
+        {
             aimZoomTarget -= 32;
-            if (aimZoomTarget < 0x2A0) {
+            if (aimZoomTarget < 0x2A0)
+            {
                 aimZoomTarget = 0x2A0;
             }
         }
-        if (pad->pads[0].held & 8) {
+        if (pad->pads[0].held & 8)
+        {
             aimZoomTarget += 32;
-            if (aimZoomTarget > 0x49A) {
+            if (aimZoomTarget > 0x49A)
+            {
                 aimZoomTarget = 0x49A;
             }
         }
         Aim();
-        if (wires >> 6 == 3 && pad->pads[0].trigger & 0x40) {
+        if (wires >> 6 == 3 && pad->pads[0].trigger & 0x40)
+        {
             D_800C5640->func_8001CE18(0x872, 0);
             visible[0] = 1;
             state = 10;
@@ -272,13 +330,15 @@ void BombScreen::Step() {
         break;
     case 10:
         DrawCutter(0);
-        if (positions[0].x > 0) {
+        if (positions[0].x > 0)
+        {
             D_800C8000->func_80036230(&voice2);
             visible[0] = 0;
             visible[1] = 1;
             DrawCutter(1);
             D_800C8000->func_80035C20(219);
-            switch (wire) {
+            switch (wire)
+            {
             case 1:
                 visible[2] = 0;
                 visible[3] = 1;
@@ -307,13 +367,16 @@ void BombScreen::Step() {
             D_800C8978->func_80040210(0);
             unk948++;
             state++;
-        } else {
+        }
+        else
+        {
             positions[0].x++;
             positions[0].y--;
         }
         break;
     case 11:
-        if (count >= 30) {
+        if (count >= 30)
+        {
             Cut();
             positions[0].x = D_800E3A54[0].x;
             positions[0].y = D_800E3A54[0].y;
@@ -325,22 +388,28 @@ void BombScreen::Step() {
         state++;
         break;
     case 801:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 999;
-        } else if (count >= 60) {
+        }
+        else if (count >= 60)
+        {
             messageBox->func_800BF9D4();
             state = 999;
         }
         break;
-    case 998: {
+    case 998:
+    {
         D_800C8978->func_80040210(3);
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         DrawShade(brightness, 0);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             D_800C8000->func_80036230(&voice0);
             D_800E3B68 = 0;
             cutCount = 0;
@@ -352,13 +421,16 @@ void BombScreen::Step() {
         }
         break;
     }
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         DrawFade(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             D_800C8000->func_80036230(&voice0);
             SetResult(result, resultPtr);
             state++;
@@ -367,37 +439,48 @@ void BombScreen::Step() {
     }
     }
 
-    if (state < 1000) {
+    if (state < 1000)
+    {
         aim.vx += (aimTarget.vx - aim.vx) >> 2;
         aim.vy += (aimTarget.vy - aim.vy) >> 2;
         aim.vz += (aimTarget.vz - aim.vz) >> 2;
         aimZoom += (aimZoomTarget - aimZoom) >> 2;
         viewPos.Copy(&aim);
         zoom = aimZoom;
-        for (D_800E3B6C = 2; D_800E3B6C < 2 + WIRES * 2; D_800E3B6C++) {
+        for (D_800E3B6C = 2; D_800E3B6C < 2 + WIRES * 2; D_800E3B6C++)
+        {
             DrawPart(D_800E3950[D_800E3B6C + firstModel], &positions[D_800E3B6C], &angles[D_800E3B6C],
                      visible[D_800E3B6C]);
         }
         DrawMarks(0);
-        if (wires >> 6 == 3) {
+        if (wires >> 6 == 3)
+        {
             DrawPanel(0);
-        } else {
+        }
+        else
+        {
             DrawPanel(1);
         }
-        if (running) {
+        if (running)
+        {
             D_800E3B68 = -1;
-        } else {
+        }
+        else
+        {
             D_800E3B68 = 0;
         }
         DrawClock(D_800E3B68);
-        if (timeLeft == 0) {
+        if (timeLeft == 0)
+        {
             state = 998;
             result = 0;
             D_800C5640->func_8001CE18(0x872, 0);
         }
-        if (state < 10 && pad->pads[0].trigger & 0x20 && state >= 6) {
+        if (state < 10 && pad->pads[0].trigger & 0x20 && state >= 6)
+        {
             u8 flags = wires;
-            if (flags >> 6 == 3) {
+            if (flags >> 6 == 3)
+            {
                 messageBox->func_800BF9D4();
             }
             wires = flags & 0x3F;
@@ -406,13 +489,16 @@ void BombScreen::Step() {
         }
     }
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void BombScreen::DrawPart(u32 id, Vec3* pos, Vec3* angle, s8 visible) {
-    if (visible) {
+void BombScreen::DrawPart(u32 id, Vec3* pos, Vec3* angle, s8 visible)
+{
+    if (visible)
+    {
         Resource model;
         Matrix base;
         base.Identity();
@@ -434,31 +520,39 @@ void BombScreen::DrawPart(u32 id, Vec3* pos, Vec3* angle, s8 visible) {
     }
 }
 
-void BombScreen::MakeParts() {
-    for (s32 i = 0; i < PARTS; i++) {
+void BombScreen::MakeParts()
+{
+    for (s32 i = 0; i < PARTS; i++)
+    {
         textures[0].Load(D_800E3A20[i]);
         uvs[i].u0 = textures[0].info->u;
         uvs[i].v0 = textures[0].info->v;
         s32 last = textures[0].info->GetWidth() * 4 - 1;
         s32 u = uvs[i].u0 + last;
         s32 v;
-        if (u >= 256) {
+        if (u >= 256)
+        {
             u--;
         }
-        if (i < 6) {
+        if (i < 6)
+        {
             v = uvs[i].v0 + textures[0].info->GetHeight();
-        } else {
+        }
+        else
+        {
             last = textures[0].info->GetHeight() - 1;
             v = uvs[i].v0 + last;
         }
-        if (v >= 256) {
+        if (v >= 256)
+        {
             v--;
         }
         uvs[i].u1 = u;
         uvs[i].v1 = v;
         tpages[i] = textures[0].info->tpage;
         cluts[i] = textures[0].info->clut;
-        for (s32 j = 0; j < 2; j++) {
+        for (s32 j = 0; j < 2; j++)
+        {
             partPoly[i][j].SetXY0(D_800E3AB0[i][0].x, D_800E3AB0[i][0].y);
             partPoly[i][j].SetXY1(D_800E3AB0[i][1].x, D_800E3AB0[i][1].y);
             partPoly[i][j].SetXY2(D_800E3AB0[i][2].x, D_800E3AB0[i][2].y);
@@ -469,11 +563,14 @@ void BombScreen::MakeParts() {
             partPoly[i][j].SetColor3(64, 64, 64);
             partPoly[i][j].SetTPage(tpages[i]);
             partPoly[i][j].SetClut(cluts[i]);
-            if (i >= 6) {
+            if (i >= 6)
+            {
                 partPoly[i][j].SetTPage(tpages[i] | 0x40);
                 partPoly[i][j].SetSemiTrans();
                 SetDrawTPage(&partMode[i][j], 0, 1, 0x40);
-            } else {
+            }
+            else
+            {
                 partPoly[i][j].ClearSemiTrans();
             }
         }
@@ -482,33 +579,48 @@ void BombScreen::MakeParts() {
     textures[1].Load(D_800E3A20[2]);
 }
 
-void BombScreen::DrawPanel(s16 plain) {
+void BombScreen::DrawPanel(s16 plain)
+{
     s32 n = D_800C7654->flags & 1;
 
-    if (--lampWait == 0) {
+    if (--lampWait == 0)
+    {
         cluts[1] = textures[0].info->clut + lampFrame++ * 64;
         lampWait = lampFrame == 1 ? 6 : 3;
-        if (lampFrame >= 2) {
+        if (lampFrame >= 2)
+        {
             lampFrame = 0;
         }
     }
-    if (timeLeft < 182 * 30) {
-        if (--warningWait == 0) {
+    if (timeLeft < 182 * 30)
+    {
+        if (--warningWait == 0)
+        {
             cluts[2] = textures[1].info->clut + warningFrame++ * 64;
-            if (timeLeft < 61 * 30) {
-                if (warningFrame == 1) {
+            if (timeLeft < 61 * 30)
+            {
+                if (warningFrame == 1)
+                {
                     warningWait = 10;
-                } else {
+                }
+                else
+                {
                     warningWait = 5;
                 }
-            } else {
-                if (warningFrame == 1) {
+            }
+            else
+            {
+                if (warningFrame == 1)
+                {
                     warningWait = 20;
-                } else {
+                }
+                else
+                {
                     warningWait = 10;
                 }
             }
-            if (warningFrame >= 2) {
+            if (warningFrame >= 2)
+            {
                 warningFrame = 0;
             }
         }
@@ -518,18 +630,22 @@ void BombScreen::DrawPanel(s16 plain) {
     partPoly[1][n].SetXY1(barX + 24, D_800E3AB0[1][1].y);
     partPoly[1][n].SetXY2(barX, D_800E3AB0[1][2].y);
     partPoly[1][n].SetXY3(barX + 24, D_800E3AB0[1][3].y);
-    if (plain == 0) {
+    if (plain == 0)
+    {
         partPoly[3][n].SetColor0(230, 60, 0);
         partPoly[3][n].SetColor1(230, 60, 0);
         partPoly[3][n].SetColor2(230, 60, 0);
         partPoly[3][n].SetColor3(230, 60, 0);
-    } else {
+    }
+    else
+    {
         partPoly[3][n].SetColor0(128, 128, 128);
         partPoly[3][n].SetColor1(128, 128, 128);
         partPoly[3][n].SetColor2(128, 128, 128);
         partPoly[3][n].SetColor3(128, 128, 128);
     }
-    for (s32 i = 0; i < 6; i++) {
+    for (s32 i = 0; i < 6; i++)
+    {
         partPoly[i][n].SetUV0(uvs[i].u0, uvs[i].v0);
         partPoly[i][n].SetUV1(uvs[i].u1, uvs[i].v0);
         partPoly[i][n].SetUV2(uvs[i].u0, uvs[i].v1);
@@ -539,26 +655,35 @@ void BombScreen::DrawPanel(s16 plain) {
     }
 }
 
-void BombScreen::DrawMarks(s32) {
+void BombScreen::DrawMarks(s32)
+{
     s32 n = D_800C7654->flags & 1;
 
-    for (s32 i = 6; i < PARTS; i++) {
-        if (i == 7) {
+    for (s32 i = 6; i < PARTS; i++)
+    {
+        if (i == 7)
+        {
             partPoly[i][n].SetUV0(uvs[i].u1, uvs[i].v0);
             partPoly[i][n].SetUV1(uvs[i].u0, uvs[i].v0);
             partPoly[i][n].SetUV2(uvs[i].u1, uvs[i].v1);
             partPoly[i][n].SetUV3(uvs[i].u0, uvs[i].v1);
-        } else if (i == 8) {
+        }
+        else if (i == 8)
+        {
             partPoly[i][n].SetUV0(uvs[i].u0, uvs[i].v1);
             partPoly[i][n].SetUV1(uvs[i].u1, uvs[i].v1);
             partPoly[i][n].SetUV2(uvs[i].u0, uvs[i].v0);
             partPoly[i][n].SetUV3(uvs[i].u1, uvs[i].v0);
-        } else if (i == 9) {
+        }
+        else if (i == 9)
+        {
             partPoly[i][n].SetUV0(uvs[i].u1, uvs[i].v1);
             partPoly[i][n].SetUV1(uvs[i].u0, uvs[i].v1);
             partPoly[i][n].SetUV2(uvs[i].u1, uvs[i].v0);
             partPoly[i][n].SetUV3(uvs[i].u0, uvs[i].v0);
-        } else {
+        }
+        else
+        {
             partPoly[i][n].SetUV0(uvs[i].u0, uvs[i].v0);
             partPoly[i][n].SetUV1(uvs[i].u1, uvs[i].v0);
             partPoly[i][n].SetUV2(uvs[i].u0, uvs[i].v1);
@@ -570,7 +695,8 @@ void BombScreen::DrawMarks(s32) {
 }
 
 /* Distance of the screen for an angle of view */
-inline void SetFov(s32 angle) {
+inline void SetFov(s32 angle)
+{
     s32 c = Cos(angle & 0xFFF);
     s32 w = D_800C7654->width;
     s32 s = Sin(angle & 0xFFF);
@@ -579,7 +705,8 @@ inline void SetFov(s32 angle) {
 
 inline void Multiply(MATRIX* a, MATRIX* b) { CompMatrix(a, b, a); }
 
-void BombScreen::DrawClock(s32 step) {
+void BombScreen::DrawClock(s32 step)
+{
     s32 digits[2];
     Vec3 pos;
     Resource model;
@@ -591,23 +718,31 @@ void BombScreen::DrawClock(s32 step) {
     clock[1] = timeLeft % 1800 / 30;
     clock[2] = timeLeft % 1800 % 30 * 100 / 30;
     timeLeft += step;
-    if (timeLeft < 0) {
+    if (timeLeft < 0)
+    {
         timeLeft = 0;
     }
-    if (timeLeft <= 90) {
-        if (timeLeft % 15 == 0) {
-            D_800C8000->func_80035C20(223);
-        }
-    } else if (timeLeft <= 300) {
-        if (timeLeft % 30 == 0) {
+    if (timeLeft <= 90)
+    {
+        if (timeLeft % 15 == 0)
+        {
             D_800C8000->func_80035C20(223);
         }
     }
-    for (s32 i = 0; i < 3; i++) {
+    else if (timeLeft <= 300)
+    {
+        if (timeLeft % 30 == 0)
+        {
+            D_800C8000->func_80035C20(223);
+        }
+    }
+    for (s32 i = 0; i < 3; i++)
+    {
         digits[1] = clock[i];
         digits[0] = digits[1] / 10 + 42;
         digits[1] = digits[1] % 10 + 42;
-        for (s32 j = 0; j < 2; j++) {
+        for (s32 j = 0; j < 2; j++)
+        {
             pos.x = D_800E3AA4[i][j];
             pos.y = -1900;
             pos.z = 3833;
@@ -629,8 +764,10 @@ void BombScreen::DrawClock(s32 step) {
     }
 }
 
-void BombScreen::DrawCutter(s8 no) {
-    if (visible[no]) {
+void BombScreen::DrawCutter(s8 no)
+{
+    if (visible[no])
+    {
         Vec3 pos;
         Vec3 angle;
         Resource model;
@@ -652,16 +789,20 @@ void BombScreen::DrawCutter(s8 no) {
         m.SetTrans(pos.x, pos.y, pos.z);
         CompMatrix(&base, &m, &base);
         SetView(&base);
-        if (no == 0) {
+        if (no == 0)
+        {
             model.func_80031C04(D_800C7664, D_800E3950[0]);
-        } else {
+        }
+        else
+        {
             model.func_80031C04(D_800C7664, D_800E3950[1]);
         }
         DrawModel(ot, &model, -30);
     }
 }
 
-void BombScreen::MakeShade() {
+void BombScreen::MakeShade()
+{
     ScreenXY corners[2][4];
 
     corners[0][0].Set(-160, -120);
@@ -672,8 +813,10 @@ void BombScreen::MakeShade() {
     corners[1][1].Set(-16, 12);
     corners[1][2].Set(16, -12);
     corners[1][3].Set(16, 12);
-    for (s32 i = 0; i < 2; i++) {
-        for (s32 j = 0; j < 2; j++) {
+    for (s32 i = 0; i < 2; i++)
+    {
+        for (s32 j = 0; j < 2; j++)
+        {
             shadePoly[i][j].SetColor(0, 0, 0);
             shadePoly[i][j].SetXY(corners[i][0], corners[i][1], corners[i][2], corners[i][3]);
             shadePoly[i][j].SetSemiTrans();
@@ -682,7 +825,8 @@ void BombScreen::MakeShade() {
     }
 }
 
-void BombScreen::DrawShade(s16 brightness, s32 no) {
+void BombScreen::DrawShade(s16 brightness, s32 no)
+{
     s32 n = D_800C7654->flags & 1;
 
     shadePoly[no][n].SetColor(brightness, brightness, brightness);
@@ -690,124 +834,177 @@ void BombScreen::DrawShade(s16 brightness, s32 no) {
     shadeMode[no][n].Add(ot->GetTag(0));
 }
 
-void BombScreen::Aim() {
+void BombScreen::Aim()
+{
     s32 old = wires;
     u8 flags = old;
 
-    if (aimZoom <= 704) {
+    if (aimZoom <= 704)
+    {
         D_800C5640->func_8001CE18(0x872, 7);
-        if (aim.vy > -248 && aim.vy < -240 && aim.vx < -72 && aim.vx > -112) {
-            if (!(flags & 0x20)) {
+        if (aim.vy > -248 && aim.vy < -240 && aim.vx < -72 && aim.vx > -112)
+        {
+            if (!(flags & 0x20))
+            {
                 flags |= 0x40;
                 wire = 1;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else if (aim.vy > -200 && aim.vy < -192 && aim.vx < -84 && aim.vx > -128) {
-            if (!(flags & 0x10)) {
+        }
+        else if (aim.vy > -200 && aim.vy < -192 && aim.vx < -84 && aim.vx > -128)
+        {
+            if (!(flags & 0x10))
+            {
                 flags |= 0x40;
                 wire = 2;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else if (aim.vy > -156 && aim.vy < -144 && aim.vx < -76 && aim.vx > -116) {
-            if (!(flags & 8)) {
+        }
+        else if (aim.vy > -156 && aim.vy < -144 && aim.vx < -76 && aim.vx > -116)
+        {
+            if (!(flags & 8))
+            {
                 flags |= 0x40;
                 wire = 3;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else if (aim.vy > -92 && aim.vy < -84 && aim.vx < -84 && aim.vx > -132) {
-            if (!(flags & 4)) {
+        }
+        else if (aim.vy > -92 && aim.vy < -84 && aim.vx < -84 && aim.vx > -132)
+        {
+            if (!(flags & 4))
+            {
                 flags |= 0x40;
                 wire = 4;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else if (aim.vy > -36 && aim.vy < -28 && aim.vx < -92 && aim.vx > -132) {
-            if (!(flags & 2)) {
+        }
+        else if (aim.vy > -36 && aim.vy < -28 && aim.vx < -92 && aim.vx > -132)
+        {
+            if (!(flags & 2))
+            {
                 flags |= 0x40;
                 wire = 5;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else if (aim.vy >= 21 && aim.vy <= 27 && aim.vx < -72 && aim.vx > -128) {
-            if (!(flags & 1)) {
+        }
+        else if (aim.vy >= 21 && aim.vy <= 27 && aim.vx < -72 && aim.vx > -128)
+        {
+            if (!(flags & 1))
+            {
                 flags |= 0x40;
                 wire = 6;
-            } else {
+            }
+            else
+            {
                 D_800C5640->func_8001CE18(0x872, 0);
             }
-        } else {
+        }
+        else
+        {
             wire = 0;
-            if (flags >> 6 == 3) {
+            if (flags >> 6 == 3)
+            {
                 flags &= 0x3F;
             }
             D_800C5640->func_8001CE18(0x872, 0);
         }
-    } else if (flags >> 6 == 3) {
+    }
+    else if (flags >> 6 == 3)
+    {
         flags = old & 0x3F;
     }
-    if (flags >> 6 == 1) {
+    if (flags >> 6 == 1)
+    {
         flags |= 0xC0;
     }
     wires = flags;
 }
 
-void BombScreen::Cut() {
+void BombScreen::Cut()
+{
     s32 value = wires;
     u8 flags = value;
     s32 old = value;
 
-    switch (wire) {
+    switch (wire)
+    {
     case 1:
-        if (!(flags & 0x20)) {
+        if (!(flags & 0x20))
+        {
             flags |= 0x20;
         }
         break;
     case 2:
-        if (!(flags & 0x10)) {
+        if (!(flags & 0x10))
+        {
             flags |= 0x10;
         }
         break;
     case 3:
-        if (!(flags & 8)) {
+        if (!(flags & 8))
+        {
             flags |= 8;
         }
         break;
     case 4:
-        if (!(flags & 4)) {
+        if (!(flags & 4))
+        {
             flags |= 4;
         }
         break;
     case 5:
-        if (!(flags & 2)) {
+        if (!(flags & 2))
+        {
             flags |= 2;
         }
         break;
     case 6:
-        if (!(flags & 1)) {
+        if (!(flags & 1))
+        {
             flags |= 1;
         }
         break;
     }
-    if (old != flags) {
-        if ((flags & 0x3F) == order[cutCount]) {
+    if (old != flags)
+    {
+        if ((flags & 0x3F) == order[cutCount])
+        {
             cutCount++;
-            if (cutCount >= 3) {
+            if (cutCount >= 3)
+            {
                 s32 total = 0;
                 s32 first = 0;
                 s32 second = 0;
 
                 state = 800;
                 result = type + 1;
-                if (type == 0) {
+                if (type == 0)
+                {
                     first = 1;
                     second = 2;
-                } else if (type == 1) {
+                }
+                else if (type == 1)
+                {
                     first = 0;
                     second = 2;
-                } else if (type == 2) {
+                }
+                else if (type == 2)
+                {
                     first = 0;
                     second = 1;
                 }
@@ -816,19 +1013,26 @@ void BombScreen::Cut() {
                 total += a >> 6;
                 total += b >> 6;
                 total += cutCount;
-                if (total >= 9) {
+                if (total >= 9)
+                {
                     running = 0;
                     D_800C8000->func_80035D24(221, (Voice*)D_800C8000->func_80036E4C(1));
                 }
-            } else {
+            }
+            else
+            {
                 state = 6;
             }
-        } else {
+        }
+        else
+        {
             state = 998;
             result = 0;
             D_800C5640->func_8001CE18(0x872, 0);
         }
-    } else {
+    }
+    else
+    {
         state = 3;
     }
     wires = flags & 0x3F;

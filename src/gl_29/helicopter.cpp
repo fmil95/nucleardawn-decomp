@@ -1,11 +1,11 @@
-#include "helicopter.h"
-#include "enemy.h"
-#include "../gl_20/flash.h"
-#include "event_screen.h"
+#include "gl_29/helicopter.h"
+#include "main/enemy.h"
+#include "gl_20/flash.h"
+#include "main/event_screen.h"
 #include "gte_ext.h"
-#include "gunner.h"
-#include "panel.h"
-#include "screen_flash.h"
+#include "gl_29/gunner.h"
+#include "gl_29/panel.h"
+#include "gl_29/screen_flash.h"
 
 extern "C" void func_8002F5D0(s32 r, s32 g, s32 b);
 
@@ -30,20 +30,23 @@ inline void LoadVertex0(s32 xy, s32 z);
 inline void LoadVertex1(s32 xy, s32 z);
 inline void LoadVertex2(s32 xy, s32 z);
 
-inline void CopyVec(Vec3* to, const Vec3* from) {
+inline void CopyVec(Vec3* to, const Vec3* from)
+{
     to->x = from->x;
     to->y = from->y;
     to->z = from->z;
 }
 
-inline void SetBox(FlatPoly* poly, s32 left, s32 top, s32 right, s32 bottom) {
+inline void SetBox(FlatPoly* poly, s32 left, s32 top, s32 right, s32 bottom)
+{
     poly->xy0.Set(left, top);
     poly->xy1.Set(right, top);
     poly->xy2.Set(left, bottom);
     poly->xy3.Set(right, bottom);
 }
 
-inline void SetPicture(QuadPoly* poly, s32 left, s32 top, s32 right, s32 bottom) {
+inline void SetPicture(QuadPoly* poly, s32 left, s32 top, s32 right, s32 bottom)
+{
     poly->uv0.u = left;
     poly->uv0.v = top;
     poly->uv1.u = right;
@@ -60,7 +63,8 @@ inline s32 GetBottom(Texture* t) { return t->info->GetHeight() - 1; }
 
 inline void Create(Ref<Model>& model) { model = new Model; }
 
-Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newState, s32 newNo) : Task(parent, id, 2) {
+Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newState, s32 newNo) : Task(parent, id, 2)
+{
     no = newNo;
     D_800E9920[newNo].alive = 1;
     Create(models[0]);
@@ -119,9 +123,11 @@ Helicopter::Helicopter(Task* parent, s32 id, Vec3* newPos, s32 newState, s32 new
     frames = 0;
 }
 
-Helicopter::~Helicopter() {
+Helicopter::~Helicopter()
+{
     D_800E9920[no].alive = 0;
-    if (D_800E9A24->time != 0) {
+    if (D_800E9A24->time != 0)
+    {
         s32 count = D_800C5640->func_8001CD34(0x32000002);
 
         D_800C5640->func_8001CDEC(0x32000002, count + 1);
@@ -129,31 +135,39 @@ Helicopter::~Helicopter() {
     }
 }
 
-inline void MoveDot(Vec3* dot, s16 angle, s32 distance) {
+inline void MoveDot(Vec3* dot, s16 angle, s32 distance)
+{
     dot->x += Sin(angle) * distance >> 12;
     dot->z += Cos(angle) * distance >> 12;
 }
 
 /* Fires at the player */
-inline void Shoot(Helicopter* self) {
-    if (self->pos.z > -2800) {
-        if (self->time % 6 == 0) {
+inline void Shoot(Helicopter* self)
+{
+    if (self->pos.z > -2800)
+    {
+        if (self->time % 6 == 0)
+        {
             D_800E9AB8->time = 2;
         }
-        if (self->time % 2 == 0) {
+        if (self->time % 2 == 0)
+        {
             D_800C8978->func_80040210(3);
             D_800E9A24->time -= 30;
-            if (D_800E9A24->time < 0) {
+            if (D_800E9A24->time < 0)
+            {
                 D_800E9A24->time = 0;
             }
             s32 count = D_800C5640->func_8001CD34(0x32000006);
 
             D_800C5640->func_8001CDEC(0x32000006, count + 1);
         }
-        if (self->time % 5 == 0) {
+        if (self->time % 5 == 0)
+        {
             new Flash(self->GetParent(), self->GetId(), &self->target, 7);
         }
-        if (self->time % 3 == 0) {
+        if (self->time % 3 == 0)
+        {
             D_800CA2E4->func_80064050(0x26B);
             D_800E9AC8++;
         }
@@ -161,110 +175,150 @@ inline void Shoot(Helicopter* self) {
 }
 
 
-s32 Helicopter::Update() {
+s32 Helicopter::Update()
+{
     Vec3 next;
 
-    if (D_800E9920[no].hit != 0) {
+    if (D_800E9920[no].hit != 0)
+    {
         damage += D_800E9920[no].hit;
     }
-    if (state != eCrash && state != eEscape && D_800E9A24->time == 0) {
+    if (state != eCrash && state != eEscape && D_800E9A24->time == 0)
+    {
         state = eEscape;
         time = 0;
     }
-    switch (state) {
+    switch (state)
+    {
     case eFlyRight:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = rand() & 0x7F;
         }
         yaw += 6;
-        if (bank < 0x200) {
+        if (bank < 0x200)
+        {
             bank += 50;
-        } else {
+        }
+        else
+        {
             bank = 0x200;
         }
         MoveDot(&pos, yaw, 100);
         time++;
-        if (yaw >= goal + 0x4A0) {
+        if (yaw >= goal + 0x4A0)
+        {
             state = eTurnRight;
             time = 0;
         }
         break;
     case eTurnRight:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = (ratan2(pos.x, pos.z - 2000) + 0x800) & 0xFFF;
             step = goal - yaw;
             step /= 30;
             hits = 0;
             speed = yaw;
         }
-        if (pitch > -0x180) {
+        if (pitch > -0x180)
+        {
             pitch -= 12;
-        } else {
+        }
+        else
+        {
             pitch = -0x180;
         }
-        if (bank > 0) {
+        if (bank > 0)
+        {
             bank -= 20;
-        } else {
+        }
+        else
+        {
             bank = 0;
         }
         MoveDot(&pos, yaw, 100);
-        if (++time >= 30) {
+        if (++time >= 30)
+        {
             state = eAttackRight;
             time = 0;
-        } else {
+        }
+        else
+        {
             yaw += step;
         }
         break;
     case eAttackRight:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = 0;
             speed = 0;
         }
-        if (D_800E9920[no].hit != 0) {
+        if (D_800E9920[no].hit != 0)
+        {
             hits++;
         }
-        if (hits < 5) {
+        if (hits < 5)
+        {
             Shoot(this);
-            if (bank > 0) {
+            if (bank > 0)
+            {
                 bank -= 22;
-            } else {
+            }
+            else
+            {
                 bank = 0;
             }
-            if (pos.y < -2999) {
+            if (pos.y < -2999)
+            {
                 speed += 4;
-            } else {
+            }
+            else
+            {
                 speed -= speed / 3;
             }
-        } else {
+        }
+        else
+        {
             speed -= speed / 3;
         }
-        if (pitch > -0x180) {
+        if (pitch > -0x180)
+        {
             pitch -= 11;
             MoveDot(&pos, yaw, 80);
-        } else {
+        }
+        else
+        {
             pitch = -0x180;
             MoveDot(&pos, yaw, goal + 80);
         }
         pos.y += speed;
-        if (goal < 100) {
+        if (goal < 100)
+        {
             goal += 5;
         }
-        if (++time > 120) {
+        if (++time > 120)
+        {
             state = eLeaveRight;
             time = 0;
         }
         break;
     case eLeaveRight:
-        if (pitch < 0) {
+        if (pitch < 0)
+        {
             pitch += 10;
-        } else {
+        }
+        else
+        {
             pitch = 0;
         }
-        if (pos.y > -8000) {
+        if (pos.y > -8000)
+        {
             pos.y -= 30;
         }
         yaw = (yaw & 0xFFF) - 6;
-        if (yaw < 0) {
+        if (yaw < 0)
+        {
             yaw = 0;
             state = eCrossRight;
             time = 0;
@@ -273,19 +327,23 @@ s32 Helicopter::Update() {
         time++;
         break;
     case eWaitRight:
-        if (time == 0) {
+        if (time == 0)
+        {
             time = 90;
         }
-        if (--time == 0) {
+        if (--time == 0)
+        {
             state = eCrossRight;
             time = 0;
         }
         break;
     case eWaitLeft:
-        if (time == 0) {
+        if (time == 0)
+        {
             time = 90;
         }
-        if (--time == 0) {
+        if (--time == 0)
+        {
             state = eCrossLeft;
             time = 0;
         }
@@ -293,129 +351,178 @@ s32 Helicopter::Update() {
     case eCrossRight:
         goal = 10000;
         step = goal - pos.x;
-        if (abs(step) < 60) {
+        if (abs(step) < 60)
+        {
             pos.x = goal;
-        } else {
-            if (step < 0) {
+        }
+        else
+        {
+            if (step < 0)
+            {
                 pos.x -= 60;
-            } else {
+            }
+            else
+            {
                 pos.x = pos.x + 60;
             }
         }
-        if (bank > -0x200) {
+        if (bank > -0x200)
+        {
             bank -= 20;
-        } else {
+        }
+        else
+        {
             bank = -0x200;
         }
         time++;
         next = pos;
         MoveDot(&next, yaw, 120);
-        if (next.z < 0) {
+        if (next.z < 0)
+        {
             MoveDot(&pos, yaw, 120);
-        } else if (pos.x == goal) {
+        }
+        else if (pos.x == goal)
+        {
             state = eCircle;
             time = 0;
         }
         break;
     case eCircle:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = 0;
         }
         pos.x = Sin(-time * 0x1000 / 600 + 0x400) * 8000 / 4096;
         pos.z = Sin(-time * 0x1000 / 600) * 12000 / 4096;
         pos.x += 2000;
-        if (goal < 0x100) {
+        if (goal < 0x100)
+        {
             goal += 8;
         }
         yaw = time * 0x1000 / 600 & 0xFFF;
-        if (bank > -0x200) {
+        if (bank > -0x200)
+        {
             bank -= 50;
-        } else {
+        }
+        else
+        {
             bank = -0x200;
         }
         time--;
         yaw &= 0xFFF;
-        if (yaw > 0xA00 && yaw < 0xA80) {
+        if (yaw > 0xA00 && yaw < 0xA80)
+        {
             state = eTurnLeft;
             time = 0;
         }
         break;
     case eTurnLeft:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = (ratan2(pos.x - 200, pos.z) + 0x800) & 0xFFF;
             step = goal - yaw;
             step /= 30;
             hits = 0;
             speed = yaw;
         }
-        if (pitch > -0x180) {
+        if (pitch > -0x180)
+        {
             pitch -= 12;
-        } else {
+        }
+        else
+        {
             pitch = -0x180;
         }
-        if (bank < 0) {
+        if (bank < 0)
+        {
             bank += 20;
-        } else {
+        }
+        else
+        {
             bank = 0;
         }
         MoveDot(&pos, yaw, 100);
-        if (++time >= 30) {
+        if (++time >= 30)
+        {
             state = eAttackLeft;
             time = 0;
-        } else {
+        }
+        else
+        {
             yaw += step;
         }
         break;
     case eAttackLeft:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = 0;
             speed = 0;
         }
-        if (D_800E9920[no].hit != 0) {
+        if (D_800E9920[no].hit != 0)
+        {
             hits++;
         }
-        if (hits < 5) {
+        if (hits < 5)
+        {
             Shoot(this);
-            if (bank < 0) {
+            if (bank < 0)
+            {
                 bank += 22;
-            } else {
+            }
+            else
+            {
                 bank = 0;
             }
-            if (pos.y < -2999) {
+            if (pos.y < -2999)
+            {
                 speed += 4;
-            } else {
+            }
+            else
+            {
                 speed -= speed / 3;
             }
-        } else {
+        }
+        else
+        {
             speed -= speed / 3;
         }
-        if (pitch > -0x180) {
+        if (pitch > -0x180)
+        {
             pitch -= 11;
             MoveDot(&pos, yaw, 80);
-        } else {
+        }
+        else
+        {
             pitch = -0x180;
             MoveDot(&pos, yaw, goal + 80);
         }
         pos.y += speed;
-        if (goal < 100) {
+        if (goal < 100)
+        {
             goal += 5;
         }
-        if (++time > 120) {
+        if (++time > 120)
+        {
             state = eLeaveLeft;
             time = 0;
         }
         break;
     case eLeaveLeft:
-        if (pitch < 0) {
+        if (pitch < 0)
+        {
             pitch += 10;
-        } else {
+        }
+        else
+        {
             pitch = 0;
         }
-        if (pos.y > -8000) {
+        if (pos.y > -8000)
+        {
             pos.y -= 30;
         }
         yaw = (yaw & 0xFFF) + 6;
-        if (yaw > 0x1000) {
+        if (yaw > 0x1000)
+        {
             yaw = 0;
             state = eCrossLeft;
             time = 0;
@@ -426,48 +533,66 @@ s32 Helicopter::Update() {
     case eCrossLeft:
         goal = -10000;
         step = goal - pos.x;
-        if (abs(step) < 60) {
+        if (abs(step) < 60)
+        {
             pos.x = goal;
-        } else {
-            if (step < 0) {
+        }
+        else
+        {
+            if (step < 0)
+            {
                 pos.x -= 60;
-            } else {
+            }
+            else
+            {
                 pos.x = pos.x + 60;
             }
         }
-        if (bank < 0x200) {
+        if (bank < 0x200)
+        {
             bank += 20;
-        } else {
+        }
+        else
+        {
             bank = 0x200;
         }
         time++;
         next = pos;
         MoveDot(&next, yaw, 120);
-        if (next.z < 0) {
+        if (next.z < 0)
+        {
             MoveDot(&pos, yaw, 120);
-        } else if (pos.x == goal) {
+        }
+        else if (pos.x == goal)
+        {
             state = eFlyRight;
             time = 0;
         }
         break;
     case eCrash:
-        if (time == 0) {
+        if (time == 0)
+        {
             burnTime = 1;
             rollAngle = 0xF000;
             goal = 0;
         }
         pos.y += goal;
         goal += 8;
-        if (goal > 100) {
+        if (goal > 100)
+        {
             goal = 100;
         }
-        if (pitch > -0x200) {
+        if (pitch > -0x200)
+        {
             pitch -= 15;
-        } else {
+        }
+        else
+        {
             pitch = -0x200;
         }
         MoveDot(&pos, yaw, 120);
-        if (burnTime == 1) {
+        if (burnTime == 1)
+        {
             burnTime = rand() % 3 + 5;
             s32 x = rand() - 0x3FFF;
             x %= 380;
@@ -482,7 +607,8 @@ s32 Helicopter::Update() {
             new Effect(GetParent(), 45, 0, GetId(), 7, 0, p);
         }
         burnTime--;
-        if (pos.y > -2000) {
+        if (pos.y > -2000)
+        {
             new Effect(GetParent(), 46, 0, GetId(), 7, 0, pos);
             new Effect(GetParent(), 47, 0, GetId(), 7, 0, pos);
             new Effect(GetParent(), 48, 0, GetId(), 7, 60, pos);
@@ -491,88 +617,131 @@ s32 Helicopter::Update() {
         time++;
         break;
     case eEscape:
-        if (time == 0) {
+        if (time == 0)
+        {
             goal = 0;
             isLeft = 0;
-            if (pos.x < 0) {
+            if (pos.x < 0)
+            {
                 isLeft = 1;
             }
             s32 angle = yaw;
-            if (angle & 0x800) {
+            if (angle & 0x800)
+            {
                 angle |= 0xFFFF000;
             }
-            if (abs(angle) < 0x400) {
+            if (abs(angle) < 0x400)
+            {
                 isBack = 0;
-            } else {
+            }
+            else
+            {
                 isBack = 1;
             }
             escapeSpeed = 100;
         }
-        if (yaw & 0x800) {
+        if (yaw & 0x800)
+        {
             yaw |= 0xFFFF000;
         }
-        if (isBack) {
-            if (yaw != -0x800) {
-                if (yaw < 0) {
+        if (isBack)
+        {
+            if (yaw != -0x800)
+            {
+                if (yaw < 0)
+                {
                     yaw += (-0x800 - yaw) / 8;
-                    if (yaw < -0x800) {
+                    if (yaw < -0x800)
+                    {
                         yaw = -0x800;
                     }
-                } else {
+                }
+                else
+                {
                     yaw += (0x800 - yaw) / 8;
-                    if (yaw > 0x800) {
+                    if (yaw > 0x800)
+                    {
                         yaw = 0x800;
                     }
                 }
             }
-        } else {
+        }
+        else
+        {
             yaw += -yaw / 8;
         }
-        if (isLeft) {
-            if (isBack) {
-                if (bank < 0x180) {
+        if (isLeft)
+        {
+            if (isBack)
+            {
+                if (bank < 0x180)
+                {
                     bank += 20;
-                } else {
+                }
+                else
+                {
                     bank = 0x180;
                 }
-            } else {
-                if (bank > -0x180) {
+            }
+            else
+            {
+                if (bank > -0x180)
+                {
                     bank -= 20;
-                } else {
+                }
+                else
+                {
                     bank = -0x180;
                 }
             }
             MoveDot(&pos, 0xC00, 100 - escapeSpeed);
-            if (pos.x < -FAR) {
+            if (pos.x < -FAR)
+            {
                 pos.x = -FAR;
             }
-        } else {
-            if (isBack) {
-                if (bank > -0x180) {
+        }
+        else
+        {
+            if (isBack)
+            {
+                if (bank > -0x180)
+                {
                     bank -= 20;
-                } else {
+                }
+                else
+                {
                     bank = -0x180;
                 }
-            } else {
-                if (bank < 0x180) {
+            }
+            else
+            {
+                if (bank < 0x180)
+                {
                     bank += 20;
-                } else {
+                }
+                else
+                {
                     bank = 0x180;
                 }
             }
             MoveDot(&pos, 0x400, 100 - escapeSpeed);
-            if (pos.x > FAR) {
+            if (pos.x > FAR)
+            {
                 pos.x = FAR;
             }
         }
-        if (pitch < 0) {
+        if (pitch < 0)
+        {
             pitch += 3;
-        } else {
+        }
+        else
+        {
             pitch = 0;
         }
         pos.y -= 10;
         MoveDot(&pos, yaw, escapeSpeed);
-        if (escapeSpeed > 0) {
+        if (escapeSpeed > 0)
+        {
             escapeSpeed -= 4;
         }
         time++;
@@ -580,10 +749,12 @@ s32 Helicopter::Update() {
     }
 
     s32 volume = 0x1100 - (pos.y + 3000) * 512 / -5000;
-    if (volume < 0x200) {
+    if (volume < 0x200)
+    {
         volume = 0x200;
     }
-    if (volume > 0x2000) {
+    if (volume > 0x2000)
+    {
         volume = 0x2000;
     }
     D_800E9920[no].volume = volume;
@@ -606,25 +777,35 @@ s32 Helicopter::Update() {
     func_80045E88(&m, 0, 300, 1700);
     target.Set(m.t[0], m.t[1], m.t[2]);
 
-    if (rollAngle != 0) {
+    if (rollAngle != 0)
+    {
         rollAngle -= 0x100;
     }
-    if (state == eCrash) {
+    if (state == eCrash)
+    {
         roll = Sin(rollAngle) / ((0x1800 - rollAngle) / 768 + 8);
-    } else {
+    }
+    else
+    {
         roll = Sin(rollAngle) / 8;
     }
-    if (damage > DAMAGED && smokeTime == 0) {
-        if (rollAngle == 0) {
+    if (damage > DAMAGED && smokeTime == 0)
+    {
+        if (rollAngle == 0)
+        {
             rollAngle = 0x1800;
         }
         smokeTime = 1;
-    } else if (damage > DESTROYED && state != eCrash && state != eEscape) {
+    }
+    else if (damage > DESTROYED && state != eCrash && state != eEscape)
+    {
         state = eCrash;
         time = 0;
     }
-    if (pos.z > -FAR && (u16)pos.x != FAR && smokeTime != 0) {
-        if (smokeTime == 1) {
+    if (pos.z > -FAR && (u16)pos.x != FAR && smokeTime != 0)
+    {
+        if (smokeTime == 1)
+        {
             s32 wait = (rand() & 1) + 6;
             s32 energy = (DESTROYED - damage) * 2;
             smokeTime = wait * energy / 400 + 2;
@@ -656,7 +837,8 @@ s32 Helicopter::Update() {
     models[2]->local.SetTrans(100, -410, -1456);
     func_80045694(&models[3]->local, 0, 0, 0);
     models[3]->local.SetTrans(0, 298, 1240);
-    if (pos.z <= -FAR || (u16)pos.x == FAR) {
+    if (pos.z <= -FAR || (u16)pos.x == FAR)
+    {
         objects[0].Hide();
         objects[1].Hide();
         objects[2].Hide();
@@ -664,12 +846,16 @@ s32 Helicopter::Update() {
         objects[4].Hide();
         objects[5].Hide();
         objects[6].Hide();
-        for (s32 i = 0; i < Target::PARTS; i++) {
-            for (s32 j = 0; j < 4; j++) {
+        for (s32 i = 0; i < Target::PARTS; i++)
+        {
+            for (s32 j = 0; j < 4; j++)
+            {
                 D_800E9920[no].boxes[i][j].x = 0xFF;
             }
         }
-    } else {
+    }
+    else
+    {
         objects[0].Show();
         objects[1].Show();
         objects[2].Show();
@@ -684,22 +870,28 @@ s32 Helicopter::Update() {
     return 0;
 }
 
-void Helicopter::DrawDot() {
+void Helicopter::DrawDot()
+{
     s32 distance = SquareRoot0((pos.x - 200) * (pos.x - 200) + (pos.z + 2800) * (pos.z + 2800));
 
     D_800E9920[no].distance = distance;
-    if (D_800E9920[no].distance < 9500 && D_800E9920[no].lastDistance >= 9500 && D_800E9A24->time != 0) {
+    if (D_800E9920[no].distance < 9500 && D_800E9920[no].lastDistance >= 9500 && D_800E9A24->time != 0)
+    {
         D_800CA2E4->func_80064050(0x269);
     }
     D_800E9920[no].lastDistance = D_800E9920[no].distance;
 
     distance = distance * 26 / 30000;
-    if (distance < 27) {
+    if (distance < 27)
+    {
         Vec3 dot;
 
-        if (distance >= 14) {
+        if (distance >= 14)
+        {
             color.Set(255, 255, 0);
-        } else {
+        }
+        else
+        {
             color.Set(255, 60, 50);
         }
         s32 angle = ratan2(pos.x - 200, pos.z + 2800) - 0x800;
@@ -715,7 +907,8 @@ void Helicopter::DrawDot() {
     }
 }
 
-void Helicopter::SetMark() {
+void Helicopter::SetMark()
+{
     s8 u, v;
     Texture texture;
 
@@ -729,12 +922,14 @@ void Helicopter::SetMark() {
     v = top;
     s32 w = GetRight(&texture);
     s16 right = u + w;
-    if (right >= 0x100) {
+    if (right >= 0x100)
+    {
         right--;
     }
     s32 h = texture.info->GetHeight() - 1;
     s16 bottom = v + h;
-    if (bottom >= 0x100) {
+    if (bottom >= 0x100)
+    {
         bottom--;
     }
     s8 u1 = right;
@@ -750,7 +945,8 @@ void Helicopter::SetMark() {
 
 inline void StoreXY3(PrimXY* xy) { gte_stsxy3c(xy); }
 
-inline void Rotate(Vec3* v, Matrix* m) {
+inline void Rotate(Vec3* v, Matrix* m)
+{
     Rotation r = *(Rotation*)m;
 
     func_80070270((VECTOR*)v, (MATRIX*)&r, (VECTOR*)v);
@@ -758,7 +954,8 @@ inline void Rotate(Vec3* v, Matrix* m) {
 
 inline Vec3* GetTrans(Matrix* m) { return (Vec3*)m->t; }
 
-inline void AddVec(Vec3& to, const Vec3& v) {
+inline void AddVec(Vec3& to, const Vec3& v)
+{
     to.x += v.x;
     to.y += v.y;
     to.z += v.z;
@@ -766,7 +963,8 @@ inline void AddVec(Vec3& to, const Vec3& v) {
 
 inline s32 Pack(PrimXY* p) { return (u16)p->x | p->y << 16; }
 
-void Helicopter::DrawMark() {
+void Helicopter::DrawMark()
+{
     QuadPoly* poly = &marks[GetPrimTable()->buffer & 1];
     Matrix m;
     Matrix base;
@@ -808,10 +1006,13 @@ void Helicopter::DrawMark() {
 
     s16 x = xy[0].x;
     s16 y = xy[0].y;
-    if (abs(xy[0].x) < 36 && xy[0].y < 13 && xy[0].y >= -35) {
+    if (abs(xy[0].x) < 36 && xy[0].y < 13 && xy[0].y >= -35)
+    {
         blink++;
         poly->SetClut(clut + ((blink << 5) & 0x40));
-    } else {
+    }
+    else
+    {
         poly->SetClut(clut);
     }
     poly->xy0.Set(x - 20, y - 16);
@@ -820,7 +1021,8 @@ void Helicopter::DrawMark() {
     poly->xy3.Set(x + 20, y + 16);
     AddQuad(GetPrimTable(), poly, 150, 0);
 
-    for (s32 i = 0; i < Target::PARTS; i++) {
+    for (s32 i = 0; i < Target::PARTS; i++)
+    {
         part.Copy(&base);
         func_80045E88(&part, D_800E9AA0[i][0], D_800E9AA0[i][1], D_800E9AA0[i][2]);
         D_800CA2E4->func_80059BC0(7, 0, &part, 0, 0, 1);
@@ -837,23 +1039,27 @@ void Helicopter::DrawMark() {
     }
 }
 
-void Helicopter::Reset() {
+void Helicopter::Reset()
+{
     color.Set(255, 255, 0);
     unk1D0 = 0;
     unk1D2 = 0;
 }
 
-inline void LoadVertex0(s32 xy, s32 z) {
+inline void LoadVertex0(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }
 
-inline void LoadVertex1(s32 xy, s32 z) {
+inline void LoadVertex1(s32 xy, s32 z)
+{
     gte_ldVXY1(xy);
     gte_ldVZ1(z);
 }
 
-inline void LoadVertex2(s32 xy, s32 z) {
+inline void LoadVertex2(s32 xy, s32 z)
+{
     gte_ldVXY2(xy);
     gte_ldVZ2(z);
 }

@@ -1,5 +1,5 @@
-#include "lever.h"
-#include "message.h"
+#include "gl_04/lever.h"
+#include "gl_04/message.h"
 
 SVECTOR D_800DBD18 = { 0x50, -0x1B8, 0x1568, 0 };
 
@@ -10,33 +10,41 @@ s16 D_800DBD2C[] = {
     -0x7D0, 0x1844, 10, 0, -0x60E, -0xC26, 0, 0, 0,
 };
 
-void LeverScreen::Step() {
+void LeverScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(0x1A);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (type == 0) {
+        if (type == 0)
+        {
             MessageBox* box = messageBox;
             text = D_800DBA84;
             box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
             state = 100;
-        } else {
+        }
+        else
+        {
             MessageBox* box = messageBox;
             text = D_800DBAB0;
             box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
@@ -44,11 +52,14 @@ void LeverScreen::Step() {
         }
         break;
     case 100:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             messageBox->func_800BF9D4();
             D_800C8000->func_80035C20(0xD5);
             state++;
-        } else if (messageBox->answer == 1) {
+        }
+        else if (messageBox->answer == 1)
+        {
             messageBox->func_800BF9D4();
             result = 0;
             state = 300;
@@ -56,30 +67,36 @@ void LeverScreen::Step() {
         break;
     case 101:
         leverAngle += 34;
-        if (leverAngle >= 0x400) {
+        if (leverAngle >= 0x400)
+        {
             result = 1;
             state = 250;
         }
         break;
     case 200:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             result = 2;
             state = 300;
         }
         break;
     case 250:
-        if (count >= 20) {
+        if (count >= 20)
+        {
             state = 300;
         }
         break;
-    case 300: {
+    case 300:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -89,12 +106,14 @@ void LeverScreen::Step() {
     }
     DrawLever(&leverPos, &leverRot);
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void LeverScreen::DrawLever(Vec3* pos, Vec3* rot) {
+void LeverScreen::DrawLever(Vec3* pos, Vec3* rot)
+{
     Resource model;
     Matrix base;
     Matrix m;
@@ -114,10 +133,12 @@ void LeverScreen::DrawLever(Vec3* pos, Vec3* rot) {
     DrawModel(ot, &model, 0);
 }
 
-LeverScreen::~LeverScreen() {
+LeverScreen::~LeverScreen()
+{
 }
 
-LeverScreen::LeverScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+LeverScreen::LeverScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     this->type = type;
     this->resultPtr = resultPtr;
     result = 0;
@@ -125,12 +146,15 @@ LeverScreen::LeverScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     leverPos.x = D_800DBD18.vx;
     leverPos.y = D_800DBD18.vy;
     leverPos.z = D_800DBD18.vz;
-    if (type != 2) {
+    if (type != 2)
+    {
         this->type = 0;
         leverRot.x = D_800DBD20[0][0];
         leverRot.y = D_800DBD20[0][1];
         leverRot.z = D_800DBD20[0][2];
-    } else {
+    }
+    else
+    {
         this->type = 1;
         leverRot.x = D_800DBD20[1][0];
         leverRot.y = D_800DBD20[1][1];

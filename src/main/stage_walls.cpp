@@ -1,7 +1,8 @@
 #pragma implementation
-#include "stage_walls.h"
+#include "main/stage_walls.h"
 
-StageWalls::StageWalls(u32 shapeId, s32 unused, Task* parent, u32 id) : Task(parent, id, eEnabled) {
+StageWalls::StageWalls(u32 shapeId, s32 unused, Task* parent, u32 id) : Task(parent, id, eEnabled)
+{
     unk1C = 0;
     time = 0;
     pos.x = pos.y = pos.z = 0;
@@ -20,11 +21,13 @@ StageWalls::StageWalls(u32 shapeId, s32 unused, Task* parent, u32 id) : Task(par
     D_800CB61C->func_80076D4C(collider);
 }
 
-inline HitTable* HitShape::Find(HitTable* first, u32 id) {
+inline HitTable* HitShape::Find(HitTable* first, u32 id)
+{
     HitTable* table = GetBankTable(first, id & 0xFFFF0000);
 
     id &= 0xFFFF;
-    if (table != NULL && id < table->count) {
+    if (table != NULL && id < table->count)
+    {
         table->users++;
         ptr = &table->shapes[id];
         return table;
@@ -32,11 +35,14 @@ inline HitTable* HitShape::Find(HitTable* first, u32 id) {
     return NULL;
 }
 
-inline HitTable* HitShape::Free(HitTable* first) {
-    if (ptr != NULL) {
+inline HitTable* HitShape::Free(HitTable* first)
+{
+    if (ptr != NULL)
+    {
         HitTable* table = GetShapeTable(first, ptr);
 
-        if (table != NULL) {
+        if (table != NULL)
+        {
             table->users--;
             ptr = NULL;
             return table;
@@ -45,12 +51,14 @@ inline HitTable* HitShape::Free(HitTable* first) {
     return NULL;
 }
 
-s32 StageWalls::Update() {
+s32 StageWalls::Update()
+{
     time++;
     return 0;
 }
 
-StageWalls::~StageWalls() {
+StageWalls::~StageWalls()
+{
     collider->Disable();
     D_800CB61C->func_80076D2C(collider);
 }

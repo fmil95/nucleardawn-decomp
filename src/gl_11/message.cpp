@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_11/message.h"
 
 const char* D_800E4FC8[] = { "Nothing unusual here.", NULL };
 const char* D_800E4FE8[] = { "Nothing unusual here.", NULL };

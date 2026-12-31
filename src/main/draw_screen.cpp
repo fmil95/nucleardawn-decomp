@@ -1,18 +1,22 @@
 #pragma implementation "draw_screen.h"
 #pragma implementation "viewport.h"
 
-#include "draw_screen.h"
+#include "main/draw_screen.h"
 
-extern s32 D_800D52E4; /* half picture that is not shown, for the tall screens */
+static s32 D_800D52E4; /* half picture that is not shown, for the tall screens */
 
-inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h) {
+DrawScreen* D_800C7654 = NULL;
+
+inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h)
+{
     area->x = x;
     area->y = y;
     area->w = w;
     area->h = h;
 }
 
-inline Viewport::Viewport(u32 newPriority, s32 x0, s32 y0, s32 x1, s32 y1, s32 w, s32 h) : DrawNode(newPriority) {
+inline Viewport::Viewport(u32 newPriority, s32 x0, s32 y0, s32 x1, s32 y1, s32 w, s32 h) : DrawNode(newPriority)
+{
     offset[0].Set(x0, y0);
     tpage = 0;
     *(u32*)window = 0;
@@ -22,7 +26,8 @@ inline Viewport::Viewport(u32 newPriority, s32 x0, s32 y0, s32 x1, s32 y1, s32 w
     height = h;
 }
 
-void Viewport::func_8002E7F4(s32 no) {
+void Viewport::func_8002E7F4(s32 no)
+{
     DRAWENV* env = &draw[no];
 
     env->clip.x = offset[no].x;
@@ -44,14 +49,17 @@ void Viewport::func_8002E7F4(s32 no) {
     env->dfe = IsDrawnOnScreen();
 }
 
-inline s32 DrawScreen::NeedsBothFields() {
-    if ((u32)GetHeight() > 256) {
+inline s32 DrawScreen::NeedsBothFields()
+{
+    if ((u32)GetHeight() > 256)
+    {
         return 1;
     }
     return IsInterlaced();
 }
 
-inline void DrawScreen::SetDisplay(s32 no) {
+inline void DrawScreen::SetDisplay(s32 no)
+{
     DISPENV* env = &disp[no];
 
     env->disp.x = GetOffsetX(no ^ 1);
@@ -66,29 +74,38 @@ inline void DrawScreen::SetDisplay(s32 no) {
     env->isrgb24 = Is24Bit();
 }
 
-u32* DrawScreen::GetOrderTable() {
+u32* DrawScreen::GetOrderTable()
+{
     s32 no = flags & eBuffer;
 
-    if ((u32)GetHeight() <= 256) {
-        if (changed) {
+    if ((u32)GetHeight() <= 256)
+    {
+        if (changed)
+        {
             func_8002E7F4(no);
             SetDisplay(no);
             D_800D52E4 = GetODE() == 0;
             changed--;
         }
         ShowBuffer(no);
-    } else {
-        if (changed) {
+    }
+    else
+    {
+        if (changed)
+        {
             func_8002E7F4(no);
             SetDisplay(no);
             D_800D52E4 = GetODE() == 0;
             changed = 0;
             draw[no].dfe = 0;
             ShowBuffer(no);
-        } else {
+        }
+        else
+        {
             s32 field;
 
-            do {
+            do
+            {
                 field = GetODE();
             } while (D_800D52E4 == field);
             D_800D52E4 = field;
@@ -98,20 +115,24 @@ u32* DrawScreen::GetOrderTable() {
     return NULL;
 }
 
-DrawScreen::~DrawScreen() {
+DrawScreen::~DrawScreen()
+{
     D_800C7654 = NULL;
 }
 
 DrawScreen::DrawScreen(s32 x0, s32 y0, s32 x1, s32 y1, u32 size)
-    : Viewport(0xFFFF, x0, y0, x1, y1, size & 0xFFFF, size >> 16) {
+    : Viewport(0xFFFF, x0, y0, x1, y1, size & 0xFFFF, size >> 16)
+{
     D_800C7654 = this;
     SetRect(&area, 0, 0, 256, 240);
 }
 
-u32* Viewport::GetOrderTable() {
+u32* Viewport::GetOrderTable()
+{
     s32 no = GetBuffer();
 
-    if (changed) {
+    if (changed)
+    {
         func_8002E7F4(no);
         changed--;
     }

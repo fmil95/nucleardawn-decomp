@@ -1,5 +1,5 @@
-#include "keyconfig.h"
-#include "option.h"
+#include "gl_01/keyconfig.h"
+#include "gl_01/option.h"
 
 const SpriteDef D_80137040[] = {
     { 0x20440026, 17, 14, 0, 0 },
@@ -224,13 +224,16 @@ KeyConfigMenu::KeyConfigMenu(Task* parent, s32 id, MenuPage* title, OrderTable* 
       key8(title == NULL ? D_80137478 : D_801371D8, 0),
       key9(title == NULL ? D_8013749C : D_801371FC, 0),
       key10(title == NULL ? D_801374C0 : D_80137220, 0),
-      key11(title == NULL ? D_801374E4 : D_80137244, 0) {
+      key11(title == NULL ? D_801374E4 : D_80137244, 0)
+{
     blink = 0;
     Load();
 }
 
-void KeyConfigMenu::Load() {
-    if (D_800C74E4.keyType) {
+void KeyConfigMenu::Load()
+{
+    if (D_800C74E4.keyType)
+    {
         list.GetItem(0)->SetFrame(1);
         frameSprite.SetFrame(1);
         key0.SetFrame(1);
@@ -248,8 +251,10 @@ void KeyConfigMenu::Load() {
     }
 }
 
-s32 KeyConfigMenu::OnLeft() {
-    if (list.GetSelected() == 0) {
+s32 KeyConfigMenu::OnLeft()
+{
+    if (list.GetSelected() == 0)
+    {
         blink = 8;
         frameSprite.Prev();
         key0.Prev();
@@ -269,8 +274,10 @@ s32 KeyConfigMenu::OnLeft() {
     return 0;
 }
 
-s32 KeyConfigMenu::OnRight() {
-    if (list.GetSelected() == 0) {
+s32 KeyConfigMenu::OnRight()
+{
+    if (list.GetSelected() == 0)
+    {
         blink = 8;
         frameSprite.Next();
         key0.Next();
@@ -290,11 +297,16 @@ s32 KeyConfigMenu::OnRight() {
     return 0;
 }
 
-s32 KeyConfigMenu::OnDecide() {
-    if (list.GetSelected() == 1) {
-        if (list.GetItem(0)->frame != 0) {
+s32 KeyConfigMenu::OnDecide()
+{
+    if (list.GetSelected() == 1)
+    {
+        if (list.GetItem(0)->frame != 0)
+        {
             D_800C74E4.keyType = 1;
-        } else {
+        }
+        else
+        {
             D_800C74E4.keyType = 0;
         }
         OpenPage(this, new OptionMenu(GetParent(), id - 1, title, ot, 0, NULL), 16);
@@ -303,14 +315,19 @@ s32 KeyConfigMenu::OnDecide() {
     return 0;
 }
 
-void KeyConfigMenu::DrawParts(OrderTable* ot) {
-    if (list.GetSelected() == 0) {
+void KeyConfigMenu::DrawParts(OrderTable* ot)
+{
+    if (list.GetSelected() == 0)
+    {
         s32 level = 0x1000 - Cos(blink << 7);
         frameSprite.GetPoly()->SetRGB(0, 0xB1 * level / 0x1000 + 0x4E, 0xB9 * level / 0x1000 + 0x46);
-        if (blink != 0) {
+        if (blink != 0)
+        {
             blink--;
         }
-    } else {
+    }
+    else
+    {
         frameSprite.GetPoly()->SetRGB(0, 0x4E, 0x46);
     }
     frameSprite.func_800A0C54(ot);
@@ -328,7 +345,8 @@ void KeyConfigMenu::DrawParts(OrderTable* ot) {
     key11.func_800A0C54(ot);
 }
 
-s32 KeyConfigMenu::OnCancel() {
+s32 KeyConfigMenu::OnCancel()
+{
     OpenPage(this, new OptionMenu(GetParent(), id - 1, title, ot, 0, NULL), 1);
     return 1;
 }

@@ -1,4 +1,4 @@
-#include "chain.h"
+#include "gl_11/chain.h"
 #include "gte_ext.h"
 #include <inline_c.h>
 
@@ -11,17 +11,20 @@ ChainInfo D_800E5E90[] = {
 
 #define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
 
-inline void MoveView(s32 x, s32 y, s32 z) {
+inline void MoveView(s32 x, s32 y, s32 z)
+{
     gte_ldIR(x, y, z);
     gte_rtirtr();
     gte_mvlvtr();
 }
 
-Chain::Chain(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
+Chain::Chain(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2)
+{
     param = *p;
     pos.Set(D_800E5E90[param.type].pos.x, D_800E5E90[param.type].pos.y, D_800E5E90[param.type].pos.z);
     rot.Set(0, 0, 0);
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         angles[i] = 113;
         speeds[i] = 0;
     }
@@ -36,11 +39,14 @@ Chain::Chain(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
     models[7].func_80031C04(D_800C7664, D_800E5E90[param.GetType()].hook);
 }
 
-s32 Chain::Update() {
-    for (s32 i = 0; i < COUNT; i++) {
+s32 Chain::Update()
+{
+    for (s32 i = 0; i < COUNT; i++)
+    {
         angles[i] += speeds[i];
         s32 accel = -angles[i] >> 6;
-        if (-angles[i] >> 5 == -1) {
+        if (-angles[i] >> 5 == -1)
+        {
             accel = 0;
         }
         speeds[i] += accel;
@@ -48,22 +54,29 @@ s32 Chain::Update() {
 
     matrix.SetRot(&rot);
     matrix.SetTrans(pos.x, pos.y, pos.z);
-    if (D_800CA2E4->unk74 != 0 || view == -1234) {
+    if (D_800CA2E4->unk74 != 0 || view == -1234)
+    {
         s32 n = D_800E5E68[D_800CA2E4->unk76].view;
-        if (n > 0) {
+        if (n > 0)
+        {
             view = D_800CA2E4->func_80067AD4(param.unk04, n);
             view |= D_800E5E68[D_800CA2E4->unk76].area;
-        } else {
+        }
+        else
+        {
             view = n;
         }
     }
-    if (view != -1) {
+    if (view != -1)
+    {
         wait--;
-        if (wait < 0) {
+        if (wait < 0)
+        {
             wait = 30;
         }
         s32 pri = D_800CA2E4->func_80059BC0(param.unk04, view, &matrix, 1600, 0, 1);
-        if (pri >= 0) {
+        if (pri >= 0)
+        {
             func_8002FDD8(angles[0] / 8, SCRATCH_MATRIX);
             gte_SetRotMatrix(SCRATCH_MATRIX);
             DrawModel(GetObjects(), &models[0], pri);
@@ -100,10 +113,12 @@ s32 Chain::Update() {
     return 0;
 }
 
-Chain::~Chain() {
+Chain::~Chain()
+{
 }
 
-extern "C" Chain* func_800E18B0(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id) {
+extern "C" Chain* func_800E18B0(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id)
+{
     SpawnParam param(flag, a1, type, 0, a2);
 
     return new Chain(&param, parent, id);

@@ -1,13 +1,16 @@
 #pragma implementation "pads.h"
 
 #include "game.h"
-#include "system.h"
+#include "main/pads.h"
+#include "main/system.h"
 #include <libpad.h>
 #include <libmcrd.h>
 
-extern u8 D_800C7638[6]; /* order of the motors */
+PadManager* D_800C7634 = NULL;
+u8 D_800C7638[6] = { 0, 1, 255, 255, 255, 255 }; /* order of the motors */
 
-inline void Pad::func_8002E514() {
+inline void Pad::func_8002E514()
+{
     type = 0;
     held = 0;
     released = 0;
@@ -18,8 +21,10 @@ inline void Pad::func_8002E514() {
     last = 0;
 }
 
-inline void Pad::func_8002E460(u32 newType) {
-    switch (newType) {
+inline void Pad::func_8002E460(u32 newType)
+{
+    switch (newType)
+    {
         case eMouse:
             axisCount = 2;
             func_8002E42C();
@@ -48,43 +53,56 @@ inline void Pad::func_8002E460(u32 newType) {
     type = newType;
 }
 
-inline void Pad::func_8002E42C() {
+inline void Pad::func_8002E42C()
+{
     s16* p = axes + axisCount;
 
-    while (p > axes) {
+    while (p > axes)
+    {
         *--p = 0;
     }
 }
 
-void Pad::func_8002DCBC(const u8* data) {
+void Pad::func_8002DCBC(const u8* data)
+{
     u32 newType = data[0] >> 4;
-    u32 buttons;
+    u16 buttons;
     s32 count;
     s32 i;
 
-    if (newType != type) {
+    if (newType != type)
+    {
         func_8002E460(newType);
     }
-    if (HasMotors()) {
+    if (HasMotors())
+    {
         s32 state = PadGetState(port);
         s32 now = state;
 
-        if (state == 1) {
+        if (state == 1)
+        {
             flags |= eSetMotors;
-        } else if (state == 2) {
         }
-        if (flags & eSetMotors) {
+        if (flags & eSetMotors)
+        {
             PadSetAct(port, motors, 6);
-            if (state == 2 || (now == 6 && PadSetActAlign(port, D_800C7638))) {
+            if (state == 2)
+            {
+                flags &= ~eSetMotors;
+            }
+            else if (now == 6 && PadSetActAlign(port, D_800C7638))
+            {
                 flags &= ~eSetMotors;
             }
         }
     }
-    switch (newType) {
+    switch (newType)
+    {
         case eMouse:
             i = 2;
             buttons = data[1] | 0xFF00;
-            do {
+            do
+            {
                 i--;
                 axes[i] += data[i + 3];
             } while (i != 0);
@@ -98,7 +116,8 @@ void Pad::func_8002DCBC(const u8* data) {
         sticks:
             i = count;
             buttons = data[2] | data[1] << 8;
-            while (i != 0) {
+            while (i != 0)
+            {
                 i--;
                 axes[i] = data[i + 3] - 0x80;
             }
@@ -119,20 +138,23 @@ void Pad::func_8002DCBC(const u8* data) {
     u32 pressed = ~buttons;
 
     nextReleased |= buttons & last;
-    nextTrigger |= ~last & ~buttons;
+    nextTrigger |= ~buttons & ~last;
     nextHeld |= pressed;
     last = pressed;
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/pads", func_8002DCBC__3PadPCUc);
 }
 
-PadManager::PadManager(s32 newCount) : Task(D_800C7650, 0x7FFF, eEnabled) {
+PadManager::PadManager(s32 newCount) : Task(D_800C7650, 0x7FFF, eEnabled)
+{
     count = newCount;
     pads = new Pad[newCount];
-    for (s32 i = newCount; i > 0;) {
+    for (s32 i = newCount; i > 0;)
+    {
         i--;
         pads[i].port = i >> 1 | (i & 1) << 4;
     }
@@ -146,7 +168,8 @@ PadManager::PadManager(s32 newCount) : Task(D_800C7650, 0x7FFF, eEnabled) {
     D_800C7634 = this;
 }
 
-inline void Pad::Next() {
+inline void Pad::Next()
+{
     trigger = nextTrigger;
     released = nextReleased;
     held = nextHeld & ~nextReleased;
@@ -155,54 +178,70 @@ inline void Pad::Next() {
     nextTrigger = 0;
 }
 
-s32 PadManager::Update() {
-    for (s32 i = 0; i < 2; i++) {
+s32 PadManager::Update()
+{
+    for (s32 i = 0; i < 2; i++)
+    {
         u8* data = buffers[i];
 
-        if (data[0] != 0) {
-            if (pads[i].type != 0) {
+        if (data[0] != 0)
+        {
+            if (pads[i].type != 0)
+            {
                 pads[i].func_8002E514();
                 pads[i].func_8002E42C();
             }
-        } else if (data[1] == 0x80) {
+        }
+        else if (data[1] == 0x80)
+        {
             pads[i].func_8002E514();
             pads[i].func_8002E42C();
-        } else {
+        }
+        else
+        {
             pads[i].func_8002DCBC(data + 1);
         }
     }
-    if (D_800C6904 != NULL && D_800C6904->delayTime == 0) {
+    if (D_800C6904 != NULL && D_800C6904->delayTime == 0)
+    {
         Pad* pad = pads + count;
 
-        while (pad > pads) {
+        while (pad > pads)
+        {
             pad--;
             pad->Next();
         }
-        if (callback != NULL) {
+        if (callback != NULL)
+        {
             callback();
         }
     }
     return 0;
 }
 
-void PadManager::func_8002E2C4() {
+void PadManager::func_8002E2C4()
+{
     Pad* pad = pads + count;
 
-    while (pad > pads) {
+    while (pad > pads)
+    {
         pad--;
         pad->func_8002E514();
     }
 }
 
-PadManager::~PadManager() {
+PadManager::~PadManager()
+{
     D_800C7634 = NULL;
     PadStopCom();
     MemCardStop();
     delete[] pads;
-    if (buffers[0] != NULL) {
+    if (buffers[0] != NULL)
+    {
         free3(buffers[0]);
     }
-    if (buffers[1] != NULL) {
+    if (buffers[1] != NULL)
+    {
         free3(buffers[1]);
     }
 }

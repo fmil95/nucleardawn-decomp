@@ -1,7 +1,7 @@
-#include "option.h"
-#include "keyconfig.h"
-#include "sound.h"
-#include "vibration.h"
+#include "gl_01/option.h"
+#include "gl_01/keyconfig.h"
+#include "gl_01/sound.h"
+#include "gl_01/vibration.h"
 
 const SpriteDef D_80136B20[] = {
     { 0x20440012, -40, -76, 0, 0 },
@@ -72,19 +72,24 @@ const SpriteDef* D_80137580[] = { D_80136BE0, D_80136BF8, D_80136C10, D_80136C28
 Settings D_80137598 = { 0 };
 
 OptionMenu::OptionMenu(Task* parent, s32 id, MenuPage* title, OrderTable* ot, s32 selected, Settings* settings)
-    : MenuPage(parent, id, title == NULL ? D_80136BB0 : D_80136B20, title == NULL ? D_80137580 : D_80137568, title, ot) {
+    : MenuPage(parent, id, title == NULL ? D_80136BB0 : D_80136B20, title == NULL ? D_80137580 : D_80137568, title, ot)
+{
     hasPad = 0;
-    if (settings != NULL) {
+    if (settings != NULL)
+    {
         D_80137598 = *settings;
     }
     list.Select(selected);
-    if (title != NULL) {
+    if (title != NULL)
+    {
         title->flags &= ~2;
     }
 }
 
-s32 OptionMenu::Update() {
-    switch (GetPadState()) {
+s32 OptionMenu::Update()
+{
+    switch (GetPadState())
+    {
     case 0:
     case 2:
         hasPad = 0;
@@ -93,12 +98,16 @@ s32 OptionMenu::Update() {
         hasPad = 1;
         break;
     }
-    if (timer == 0) {
+    if (timer == 0)
+    {
         s32 level;
-        if (hasPad == 1) {
+        if (hasPad == 1)
+        {
             level = list.GetSelected() == 2 ? 0x7F : 0x3F;
             list.Enable(2);
-        } else {
+        }
+        else
+        {
             level = list.GetSelected() == 2 ? 0x1F : 0;
             list.Disable(2);
         }
@@ -107,8 +116,10 @@ s32 OptionMenu::Update() {
     return MenuPage::Update();
 }
 
-s32 OptionMenu::OnDecide() {
-    switch (list.GetSelected()) {
+s32 OptionMenu::OnDecide()
+{
+    switch (list.GetSelected())
+    {
     case 0:
         OpenPage(this, new KeyConfigMenu(GetParent(), id - 1, title, ot), 16);
         break;
@@ -119,9 +130,12 @@ s32 OptionMenu::OnDecide() {
         OpenPage(this, new VibrationMenu(GetParent(), id - 1, title, ot), 16);
         break;
     case 4:
-        if (title != NULL) {
+        if (title != NULL)
+        {
             OpenPage(this, title, 16);
-        } else {
+        }
+        else
+        {
             OpenPage(this, func_800DEA40(malloc3(0xA0C4), GetParent(), id - 1, 2), 16);
         }
         break;
@@ -133,22 +147,30 @@ s32 OptionMenu::OnDecide() {
     return 1;
 }
 
-void OptionMenu::ApplySettings(Settings* settings) {
+void OptionMenu::ApplySettings(Settings* settings)
+{
     D_800C74E4 = *settings;
     SET_VOLUME0(settings->volume0 >> 1);
     SetEffectVolume(settings->volume1 >> 1);
-    if (!D_800C74E4.stereo) {
+    if (!D_800C74E4.stereo)
+    {
         D_800C8000->func_80036908(0);
-    } else {
+    }
+    else
+    {
         D_800C8000->func_80036908(1);
     }
 }
 
-s32 OptionMenu::OnCancel() {
+s32 OptionMenu::OnCancel()
+{
     ApplySettings(&D_80137598);
-    if (title != NULL) {
+    if (title != NULL)
+    {
         OpenPage(this, title, 1);
-    } else {
+    }
+    else
+    {
         OpenPage(this, func_800DEA40(malloc3(0xA0C4), GetParent(), id - 1, 2), 1);
     }
     return 1;

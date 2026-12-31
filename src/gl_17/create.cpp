@@ -1,4 +1,4 @@
-#include "create.h"
+#include "gl_17/create.h"
 
 s16 D_800DE058[2] = { 0x7FFF, 0x7FFF };
 
@@ -10,16 +10,19 @@ EnemyInfo D_800DE05C[] = {
     },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800D8BCC(EnemyParam* param) {
+s32 func_800D8BCC(EnemyParam* param)
+{
     EnemyInfo* info = &D_800DE05C[param->no];
     EnemyHead head;
 
     head.stat = info->stat;
     param->stat = head.stat;
     (*func_80058D04(param))->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 0: case 1: case 3: case 4: case 5: case 6: case 7: case 8:
     case 10: case 11: case 12: case 13: case 14: case 15: case 16:
     case 17: case 18: case 19: case 20:
@@ -31,13 +34,16 @@ s32 func_800D8BCC(EnemyParam* param) {
     return 0;
 }
 
-void func_800D8CDC(s32 level, const char* format, ...) {
+void func_800D8CDC(s32 level, const char* format, ...)
+{
 }
 
-Task* func_800D8CF0(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag) {
+Task* func_800D8CF0(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag)
+{
     Task* task = NULL;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0xFF1F0400:
         task = func_800BDB74(0, b, a, 0, flag, parent, id);
         break;

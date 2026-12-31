@@ -1,6 +1,7 @@
-#include "shade.h"
+#include "gl_09/shade.h"
 
-Shade::Shade(Task* parent, s32 id, s32 newFlag, s32 unused) : Task(parent, id, 2) {
+Shade::Shade(Task* parent, s32 id, s32 newFlag, s32 unused) : Task(parent, id, 2)
+{
     flag = newFlag;
     flags = 0;
     count = 0;
@@ -14,47 +15,60 @@ Shade::Shade(Task* parent, s32 id, s32 newFlag, s32 unused) : Task(parent, id, 2
     setDrawTPage(&modes[0], 0, 1, getTPage(0, 0, 512, 0));
     setDrawTPage(&modes[1], 0, 1, getTPage(0, 0, 512, 0));
     color.Set(0, 0, 0);
-    if (IsShaded()) {
+    if (IsShaded())
+    {
         state = 1;
         count = 100;
     }
 }
 
-s32 Shade::Update() {
-    if (IsStopped()) {
+s32 Shade::Update()
+{
+    if (IsStopped())
+    {
         return 0;
     }
     s32 isDrawn = 0;
-    switch (state) {
+    switch (state)
+    {
     case 0:
         count = 0;
         isDrawn = 1;
-        if (IsShaded()) {
+        if (IsShaded())
+        {
             state = 1;
         }
         break;
     case 1:
-        if (count >= 2) {
+        if (count >= 2)
+        {
             isDrawn = 1;
         }
-        if (count >= 3) {
+        if (count >= 3)
+        {
             isDrawn = 0;
         }
-        if (count >= 4) {
+        if (count >= 4)
+        {
             isDrawn = 1;
         }
-        if (count >= 14) {
+        if (count >= 14)
+        {
             isDrawn = 0;
         }
         count++;
-        if (!IsShaded()) {
+        if (!IsShaded())
+        {
             state = 0;
         }
         break;
     }
-    if (!isDrawn) {
+    if (!isDrawn)
+    {
         return 0;
-    } else {
+    }
+    else
+    {
         FlatPoly* poly = &polys[GetScreenTable()->buffer & 1];
         poly->SetRGB(color.r, color.g, color.b);
         OrderTable* table = GetScreenTable();
@@ -65,7 +79,8 @@ s32 Shade::Update() {
     return 0;
 }
 
-s32 Shade::IsSet(s32 mask) {
+s32 Shade::IsSet(s32 mask)
+{
     return ((flag != 0 ? (s8)D_800C5640->func_8001CD64(flag) : flags) & mask) != 0;
 }
 
@@ -75,6 +90,7 @@ s32 Shade::IsStopped() { return IsSet(STOP); }
 
 Shade::~Shade() {}
 
-extern "C" Shade* func_800E4D88(Task* parent, s32 id, s32 flag, s32 unused) {
+extern "C" Shade* func_800E4D88(Task* parent, s32 id, s32 flag, s32 unused)
+{
     return new Shade(parent, id, flag, unused);
 }

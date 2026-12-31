@@ -1,18 +1,22 @@
-#include "stage_things.h"
-#include "effect.h"
-#include "lamp.h"
-#include "signal_lamp.h"
-#include "wall_lamp.h"
-#include "../gl_08/blasts.h"
-#include "../gl_08/lasers.h"
-#include "../gl_18/rails.h"
-#include "../gl_20/flare.h"
+#include "main/stage_things.h"
+#include "main/effect.h"
+#include "main/lamp.h"
+#include "main/signal_lamp.h"
+#include "main/wall_lamp.h"
+#include "gl_08/blasts.h"
+#include "gl_08/lasers.h"
+#include "gl_18/rails.h"
+#include "gl_20/flare.h"
 
-Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 flag) {
+static s16 D_800D8900[2]; /* turn of the signal lamps, light of the lens flares */
+
+Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 flag)
+{
     Task* result = NULL;
     s32 i;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0:
         result = func_800AAE00(parent, id, 44, flag);
         break;
@@ -178,8 +182,10 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         break;
     case 55:
         i = 0;
-        while (1) {
-            if (i >= 2) {
+        while (1)
+        {
+            if (i >= 2)
+            {
                 break;
             }
             result = new Effect(parent, 3, id, area, i, flag);
@@ -272,8 +278,10 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         break;
     case 84:
         i = 0;
-        while (1) {
-            if (i >= 4) {
+        while (1)
+        {
+            if (i >= 4)
+            {
                 break;
             }
             new Effect(parent, 11, id, area, i, flag);
@@ -312,7 +320,8 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         result = func_800AA62C(parent, id, 15, 2);
         break;
     case 95:
-        for (i = 19; i < 31; i++) {
+        for (i = 19; i < 31; i++)
+        {
             func_800AAE00(parent, id, i, flag);
         }
         result = NULL;
@@ -322,8 +331,10 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         break;
     case 97:
         i = 0;
-        while (1) {
-            if (i >= 6) {
+        while (1)
+        {
+            if (i >= 6)
+            {
                 break;
             }
             new Effect(parent, 7, id, area, i, flag);
@@ -338,8 +349,10 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         {
         s32 type = 0;
 
-        while (1) {
-            if (type >= 4) {
+        while (1)
+        {
+            if (type >= 4)
+            {
                 break;
             }
             new SignalLamp(parent, id, area, type + 2, flag, D_800D8900);
@@ -359,11 +372,14 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         pos.x = 240;
         pos.y = 0;
         pos.z = 3360;
-        while (1) {
-            if (i >= 2) {
+        while (1)
+        {
+            if (i >= 2)
+            {
                 break;
             }
-            if (i != 0) {
+            if (i != 0)
+            {
                 pos.x = -pos.x;
             }
             result = new LensFlare(parent, id, &pos, 0, 0, D_800D8900);
@@ -373,8 +389,10 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         break;
     case 102:
         i = 0;
-        while (1) {
-            if (i >= 7) {
+        while (1)
+        {
+            if (i >= 7)
+            {
                 break;
             }
             new Effect(parent, 9, id, area, i, flag);
@@ -398,7 +416,8 @@ Task* func_8007C2CC(Task* parent, u32 id, u32 kind, s32 unused, s32 area, s32 fl
         result = func_800AAE00(parent, id, 0, flag);
         break;
     case 108:
-        for (i = 1; i < 19; i++) {
+        for (i = 1; i < 19; i++)
+        {
             func_800AAE00(parent, id, i, flag);
         }
         result = NULL;

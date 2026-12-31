@@ -1,9 +1,9 @@
 #pragma implementation
-#include "corpse.h"
-#include "main_program.h"
-#include "event_screen.h"
+#include "main/corpse.h"
+#include "main/main_program.h"
+#include "main/event_screen.h"
 #include "gte_ext.h"
-#include "gte_turn.h"
+#include "main/gte_turn.h"
 
 #include <inline_c.h>
 
@@ -15,7 +15,8 @@ static s32 GetHeight(TextureInfo* info);
 inline void MoveTrans(const Vec3* v);
 
 /* Puts a puff on the floor; it appears after -age frames */
-static inline void Start(SmokePuff* puff, s32 age, s32 size, s32 height) {
+static inline void Start(SmokePuff* puff, s32 age, s32 size, s32 height)
+{
     puff->age = age;
     puff->corners[0].Set(-size, -10, -size);
     puff->corners[1].Set(-size, -10, size);
@@ -24,7 +25,8 @@ static inline void Start(SmokePuff* puff, s32 age, s32 size, s32 height) {
 }
 
 /* Corners of the texture of a polygon */
-static inline void SetUV(TrailPoly* p, s32 u0, s32 v0, s32 u1, s32 v1) {
+static inline void SetUV(TrailPoly* p, s32 u0, s32 v0, s32 u1, s32 v1)
+{
     p->uv0.u = u0;
     p->uv0.v = v0;
     p->uv1.u = u1;
@@ -35,7 +37,8 @@ static inline void SetUV(TrailPoly* p, s32 u0, s32 v0, s32 u1, s32 v1) {
     p->uv3.v = v1;
 }
 
-void Corpse::InitSmoke() {
+void Corpse::InitSmoke()
+{
     Texture texture;
 
     texture.func_8002F074(D_800C765C, 0xC020031);
@@ -44,11 +47,13 @@ void Corpse::InitSmoke() {
     u8 left = texture.info->u;
     u8 top = texture.info->v;
     s16 x = left + 0xFFFF + GetWidth(texture.info) * 4;
-    if (x >= 256) {
+    if (x >= 256)
+    {
         x--;
     }
     s16 y = top + 0xFFFF + GetHeight(texture.info);
-    if (y >= 256) {
+    if (y >= 256)
+    {
         y--;
     }
     u8 right = x;
@@ -57,9 +62,11 @@ void Corpse::InitSmoke() {
     s16 height = -20;
     SmokePuff* puff = smoke;
 
-    for (s32 i = 0; i < eCount; i++) {
+    for (s32 i = 0; i < eCount; i++)
+    {
         delay += rand() & 0x7F;
-        if (delay > 2560) {
+        if (delay > 2560)
+        {
             delay = 0;
         }
         Start(puff, -delay, 5, height);
@@ -79,15 +86,19 @@ void Corpse::InitSmoke() {
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/corpse", InitSmoke__6Corpse); }
 
-void Corpse::MoveSmoke() {
+void Corpse::MoveSmoke()
+{
     s32 buffer = ((OrderTable*)&D_800C8004->objects)->buffer & 1;
     s32 life = 150;
     SmokePuff* puff = smoke;
 
-    for (s32 i = 0; i < eCount; i++) {
+    for (s32 i = 0; i < eCount; i++)
+    {
         s16 height = -20;
-        if (puff->age > 0) {
-            if (puff->age > life) {
+        if (puff->age > 0)
+        {
+            if (puff->age > life)
+            {
                 Start(puff, -(rand() & 0x7F), 20, height);
                 puff++;
                 continue;
@@ -98,7 +109,8 @@ void Corpse::MoveSmoke() {
             puff->corners[1].y -= rise;
             puff->corners[2].y -= rise;
             puff->corners[3].y -= rise;
-            switch (rand() & 3) {
+            switch (rand() & 3)
+            {
             case 0:
                 puff->corners[0].x += 2;
                 break;
@@ -112,7 +124,8 @@ void Corpse::MoveSmoke() {
                 puff->corners[3].x -= 2;
                 break;
             }
-            if (puff->age > 20) {
+            if (puff->age > 20)
+            {
                 puff->corners[0].x++;
                 puff->corners[0].y++;
                 puff->corners[1].x++;
@@ -124,7 +137,8 @@ void Corpse::MoveSmoke() {
             }
 
             u8 color = 30;
-            if (puff->age > life - 30) {
+            if (puff->age > life - 30)
+            {
                 color = life - puff->age;
             }
             puff->polys[buffer].SetRGB(color, color, color);
@@ -137,7 +151,8 @@ void Corpse::MoveSmoke() {
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/corpse", MoveSmoke__6Corpse); }
 
-void Corpse::DrawPuff(SmokePuff* puff) {
+void Corpse::DrawPuff(SmokePuff* puff)
+{
     DVECTOR xy[4];
     Matrix m;
     long otz;
@@ -176,9 +191,11 @@ void Corpse::DrawPuff(SmokePuff* puff) {
     s32 offset = pri;
     OrderTable* table = (OrderTable*)&D_800C74D4->world->objects;
     s32 n = table->func_80046ACC(otz << 2);
-    if (n >= 0) {
+    if (n >= 0)
+    {
         n += offset;
-        if (n >= 0 && n < table->unk24) {
+        if (n >= 0 && n < table->unk24)
+        {
             u32* tag = table->GetTag(n);
 
             addPrim(tag, poly);
@@ -188,21 +205,25 @@ void Corpse::DrawPuff(SmokePuff* puff) {
 
 void Corpse::DrawSmoke() { MoveSmoke(); }
 
-void Corpse::DrawModel() {
+void Corpse::DrawModel()
+{
     Vec3 pos;
 
     matrix.GetTrans(&pos);
     pri = 0;
 
     s32 order = D_800CA2E4->func_80059BC0(0, pri, &matrix, model.GetModel()->radius, 0, 1);
-    if (order >= 0) {
+    if (order >= 0)
+    {
         model.Draw(&D_800C8004->objects, order);
     }
 }
 
-s32 Corpse::Update() {
+s32 Corpse::Update()
+{
     DrawModel();
-    if (id == eSmoking) {
+    if (id == eSmoking)
+    {
         DrawSmoke();
     }
     return 0;
@@ -210,11 +231,13 @@ s32 Corpse::Update() {
 
 Corpse::~Corpse() {}
 
-Corpse::Corpse(MATRIX m, s32 newId) : Task(D_800CA2E4->unk48, 15, eEnabled) {
+Corpse::Corpse(MATRIX m, s32 newId) : Task(D_800CA2E4->unk48, 15, eEnabled)
+{
     model.Load(newId);
     id = newId;
     matrix.Copy((Matrix*)&m);
-    if (id == eSmoking) {
+    if (id == eSmoking)
+    {
         InitSmoke();
     }
 }
@@ -223,7 +246,8 @@ static s32 GetHeight(TextureInfo* info) { return info->h; }
 
 static s32 GetWidth(TextureInfo* info) { return info->w; }
 
-inline void MoveTrans(const Vec3* v) {
+inline void MoveTrans(const Vec3* v)
+{
     gte_ldlvl(v);
     gte_rtirtr();
     gte_SetGteTrans();

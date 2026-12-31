@@ -35,5 +35,5 @@ preprocess \
   | "${PYTHON:-python3}" "$here/nonmatching.py" \
   | "${PYTHON:-python3}" "$here/order.py" "$in" \
   | if [[ -n ${MOVE_VTABLES-} ]]; then "${PYTHON:-python3}" "$here/vtables.py" "$in"; else cat; fi \
-  | "${PYTHON:-python3}" "$here/maspsx/maspsx.py" --aspsx-version="$aspsx" ${MASPSX_FLAGS-} -G"$g" \
+  | "${PYTHON:-python3}" "$here/commons.py" --aspsx-version="$aspsx" ${MASPSX_FLAGS-} -G"$g" \
   | mipsel-linux-gnu-as -EL -Iinclude -march=r3000 -mtune=r3000 -no-pad-sections -G0 -o "$out"

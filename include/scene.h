@@ -4,10 +4,11 @@
 /* What the close-up screens draw their scene with, in the main executable */
 
 #include "game.h"
-#include "light.h"
+#include "main/light.h"
 
 /* The real one is a ZTable: pan_table.h */
-class PanTable : public OrderTable {
+class PanTable : public OrderTable
+{
 public:
     u8 unk28[8];
     Link objects; /* of DrawObj */
@@ -16,7 +17,8 @@ public:
     void func_80046B84();
 };
 
-extern "C" {
+extern "C"
+{
 Model* func_8004ECC4(Model* model, MATRIX* view);
 }
 

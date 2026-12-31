@@ -1,28 +1,36 @@
-#include "coat_screen.h"
+#include "gl_07/coat_screen.h"
 
-void CoatScreen::Step() {
+void CoatScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(31);
         picture->func_800BE764(pictureAddr);
         D_800C8000->func_80035C20(254);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
-            if (type == 0) {
+        if (count >= 16)
+        {
+            if (type == 0)
+            {
                 MessageBox* box = messageBox;
                 text = D_800E3F50;
                 box->func_800BEC2C(-128, 64, 2, 14, text, 0);
                 state = 20;
-            } else {
+            }
+            else
+            {
                 MessageBox* box = messageBox;
                 text = D_800E3EE8;
                 box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -32,9 +40,11 @@ void CoatScreen::Step() {
         break;
     }
     case 10:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             messageBox->func_800BF9D4();
-            switch (type) {
+            switch (type)
+            {
             case 1:
                 answer = 1;
                 break;
@@ -43,26 +53,32 @@ void CoatScreen::Step() {
                 break;
             }
             state = 999;
-        } else if (messageBox->answer == 1) {
+        }
+        else if (messageBox->answer == 1)
+        {
             messageBox->func_800BF9D4();
             answer = 0;
             state = 999;
         }
         break;
     case 20:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             answer = 0;
             state = 999;
         }
         break;
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, answer);
             state++;
@@ -71,15 +87,18 @@ void CoatScreen::Step() {
     }
     }
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-CoatScreen::~CoatScreen() {
+CoatScreen::~CoatScreen()
+{
 }
 
-CoatScreen::CoatScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+CoatScreen::CoatScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     this->type = type;
     this->resultPtr = resultPtr;
     answer = 0;

@@ -1,0 +1,35 @@
+#include "main/card_messages.h"
+
+const char* D_800164F8[] = { "Checking the ", "MEMORY CARD...", NULL };
+const char* D_80016524[] = { "MEMORY CARD is", "not inserted.", NULL };
+const char* D_8001654C[] = { "MEMORY CARD", "access failed.", NULL };
+const char* D_80016578[] = { "MEMORY CARD", "is not formatted.", NULL };
+const char* D_800165AC[] = { "No save data present", "on MEMORY CARD.", NULL };
+const char* D_800165D0[] = { "Please select a file.", NULL };
+const char* D_800165E8[] = { "Use this file?", NULL };
+const char* D_8001661C[] = { "Loading data. Do not", "remove MEMORY CARD.", NULL };
+const char* D_80016638[] = { "Load Completed.", NULL };
+const char* D_80016650[] = { "Load failed!", NULL };
+const char* D_80016678[] = { "Checking the ", "MEMORY CARD...", NULL };
+const char* D_800166A4[] = { "MEMORY CARD is", "not inserted.", NULL };
+const char* D_800166CC[] = { "MEMORY CARD", "access failed.", NULL };
+const char* D_800166F8[] = { "MEMORY CARD", "is not formatted.", NULL };
+const char* D_80016718[] = { "Format MEMORY CARD?", NULL };
+const char* D_80016740[] = { "Formatting the", "MEMORY CARD...", NULL };
+const char* D_8001675C[] = { "Format failed!", NULL };
+const char* D_8001677C[] = { "Please select a file.", NULL };
+const char* D_80016798[] = { "Save as a new file?", NULL };
+const char* D_800167C0[] = { "Overwrite previous", "game data? ", NULL };
+const char* D_800167FC[] = { "Saving data.", "Do not remove ", "MEMORY CARD.", NULL };
+const char* D_8001681C[] = { "Save completed.", NULL };
+const char* D_80016834[] = { "Save failed!", NULL };
+const char* D_80016874[] = { "Game content not saved.", "Quit without saving?", "/yesno", NULL };
+const char* D_800168B0[] = { "Save data for playing", "Scenario S?", "/yesno", NULL };
+const char* D_800168F4[] = { "Save data for playing", "the special level?", "/yesno", NULL };
+const char* D_80016920[] = { "Save your progress?", "/yesno", NULL };
+const char* D_80016950[] = { "Cannot save.", "MEMORY CARD full.", NULL };
+const char* D_80016978[] = { "File name already exists.", NULL };
+const char* D_80016990[] = { "File not found.", NULL };
+const char* D_800169B0[] = { "Insufficient space. ", NULL };
+const char* D_800169C4[] = { "LOAD DATA", NULL };
+const char* D_800169D8[] = { "SAVE DATA", NULL };

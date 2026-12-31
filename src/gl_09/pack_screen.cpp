@@ -1,6 +1,7 @@
-#include "pack_screen.h"
+#include "gl_09/pack_screen.h"
 
-struct Point {
+struct Point
+{
     s16 x;
     s16 y;
     s16 z;
@@ -8,7 +9,8 @@ struct Point {
 
 Point D_800E8D00 = { 68, -846, 888 }; /* angles of the pack */
 
-PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     PrimXY xy[4];
 
     this->type = type;
@@ -22,10 +24,12 @@ PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     isRed = 0;
     unk168 = 0;
     packPos.z = 2752;
-    if (this->type == 0) {
+    if (this->type == 0)
+    {
         packPos.x = 300;
     }
-    if (this->type == 2 || this->type == 3) {
+    if (this->type == 2 || this->type == 3)
+    {
         isRed = 1;
     }
     xy[0].x = -70;
@@ -45,40 +49,52 @@ PackScreen::PackScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     lamp[1] = lamp[0];
 }
 
-void PackScreen::Step() {
+void PackScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(34);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (type == 0) {
+        if (type == 0)
+        {
             state = 20;
-        } else if (type == 1) {
+        }
+        else if (type == 1)
+        {
             MessageBox* box = messageBox;
             text = D_800E77BC;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
             state = 10;
-        } else if (type == 2) {
+        }
+        else if (type == 2)
+        {
             MessageBox* box = messageBox;
             text = D_800E7888;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
             state = 10;
-        } else {
+        }
+        else
+        {
             MessageBox* box = messageBox;
             text = D_800E7844;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -86,13 +102,18 @@ void PackScreen::Step() {
         }
         break;
     case 10:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             result = 0;
-            if (type == 3) {
-                if (messageBox->answer == 0) {
+            if (type == 3)
+            {
+                if (messageBox->answer == 0)
+                {
                     result = 1;
-                } else if (messageBox->answer == 1) {
+                }
+                else if (messageBox->answer == 1)
+                {
                     result = 0;
                 }
             }
@@ -100,21 +121,27 @@ void PackScreen::Step() {
         }
         break;
     case 20:
-        if (packPos.x < 194) {
+        if (packPos.x < 194)
+        {
             D_800C8000->func_80035C20(289);
             result = 0;
             state = 999;
-        } else {
+        }
+        else
+        {
             packPos.x -= 3;
         }
         break;
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -123,27 +150,34 @@ void PackScreen::Step() {
     }
     }
     DrawLamp();
-    if (type == 0 || type == 3) {
+    if (type == 0 || type == 3)
+    {
         DrawPack(&packPos);
     }
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void PackScreen::DrawLamp() {
+void PackScreen::DrawLamp()
+{
     s32 buffer = func_800BE5F8()->buffer & 1;
 
-    if (isRed == 0) {
+    if (isRed == 0)
+    {
         lamp[buffer].SetRGB(0, 255, 0);
-    } else {
+    }
+    else
+    {
         lamp[buffer].SetRGB(255, 0, 0);
     }
     lamp[buffer].Add(ot->GetTag(0));
 }
 
-void PackScreen::DrawPack(Vec3* pos) {
+void PackScreen::DrawPack(Vec3* pos)
+{
     Resource model;
     Matrix base;
     base.Identity();
@@ -157,13 +191,17 @@ void PackScreen::DrawPack(Vec3* pos) {
     SetView(&view);
     func_8004DF6C(&view, *(Vec3*)m.t);
     func_8002FBF8(&m);
-    if (type == 0) {
+    if (type == 0)
+    {
         model.func_80031C04(D_800C7664, 0x2AF80040);
-    } else {
+    }
+    else
+    {
         model.func_80031C04(D_800C7664, 0x2AF80003);
     }
     DrawModel(ot, &model, 0);
 }
 
-PackScreen::~PackScreen() {
+PackScreen::~PackScreen()
+{
 }

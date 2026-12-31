@@ -1,10 +1,17 @@
 #pragma implementation "screen.h"
-#include "system.h"
+#include "main/system.h"
+#include "main/screen.h"
 
-inline Screen::Screen(s32 frames) : Task() {
-    if (frames != 0) {
+Screen* D_800C6904 = NULL;
+
+inline Screen::Screen(s32 frames) : Task()
+{
+    if (frames != 0)
+    {
         delay = frames - 1;
-    } else {
+    }
+    else
+    {
         delay = 0;
     }
     isDrawing = 0;
@@ -18,52 +25,66 @@ inline void Screen::func_80020288() {}
 
 inline void Screen::func_80020280() {}
 
-void Screen::func_8001FD9C() {
+void Screen::func_8001FD9C()
+{
     previous = D_800C6904;
     D_800C6904 = this;
-    if (previous != NULL) {
+    if (previous != NULL)
+    {
         previous->func_80020288();
     }
     D_800C7634->func_8002E2C4();
-    while (1) {
-        if (updateResult != 0) {
+    while (1)
+    {
+        if (updateResult != 0)
+        {
             break;
         }
-        if (flags & 1) {
+        if (flags & 1)
+        {
             flags &= ~1;
-        } else {
+        }
+        else
+        {
             flags |= 1;
         }
         updateResult = Update();
         func_8002D470();
         DrawSync(0);
         isDrawing = 1;
-        while (isDrawing) {
+        while (isDrawing)
+        {
         }
-        if (D_800C7628 != NULL) {
+        if (D_800C7628 != NULL)
+        {
             func_8002D7E8(D_800C7628);
         }
         func_8002EF44();
     }
     s32 i = updateResult;
-    while (1) {
-        if (i <= 0) {
+    while (1)
+    {
+        if (i <= 0)
+        {
             break;
         }
         DrawSync(0);
         isDrawing = 1;
         i--;
-        while (isDrawing) {
+        while (isDrawing)
+        {
         }
     }
     func_8002D41C(updateResult);
-    if (previous != NULL) {
+    if (previous != NULL)
+    {
         previous->func_80020280();
     }
     D_800C6904 = previous;
 }
 
-Game::Game(s32 frames) : Screen(frames) {
+Game::Game(s32 frames) : Screen(frames)
+{
     new FrameTimer;
     new Geometry;
     new Graphics;
@@ -74,7 +95,8 @@ Game::Game(s32 frames) : Screen(frames) {
     new ResourceTable;
 }
 
-Game::~Game() {
+Game::~Game()
+{
     delete D_800C7664;
     delete D_800C765C;
     delete D_800C7660;
@@ -85,7 +107,8 @@ Game::~Game() {
     delete D_800C7650;
 }
 
-void Game::func_800201D4() {
+void Game::func_800201D4()
+{
     D_800C7634->Enable();
     D_800C7650->Enable();
     VSync(0);

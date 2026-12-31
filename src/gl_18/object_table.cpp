@@ -1,4 +1,4 @@
-#include "object_table.h"
+#include "gl_18/object_table.h"
 
 const ObjectPlace D_800E6450[7] = {
     { 0x10230000, -1000, 0, 320, 0, 2, 1, 2, 427, 389 },

@@ -1,22 +1,26 @@
 #pragma implementation "screen_fade.h"
 
-#include "screen_fade.h"
+#include "main/screen_fade.h"
 
-inline void operator delete(void* ptr) {
-    if (ptr != NULL) {
+inline void operator delete(void* ptr)
+{
+    if (ptr != NULL)
+    {
         free3(ptr);
     }
 }
 
 inline ScreenFade::~ScreenFade() {}
 
-inline void Center(ScreenFade* fade) {
+inline void Center(ScreenFade* fade)
+{
     fade->x = 160;
     fade->top = 120;
     fade->bottom = 120;
 }
 
-ScreenFade::ScreenFade() {
+ScreenFade::ScreenFade()
+{
     time = 0;
     wait = 0;
     from = 0;
@@ -29,26 +33,34 @@ ScreenFade::ScreenFade() {
     func_8004EC7C();
 }
 
-inline s16 Level(ScreenFade* fade) {
+inline s16 Level(ScreenFade* fade)
+{
     s16 level = fade->from;
     level += (fade->to - fade->from) * fade->frames / fade->time;
     return level;
 }
 
-s32 ScreenFade::func_8004E360() {
+s32 ScreenFade::func_8004E360()
+{
     s32 oldState = state;
 
-    switch (oldState) {
+    switch (oldState)
+    {
     case eOff:
         isVisible = -1;
         break;
-    case eFrameFades: {
+    case eFrameFades:
+    {
         s16 level = Level(this);
         func_8004E74C(level, level);
-        if (frames >= time) {
-            if (wait != 0) {
+        if (frames >= time)
+        {
+            if (wait != 0)
+            {
                 state = eFrameStays;
-            } else {
+            }
+            else
+            {
                 Center(this);
                 state = eOff;
             }
@@ -56,7 +68,8 @@ s32 ScreenFade::func_8004E360() {
         break;
     }
     case eFrameStays:
-        if (wait != -1 && frames >= wait) {
+        if (wait != -1 && frames >= wait)
+        {
             Center(this);
             state = eOff;
         }
@@ -64,41 +77,52 @@ s32 ScreenFade::func_8004E360() {
         break;
     case eOuterFades:
         func_8004E74C(0, Level(this));
-        if (frames >= time) {
-            if (wait == 0) {
+        if (frames >= time)
+        {
+            if (wait == 0)
+            {
                 Center(this);
                 state = eOff;
-            } else {
+            }
+            else
+            {
                 state = eOuterStays;
             }
         }
         break;
     case eOuterStays:
-        if (wait != -1 && frames >= wait) {
+        if (wait != -1 && frames >= wait)
+        {
             Center(this);
             state = eOff;
         }
         func_8004E74C(0, to);
         break;
     }
-    if (state != oldState) {
+    if (state != oldState)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     allFrames++;
     return 0;
 }
 
-void ScreenFade::func_8004E5A0(s16 inner, s16 outer, s32 x, s32 top, s32 bottom) {
+void ScreenFade::func_8004E5A0(s16 inner, s16 outer, s32 x, s32 top, s32 bottom)
+{
     PolyG4* poly;
     s16 x0 = x - 160;
     s16 y0 = top - 120;
     s16 x1 = 160 - x;
     s16 y1 = 120 - bottom;
 
-    for (s32 i = 0; i < 4; i++) {
-        switch (i) {
+    for (s32 i = 0; i < 4; i++)
+    {
+        switch (i)
+        {
         case 0:
             poly = polys[0];
             break;
@@ -136,19 +160,24 @@ void ScreenFade::func_8004E5A0(s16 inner, s16 outer, s32 x, s32 top, s32 bottom)
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/screen_fade", func_8004E5A0__10ScreenFadessiii);
 }
 
 inline void AddMode(u32* ot, DR_TPAGE* mode) { addPrim(ot, mode); }
 
-void ScreenFade::func_8004E74C(s16 inner, s16 outer) {
-    if (isVisible == 0) {
+void ScreenFade::func_8004E74C(s16 inner, s16 outer)
+{
+    if (isVisible == 0)
+    {
         return;
     }
     s32 buffer = allFrames & 1;
-    for (s32 i = 0; i < 4; i++) {
-        if (isVisible & 1) {
+    for (s32 i = 0; i < 4; i++)
+    {
+        if (isVisible & 1)
+        {
             polys[buffer][i].SetColor0(outer, outer, outer);
             polys[buffer][i].SetColor1(outer, outer, outer);
             polys[buffer][i].SetColor2(inner, inner, inner);
@@ -158,8 +187,10 @@ void ScreenFade::func_8004E74C(s16 inner, s16 outer) {
     }
     SetDrawTPage(&modes[buffer], 0, 1, getTPage(0, blending, 0, 0));
     AddMode(table->GetTag(priority), &modes[buffer]);
-    for (s32 i = 0; i < 4; i++) {
-        if (isVisible & 1) {
+    for (s32 i = 0; i < 4; i++)
+    {
+        if (isVisible & 1)
+        {
             polys2[buffer][i].SetColor0(outer, outer, outer);
             polys2[buffer][i].SetColor1(outer, outer, outer);
             polys2[buffer][i].SetColor2(inner, inner, inner);
@@ -171,79 +202,104 @@ void ScreenFade::func_8004E74C(s16 inner, s16 outer) {
     AddMode(table->GetTag(priority), &modes2[buffer]);
 }
 
-void ScreenFade::func_8004EAB4() {
+void ScreenFade::func_8004EAB4()
+{
     state = eOff;
     frames = 0;
 }
 
 /* The outer side of the frame changes */
-void ScreenFade::func_8004EAC4(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode) {
+void ScreenFade::func_8004EAC4(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode)
+{
     time = newTime;
     table = newTable;
     priority = newPriority;
-    if (newTime < 0) {
+    if (newTime < 0)
+    {
         time = 0;
     }
     wait = newWait;
     from = newFrom;
     to = newTo;
-    if (mode == 2) {
+    if (mode == 2)
+    {
         blending = mode;
-    } else {
+    }
+    else
+    {
         blending = 1;
     }
-    if (time != 0) {
+    if (time != 0)
+    {
         state = eOuterFades;
-    } else {
+    }
+    else
+    {
         state = eOuterStays;
     }
     frames = 0;
     func_8004E5A0(from, to, x, top, bottom);
 }
 
-void ScreenFade::func_8004EB64(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode) {
+void ScreenFade::func_8004EB64(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode)
+{
     time = newTime;
     table = newTable;
     priority = newPriority;
-    if (newTime < 0) {
+    if (newTime < 0)
+    {
         time = 0;
     }
     wait = newWait;
     from = newFrom;
     to = newTo;
-    if (mode == 2) {
+    if (mode == 2)
+    {
         blending = mode;
-    } else {
+    }
+    else
+    {
         blending = 1;
     }
-    if (time != 0) {
+    if (time != 0)
+    {
         state = eOuterFades;
-    } else {
+    }
+    else
+    {
         state = eOuterStays;
     }
     frames = 0;
 }
 
 /* The whole screen changes */
-void ScreenFade::func_8004EBD0(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode) {
+void ScreenFade::func_8004EBD0(s32 newFrom, s32 newTo, s32 newTime, s32 newWait, OrderTable* newTable, s32 newPriority, s32 mode)
+{
     time = newTime;
     table = newTable;
     priority = newPriority;
-    if (newTime < 0) {
+    if (newTime < 0)
+    {
         time = 0;
     }
     wait = newWait;
     from = newFrom;
     to = newTo;
-    if (mode == 2) {
+    if (mode == 2)
+    {
         blending = mode;
-    } else {
+    }
+    else
+    {
         blending = 1;
     }
     func_8004E5A0(from, to, 160, 120, 120);
-    if (time != 0) {
+    if (time != 0)
+    {
         state = eFrameFades;
-    } else {
+    }
+    else
+    {
         state = eFrameStays;
     }
     frames = 0;

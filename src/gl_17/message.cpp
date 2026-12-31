@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_17/message.h"
 
 const char* D_800DDE98[] = { "Nothing unusual here.", NULL };
 const char* D_800DDECC[] = { "Bullet-proof glass...", "Top-grade stuff.", NULL };

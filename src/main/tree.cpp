@@ -1,53 +1,63 @@
 #pragma implementation "tree.h"
 #define TREE_LIBRARY
 #include "common.h"
-#include "tree.h"
+#include "main/tree.h"
 
 /* Members of the nodes in the original: they are only used here */
-static inline TreeNode* GetPrev(TreeNode* node) {
+static inline TreeNode* GetPrev(TreeNode* node)
+{
     return (TreeNode*)node->prev;
 }
 
-static inline ChainNode* GetPrev(ChainNode* node) {
+static inline ChainNode* GetPrev(ChainNode* node)
+{
     return (ChainNode*)node->prev;
 }
 
-static inline s32 CountDown(ChainNode* node, s32 n) {
+static inline s32 CountDown(ChainNode* node, s32 n)
+{
     n--;
     return n + node->count;
 }
 
 /* The compiler writes these functions in reverse order */
 
-inline ChainNode::ChainNode() {
+inline ChainNode::ChainNode()
+{
     prev = this;
     next = this;
     parent = NULL;
     count = 0;
 }
 
-inline ChainNode::~ChainNode() {
+inline ChainNode::~ChainNode()
+{
     func_800443A0();
     func_800450AC();
 }
 
-inline ChainNode* ChainNode::func_80044534() {
+inline ChainNode* ChainNode::func_80044534()
+{
     s32 n = 0;
     ChainNode* p = this;
 
-    do {
+    do
+    {
         n = CountDown(p, n);
         p = GetPrev(p);
     } while (n >= 0);
     return p;
 }
 
-static inline ChainNode* Find(ChainNode* self, ChainNode* node) {
+static inline ChainNode* Find(ChainNode* self, ChainNode* node)
+{
     s32 n = 0;
 
-    do {
+    do
+    {
         n = CountDown(self, n);
-        if (node == self && n >= 0) {
+        if (node == self && n >= 0)
+        {
             return node;
         }
         self = GetPrev(self);
@@ -55,8 +65,10 @@ static inline ChainNode* Find(ChainNode* self, ChainNode* node) {
     return NULL;
 }
 
-inline ChainNode* ChainNode::func_80044488(ChainNode* node) {
-    if (node != NULL && Find(this, node) == NULL) {
+inline ChainNode* ChainNode::func_80044488(ChainNode* node)
+{
+    if (node != NULL && Find(this, node) == NULL)
+    {
         func_80044420();
 
         LinkBase* first = node->prev;
@@ -73,7 +85,8 @@ inline ChainNode* ChainNode::func_80044488(ChainNode* node) {
     return NULL;
 }
 
-inline void ChainNode::func_80044420() {
+inline void ChainNode::func_80044420()
+{
     ChainNode* end = func_80044534();
     LinkBase* last = end->next;
 
@@ -81,28 +94,34 @@ inline void ChainNode::func_80044420() {
     end->next = next;
     last->prev = this;
     next = last;
-    if (parent != NULL) {
+    if (parent != NULL)
+    {
         parent->count--;
         parent = NULL;
     }
 }
 
-inline void ChainNode::func_800443A0() {
+inline void ChainNode::func_800443A0()
+{
     ChainNode* newParent = parent;
     s32 n = count;
     ChainNode* p;
 
-    if (newParent != NULL) {
+    if (newParent != NULL)
+    {
         newParent->count--;
         newParent->count += n;
     }
     p = this;
-    while (1) {
-        if (n == 0) {
+    while (1)
+    {
+        if (n == 0)
+        {
             break;
         }
         p = GetPrev(p);
-        if (p->parent == this) {
+        if (p->parent == this)
+        {
             p->parent = newParent;
             n--;
         }
@@ -112,30 +131,37 @@ inline void ChainNode::func_800443A0() {
     count = 0;
 }
 
-inline TreeNode::TreeNode() {
+inline TreeNode::TreeNode()
+{
     prev = this;
     next = this;
     child = NULL;
     parent = NULL;
 }
 
-inline TreeNode::~TreeNode() {
+inline TreeNode::~TreeNode()
+{
     func_80044190();
     func_800450AC();
 }
 
-inline s32 TreeNode::func_80044300(TreeNode* node) {
-    if (this == node) {
+inline s32 TreeNode::func_80044300(TreeNode* node)
+{
+    if (this == node)
+    {
         return 1;
     }
     return child != NULL ? child->func_80044290(node) : 0;
 }
 
-inline s32 TreeNode::func_80044290(TreeNode* node) {
+inline s32 TreeNode::func_80044290(TreeNode* node)
+{
     TreeNode* p = this;
 
-    do {
-        if (p == node || (p->child != NULL && p->child->func_80044290(node))) {
+    do
+    {
+        if (p == node || (p->child != NULL && p->child->func_80044290(node)))
+        {
             return 1;
         }
         p = GetPrev(p);
@@ -143,12 +169,18 @@ inline s32 TreeNode::func_80044290(TreeNode* node) {
     return 0;
 }
 
-inline void TreeNode::func_80044230() {
-    if (parent != NULL) {
-        if (this == parent->child) {
-            if (this == prev) {
+inline void TreeNode::func_80044230()
+{
+    if (parent != NULL)
+    {
+        if (this == parent->child)
+        {
+            if (this == prev)
+            {
                 parent->child = NULL;
-            } else {
+            }
+            else
+            {
                 parent->child = GetPrev(this);
             }
         }
@@ -157,11 +189,14 @@ inline void TreeNode::func_80044230() {
     func_800450AC();
 }
 
-inline void TreeNode::func_80044190() {
+inline void TreeNode::func_80044190()
+{
     TreeNode* p = child;
 
-    if (p != NULL) {
-        do {
+    if (p != NULL)
+    {
+        do
+        {
             p->parent = parent;
         } while (p != child);
         func_80044F78(p);
@@ -170,9 +205,12 @@ inline void TreeNode::func_80044190() {
     func_80044230();
 }
 
-inline TreeNode* TreeNode::func_800440D4(TreeNode* node) {
-    if (node != NULL) {
-        if (node->func_80044300(this)) {
+inline TreeNode* TreeNode::func_800440D4(TreeNode* node)
+{
+    if (node != NULL)
+    {
+        if (node->func_80044300(this))
+        {
             return NULL;
         }
         node->func_80044230();
@@ -182,9 +220,12 @@ inline TreeNode* TreeNode::func_800440D4(TreeNode* node) {
     return node;
 }
 
-inline TreeNode* TreeNode::func_80044018(TreeNode* node) {
-    if (node != NULL) {
-        if (node->func_80044300(this)) {
+inline TreeNode* TreeNode::func_80044018(TreeNode* node)
+{
+    if (node != NULL)
+    {
+        if (node->func_80044300(this))
+        {
             return NULL;
         }
         node->func_80044230();
@@ -194,12 +235,16 @@ inline TreeNode* TreeNode::func_80044018(TreeNode* node) {
     return node;
 }
 
-inline TreeNode* TreeNode::func_80043ECC(TreeNode* node) {
-    if (node != NULL) {
-        if (node->func_80044300(this)) {
+inline TreeNode* TreeNode::func_80043ECC(TreeNode* node)
+{
+    if (node != NULL)
+    {
+        if (node->func_80044300(this))
+        {
             return NULL;
         }
-        if (child != NULL) {
+        if (child != NULL)
+        {
             return child->func_80044018(node);
         }
         node->func_80044230();
@@ -209,8 +254,10 @@ inline TreeNode* TreeNode::func_80043ECC(TreeNode* node) {
     return node;
 }
 
-inline void TreeBase::operator delete(void* ptr) {
-    if (ptr != NULL) {
+inline void TreeBase::operator delete(void* ptr)
+{
+    if (ptr != NULL)
+    {
         free3(ptr);
     }
 }

@@ -1,7 +1,7 @@
 #pragma implementation "menu_parts.h"
-#include "menu_parts.h"
-#include "print_camera.h"
-#include "icon_set.h"
+#include "gl_00/menu_parts.h"
+#include "gl_00/print_camera.h"
+#include "gl_00/icon_set.h"
 #include "menu.h"
 #include "gte_ext.h"
 #include <inline_c.h>
@@ -42,11 +42,13 @@ static const s8 WINDOW_COLORS[][4][3] = {
 
 /* The debug version printed them */
 #define DEBUG_PRINT(text) \
-    if (0) {              \
+    if (0)                \
+    {                     \
         printf(text);     \
     }
 
-inline void MoveView(s32 x, s32 y, s32 z) {
+inline void MoveView(s32 x, s32 y, s32 z)
+{
     gte_ldIR(x, y, z);
     gte_rtirtr();
     gte_mvlvtr();
@@ -55,102 +57,139 @@ inline void MoveView(s32 x, s32 y, s32 z) {
 inline void RotateView(const SVec& rot) { func_8002F8E4(rot.vx, rot.vy, rot.vz); }
 
 /* One line of a matrix */
-struct MatrixRow {
+struct MatrixRow
+{
     s16 x, y, z;
 };
 
-inline void Negate(MatrixRow* row) {
+inline void Negate(MatrixRow* row)
+{
     row->x = -row->x;
     row->y = -row->y;
     row->z = -row->z;
 }
 
-inline void Slide::Step() {
-    if (phase == RUN) {
-        if (delay != 0) {
+inline void Slide::Step()
+{
+    if (phase == RUN)
+    {
+        if (delay != 0)
+        {
             delay--;
-        } else if (step < time && time >= 2) {
+        }
+        else if (step < time && time >= 2)
+        {
             s32 x = (startX + dx * step) / time;
             s32 y = (startY + dy * step) / time;
             pos.x = x;
             pos.y = y;
             step++;
-        } else {
+        }
+        else
+        {
             phase = END;
             pos.x = end.x;
             pos.y = end.y;
         }
-    } else if (phase == END) {
+    }
+    else if (phase == END)
+    {
         phase = STOP;
     }
 }
 
-inline void Stretch::Step() {
-    if (phase == RUN) {
-        if (delay != 0) {
+inline void Stretch::Step()
+{
+    if (phase == RUN)
+    {
+        if (delay != 0)
+        {
             delay--;
-        } else if (time > step && time >= 2) {
+        }
+        else if (time > step && time >= 2)
+        {
             s32 x = dx * step / time;
             s32 y = dy * step / time;
             size.x = startX + x;
             size.y = startY + y;
             step++;
-        } else {
+        }
+        else
+        {
             phase = END;
             size.x = end.x;
             size.y = end.y;
         }
-    } else if (phase == END) {
+    }
+    else if (phase == END)
+    {
         phase = STOP;
     }
 }
 
-s32 Icon::Update() {
+s32 Icon::Update()
+{
     PrimXY xy[4];
 
-    if (D_800CDEA0->page == 5) {
+    if (D_800CDEA0->page == 5)
+    {
         DrawSync(0);
     }
     QuadPoly* poly = &polys[D_800CDEA0->ot.buffer & 1];
     slide.Step();
     stretch.Step();
-    if (isVisible) {
+    if (isVisible)
+    {
         s16 y = slide.pos.y;
         s16 x = slide.pos.x;
-        if (stretch.size.x != 0) {
+        if (stretch.size.x != 0)
+        {
             w = stretch.size.x;
         }
-        if (stretch.size.y != 0) {
+        if (stretch.size.y != 0)
+        {
             h = stretch.size.y;
         }
-        if (slide.phase == Slide::STOP && isInWheel) {
+        if (slide.phase == Slide::STOP && isInWheel)
+        {
             y = WHEEL_Y[no];
             h = WHEEL_H[no];
             slide.pos.y = y;
             stretch.size.y = h;
         }
-        if (loadTime) {
+        if (loadTime)
+        {
             loadTime--;
             func_80105C18(poly, picture);
         }
-        if (isBlinking) {
+        if (isBlinking)
+        {
             clut = blinkClut;
-            if (clutTime) {
+            if (clutTime)
+            {
                 func_80107C28(poly, picture, clut);
                 clutTime--;
-            } else {
+            }
+            else
+            {
                 clutTime = 2;
                 blinkCount--;
             }
-            if (blinkCount == 0) {
+            if (blinkCount == 0)
+            {
                 blinkCount = blinkTime;
-                if (blinkClut) {
+                if (blinkClut)
+                {
                     blinkClut = 0;
-                } else {
+                }
+                else
+                {
                     blinkClut = 1;
                 }
             }
-        } else if (clutTime) {
+        }
+        else if (clutTime)
+        {
             func_80107C28(poly, picture, clut);
             clutTime--;
         }
@@ -164,7 +203,8 @@ s32 Icon::Update() {
     return isDone;
 }
 
-void Icon::func_80105C18(QuadPoly* poly, s32 picture) {
+void Icon::func_80105C18(QuadPoly* poly, s32 picture)
+{
     Texture texture;
 
     texture.Load(picture);
@@ -172,10 +212,12 @@ void Icon::func_80105C18(QuadPoly* poly, s32 picture) {
     s16 v = texture.info->v;
     w = texture.info->GetWidth() << (2 - texture.info->mode);
     h = texture.info->GetHeight();
-    if (w + u >= 256) {
+    if (w + u >= 256)
+    {
         w = 255 - u;
     }
-    if (h + v >= 256) {
+    if (h + v >= 256)
+    {
         h = 255 - v;
     }
     poly->SetRGB(128, 128, 128);
@@ -188,7 +230,8 @@ void Icon::func_80105C18(QuadPoly* poly, s32 picture) {
     poly->SetUV3(u + w, v + h);
 }
 
-Window::Window(Task* parent, s16 w, s16 h, s32 place, s32 color, s32 blend) : Task(parent, 0, 2) {
+Window::Window(Task* parent, s16 w, s16 h, s32 place, s32 color, s32 blend) : Task(parent, 0, 2)
+{
     isDone = 0;
     this->color = color;
     this->blend = blend;
@@ -197,17 +240,20 @@ Window::Window(Task* parent, s16 w, s16 h, s32 place, s32 color, s32 blend) : Ta
     isVisible = 1;
     slide.pos.x = PLACES[place].x;
     slide.pos.y = PLACES[place].y;
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         frames[i].SetRGB(120, 130, 150);
         lines[i].SetRGB(120, 130, 150);
-        if (this->blend != -1) {
+        if (this->blend != -1)
+        {
             polys[i].SetSemiTrans();
             SetDrawTPage(&modes[i], 0, 1, (blend & 3) << 5);
         }
     }
 }
 
-s32 Window::Update() {
+s32 Window::Update()
+{
     PrimXY xy[4];
     s16 x = slide.pos.x;
     s16 y = slide.pos.y;
@@ -216,7 +262,8 @@ s32 Window::Update() {
     s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 n = color;
 
-    if (isVisible) {
+    if (isVisible)
+    {
         slide.Step();
         stretch.Step();
         xy[0].Set(x, y);
@@ -237,14 +284,16 @@ s32 Window::Update() {
         frames[buffer].Add(D_800CDEA0->ot.GetTag(42));
         lines[buffer].Add(D_800CDEA0->ot.GetTag(42));
         polys[buffer].Add(D_800CDEA0->ot.GetTag(42));
-        if (blend != -1) {
+        if (blend != -1)
+        {
             modes[buffer].Add(D_800CDEA0->ot.GetTag(42));
         }
     }
     return isDone;
 }
 
-s32 Panel::Update() {
+s32 Panel::Update()
+{
     PrimXY xy[4];
     s8 colors[2][3];
     s16 x = slide.pos.x;
@@ -253,10 +302,12 @@ s32 Panel::Update() {
     s16 h = stretch.size.y;
     s32 buffer = D_800CDEA0->ot.buffer & 1;
 
-    if (isVisible) {
+    if (isVisible)
+    {
         slide.Step();
         stretch.Step();
-        if (slide.phase == Slide::STOP) {
+        if (slide.phase == Slide::STOP)
+        {
             y = WHEEL_Y[no];
             h = WHEEL_H[no];
             slide.pos.y = y;
@@ -273,19 +324,22 @@ s32 Panel::Update() {
         colors[1][1] = 75 - (y + h + 14) * 47 / 38;
         colors[0][2] = 128 - (y + 14) * 83 / 38;
         colors[1][2] = 128 - (y + h + 14) * 83 / 38;
-        if (y == -42 && D_800CDEA0->unk91) {
+        if (y == -42 && D_800CDEA0->unk91)
+        {
             colors[0][0] = 100;
             colors[0][1] = -26;
             colors[0][2] = -1;
             colors[1] = colors[0];
         }
-        if (y == -42 && !D_800CDEA0->unk91) {
+        if (y == -42 && !D_800CDEA0->unk91)
+        {
             colors[0][0] = 0;
             colors[0][1] = 75;
             colors[0][2] = -128;
             colors[1] = colors[0];
         }
-        if (y + h < -42) {
+        if (y + h < -42)
+        {
             colors[0][0] = 0;
             colors[1][0] = 0;
             colors[0][1] = (y + 84) * 47 / 42 + 28;
@@ -298,21 +352,24 @@ s32 Panel::Update() {
         polys[buffer].SetColor2(colors[1][0], colors[1][1], colors[1][2]);
         polys[buffer].SetColor3(colors[1][0], colors[1][1], colors[1][2]);
         polys[buffer].Add(D_800CDEA0->ot.GetTag(pri));
-        if (blend != -1) {
+        if (blend != -1)
+        {
             modes[buffer].Add(D_800CDEA0->ot.GetTag(pri));
         }
     }
     return isDone;
 }
 
-inline void Stretch::func_8010801C(s16 newDx, s16 newDy, s32 newTime, s32 newDelay) {
+inline void Stretch::func_8010801C(s16 newDx, s16 newDy, s32 newTime, s32 newDelay)
+{
     phase = RUN;
     time = newTime;
     delay = newDelay;
     dx = newDx;
     dy = newDy;
     step = 0;
-    if (time <= 0) {
+    if (time <= 0)
+    {
         time = 1;
     }
     startX = size.x;
@@ -323,12 +380,14 @@ inline void Stretch::func_8010801C(s16 newDx, s16 newDy, s32 newTime, s32 newDel
     end.y = end.y < 0 ? 0 : end.y > 240 ? 240 : end.y;
 }
 
-inline void Slide::func_801080D8(s32 newDx, s32 newDy, s32 newTime, s32 newDelay) {
+inline void Slide::func_801080D8(s32 newDx, s32 newDy, s32 newTime, s32 newDelay)
+{
     phase = RUN;
     time = newTime;
     delay = newDelay;
     step = 0;
-    if (time <= 0) {
+    if (time <= 0)
+    {
         time = 1;
         newTime = 1;
     }
@@ -342,14 +401,18 @@ inline void Slide::func_801080D8(s32 newDx, s32 newDy, s32 newTime, s32 newDelay
     end.y = pos.y + newDy;
 }
 
-ListWindow::ListWindow(Task* parent, s32 isWide) : Task(parent, 0, 2) {
+ListWindow::ListWindow(Task* parent, s32 isWide) : Task(parent, 0, 2)
+{
     unk24 = 0;
-    if (!isWide) {
+    if (!isWide)
+    {
         time = 4;
         window = new Window(this, 10, 10, 13, 0, 2);
         window->slide.func_801080D8(-64, -68, 4, 0);
         window->stretch.func_8010801C(118, 126, 4, 0);
-    } else {
+    }
+    else
+    {
         time = 4;
         window = new Window(this, 10, 10, 23, 0, 2);
         window->slide.func_801080D8(-114, -68, 4, 0);
@@ -357,7 +420,8 @@ ListWindow::ListWindow(Task* parent, s32 isWide) : Task(parent, 0, 2) {
     }
 }
 
-s32 Grid::Update() {
+s32 Grid::Update()
+{
     PrimXY xy[2];
     s32 buffer = D_800CDEA0->ot.buffer & 1;
     s16 left = x;
@@ -368,15 +432,18 @@ s32 Grid::Update() {
     s16 width = columns * 8;
     s16 height = rows * 8;
 
-    if (isVisible) {
-        for (i = 0; i <= rows; i++) {
+    if (isVisible)
+    {
+        for (i = 0; i <= rows; i++)
+        {
             xy[0].Set(left, top + i * 8);
             xy[1].Set(left + width, top + i * 8);
             line->SetXY(xy[0], xy[1]);
             line->Add(D_800CDEA0->ot.GetTag(42));
             line++;
         }
-        for (i = 0; i <= columns; i++) {
+        for (i = 0; i <= columns; i++)
+        {
             xy[0].Set(left + i * 8, top);
             xy[1].Set(left + i * 8, top + height);
             line->SetXY(xy[0], xy[1]);
@@ -387,16 +454,19 @@ s32 Grid::Update() {
     return page != D_800CDEA0->page;
 }
 
-s32 PrimModelTask::Update() {
+s32 PrimModelTask::Update()
+{
     Matrix33 m;
     SVec center;
 
-    if (isHidden) {
+    if (isHidden)
+    {
         DEBUG_PRINT("MODEL REFER ERROR! PrimModelTask()\n");
         return 2;
     }
     center.Copy((SVec*)model.GetModel()->center);
-    if (isTurning) {
+    if (isTurning)
+    {
         rot.vy -= 10;
     }
     D_800C7660->func_80030F54();
@@ -413,7 +483,8 @@ s32 PrimModelTask::Update() {
     return 0;
 }
 
-inline Icon::Icon(Task* parent, s16 x, s16 y, s32 picture) : Task(parent, 0, 2) {
+inline Icon::Icon(Task* parent, s16 x, s16 y, s32 picture) : Task(parent, 0, 2)
+{
     isVisible = 1;
     loadTime = 0;
     clutTime = 0;
@@ -436,7 +507,8 @@ inline Icon::Icon(Task* parent, s16 x, s16 y, s32 picture) : Task(parent, 0, 2) 
     unk98 = 0;
 }
 
-Digits::Digits(Task* parent, s32 count, s32 item, s32 place) {
+Digits::Digits(Task* parent, s32 count, s32 item, s32 place)
+{
     SVec2 places[] = {
         { 20, -73 }, { 64, -73 }, { 20, -41 }, { 64, -41 }, { 20, -9 }, { 64, -9 },
         { 20, 23 }, { 64, 23 },
@@ -445,108 +517,151 @@ Digits::Digits(Task* parent, s32 count, s32 item, s32 place) {
     s16 y = places[place].y;
 
     unk00 = 1;
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         icons[i] = new Icon(parent, (s16)(x + i * 5), y, func_80107868(count, i));
-        if ((item >= 44 && item <= 58) || item == 254) {
-            if (D_800C74E4.unk03 & 0x20) {
+        if ((item >= 44 && item <= 58) || item == 254)
+        {
+            if (D_800C74E4.unk03 & 0x20)
+            {
                 SetPicture(icons[i], 0x20000069 + i);
-                if (item == 254 && D_800CDEA0->unk97) {
+                if (item == 254 && D_800CDEA0->unk97)
+                {
                     icons[i]->isVisible = 0;
-                } else if (item == 53 || item == 56) {
+                }
+                else if (item == 53 || item == 56)
+                {
                     D_800CDEA0->unk97 = 1;
-                } else {
+                }
+                else
+                {
                     D_800CDEA0->unk97 = 0;
                 }
-            } else if (count == 0) {
+            }
+            else if (count == 0)
+            {
                 icons[i]->isVisible = 0;
             }
-        } else if (count < 2) {
+        }
+        else if (count < 2)
+        {
             icons[i]->isVisible = 0;
         }
     }
 }
 
-inline s32 Digits::func_80107868(s32 count, s32 no) {
+inline s32 Digits::func_80107868(s32 count, s32 no)
+{
     s32 digit;
 
-    if (no == 0) {
+    if (no == 0)
+    {
         digit = count / 100;
-    } else if (no == 1) {
+    }
+    else if (no == 1)
+    {
         digit = count % 100 / 10;
-    } else {
+    }
+    else
+    {
         digit = count % 10;
     }
     return digit + 0x2000005F;
 }
 
-void Digits::func_801075A0(s32 count) {
-    for (s32 i = 0; i < COUNT; i++) {
-        if (D_800C74E4.unk03 & 0x20) {
+void Digits::func_801075A0(s32 count)
+{
+    for (s32 i = 0; i < COUNT; i++)
+    {
+        if (D_800C74E4.unk03 & 0x20)
+        {
             SetPicture(icons[i], 0x20000069 + i);
             icons[i]->isVisible = 1;
-        } else {
+        }
+        else
+        {
             SetPicture(icons[i], func_80107868(count, i));
-            if (count <= 0) {
+            if (count <= 0)
+            {
                 icons[i]->isVisible = 0;
-            } else {
+            }
+            else
+            {
                 icons[i]->isVisible = 1;
             }
         }
     }
 }
 
-void Icon::func_801076C4(QuadPoly* polys, s32 picture) {
+void Icon::func_801076C4(QuadPoly* polys, s32 picture)
+{
     func_80105C18(&polys[0], picture);
     func_80105C18(&polys[1], picture);
 }
 
-void Digits::func_80107710() {
-    for (s16 i = 0; i < COUNT; i++) {
+void Digits::func_80107710()
+{
+    for (s16 i = 0; i < COUNT; i++)
+    {
         Icon* icon = icons[i];
         icon->isVisible = 1;
     }
 }
 
-void Digits::func_80107748() {
-    for (s16 i = 0; i < COUNT; i++) {
+void Digits::func_80107748()
+{
+    for (s16 i = 0; i < COUNT; i++)
+    {
         Icon* icon = icons[i];
         icon->isVisible = 0;
     }
 }
 
-void Digits::func_8010777C(s32 count) {
-    for (s32 i = 0; i < COUNT; i++) {
+void Digits::func_8010777C(s32 count)
+{
+    for (s32 i = 0; i < COUNT; i++)
+    {
         SetPicture(icons[i], func_80107868(count, i));
-        if (count < 2) {
+        if (count < 2)
+        {
             icons[i]->isVisible = 0;
-        } else {
+        }
+        else
+        {
             icons[i]->isVisible = 1;
         }
     }
 }
 
-inline PrimModelTask::~PrimModelTask() {
+inline PrimModelTask::~PrimModelTask()
+{
     model.Free();
 }
 
-inline Grid::~Grid() {
-    if (lines != NULL) {
+inline Grid::~Grid()
+{
+    if (lines != NULL)
+    {
         free3(lines);
     }
 }
 
-inline s32 ListWindow::Update() {
-    if (time != 0) {
+inline s32 ListWindow::Update()
+{
+    if (time != 0)
+    {
         time--;
     }
     return 0;
 }
 
-inline ListWindow::~ListWindow() {
+inline ListWindow::~ListWindow()
+{
     delete window;
 }
 
-inline Panel::Panel(Task* parent, s16 w, s16 h, s32 place, s32 unk75, s32 blend) : Task(parent, 0, 2) {
+inline Panel::Panel(Task* parent, s16 w, s16 h, s32 place, s32 unk75, s32 blend) : Task(parent, 0, 2)
+{
     isDone = 0;
     this->unk75 = unk75;
     this->blend = blend;
@@ -557,28 +672,33 @@ inline Panel::Panel(Task* parent, s16 w, s16 h, s32 place, s32 unk75, s32 blend)
     isVisible = 1;
     slide.pos.x = PLACES[place].x;
     slide.pos.y = PLACES[place].y;
-    for (s32 i = 0; i < 2; i++) {
-        if (this->blend != -1) {
+    for (s32 i = 0; i < 2; i++)
+    {
+        if (this->blend != -1)
+        {
             polys[i].SetSemiTrans();
             SetDrawTPage(&modes[i], 0, 1, (blend & 3) << 5);
         }
     }
 }
 
-inline void Icon::func_80107C18(s32 clut, s32 time) {
+inline void Icon::func_80107C18(s32 clut, s32 time)
+{
     blinkClut = clut;
     blinkCount = time;
     blinkTime = time;
 }
 
-inline void Icon::func_80107C28(QuadPoly* poly, s32 picture, s32 clut) {
+inline void Icon::func_80107C28(QuadPoly* poly, s32 picture, s32 clut)
+{
     Texture texture;
 
     texture.Load(picture);
     poly->SetClut(texture.info->clut + (clut << 6));
 }
 
-inline Icon::Icon(Task* parent, s16 w, s16 h, s32 picture, s32 place) : Task(parent, 0, 2) {
+inline Icon::Icon(Task* parent, s16 w, s16 h, s32 picture, s32 place) : Task(parent, 0, 2)
+{
     isVisible = 1;
     slide.pos.x = PLACES[place].x;
     slide.pos.y = PLACES[place].y;
@@ -602,7 +722,8 @@ inline Icon::Icon(Task* parent, s16 w, s16 h, s32 picture, s32 place) : Task(par
     unk98 = 0;
 }
 
-inline Icon::Icon(Task* parent, s32 pri, s32 picture, s32 place) : Task(parent, 0, 2) {
+inline Icon::Icon(Task* parent, s32 pri, s32 picture, s32 place) : Task(parent, 0, 2)
+{
     isVisible = 1;
     slide.pos.x = PLACES[place].x;
     slide.pos.y = PLACES[place].y;
@@ -633,7 +754,8 @@ inline s32 TextureInfo::GetWidth() { return w; }
 inline ModelData* Resource::GetModel() { return info; }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/menu_parts", Update__4Icon);
 
 INCLUDE_ASM("../asm/gl_00/nonmatchings/gl_00/menu_parts", Update__6Window);

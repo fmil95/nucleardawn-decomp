@@ -8,13 +8,15 @@
 class AreaCollider;
 
 /* Descriptions of the cars */
-struct CarPart {
+struct CarPart
+{
     u16 model; /* 0: end */
     s8 pri;
     u8 node;
 };
 
-struct CarNode {
+struct CarNode
+{
     s16 x;
     s16 y;
     s16 z;
@@ -24,7 +26,8 @@ struct CarNode {
     s32 up; /* how many nodes before it the parent is, -1: end */
 };
 
-struct CarInfo {
+struct CarInfo
+{
     CarPart* farParts;
     CarPart* nearParts;
     CarNode* nodes;
@@ -33,19 +36,22 @@ struct CarInfo {
     u16 unk12;
 };
 
-struct CarPos {
+struct CarPos
+{
     s16 x;
     s16 y;
     s16 z;
 
-    void Set(CarNode* node) {
+    void Set(CarNode* node)
+    {
         x = node->x;
         y = node->y;
         z = node->z;
     }
 };
 
-class Car {
+class Car
+{
 public:
     s32 area;
     AreaCollider* collider;
@@ -63,8 +69,10 @@ public:
     Car();
     ~Car();
     void* operator new[](size_t size) { return malloc3(size); }
-    void operator delete[](void* ptr) {
-        if (ptr != NULL) {
+    void operator delete[](void* ptr)
+    {
+        if (ptr != NULL)
+        {
             free3(ptr);
         }
     }

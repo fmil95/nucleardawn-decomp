@@ -1,4 +1,4 @@
-#include "boss.h"
+#include "gl_15/boss.h"
 
 extern s16 D_800E9A18[];
 extern MotionSet D_800E9A30[];
@@ -10,7 +10,8 @@ extern SectorSide D_800E9B9C[];
 extern ThrowPlace D_800E9BB8[];
 extern s8 D_800E9C20[];
 
-Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     unk1B4 = unk1B0->energy;
     waitTime = 10;
     frame = 0;
@@ -26,7 +27,8 @@ Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy
     attacks = 0;
     unk2D6 = 0x7FFF;
     repeats = 0;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         aimTime = 20;
         shots = 2;
@@ -53,9 +55,12 @@ damageTime = 0;
 unk1B4 = unk1B0->energy;
 attackTime = 70;
 collider.AddFlags(0x10);
-    if (!D_800C5640->func_8001CB9C(0x698, 9)) {
+    if (!D_800C5640->func_8001CB9C(0x698, 9))
+    {
         entry = 0;
-    } else {
+    }
+    else
+    {
         entry = -1;
     }
     entry = 0;
@@ -69,10 +74,12 @@ collider.AddFlags(0x10);
 inline s32 GetSide(s16 angle) { return ((angle >> 9) + 1) >> 1; }
 
 /* Is it a quarter to look to? */
-inline s16 IsQuarter(s32 side) {
+inline s16 IsQuarter(s32 side)
+{
     s16 found = 0;
 
-    switch (side) {
+    switch (side)
+    {
     case 0:
         found = 1;
         break;
@@ -86,29 +93,38 @@ inline s16 IsQuarter(s32 side) {
     return found;
 }
 
-s32 Boss::GetLook(Command* cmd) {
+s32 Boss::GetLook(Command* cmd)
+{
     s32 i = 0;
 
-    while (1) {
-        if (i >= 6) {
+    while (1)
+    {
+        if (i >= 6)
+        {
             break;
         }
-        if (D_800E9B9C[i].sector == sector) {
+        if (D_800E9B9C[i].sector == sector)
+        {
             break;
         }
         i++;
     }
-    if (i >= 6) {
+    if (i >= 6)
+    {
         return 0;
     }
     s32 side = GetSide(playerAngle);
-    if (D_800E9B9C[i].side != side) {
+    if (D_800E9B9C[i].side != side)
+    {
         return 0;
     }
     cmd->no = 0;
-    if (IsQuarter(side)) {
+    if (IsQuarter(side))
+    {
         cmd->unk02 = 8;
-    } else {
+    }
+    else
+    {
         cmd->unk02 = 7;
     }
     cmd->unk04 = 1;
@@ -117,13 +133,17 @@ s32 Boss::GetLook(Command* cmd) {
     return 5;
 }
 
-inline s32 Throw(Boss* boss, Command* cmd) {
+inline s32 Throw(Boss* boss, Command* cmd)
+{
     s32 next = 0;
 
-    if (boss->unk238 != 0) {
+    if (boss->unk238 != 0)
+    {
         boss->waitTime = 5;
         cmd->state = 0;
-    } else {
+    }
+    else
+    {
         next = 5;
         cmd->no = 0;
         cmd->unk02 = 42;
@@ -135,7 +155,8 @@ inline s32 Throw(Boss* boss, Command* cmd) {
     return next;
 }
 
-inline s32 Walk(Boss* boss, Command* cmd) {
+inline s32 Walk(Boss* boss, Command* cmd)
+{
     boss->goal = boss->GetGoal(0);
     cmd->no = 1;
     cmd->data = &boss->goal;
@@ -147,7 +168,8 @@ inline s32 Walk(Boss* boss, Command* cmd) {
 
 inline s32 IsOldPos(Boss* boss, const Vec3* p) { return boss->oldPos.x == p->x && boss->oldPos.z == p->z; }
 
-inline void Shoot(Boss* boss) {
+inline void Shoot(Boss* boss)
+{
     boss->command.no = 0x3244;
     boss->attackKind = Boss::SHOOT_LOW;
     boss->command.unk02 = boss->aimTime;
@@ -157,36 +179,51 @@ inline void Shoot(Boss* boss) {
     boss->attacks += 2;
 }
 
-inline void TurnBy(SVec* rot, s16 angle, s16 n) {
-    if (angle > 0) {
+inline void TurnBy(SVec* rot, s16 angle, s16 n)
+{
+    if (angle > 0)
+    {
         rot->vy += n;
-    } else {
+    }
+    else
+    {
         rot->vy -= n;
     }
 }
 
-s32 Boss::Think(s32 no, Command* cmd) {
+s32 Boss::Think(s32 no, Command* cmd)
+{
     frame++;
-    if (unk200 != 0) {
+    if (unk200 != 0)
+    {
         DebugPrintColor(0x40, 0xFF, "mMuteki %d\n", unk200);
     }
-    if (damageTime > 0) {
-        if (lastDamage != 0) {
+    if (damageTime > 0)
+    {
+        if (lastDamage != 0)
+        {
             damageCount++;
         }
         damageTime--;
-    } else {
+    }
+    else
+    {
         damageCount = 0;
     }
     DebugPrintColor(0x40, 0xFF, "mDamageCount %d %d\n", damageCount, unk232);
-    if (no != 5 && no != 13 && damageCount > 15) {
-        if (unk230 < 2500) {
+    if (no != 5 && no != 13 && damageCount > 15)
+    {
+        if (unk230 < 2500)
+        {
             no = Throw(this, cmd);
-        } else {
+        }
+        else
+        {
             no = 13;
             attackKind = SHOOT;
             unk200 = 15;
-            switch (GetLevel()) {
+            switch (GetLevel())
+            {
             case 0:
                 repeats = 1;
                 break;
@@ -202,15 +239,21 @@ s32 Boss::Think(s32 no, Command* cmd) {
             damageCount = 0;
         }
     }
-    if (no == 5 && cmd->unk02 == 42) {
-        if (abs(unk234) > 180) {
+    if (no == 5 && cmd->unk02 == 42)
+    {
+        if (abs(unk234) > 180)
+        {
             TurnBy(&rot, unk234, 150);
-        } else if (abs(unk234) > 45) {
+        }
+        else if (abs(unk234) > 45)
+        {
             TurnBy(&rot, unk234, 40);
         }
         GetRot()->vy %= 0xFFF;
-        if (waitTime == 12) {
-            if (unk238 == 0) {
+        if (waitTime == 12)
+        {
+            if (unk238 == 0)
+            {
                 Vec3 center;
                 Vec3 from;
                 ((Matrix*)&unk48->GetBone(0)->model->local)->GetTrans(&center);
@@ -219,65 +262,91 @@ s32 Boss::Think(s32 no, Command* cmd) {
                 new ThrownShot(&from, &dir, &collider, unk230);
                 waitTime++;
             }
-        } else {
+        }
+        else
+        {
             waitTime++;
         }
     }
-    if (no == 1 && cmd->state == 1) {
+    if (no == 1 && cmd->state == 1)
+    {
         unk2BC = 0;
         attacks = 0;
         waitTime = 3;
-        if (GetLevel() == 0) {
-            if (rand() & 3) {
+        if (GetLevel() == 0)
+        {
+            if (rand() & 3)
+            {
                 no = 12;
                 attackTime = (rand() & 0xFF) + 100;
                 func_8005423C(0x30, -1);
                 SetCommand(2, 0, 0, 0);
                 repeats = 2;
-            } else {
+            }
+            else
+            {
                 no = Throw(this, cmd);
             }
-        } else if (rand() & 1) {
+        }
+        else if (rand() & 1)
+        {
             no = Throw(this, cmd);
-        } else {
+        }
+        else
+        {
             no = 12;
             attackTime = (rand() & 0xFF) + 300;
             func_8005423C(0x30, -1);
             SetCommand(2, 0, 0, 0);
-            if (rand() & 1) {
+            if (rand() & 1)
+            {
                 repeats = 2;
-            } else {
+            }
+            else
+            {
                 repeats = 3;
             }
         }
     }
-    if (attackTime < 140) {
+    if (attackTime < 140)
+    {
         phase = FOLLOW;
         attackTime++;
-    } else {
+    }
+    else
+    {
         phase = ATTACK;
     }
-    if (attackTime == 1) {
+    if (attackTime == 1)
+    {
         no = Walk(this, cmd);
     }
-    if (no == 9) {
-        if (IsOldPos(this, &pos)) {
-            if (freezeTime > 30) {
+    if (no == 9)
+    {
+        if (IsOldPos(this, &pos))
+        {
+            if (freezeTime > 30)
+            {
                 GetRot()->vy += unk234;
                 no = 0;
                 waitTime = 20;
                 unk2B6 = 0;
                 freezeTime = 0;
-            } else {
+            }
+            else
+            {
                 freezeTime++;
             }
         }
         oldPos.Set(&pos);
-    } else {
+    }
+    else
+    {
         freezeTime = 0;
     }
     DebugPrintColor(0x40, 0xFFFF, "mFreezTimeCount  %d\n", freezeTime);
-    switch (entry) {
+    switch (entry)
+    {
     case 0:
         no = 5;
         unk274 = 0;
@@ -285,7 +354,8 @@ s32 Boss::Think(s32 no, Command* cmd) {
         SetCommand(0, 98, 1, 0);
         entry = 1;
     case 1:
-        if (cmd->state != 0) {
+        if (cmd->state != 0)
+        {
             no = 0;
             waitTime = 10;
             unk2B6 = 0;
@@ -294,7 +364,8 @@ s32 Boss::Think(s32 no, Command* cmd) {
         }
         break;
     default:
-        switch (phase) {
+        switch (phase)
+        {
         case FOLLOW:
             no = Follow(no, cmd);
             break;
@@ -311,54 +382,72 @@ s32 Boss::Think(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::Follow(s32 no, Command* cmd) {
-    if (unk200 == -1) {
+s32 Boss::Follow(s32 no, Command* cmd)
+{
+    if (unk200 == -1)
+    {
         unk200 = 20;
     }
-    switch (no) {
+    switch (no)
+    {
     case 0:
-        if (waitTime < 0) {
+        if (waitTime < 0)
+        {
             no = Walk(this, cmd);
-        } else {
+        }
+        else
+        {
             waitTime--;
         }
         break;
     case 9:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 0;
             waitTime = 10;
             unk2B6 = 0;
             attacks = 0;
-        } else if (playerSector != D_800CA2E4->unk260->sector) {
+        }
+        else if (playerSector != D_800CA2E4->unk260->sector)
+        {
             no = 0;
             cmd->state = 0;
             waitTime = 1;
         }
         break;
     case 5:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 0;
             waitTime = 10;
         }
         break;
     case 12:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 13;
             Shoot(this);
         }
         break;
     case 13:
-        if (unk234 < 0) {
+        if (unk234 < 0)
+        {
             GetRot()->vy += 2;
-        } else {
+        }
+        else
+        {
             GetRot()->vy -= 2;
         }
-        if (cmd->state == 1) {
-            if (--repeats > 0) {
+        if (cmd->state == 1)
+        {
+            if (--repeats > 0)
+            {
                 no = 13;
                 Shoot(this);
                 waitTime = 4;
-            } else {
+            }
+            else
+            {
                 no = 0;
                 waitTime = 2;
             }
@@ -368,27 +457,34 @@ s32 Boss::Follow(s32 no, Command* cmd) {
     return no;
 }
 
-inline s32 IsInReach(Boss* boss, s32 weapon) {
+inline s32 IsInReach(Boss* boss, s32 weapon)
+{
     WeaponInfo* info = boss->GetWeaponInfo(weapon);
 
     return abs(boss->unk234) < info->unk08 && boss->unk230 < boss->Scale(info->unk06 + info->unk0A);
 }
 
-s32 Boss::Search(s32 no, Command* cmd) {
+s32 Boss::Search(s32 no, Command* cmd)
+{
     DebugPrintColor(0x40, 0xFFFF, "mWaitWork Wait[%d] %d %d\n", waitTime, D_800CA2E4->unk260->sector, playerSector);
-    if (unk200 == -1) {
+    if (unk200 == -1)
+    {
         unk200 = 20;
     }
-    switch (no) {
+    switch (no)
+    {
     case 5:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 0;
             waitTime = 20;
         }
         break;
     case 0:
-        if (waitTime < 0) {
-            if (playerSector != D_800CA2E4->unk260->sector) {
+        if (waitTime < 0)
+        {
+            if (playerSector != D_800CA2E4->unk260->sector)
+            {
                 goal = GetGoal(0);
                 cmd->no = 1;
                 cmd->data = &goal;
@@ -396,11 +492,15 @@ s32 Boss::Search(s32 no, Command* cmd) {
                 no = 9;
                 playerSector = D_800CA2E4->unk260->sector;
                 waitTime = 20;
-            } else {
+            }
+            else
+            {
                 DebugPrintColor(0x40, 0xFF00, "SelectNextPosition %d %d\n", goal, sector);
                 goal = GetGoal(0);
-                if (goal == sector) {
-                    if (abs(unk234) > unk1DE + 10) {
+                if (goal == sector)
+                {
+                    if (abs(unk234) > unk1DE + 10)
+                    {
                         TurnBy(&rot, unk234, unk1DE);
                         GetRot()->vy %= 0xFFF;
                     }
@@ -408,7 +508,9 @@ s32 Boss::Search(s32 no, Command* cmd) {
                     no = 0;
                     unk3C = 0;
                     waitTime = 10;
-                } else {
+                }
+                else
+                {
                     cmd->no = 1;
                     cmd->data = &goal;
                     cmd->state = 0;
@@ -417,31 +519,41 @@ s32 Boss::Search(s32 no, Command* cmd) {
                     waitTime = 5;
                 }
             }
-        } else {
+        }
+        else
+        {
             waitTime--;
         }
         break;
     case 9:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 0;
-            if (atEnd == 1) {
+            if (atEnd == 1)
+            {
                 unk3C = 0;
                 func_8005423C(0x30, -1);
                 no = 12;
                 cmd->no = 2;
                 cmd->state = 0;
                 repeats = 3;
-            } else {
+            }
+            else
+            {
                 waitTime = 10;
                 unk2B6 = 0;
                 attacks = 0;
             }
-        } else {
-            if (unk232 < 400 && unk232 != -1) {
+        }
+        else
+        {
+            if (unk232 < 400 && unk232 != -1)
+            {
                 unk3C = 0;
                 no = Kick();
             }
-            if (playerSector != D_800CA2E4->unk260->sector) {
+            if (playerSector != D_800CA2E4->unk260->sector)
+            {
                 no = 0;
                 cmd->state = 0;
                 waitTime = 1;
@@ -449,23 +561,32 @@ s32 Boss::Search(s32 no, Command* cmd) {
         }
         break;
     case 12:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             waitTime = 0;
             cmd->unk02 = 0;
-            if (unk232 > 0 && unk238 == 0) {
+            if (unk232 > 0 && unk238 == 0)
+            {
                 attackStep = 0;
-                if (IsInReach(this, 37)) {
+                if (IsInReach(this, 37))
+                {
                     no = Kick();
-                } else {
+                }
+                else
+                {
                     no = 13;
                     Shoot(this);
                 }
             }
-            if (cmd->unk02 == 0) {
-                if (unk232 != -1) {
+            if (cmd->unk02 == 0)
+            {
+                if (unk232 != -1)
+                {
                     no = Throw(this, cmd);
                     repeats = 0;
-                } else {
+                }
+                else
+                {
                     goal = D_800CA2E4->unk260->sector;
                     cmd->no = 1;
                     cmd->data = &goal;
@@ -477,13 +598,17 @@ s32 Boss::Search(s32 no, Command* cmd) {
         }
         break;
     case 13:
-        if (cmd->state == 1) {
-            if (repeats > 0) {
+        if (cmd->state == 1)
+        {
+            if (repeats > 0)
+            {
                 cmd->no = 2;
                 cmd->state = 0;
                 no = 12;
                 repeats--;
-            } else {
+            }
+            else
+            {
                 no = 0;
                 waitTime = 8;
                 repeats = 0;
@@ -495,31 +620,44 @@ s32 Boss::Search(s32 no, Command* cmd) {
 }
 
 /* Throws when it stands at a good place */
-inline s32 ThrowAt(Boss* boss, Command* cmd) {
+inline s32 ThrowAt(Boss* boss, Command* cmd)
+{
     s32 next;
 
-    if (boss->unk238 != 0) {
+    if (boss->unk238 != 0)
+    {
         next = 0;
-    } else {
+    }
+    else
+    {
         s32 i = 0;
         s32 count = 17;
 
-        while (1) {
-            if (i >= count) {
+        while (1)
+        {
+            if (i >= count)
+            {
                 break;
             }
-            if (D_800E9BB8[i].sector == boss->sector) {
+            if (D_800E9BB8[i].sector == boss->sector)
+            {
                 break;
             }
             i++;
         }
-        if (i >= count) {
+        if (i >= count)
+        {
             next = 0;
-        } else {
+        }
+        else
+        {
             s32 side = GetSide(boss->playerAngle);
-            if (D_800E9BB8[i].side != side) {
+            if (D_800E9BB8[i].side != side)
+            {
                 next = 0;
-            } else {
+            }
+            else
+            {
                 cmd->no = 0;
                 cmd->unk02 = 42;
                 cmd->unk04 = 1;
@@ -533,40 +671,53 @@ inline s32 ThrowAt(Boss* boss, Command* cmd) {
     return next;
 }
 
-s32 Boss::Attack(s32 no, Command* cmd) {
+s32 Boss::Attack(s32 no, Command* cmd)
+{
     s32 i;
 
     DebugPrintColor(0x40, 0xFFFF, "AttackCheck %d %d \n", attacks, repeats);
-    switch (no) {
+    switch (no)
+    {
     case 0:
-        if (unk200 == -1) {
+        if (unk200 == -1)
+        {
             unk200 = 15;
         }
-        if (IsProvoked()) {
+        if (IsProvoked())
+        {
             func_800566C4(0x1E9, 0);
             no = 5;
             unk274 = 0;
             unk3C = 0;
             SetCommand(0, 97, 1, 0);
-        } else if (waitTime < 0) {
+        }
+        else if (waitTime < 0)
+        {
             waitTime = 10;
             cmd->state = 0;
             no = 9;
-            if (unk232 < 3000 && unk232 != -1) {
+            if (unk232 < 3000 && unk232 != -1)
+            {
                 SetCommand(8, unk1DC, 0, 0);
-            } else {
+            }
+            else
+            {
                 SetCommand(10, unk1DC, 0, 0);
             }
-        } else {
+        }
+        else
+        {
             waitTime--;
         }
         break;
     case 5:
-        if (abs(unk234) > 80) {
+        if (abs(unk234) > 80)
+        {
             TurnBy(&rot, unk234, 50);
             GetRot()->vy %= 0xFFF;
         }
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 12;
             SetCommand(2, 0, 0, 0);
             unk274 = 0;
@@ -576,23 +727,30 @@ s32 Boss::Attack(s32 no, Command* cmd) {
         }
         break;
     case 12:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = 13;
             Shoot(this);
             waitTime = 0;
         }
         break;
     case 13:
-        if (cmd->state == 1) {
-            if (attackKind == KICK || attackKind == KICK_LOW) {
+        if (cmd->state == 1)
+        {
+            if (attackKind == KICK || attackKind == KICK_LOW)
+            {
                 no = 0;
                 attackTime = 0;
                 waitTime = 1;
-            } else if (repeats > 0) {
+            }
+            else if (repeats > 0)
+            {
                 no = 12;
                 SetCommand(2, 0, 0, 0);
                 repeats--;
-            } else {
+            }
+            else
+            {
                 no = 0;
                 waitTime = 6;
                 attacks++;
@@ -603,10 +761,12 @@ s32 Boss::Attack(s32 no, Command* cmd) {
         break;
     case 9:
         DebugPrintColor(0x40, 0xFFFF, "eEvWalkApr %d \n", unk232);
-        if (unk232 < 3000 && unk232 != -1 && cmd->no == 10) {
+        if (unk232 < 3000 && unk232 != -1 && cmd->no == 10)
+        {
             SetCommand(8, unk1DC, 0, 0);
         }
-        if (cmd->no == 8 && IsProvoked()) {
+        if (cmd->no == 8 && IsProvoked())
+        {
             no = 5;
             unk274 = 0;
             unk3C = 0;
@@ -614,34 +774,46 @@ s32 Boss::Attack(s32 no, Command* cmd) {
             unk200 = -1;
             break;
         }
-        if (unk232 < 450 && unk232 != -1) {
+        if (unk232 < 450 && unk232 != -1)
+        {
             unk3C = 0;
             no = Kick();
         }
-        if (cmd->state != 0) {
-            switch (GetLevel()) {
+        if (cmd->state != 0)
+        {
+            switch (GetLevel())
+            {
             case 0:
-                if (rand() & 3) {
+                if (rand() & 3)
+                {
                     no = ThrowAt(this, cmd);
-                } else {
+                }
+                else
+                {
                     no = GetLook(cmd);
                 }
                 break;
             case 1:
             case 2:
             case 3:
-                if (rand() & 1) {
+                if (rand() & 1)
+                {
                     no = GetLook(cmd);
-                } else {
+                }
+                else
+                {
                     no = ThrowAt(this, cmd);
                 }
                 break;
             }
-            if (no == 0) {
+            if (no == 0)
+            {
                 s32 place = sector;
                 waitTime = 1;
-                for (i = 0; i < 4; i++) {
-                    if (D_800E9C20[i] == place) {
+                for (i = 0; i < 4; i++)
+                {
+                    if (D_800E9C20[i] == place)
+                    {
                         no = 12;
                         SetCommand(2, 0, 0, 0);
                         repeats = 8;
@@ -655,29 +827,38 @@ s32 Boss::Attack(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::GetGoal(s32 kind) {
+s32 Boss::GetGoal(s32 kind)
+{
     s32 next = -1;
     s32 i = 0;
 
-    switch (phase) {
+    switch (phase)
+    {
     case FOLLOW:
-    case SEARCH: {
+    case SEARCH:
+    {
         s32 player = D_800CA2E4->unk260->sector;
-        if (player >= 18 && player < 49) {
+        if (player >= 18 && player < 49)
+        {
             s32 no = player;
-            for (; D_800E9B40[i] != -1; i++) {
-                if (D_800E9B40[i] == no) {
+            for (; D_800E9B40[i] != -1; i++)
+            {
+                if (D_800E9B40[i] == no)
+                {
                     next = D_800E9B60[i];
                     atEnd = 0;
                     break;
                 }
             }
-        } else {
+        }
+        else
+        {
             kind = rand() & 7;
             next = D_800E9B80[kind];
             atEnd = 1;
         }
-        if (next == -1) {
+        if (next == -1)
+        {
             kind = rand() & 0xE;
             next = D_800E9B8C[kind];
         }
@@ -687,9 +868,12 @@ s32 Boss::GetGoal(s32 kind) {
     return next;
 }
 
-s32 Boss::Turn(Command* cmd) {
-    if (turn == 0) {
-        if (cmd->unk02 == sector) {
+s32 Boss::Turn(Command* cmd)
+{
+    if (turn == 0)
+    {
+        if (cmd->unk02 == sector)
+        {
             attackFrame = 0;
             turn = 0;
             return 0;
@@ -697,18 +881,23 @@ s32 Boss::Turn(Command* cmd) {
         func_8005423C(0, -1);
         unk3C = 0;
         s32 angle = abs(func_800A5208(cmd->unk02, D_800CA2E4->unk260->collider.unk1A));
-        if (angle == 0) {
+        if (angle == 0)
+        {
             angle = 1;
         }
         turn = abs(angle);
-    } else {
+    }
+    else
+    {
         s32 speed = unk1DE * unk26 >> 8;
-        if (turn < speed + 10) {
+        if (turn < speed + 10)
+        {
             attackFrame = 0;
             turn = 0;
             unk3C = 1;
             func_80056A6C(sector, cmd->unk02);
-            switch (cmd->no) {
+            switch (cmd->no)
+            {
             case 0:
             case 2:
             case 4:
@@ -737,23 +926,28 @@ s32 Boss::Turn(Command* cmd) {
 }
 
 /* Shot or kick */
-s32 Boss::func_800A6F30(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A6F30(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         func_8005423C(cmd->no >> 8, -1);
         cmd->state = 0;
         attackStep = 0;
         unk200 = guardTime;
     }
-    switch (attackStep) {
+    switch (attackStep)
+    {
     case 0:
-        if (--cmd->unk02 <= 0) {
+        if (--cmd->unk02 <= 0)
+        {
             attackStep = 1;
             attackFrame = 0;
             turn = 0;
         }
         break;
     case 1:
-        switch (attackKind) {
+        switch (attackKind)
+        {
         case SHOOT:
             func_8005423C(0x40, -1);
             cmd->unk04 = 3;
@@ -774,10 +968,12 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
         attackStep = 2;
         attacks++;
     case 2:
-        switch (attackKind) {
+        switch (attackKind)
+        {
         case SHOOT:
         case SHOOT_LOW:
-            if (func_80056CAC(0) == 1) {
+            if (func_80056CAC(0) == 1)
+            {
                 Matrix muzzle = func_80054530(1, GetWeapon0(), 0);
                 Vec3* p = &pos;
                 Vec3 target = GetPlayerPos();
@@ -788,56 +984,75 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
                 new Effect(this, 30, unk40, 0, 0, &muzzle);
                 waitTime = 0;
                 func_800A7CF0(GetWeapon0());
-                if (unk238 < 4) {
-                    if (unk238 >= 0) {
+                if (unk238 < 4)
+                {
+                    if (unk238 >= 0)
+                    {
                         func_800A4B98(GetWeapon0(), 0);
                     }
                 }
             }
-            if ((func_80056DB8(0) & func_80056DB8(1)) || waitTime > 5) {
+            if ((func_80056DB8(0) & func_80056DB8(1)) || waitTime > 5)
+            {
                 attackStep = 3;
                 waitTime = 10;
-            } else {
+            }
+            else
+            {
                 waitTime++;
             }
             break;
         case KICK:
-            if (attackFrame == 0) {
+            if (attackFrame == 0)
+            {
                 func_8005423C(0x41, -1);
                 attackFrame = 1;
             }
-            if (attackFrame == 6) {
+            if (attackFrame == 6)
+            {
                 func_800566C4(0x91, 0);
             }
-            if (attackFrame >= 6 && attackFrame < 30) {
-                if (unk232 < 800 && unk232 != -1) {
+            if (attackFrame >= 6 && attackFrame < 30)
+            {
+                if (unk232 < 800 && unk232 != -1)
+                {
                     func_800A4B98(36, 0);
                 }
             }
-            if ((func_80056DB8(0) & func_80056DB8(1)) || attackFrame > 30) {
+            if ((func_80056DB8(0) & func_80056DB8(1)) || attackFrame > 30)
+            {
                 attackStep = 3;
                 waitTime = 3;
-            } else {
+            }
+            else
+            {
                 attackFrame++;
             }
             break;
         case KICK_LOW:
-            if (attackFrame == 0) {
+            if (attackFrame == 0)
+            {
                 func_8005423C(0x4A, -1);
                 attackFrame = 1;
             }
-            if (attackFrame == 15) {
+            if (attackFrame == 15)
+            {
                 func_800566C4(0x91, 0);
             }
-            if (attackFrame >= 11 && attackFrame < 30) {
-                if (unk232 < 800 && unk232 != -1) {
+            if (attackFrame >= 11 && attackFrame < 30)
+            {
+                if (unk232 < 800 && unk232 != -1)
+                {
                     func_800A4B98(37, 0);
                 }
             }
-            if ((func_80056DB8(0) & func_80056DB8(1)) || attackFrame > 30) {
+            if ((func_80056DB8(0) & func_80056DB8(1)) || attackFrame > 30)
+            {
                 attackStep = 3;
                 waitTime = 3;
-            } else {
+            }
+            else
+            {
                 attackFrame++;
             }
             break;
@@ -847,11 +1062,14 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
         }
         break;
     case 3:
-        if (waitTime < 0) {
+        if (waitTime < 0)
+        {
             waitTime = 0;
             attackFrame = 0;
             cmd->state = 1;
-        } else {
+        }
+        else
+        {
             waitTime--;
         }
         break;
@@ -860,17 +1078,22 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
 }
 
 /* Death */
-s32 Boss::func_800A7314(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A7314(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         unk26C = 0;
     }
-    switch (unk26C) {
+    switch (unk26C)
+    {
     case 0:
         func_800566C4(0x1EB, 0);
         func_8005423C(0x50, -1);
         unk3C = 0;
-        if (cmd->unk02 <= 90) {
-            if (cmd->unk02 >= 88) {
+        if (cmd->unk02 <= 90)
+        {
+            if (cmd->unk02 >= 88)
+            {
                 Vec3* p = &pos;
 
                 p->x = GetPlayerPos().x;
@@ -879,13 +1102,15 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
                 r->vy = GetPlayerRot().vy;
             }
         }
-        if (unk1E8 != NULL) {
+        if (unk1E8 != NULL)
+        {
             D_800CA2E4->func_80065AD4(unk1E8, 120);
         }
         unk26C++;
         break;
     case 1:
-        if (IsDamageEnd()) {
+        if (IsDamageEnd())
+        {
             unk26C++;
         }
         break;
@@ -897,22 +1122,30 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
         unk26C++;
         break;
     case 3:
-        if (unk250 > 0) {
-            if (--unk254 == 0) {
+        if (unk250 > 0)
+        {
+            if (--unk254 == 0)
+            {
                 unk254 = unk258;
                 unk258 -= unk258 > 1;
-                if (--unk250 & 1) {
+                if (--unk250 & 1)
+                {
                     func_80056FA8(unk184, 1);
-                } else {
+                }
+                else
+                {
                     func_80056FA8(unk184, 0);
                 }
             }
-        } else {
+        }
+        else
+        {
             unk26C = 4;
             func_80056FA8(unk184, 1);
         }
         break;
-    default: {
+    default:
+    {
         func_80056FA8(unk184, 1);
         cmd->state = 1;
         Vec3* p = &pos;
@@ -928,31 +1161,39 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::func_800A4F30(s32 no) {
+s32 Boss::func_800A4F30(s32 no)
+{
     HitInfo* info = &collider.unk30;
     WeaponInfo* weapon;
     s32 kind;
 
-    if (info->damage != 0) {
+    if (info->damage != 0)
+    {
         lastDamage = info->damage;
         damageTime = 10;
     }
-    if (unk200 == 0) {
+    if (unk200 == 0)
+    {
         unk23A = info->damage;
         unk23C = info->weapon;
         unk23E = info->angle;
-    } else {
+    }
+    else
+    {
         unk23A = 0;
     }
     unk200 -= unk200 > 0;
-    if (unk1B4 >= unk1B0->energy) {
+    if (unk1B4 >= unk1B0->energy)
+    {
         unk1B4 = unk1B0->energy;
         unk1FE = 0;
     }
     weapon = GetWeaponInfo(unk23C);
     kind = func_800547B8();
-    if (kind == -2) {
-        switch (weapon->unk20) {
+    if (kind == -2)
+    {
+        switch (weapon->unk20)
+        {
         case 7:
             break;
         case 9:
@@ -960,21 +1201,26 @@ s32 Boss::func_800A4F30(s32 no) {
             break;
         }
     }
-    if (unk23A > 0) {
+    if (unk23A > 0)
+    {
         func_800A8264(unk23C);
         unk1B4 -= unk23A;
-        if (unk1B4 <= 0) {
+        if (unk1B4 <= 0)
+        {
             no = 0x300;
             command.unk02 = func_800A493C(info);
             unk200 = -1;
             func_800A7EC0(8);
-        } else if (kind > 0) {
+        }
+        else if (kind > 0)
+        {
             no = 0x100;
             command.unk02 = kind;
             func_800A7EC0(8);
             unk200 = GetLevel() == 2 ? guardTime + 10 : guardTime + 5;
         }
-        if (weapon->unk20 == 7) {
+        if (weapon->unk20 == 7)
+        {
             func_800A7EC0(5);
             unk200 = GetLevel() == 2 ? guardTime + 20 : guardTime + 5;
         }
@@ -984,11 +1230,15 @@ s32 Boss::func_800A4F30(s32 no) {
 }
 
 /* Leaves the item behind */
-s32 Boss::func_800A770C(s32 no, Command* cmd) {
-    if (no != unk1EC || unk270 == 0) {
-        if (item != -1) {
+s32 Boss::func_800A770C(s32 no, Command* cmd)
+{
+    if (no != unk1EC || unk270 == 0)
+    {
+        if (item != -1)
+        {
             s32 level = 0;
-            switch (GetLevel()) {
+            switch (GetLevel())
+            {
             case 0:
                 level = 1;
                 break;
@@ -1002,7 +1252,8 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
                 level = 8;
                 break;
             }
-            if (itemLevels & level) {
+            if (itemLevels & level)
+            {
                 s32 count = (item >> 8) & 0x7F;
                 Vec3 p;
 
@@ -1013,7 +1264,9 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
         }
         cmd->state = 0;
         unk270 = 1;
-    } else {
+    }
+    else
+    {
         no = 0x600;
         cmd->state = 0;
     }
@@ -1021,13 +1274,16 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
 }
 
 /* Muzzle flash */
-s32 Boss::func_800A7CF0(s32 weapon) {
-    if (weapon != -1) {
+s32 Boss::func_800A7CF0(s32 weapon)
+{
+    if (weapon != -1)
+    {
         Matrix flash = func_80054530(1, weapon, 0);
         Matrix smoke = func_80054530(1, weapon, 1);
         s32 sound = -1;
 
-        switch (weapon) {
+        switch (weapon)
+        {
         case 1:
             break;
         case 36:
@@ -1037,26 +1293,34 @@ s32 Boss::func_800A7CF0(s32 weapon) {
         case 38:
             new Effect(32, unk40, collider.GetOwner(), &flash);
             new Effect(30, unk40, collider.GetOwner(), &smoke);
-            if (rand() & 1) {
+            if (rand() & 1)
+            {
                 sound = 0x1EC;
-            } else {
+            }
+            else
+            {
                 sound = 0x1ED;
             }
             break;
         }
-        if (sound > 0) {
+        if (sound > 0)
+        {
             func_800566C4(sound, 0);
         }
     }
 }
 
 /* The player hits from the front or the back */
-s32 Boss::IsProvoked() {
+s32 Boss::IsProvoked()
+{
     s32 kind = 0;
 
-    if (D_800CA2E4->unk260->unk1D4 & 0x20000) {
-        if (D_800CA2E4->func_80063BD0(&collider)) {
-            switch (func_800A8500()) {
+    if (D_800CA2E4->unk260->unk1D4 & 0x20000)
+    {
+        if (D_800CA2E4->func_80063BD0(&collider))
+        {
+            switch (func_800A8500())
+            {
             case 2:
                 kind = 1;
                 break;
@@ -1070,16 +1334,19 @@ s32 Boss::IsProvoked() {
         }
         enraged = kind;
     }
-    if (GetLevel() == 0) {
+    if (GetLevel() == 0)
+    {
         kind = 0;
     }
     return kind;
 }
 
 /* Hit */
-s32 Boss::func_800A6B14(s32 no, Command* cmd) {
+s32 Boss::func_800A6B14(s32 no, Command* cmd)
+{
  s32 next = no;
- if (no != unk1EC) {
+ if (no != unk1EC)
+{
         ResetMotion(0x10);
         cmd->state = 0;
         unk200 = -1;
@@ -1093,6 +1360,7 @@ return next;
 Boss::~Boss() {}
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/gl_15/nonmatchings/gl_15/boss", __4BossPiPP9EnemyWorkP10EnemyParamii);
 }

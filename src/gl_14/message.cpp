@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_14/message.h"
 
 const char* D_800E7E28[] = { "Looks like something's ", "been removed...", NULL };
 const char* D_800E7E58[] = { "It seems you can't ", "use it here.", NULL };

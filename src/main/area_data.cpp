@@ -1,15 +1,19 @@
 #define AREA_DATA_LIBRARY
-#include "area_data.h"
+#include "main/area_data.h"
 
-AreaData::~AreaData() {
-    if (models->entries != NULL) {
+AreaData::~AreaData()
+{
+    if (models->entries != NULL)
+    {
         free3(models->entries);
     }
-    if (shapes->floors != NULL) {
+    if (shapes->floors != NULL)
+    {
         free3(shapes->floors);
         shapes->floors = NULL;
     }
-    if (shapes->walls != NULL) {
+    if (shapes->walls != NULL)
+    {
         free3(shapes->walls);
         shapes->walls = NULL;
     }
@@ -19,15 +23,18 @@ AreaData::~AreaData() {
     delete places;
 }
 
-void AreaData::SetFile(AreaFile* file) {
+void AreaData::SetFile(AreaFile* file)
+{
     s32* offsets = file->offsets;
     s32* entries = (s32*)((u8*)file + offsets[0]);
     s32 i;
 
     models->count = *entries++;
-    if (models->count > 0) {
+    if (models->count > 0)
+    {
         models->entries = (s32**)malloc3(models->count * sizeof(s32*));
-        for (i = 0; i < models->count; i++) {
+        for (i = 0; i < models->count; i++)
+        {
             models->entries[i] = (s32*)((u8*)file + offsets[0]) + (entries[i] >> 2);
         }
     }
@@ -49,18 +56,22 @@ void AreaData::SetFile(AreaFile* file) {
     s32* floors = table + (table[4] >> 2);
     shapes->floorCount = *(s16*)floors;
     floors++;
-    if (shapes->floorCount > 0) {
+    if (shapes->floorCount > 0)
+    {
         shapes->floors = (s32**)malloc3(shapes->floorCount * sizeof(s32*));
-        for (i = 0; i < shapes->floorCount; i++) {
+        for (i = 0; i < shapes->floorCount; i++)
+        {
             shapes->floors[i] = table + (table[4] >> 2) + (floors[i] >> 2);
         }
     }
     s32* walls = table + (table[5] >> 2);
     shapes->wallCount = *(s16*)walls;
     walls++;
-    if (shapes->wallCount > 0) {
+    if (shapes->wallCount > 0)
+    {
         shapes->walls = (s32**)malloc3(shapes->wallCount * sizeof(s32*));
-        for (i = 0; i < shapes->wallCount; i++) {
+        for (i = 0; i < shapes->wallCount; i++)
+        {
             shapes->walls[i] = table + (table[5] >> 2) + (walls[i] >> 2);
         }
     }
@@ -76,7 +87,8 @@ void AreaData::SetFile(AreaFile* file) {
     places2->places = ++data2;
 }
 
-AreaData::AreaData() {
+AreaData::AreaData()
+{
     models = new AreaModels;
     shapes = new AreaShapes;
     places = new AreaPlaces;

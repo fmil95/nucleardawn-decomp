@@ -1,4 +1,4 @@
-#include "enemies.h"
+#include "gl_11/enemy.h"
 
 s16 D_800E5560[] = { 0x7FFF, 2, -1, 0x7FFF, 0x7FFF };
 
@@ -214,9 +214,11 @@ EnemyInfo D_800E56A4[] = {
     },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
+s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b)
+{
     EnemyInfo* info = &D_800E56A4[param->no];
     EnemyHead head;
     EnemyWork** work;
@@ -225,7 +227,8 @@ s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
     param->stat = head.stat;
     work = func_80058D04(param);
     (*work)->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 0:
         break;
     case 1:

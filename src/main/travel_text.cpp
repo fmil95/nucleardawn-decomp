@@ -1,11 +1,12 @@
 #pragma implementation
-#include "travel_text.h"
-#include "debug_printer.h"
-#include "sound.h"
+#include "main/travel_text.h"
+#include "main/debug_printer.h"
+#include "main/sound_player.h"
 #include <strings.h>
 
 /* '-': next line, '+': end */
-struct Town {
+struct Town
+{
     s16 x;
     s8 name[TravelText::LETTERS];
 };
@@ -31,12 +32,20 @@ static const Town TOWNS[32] = {
 static const SVec2 TEXT_PLACE = {-112, -8};
 static const SVec2 NOISE_PLACE = {-158, -64};
 
+RECT D_800CD78C = { 576, 256, 64, 33 };
+
+s8 D_800CD794[40] = {
+    16, 16, 16, 10, 16, 16, 15, 14, 14, 14, 13, 12, 14, 14, 9, 14, 13, 13, 16, 14, 14, 14, 14,
+    14, 13, 14, 14, 14, 16, 16, 14, 14, 76, -123, 1, -128, 0, 0, 0, 0,
+};
+
 /* Table of the texts and other things over the picture */
 inline OrderTable* GetTextTable() { return (OrderTable*)((u8*)D_800C8004 + 0x5C); }
 
 void func_80089DB0(s32 level, const char* format, ...) {}
 
-TravelText::TravelText(Task* parent, u32 id) : Task(parent, id, eEnabled) {
+TravelText::TravelText(Task* parent, u32 id) : Task(parent, id, eEnabled)
+{
     unk1C = 0;
     state = 0;
     unk20 = 0;
@@ -46,7 +55,8 @@ TravelText::TravelText(Task* parent, u32 id) : Task(parent, id, eEnabled) {
     func_8008A908();
 }
 
-void TravelText::func_80089EEC(QuadPoly* poly, s16 x, s16 y, const s32 clut) {
+void TravelText::func_80089EEC(QuadPoly* poly, s16 x, s16 y, const s32 clut)
+{
     RECT rect;
 
     poly->tpage = noises.info->tpage;
@@ -63,11 +73,13 @@ void TravelText::func_80089EEC(QuadPoly* poly, s16 x, s16 y, const s32 clut) {
     poly->SetXY(x, y, x, y + h, x + w, y, x + w, y + h);
 }
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/travel_text", func_80089EEC__10TravelTextP8QuadPolyssi);
 }
 
-void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, const s16 y, u8 light, const s32 clut) {
+void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, const s16 y, u8 light, const s32 clut)
+{
     poly->tpage = font.info->tpage | 0x20;
     poly->clut = font.GetClut(clut);
     poly->SetRGB(light, light, light);
@@ -85,43 +97,55 @@ void TravelText::func_80089FFC(QuadPoly* poly, s8 letter, s16 x, const s16 y, u8
     poly->xy2.Set(x + 15, y);
     poly->xy3.Set(x + 15, y + 15);
 }
-void TravelText::func_8008A0BC() {
+void TravelText::func_8008A0BC()
+{
     char text[64];
     s32 buffer = frame & 1;
     s16 clut;
 
-    if (buffer == 0) {
-        do {
+    if (buffer == 0)
+    {
+        do
+        {
             clut = rand() % 6;
         } while (clut == noise);
         noise = clut;
-    } else {
+    }
+    else
+    {
         clut = noise;
     }
-    for (s32 i = 0; i < TILES; i++) {
+    for (s32 i = 0; i < TILES; i++)
+    {
         func_80089EEC(&tiles[i][buffer], NOISE_PLACE.x + i % 5 * 63, NOISE_PLACE.y + i / 5 * 63, clut);
         tiles[i][buffer].Add(GetTextTable()->GetTag(11));
     }
-    if (unk1C & eText) {
+    if (unk1C & eText)
+    {
         clut = frame >> 2 & 1;
 
         s16 x;
         s16 left;
         x = left = TEXT_PLACE.x + TOWNS[no].x;
 
-        for (s32 j = 0; j <= shown; j++) {
+        for (s32 j = 0; j <= shown; j++)
+        {
             QuadPoly* letter = &letters[j][buffer];
             QuadPoly* glow = &glows[j][buffer];
             s32 c;
             u8 light;
 
-            if (j != shown) {
+            if (j != shown)
+            {
                 c = func_8008A700(TOWNS[no].name[j]);
-                if (c == -1) {
+                if (c == -1)
+                {
                     continue;
                 }
                 light = bright[j];
-            } else {
+            }
+            else
+            {
                 light = 128;
                 s32 phase = frame & 0xF;
                 c = phase < 12;
@@ -132,27 +156,33 @@ void TravelText::func_8008A0BC() {
             func_80089FFC(letter, c, x, line * 24, light, clut);
             func_80089FFC(glow, c, x + 8, line * 24, light >> 1, 2);
             x += D_800CD794[c];
-            if (line * COLUMNS == j - 15) {
+            if (line * COLUMNS == j - 15)
+            {
                 x = left;
             }
             letter->Add(GetTextTable()->GetTag(9));
             glow->Add(GetTextTable()->GetTag(9));
         }
         wait--;
-        if (wait <= 0) {
+        if (wait <= 0)
+        {
             wait = 3;
-            if (TOWNS[no].name[shown] != '+') {
+            if (TOWNS[no].name[shown] != '+')
+            {
                 shown++;
                 D_800C8000->func_80035C20(0x12);
-                if (TOWNS[no].name[shown] == '-') {
+                if (TOWNS[no].name[shown] == '-')
+                {
                     shown += COLUMNS;
                     shown = shown / COLUMNS * COLUMNS;
                     wait = 30;
                 }
             }
         }
-        for (s32 i = 0; i < shown; i++) {
-            if (bright[i] >= 0) {
+        for (s32 i = 0; i < shown; i++)
+        {
+            if (bright[i] >= 0)
+            {
                 bright[i] += 6;
             }
         }
@@ -160,30 +190,38 @@ void TravelText::func_8008A0BC() {
 
     s32 dots = frame / 42;
 
-    if (dots > 16) {
+    if (dots > 16)
+    {
         dots = 16;
     }
     strcpy(text, "Now Loading ");
-    for (s32 i = 0; i < dots; i++) {
+    for (s32 i = 0; i < dots; i++)
+    {
         strcat(text, ".");
     }
-    if (D_800C8014 != NULL) {
+    if (D_800C8014 != NULL)
+    {
         D_800C8014->func_8003899C(0, -96, 96, 0xE0E0E0, text);
     }
 }
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/travel_text", func_8008A0BC__10TravelText);
 }
 
-s32 TravelText::func_8008A700(s8 letter) {
-    if (letter >= 'A' && letter <= 'Z') {
+s32 TravelText::func_8008A700(s8 letter)
+{
+    if (letter >= 'A' && letter <= 'Z')
+    {
         return letter - 'A' + 6;
     }
-    if (letter >= 'a' && letter <= 'z') {
+    if (letter >= 'a' && letter <= 'z')
+    {
         return letter - 'a' + 6;
     }
-    switch (letter) {
+    switch (letter)
+    {
     case ' ':
         return 0;
     case '|':
@@ -202,13 +240,15 @@ s32 TravelText::func_8008A700(s8 letter) {
 
 void TravelText::func_8008A7E0() { state = -4; }
 
-void TravelText::func_8008A7EC(s32 newNo, s32 newUnk2E) {
+void TravelText::func_8008A7EC(s32 newNo, s32 newUnk2E)
+{
     noises.Load(0x2AF80072);
     font.Load(0x2AF80073);
     s32 i = LETTERS - 1;
     TravelText* p = (TravelText*)((u8*)this + i);
 
-    do {
+    do
+    {
         p->bright[0] = 0;
         i--;
         p = (TravelText*)((u8*)p - 1);
@@ -224,11 +264,14 @@ void TravelText::func_8008A7EC(s32 newNo, s32 newUnk2E) {
     LoadImage(&D_800CD78C, (u_long*)image);
 }
 
-s32 TravelText::Update() {
-    if (state != 0) {
+s32 TravelText::Update()
+{
+    if (state != 0)
+    {
         func_8008A0BC();
         frame++;
-        if (state < 0) {
+        if (state < 0)
+        {
             state++;
         }
     }

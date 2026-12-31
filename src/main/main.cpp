@@ -1,8 +1,23 @@
-#include "main.h"
+#include "main/main.h"
 
-extern "C" {
+static DISPENV D_800D0B6C;
+static DRAWENV D_800D0B8C;
 
-int main() {
+u32 D_800C5618 = 0x200000;
+s32 D_800C561C = 7936;
+s32 D_800C5620 = -2145386752;
+s32 D_800C5624 = 2;
+s32 D_800C5628 = 1;
+char* D_800C562C[2] = { "\\SLUS_011.51;1", "\\SLUS_011.57;1" };
+GameState* D_800C5634 = NULL;
+s32 D_800C5638 = 0;
+s32 D_800C563C = 0;
+
+extern "C"
+{
+
+int main()
+{
     RECT rect;
 
     ResetCallback();
@@ -27,7 +42,8 @@ int main() {
     InitHeap3((unsigned long*)HEAP_START, HEAP_SIZE);
     EnterCriticalSection();
     D_800C5634 = (GameState*)0x80010000;
-    if (!func_8001C5E4()) {
+    if (!func_8001C5E4())
+    {
         func_8001C6B8();
     }
     func_8001C638(0);
@@ -41,13 +57,17 @@ int main() {
 }
 
 /* The state was left by the program of the other disc */
-s32 func_8001C5E4() {
+s32 func_8001C5E4()
+{
     s32 result = 0;
 
-    if (D_800C5634->magic == GAME_STATE_MAGIC) {
+    if (D_800C5634->magic == GAME_STATE_MAGIC)
+    {
         result = 1;
-        for (s32 i = 0; i < 0xF9; i++) {
-            if (D_800C5634->check[i] != (u8)i) {
+        for (s32 i = 0; i < 0xF9; i++)
+        {
+            if (D_800C5634->check[i] != (u8)i)
+            {
                 result = 0;
                 break;
             }
@@ -56,30 +76,39 @@ s32 func_8001C5E4() {
     return result;
 }
 
-void func_8001C638(s32 isValid) {
-    if (!isValid) {
+void func_8001C638(s32 isValid)
+{
+    if (!isValid)
+    {
         D_800C5634->magic = 0;
-        for (s32 i = 0; i < 0xF9; i++) {
+        for (s32 i = 0; i < 0xF9; i++)
+        {
             D_800C5634->check[i] = 0;
         }
-    } else {
+    }
+    else
+    {
         D_800C5634->magic = GAME_STATE_MAGIC;
-        for (s32 i = 0; i < 0xF9; i++) {
+        for (s32 i = 0; i < 0xF9; i++)
+        {
             D_800C5634->check[i] = i;
         }
     }
 }
 
-void func_8001C6B8() {
+void func_8001C6B8()
+{
     D_800C5634->disc = -1;
     D_800C5634->oldDisc = -1;
     D_800C5634->restart = GameState::eStart;
-    for (s32 i = 0; i < 0x2000; i++) {
+    for (s32 i = 0; i < 0x2000; i++)
+    {
         D_800C5634->save[i] = 0;
     }
 }
 
-void func_8001C708(s32 width, s32 height) {
+void func_8001C708(s32 width, s32 height)
+{
     DISPENV* disp = &D_800D0B6C;
     DRAWENV* draw = &D_800D0B8C;
 
@@ -91,9 +120,12 @@ void func_8001C708(s32 width, s32 height) {
     disp->screen.y = 0;
     disp->screen.w = 256;
     disp->screen.h = 240;
-    if (height > 256) {
+    if (height > 256)
+    {
         disp->isinter = 1;
-    } else {
+    }
+    else
+    {
         disp->isinter = 0;
     }
     disp->isrgb24 = 0;
@@ -113,19 +145,24 @@ void func_8001C708(s32 width, s32 height) {
     draw->g0 = 0;
     draw->b0 = 0;
     draw->dtd = 0;
-    if (height > 256) {
+    if (height > 256)
+    {
         draw->dfe = 1;
-    } else {
+    }
+    else
+    {
         draw->dfe = 0;
     }
     PutDispEnv(disp);
     PutDrawEnv(draw);
 }
 
-void func_8001C7F4(const char* name) {
+void func_8001C7F4(const char* name)
+{
     func_8001CA80(1, "%s\n", name);
     DsReset();
-    while (DsControl(DslPause, NULL, NULL) == 0) {
+    while (DsControl(DslPause, NULL, NULL) == 0)
+    {
     }
     PadStop();
     VSync(2);
@@ -151,24 +188,30 @@ void func_8001C7F4(const char* name) {
 }
 
 /* disc: -1: the current one, with the settings */
-void func_8001C91C(s32 disc) {
+void func_8001C91C(s32 disc)
+{
     func_8001C638(1);
-    if (disc == -1) {
+    if (disc == -1)
+    {
         func_8002B368(D_800C5640->func_8001CE44(4));
         D_800C5634->restart = GameState::eLoaded;
         disc = D_800C5634->disc;
-    } else {
+    }
+    else
+    {
         D_800C5634->restart = GameState::eOtherDisc;
         D_800C5634->disc = disc;
     }
     func_8001C7F4(D_800C562C[disc]);
 }
 
-void func_8001C9C0(void* dst, const void* src, s32 words) {
+void func_8001C9C0(void* dst, const void* src, s32 words)
+{
     s32* to = (s32*)dst;
     const s32* from = (const s32*)src;
 
-    while (words > 8) {
+    while (words > 8)
+    {
         *to++ = *from++;
         *to++ = *from++;
         *to++ = *from++;
@@ -179,13 +222,15 @@ void func_8001C9C0(void* dst, const void* src, s32 words) {
         *to++ = *from++;
         words -= 8;
     }
-    while (words > 0) {
+    while (words > 0)
+    {
         *to++ = *from++;
         words--;
     }
 }
 
-void func_8001CA80(s32 level, const char* format, ...) {
+void func_8001CA80(s32 level, const char* format, ...)
+{
 }
 
 }

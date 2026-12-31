@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_05/talk.h"
 
 const char* D_800E3190[] = { "Must be the triggering", "device.", "I need to take a look", "inside it...", NULL };
 const char* D_800E31BC[] = { "What does this mean?", NULL };

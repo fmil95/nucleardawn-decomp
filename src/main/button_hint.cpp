@@ -1,6 +1,6 @@
-#include "button_hint.h"
-#include "system.h"
-#include "time_limit.h"
+#include "main/button_hint.h"
+#include "main/system.h"
+#include "main/time_limit.h"
 
 static const Hint hints[] = {
     { { { 106, 82, 0x238C000F }, { 114, 82, 0x238C0012 }, { 106, 92, -1 }, { 114, 92, -1 } } },
@@ -18,7 +18,10 @@ static const Hint hints[] = {
     { { { 106, 82, 0x238C0010 }, { 114, 82, 0x238C0012 }, { 106, 92, 0x238C0011 }, { 114, 92, 0x238C0013 } } },
 };
 
-void func_80040390(Task* program) {
+QuadPoly* D_800C897C[2] = { NULL, NULL };
+
+void func_80040390(Task* program)
+{
     new GameSound(program, 0x7FFF);
     D_800CA5B8 = new ShapeTable;
     D_800CA5B4 = new HitModelTable;
@@ -30,7 +33,8 @@ void func_80040390(Task* program) {
     D_800C897C[1] = new QuadPoly[Hint::PICTURES];
 }
 
-void func_800404CC(s32 x, s32 y, s32 no, QuadPoly* poly) {
+void func_800404CC(s32 x, s32 y, s32 no, QuadPoly* poly)
+{
     Texture texture;
     RECT rect;
 
@@ -49,21 +53,27 @@ void func_800404CC(s32 x, s32 y, s32 no, QuadPoly* poly) {
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/button_hint", func_800404CC);
 }
 
-void func_80040630(s32 no, OrderTable* ot, s32 pri) {
-    if (no == -1) {
+void func_80040630(s32 no, OrderTable* ot, s32 pri)
+{
+    if (no == -1)
+    {
         return;
     }
     const Hint* hint = &hints[no];
-    if (hint == NULL) {
+    if (hint == NULL)
+    {
         return;
     }
     QuadPoly** polys = &D_800C897C[ot->buffer & 1];
-    for (s32 i = 0; i < Hint::PICTURES; i++) {
-        if (hint->pictures[i].texture != -1) {
+    for (s32 i = 0; i < Hint::PICTURES; i++)
+    {
+        if (hint->pictures[i].texture != -1)
+        {
             QuadPoly* poly = &(*polys)[i];
             func_800404CC(hint->pictures[i].x, hint->pictures[i].y, hint->pictures[i].texture, poly);
             { u32* tag = ot->ot[ot->buffer & 1]; tag += pri; poly->Add(tag); }

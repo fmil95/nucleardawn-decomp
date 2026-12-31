@@ -1,41 +1,13 @@
 #pragma implementation
-#include "map_view.h"
-#include "../gl_00/menu_parts.h"
-#include "../gl_00/print_camera.h"
-#include "main_parts.h"
+#include "main/map_view.h"
+#include "gl_00/menu_parts.h"
+#include "gl_00/print_camera.h"
+#include "main/main_parts.h"
+#include "main/place_names.h"
 
-/* Names of the places */
-extern const char* const D_8001BE88[];
-extern const char* const D_8001BEA0[];
-extern const char* const D_8001BEB8[];
-extern const char* const D_8001BED0[];
-extern const char* const D_8001BEEC[];
-extern const char* const D_8001BF04[];
-extern const char* const D_8001BF34[];
-extern const char* const D_8001BF1C[];
-extern const char* const D_8001BF4C[];
-extern const char* const D_8001BF64[];
-extern const char* const D_8001BF9C[];
-extern const char* const D_8001C008[];
-extern const char* const D_8001C020[];
-extern const char* const D_8001BFEC[];
-extern const char* const D_8001C0C0[];
-extern const char* const D_8001BFD0[];
-extern const char* const D_8001BFB8[];
-extern const char* const D_8001BF7C[];
-extern const char* const D_8001C038[];
-extern const char* const D_8001C050[];
-extern const char* const D_8001C06C[];
-extern const char* const D_8001C088[];
-extern const char* const D_8001C0F8[];
-extern const char* const D_8001C0DC[];
-extern const char* const D_8001C0A4[];
-extern const char* const D_8001C118[];
-extern const char* const D_8001C17C[];
-extern const char* const D_8001C130[];
-extern const char* const D_8001C144[];
-extern const char* const D_8001C15C[];
-extern const char* const D_8001C170[];
+static s8* D_800D8B80; /* places that were visited */
+static s8 D_800D8B84;  /* how many */
+
 
 /* Points of the map */
 static const MapPoint MAP_POINTS[] = {
@@ -72,8 +44,12 @@ static const MapPoint MAP_POINTS[] = {
     {-46, 54, 2},
 };
 
+s16 D_800CEDE0 = 0;
+u32 D_800CEDE4[6] = { 0x1FFF0018, 0x1FFF003F, 0x1FFF0040, 0x1FFF0041, 0x1FFF0042, 0x1FFF0043 };
+
 template <class T>
-static inline void SetCorners(T& p, const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d) {
+static inline void SetCorners(T& p, const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d)
+{
     p.xy0.Copy(&a);
     p.xy1.Copy(&b);
     p.xy2.Copy(&c);
@@ -81,11 +57,13 @@ static inline void SetCorners(T& p, const PrimXY& a, const PrimXY& b, const Prim
 }
 
 template <class T>
-static inline void AddPrim(T* prim, MenuWork* work, s32 pri) {
+static inline void AddPrim(T* prim, MenuWork* work, s32 pri)
+{
     prim->Add(work->ot.GetTag(pri));
 }
 
-MapView::MapView(u32 priority, s32 mode) : DrawNode(priority) {
+MapView::MapView(u32 priority, s32 mode) : DrawNode(priority)
+{
     PrimXY xy[4];
     SVec2 pos;
     SVec2 clut;
@@ -108,7 +86,8 @@ MapView::MapView(u32 priority, s32 mode) : DrawNode(priority) {
     x = MAP_POINTS[0].x;
     y = MAP_POINTS[0].y;
     func_800B0114();
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         xy[0].Set(-144, -96);
         xy[1].Set(94, -96);
         xy[2].Set(-144, 80);
@@ -125,7 +104,8 @@ MapView::MapView(u32 priority, s32 mode) : DrawNode(priority) {
         cross[1][i].SetRGB(160, 190, 255);
         frame[i].SetRGB(190, 255, 255);
         frameEnd[i].SetRGB(190, 255, 255);
-        for (s32 j = 0; j <= count; j++) {
+        for (s32 j = 0; j <= count; j++)
+        {
             s16 px = MAP_POINTS[D_800D8B80[j]].x;
             s16 py = MAP_POINTS[D_800D8B80[j]].y;
             s16 size = MAP_POINTS[D_800D8B80[j]].size;
@@ -152,7 +132,8 @@ MapView::MapView(u32 priority, s32 mode) : DrawNode(priority) {
     func_800B14F8();
 }
 
-void MapView::func_800B0114() {
+void MapView::func_800B0114()
+{
     PrimXY xy[4];
     PrimXY line[2];
     s32 imageFile = 0;
@@ -160,7 +141,8 @@ void MapView::func_800B0114() {
     Task* screen = D_800CDEA0->screen;
     s32 menuMode = mode;
 
-    switch (menuMode) {
+    switch (menuMode)
+    {
     case 0:
         imageFile = 63;
         packFile = 64;
@@ -174,19 +156,24 @@ void MapView::func_800B0114() {
     s32 image = D_800C74D8->func_8003B5A4(imageFile, 1);
     s32 pack = D_800C74D8->func_8003B3C8(packFile, 1, 0x800EB000);
 
-    while (D_800C74D8->func_8003B760(imageFile) != 7) {
+    while (D_800C74D8->func_8003B760(imageFile) != 7)
+    {
     }
-    while (D_800C74D8->func_8003B760(packFile) != 7) {
+    while (D_800C74D8->func_8003B760(packFile) != 7)
+    {
     }
 
     TextureFile* file = D_800C765C->func_8002F1A4((void*)image, (u32*)pack);
     s16 right;
 
-    if (menuMode == 0) {
+    if (menuMode == 0)
+    {
         new Icon(screen, 61, 0x20060000, 78);
         new Icon(screen, 61, 0x20060001, 79);
         right = 93;
-    } else {
+    }
+    else
+    {
         xy[0].Set(-160, -120);
         xy[1].Set(160, -120);
         xy[2].Set(-160, 120);
@@ -201,7 +188,8 @@ void MapView::func_800B0114() {
     s32 i = 0;
     s32 y = -96;
 
-    for (; i < GRID; i++, y += 5) {
+    for (; i < GRID; i++, y += 5)
+    {
         line[0].Set(-140, y);
         line[1].Set(right, y);
         grid[i][0].SetXY(line[0], line[1]);
@@ -213,16 +201,19 @@ void MapView::func_800B0114() {
     D_800C74D8->func_8003B848(packFile);
 }
 
-void MapView::func_800B043C() {
+void MapView::func_800B043C()
+{
     PrimXY xy[4];
     Texture texture;
     s32 place = D_800D8B80[D_800D8B84 - 1];
     s32 image = D_800C74D8->func_8003B5A4(D_800D8A0C[place].image, 1);
     s32 pack = D_800C74D8->func_8003B5A4(D_800D8A0C[place].pack, 1);
 
-    while (D_800C74D8->func_8003B760(D_800D8A0C[place].image) != 7) {
+    while (D_800C74D8->func_8003B760(D_800D8A0C[place].image) != 7)
+    {
     }
-    while (D_800C74D8->func_8003B760(D_800D8A0C[place].pack) != 7) {
+    while (D_800C74D8->func_8003B760(D_800D8A0C[place].pack) != 7)
+    {
     }
 
     TextureFile* file = D_800C765C->func_8002F1A4((void*)image, (u32*)pack);
@@ -236,10 +227,12 @@ void MapView::func_800B043C() {
     s16 x = MAP_POINTS[place].x - 64;
     s16 y = MAP_POINTS[place].y + 2;
 
-    if (w + u >= 256) {
+    if (w + u >= 256)
+    {
         w = 255 - u;
     }
-    if (h + v >= 256) {
+    if (h + v >= 256)
+    {
         h = 255 - v;
     }
 
@@ -247,7 +240,8 @@ void MapView::func_800B043C() {
     xy[1].Set(x + w, y);
     xy[2].Set(x, y + h);
     xy[3].Set(x + w, y + h);
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         photo[i].SetXY(xy[0], xy[1], xy[2], xy[3]);
         photo[i].SetRGB(128, 128, 128);
         photo[i].SetTPage(texture.info->tpage);
@@ -262,21 +256,26 @@ void MapView::func_800B043C() {
     D_800C74D8->func_8003B848(D_800D8A0C[place].pack);
 }
 
-u32* MapView::GetOrderTable() {
+u32* MapView::GetOrderTable()
+{
     s32 f = flags;
 
-    if (!((f >> 2) & 1)) {
+    if (!((f >> 2) & 1))
+    {
         flags = f ^ eBuffer;
     }
-    if (D_800CDEA0->page != page) {
+    if (D_800CDEA0->page != page)
+    {
         isChanging = 1;
         page = D_800CDEA0->page;
     }
-    if (isChanging || D_800CDEA0->unk96) {
+    if (isChanging || D_800CDEA0->unk96)
+    {
         isChanging = func_800B27E8(D_800CDEA0->page == 0 || D_800CDEA0->unk96);
     }
     func_800B08B0();
-    if (D_800CDEA0->page == 0) {
+    if (D_800CDEA0->page == 0)
+    {
         func_800B0A0C();
     }
     func_800B187C(1);
@@ -285,8 +284,10 @@ u32* MapView::GetOrderTable() {
 }
 
 #define LIM(n, a, b) ((n) < (a) ? (a) : (n) > (b) ? (b) : (n))
-void MapView::func_800B08B0() {
-    if (mode == 0) {
+void MapView::func_800B08B0()
+{
+    if (mode == 0)
+    {
         s32 buffer = D_800CDEA0->ot.buffer & 1;
         s16 level = light;
         level = level < 0 ? 0 : level > 255 ? 255 : level;
@@ -300,40 +301,51 @@ void MapView::func_800B08B0() {
     }
 }
 
-void MapView::func_800B0A0C() {
+void MapView::func_800B0A0C()
+{
     PrimXY xy[4];
     s32 buffer = D_800CDEA0->ot.buffer & 1;
 
-    if (D_800CDEA0->page == 0) {
-        if (isRising == 0) {
+    if (D_800CDEA0->page == 0)
+    {
+        if (isRising == 0)
+        {
             red -= 2;
-            if (red < 80) {
+            if (red < 80)
+            {
                 red = 80;
                 isRising = 1;
             }
             green -= 2;
-            if (green < 155) {
+            if (green < 155)
+            {
                 green = 155;
                 isRising = 1;
             }
             blue -= 2;
-            if (blue < 140) {
+            if (blue < 140)
+            {
                 blue = 140;
                 isRising = 1;
             }
-        } else {
+        }
+        else
+        {
             red += 2;
-            if (red > 180) {
+            if (red > 180)
+            {
                 red = 180;
                 isRising = 0;
             }
             green += 2;
-            if (green > 255) {
+            if (green > 255)
+            {
                 green = 255;
                 isRising = 0;
             }
             blue += 2;
-            if (blue > 240) {
+            if (blue > 240)
+            {
                 blue = 240;
                 isRising = 0;
             }
@@ -341,11 +353,13 @@ void MapView::func_800B0A0C() {
 
         s32 i;
 
-        for (i = 0; i < shown; i++) {
+        for (i = 0; i < shown; i++)
+        {
             squares[i][buffer].SetRGB(red, green, blue);
             AddPrim(&squares[i][buffer], D_800CDEA0, 52);
         }
-        for (i = 0; i < shown - 1; i++) {
+        for (i = 0; i < shown - 1; i++)
+        {
             s16 x0 = MAP_POINTS[D_800D8B80[i]].x;
             s16 y0 = MAP_POINTS[D_800D8B80[i]].y;
             s16 x1 = MAP_POINTS[D_800D8B80[i + 1]].x;
@@ -366,34 +380,44 @@ void MapView::func_800B0A0C() {
     s16 goalX = MAP_POINTS[D_800D8B80[last]].x;
     s16 goalY = MAP_POINTS[D_800D8B80[last]].y;
 
-    if (x > goalX) {
+    if (x > goalX)
+    {
         x -= 2;
-        if (x < goalX) {
+        if (x < goalX)
+        {
             x = goalX;
         }
     }
-    if (x < goalX) {
+    if (x < goalX)
+    {
         x += 2;
-        if (x > goalX) {
+        if (x > goalX)
+        {
             x = goalX;
         }
     }
-    if (y > goalY) {
+    if (y > goalY)
+    {
         y -= 2;
-        if (y < goalY) {
+        if (y < goalY)
+        {
             y = goalY;
         }
     }
-    if (y < goalY) {
+    if (y < goalY)
+    {
         y += 2;
-        if (y > goalY) {
+        if (y > goalY)
+        {
             y = goalY;
         }
     }
-    if (goalX == x && goalY == y && shown < count) {
+    if (goalX == x && goalY == y && shown < count)
+    {
         shown++;
     }
-    if (D_800CDEA0->page == 0) {
+    if (D_800CDEA0->page == 0)
+    {
         xy[0].Set(-143, y);
         xy[1].Set(95, y);
         xy[2].Set(x - 1, 80);
@@ -402,7 +426,8 @@ void MapView::func_800B0A0C() {
         cross[1][buffer].SetXY(xy[2], xy[3]);
         cross[0][buffer].Add(D_800CDEA0->ot.GetTag(52));
         cross[1][buffer].Add(D_800CDEA0->ot.GetTag(52));
-        if (buffer) {
+        if (buffer)
+        {
             D_800CEDE0++;
             D_800CEDE0 %= 8;
         }
@@ -417,7 +442,8 @@ void MapView::func_800B0A0C() {
     }
 }
 
-MapFade::MapFade(Task* parent) : Task(parent, 0, eEnabled) {
+MapFade::MapFade(Task* parent) : Task(parent, 0, eEnabled)
+{
     level = 255;
 
     PrimXY xy[4];
@@ -426,7 +452,8 @@ MapFade::MapFade(Task* parent) : Task(parent, 0, eEnabled) {
     xy[1].Set(160, -120);
     xy[2].Set(-160, 120);
     xy[3].Set(160, 120);
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         polys[i].SetRGB(level, level, level);
         polys[i].SetXY(xy[0], xy[1], xy[2], xy[3]);
         polys[i].SetSemiTrans();
@@ -434,36 +461,47 @@ MapFade::MapFade(Task* parent) : Task(parent, 0, eEnabled) {
     }
 }
 
-s32 MapFade::Update() {
+s32 MapFade::Update()
+{
     MenuWork* work = D_800CDEA0;
     s32 buffer = work->ot.buffer & 1;
 
-    if (work->page == 7) {
+    if (work->page == 7)
+    {
         level += 17;
-        if (level >= 255) {
+        if (level >= 255)
+        {
             work->page = 8;
         }
-    } else {
+    }
+    else
+    {
         level -= 17;
     }
     level = level < 0 ? 0 : level > 255 ? 255 : level;
     polys[buffer].SetRGB(level, level, level);
-    if (level != 0) {
+    if (level != 0)
+    {
         polys[buffer].Add(D_800CDEA0->ot.GetTag(0));
         modes[buffer].Add(D_800CDEA0->ot.GetTag(0));
     }
     return 0;
 }
 
-void MapView::func_800B14F8() {
+void MapView::func_800B14F8()
+{
     static const SVec2 PLACES[] = {{-140, 45}, {74, 45}, {-132, 45}, {-80, 45}, {-28, 45}, {24, 45}};
     PrimXY xy[4];
     Texture texture;
 
-    for (s32 i = 0; i < PARTS; i++) {
-        if (i < 2) {
+    for (s32 i = 0; i < PARTS; i++)
+    {
+        if (i < 2)
+        {
             texture.Load(0x2000005C);
-        } else {
+        }
+        else
+        {
             texture.Load(0x2000005B);
         }
 
@@ -476,10 +514,12 @@ void MapView::func_800B14F8() {
         s16 x = PLACES[i].x;
         s16 y = PLACES[i].y;
 
-        if (w + u >= 256) {
+        if (w + u >= 256)
+        {
             w = 255 - u;
         }
-        if (h + v >= 256) {
+        if (h + v >= 256)
+        {
             h = 255 - v;
         }
 
@@ -487,9 +527,12 @@ void MapView::func_800B14F8() {
         xy[1].Set(x + w, y);
         xy[2].Set(x, y + h);
         xy[3].Set(x + w, y + h);
-        if (i == 1) {
+        if (i == 1)
+        {
             SetCorners(labels[i][0], xy[1], xy[0], xy[3], xy[2]);
-        } else {
+        }
+        else
+        {
             labels[i][0].SetXY(xy[0], xy[1], xy[2], xy[3]);
         }
         labels[i][0].SetRGB(128, 128, 128);
@@ -503,33 +546,41 @@ void MapView::func_800B14F8() {
     }
 }
 
-void MapView::func_800B187C(s32) {
-    if (D_800CDEA0->page == 0 || D_800CDEA0->page == 7) {
+void MapView::func_800B187C(s32)
+{
+    if (D_800CDEA0->page == 0 || D_800CDEA0->page == 7)
+    {
         return;
     }
 
     s32 buffer = D_800CDEA0->ot.buffer & 1;
     s32 lines = 40;
 
-    if (mode == 0) {
+    if (mode == 0)
+    {
         lines = 36;
     }
-    for (s32 i = 0; i < lines; i++) {
+    for (s32 i = 0; i < lines; i++)
+    {
         AddPrim(&grid[i][buffer], D_800CDEA0, 50);
     }
-    if (D_800CDEA0->unk95 != 1) {
-        for (s32 i = 0; i < PARTS; i++) {
+    if (D_800CDEA0->unk95 != 1)
+    {
+        for (s32 i = 0; i < PARTS; i++)
+        {
             AddPrim(&labels[i][buffer], D_800CDEA0, 0);
         }
     }
 }
 
-void MapView::func_800B19D4() {
+void MapView::func_800B19D4()
+{
     static const SVec2 PLACES[] = {{94, -75}, {-144, -112}, {16, -112}, {-144, 98}, {16, 98}, {151, -96}};
     PrimXY xy[4];
     Texture texture;
 
-    for (s32 i = 0; i < PARTS; i++) {
+    for (s32 i = 0; i < PARTS; i++)
+    {
         texture.Load(D_800CEDE4[i]);
 
         s16 u = texture.info->u;
@@ -539,13 +590,16 @@ void MapView::func_800B19D4() {
         s16 x = PLACES[i].x;
         s16 y = PLACES[i].y;
 
-        if (w + u >= 256) {
+        if (w + u >= 256)
+        {
             w = 255 - u;
         }
-        if (h + v >= 256) {
+        if (h + v >= 256)
+        {
             h = 255 - v;
         }
-        if (i == 5) {
+        if (i == 5)
+        {
             h *= 13;
         }
 
@@ -553,7 +607,8 @@ void MapView::func_800B19D4() {
         xy[1].Set(x + w, y);
         xy[2].Set(x, y + h);
         xy[3].Set(x + w, y + h);
-        if (i == 5) {
+        if (i == 5)
+        {
             h /= 13;
         }
         parts[i][0].SetXY(xy[0], xy[1], xy[2], xy[3]);
@@ -568,15 +623,19 @@ void MapView::func_800B19D4() {
     }
 }
 
-void MapView::func_800B1D24() {
-    if (firstPage != 0) {
+void MapView::func_800B1D24()
+{
+    if (firstPage != 0)
+    {
         s32 buffer = D_800CDEA0->ot.buffer & 1;
 
         blacks[buffer].Add(D_800CDEA0->ot.GetTag(52));
-        if (D_800CDEA0->unk95 == 0) {
+        if (D_800CDEA0->unk95 == 0)
+        {
             parts[0][buffer].Add(D_800CDEA0->ot.GetTag(49));
         }
-        for (s32 i = 1; i < PARTS; i++) {
+        for (s32 i = 1; i < PARTS; i++)
+        {
             AddPrim(&parts[i][buffer], D_800CDEA0, 51);
         }
     }
@@ -585,20 +644,25 @@ void MapView::func_800B1D24() {
 inline s32 TextureInfo::GetWidth() { return w; }
 inline s32 TextureInfo::GetHeight() { return h; }
 
-inline MapView::~MapView() {
-    if (text != NULL) {
+inline MapView::~MapView()
+{
+    if (text != NULL)
+    {
         delete text;
     }
 }
 
-inline s32 MapView::func_800B27E8(s32 direction) {
+inline s32 MapView::func_800B27E8(s32 direction)
+{
     s16 level = (time << 12) / 15;
 
     light = level * 192 >> 12;
-    if (direction == 1) {
+    if (direction == 1)
+    {
         light = 192 - light;
     }
-    if (time >= 15) {
+    if (time >= 15)
+    {
         time = 0;
         return 0;
     }
@@ -613,7 +677,8 @@ inline s32 MapView::func_800B27E8(s32 direction) {
     }
 
 /* Start value of D_800D8A0C */
-extern "C" void func_800B1E7C() {
+extern "C" void func_800B1E7C()
+{
     MapPlace* places = (MapPlace*)D_800D8A0C;
 
     SET_PLACE(0, 61, 62, 0x206C0000, D_8001BE88[0])

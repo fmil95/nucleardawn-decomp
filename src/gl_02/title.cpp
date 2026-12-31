@@ -1,4 +1,4 @@
-#include "title.h"
+#include "gl_02/title.h"
 #include <inline_c.h>
 
 const SpriteDef TITLE_PARTS[] = {
@@ -54,7 +54,8 @@ TitleScreen::TitleScreen(Task* parent, s32 id, s32 newItem)
       item(TITLE_ITEMS, newItem),
       version(TITLE_VERSIONS, (parent->flags >> 3) & 1),
       frame(TITLE_FRAME),
-      level(TITLE_LEVELS, 0, 0x7F7F7F, 0x3F3F3F) {
+      level(TITLE_LEVELS, 0, 0x7F7F7F, 0x3F3F3F)
+{
     loadResult = 0;
     frames = 0;
     angleX = 0;
@@ -63,7 +64,8 @@ TitleScreen::TitleScreen(Task* parent, s32 id, s32 newItem)
     flashDown = 0;
     SetSemiTrans(&frame.polys[0]);
     MakeGlobe();
-    if ((parent->flags >> 4) & 1) {
+    if ((parent->flags >> 4) & 1)
+    {
         flags |= 8;
     }
 }
@@ -71,33 +73,43 @@ TitleScreen::TitleScreen(Task* parent, s32 id, s32 newItem)
 /* The last item is only there after the end */
 inline s32 IsHidden(TitleScreen* title) { return !((title->flags >> 3) & 1) && title->item.GetFrame() == TitleScreen::eMovie; }
 
-inline void Fade(TitleScreen* title, s32 from, s32 to, s32 time, s32 mode, s32 last) {
+inline void Fade(TitleScreen* title, s32 from, s32 to, s32 time, s32 mode, s32 last)
+{
     World* world = D_800C8004;
     func_8004EBD0(&world->fade, from, to, time, mode, func_80037130(world), 8, last);
 }
 
 /* Returns whether the options were opened */
-s32 TitleScreen::SelectItem() {
+s32 TitleScreen::SelectItem()
+{
     Pad* pad = D_800C7634->pads;
 
-    if (pad->IsTriggered(0x1000)) {
+    if (pad->IsTriggered(0x1000))
+    {
         flashUp = 8;
         timer = 900;
         item.Prev();
         D_800C8000->func_80035C20(0);
-        if (IsHidden(this)) {
+        if (IsHidden(this))
+        {
             item.Prev();
         }
-    } else if (pad->IsTriggered(0x4000)) {
+    }
+    else if (pad->IsTriggered(0x4000))
+    {
         flashDown = 8;
         timer = 900;
         item.Next();
         D_800C8000->func_80035C20(0);
-        if (IsHidden(this)) {
+        if (IsHidden(this))
+        {
             item.Next();
         }
-    } else if (pad->IsTriggered(0x40)) {
-        switch (item.GetFrame()) {
+    }
+    else if (pad->IsTriggered(0x40))
+    {
+        switch (item.GetFrame())
+        {
         case eStart:
             step = eLevel;
             D_800C8000->func_80035C20(6);
@@ -124,30 +136,39 @@ s32 TitleScreen::SelectItem() {
     return 0;
 }
 
-void TitleScreen::SelectLevel() {
+void TitleScreen::SelectLevel()
+{
     timer = 1;
 
     PadManager* pads = D_800C7634;
-    if (pads->pads->IsTriggered(0x1000)) {
+    if (pads->pads->IsTriggered(0x1000))
+    {
         level.func_800A0DBC();
         D_800C8000->func_80035C20(0);
-    } else if (pads->pads->IsTriggered(0x4000)) {
+    }
+    else if (pads->pads->IsTriggered(0x4000))
+    {
         level.func_800A0E98();
         D_800C8000->func_80035C20(0);
-    } else if (pads->pads->IsTriggered(0x40)) {
+    }
+    else if (pads->pads->IsTriggered(0x40))
+    {
         func_8003ADC4(0);
         D_800C74E4.unk0_4 = level.GetFrame();
         timer = 30;
         Fade(this, 0, 255, 30, -1, 1);
         step = eLevelChosen;
         D_800C8000->func_80035C20(1);
-    } else if (pads->pads->IsTriggered(0x20)) {
+    }
+    else if (pads->pads->IsTriggered(0x20))
+    {
         D_800C8000->func_80035C20(4);
         timer = 0;
     }
 }
 
-void TitleScreen::DrawLevel() {
+void TitleScreen::DrawLevel()
+{
     level.func_800A0944(GetPrimTable());
     frame.func_800A0944(GetPrimTable());
 
@@ -162,12 +183,15 @@ void TitleScreen::DrawLevel() {
 inline SpritePoly* GetPoly(SpriteSet* parts, s32 no) { return &parts->polys[no]; }
 
 /* Flash of an arrow */
-inline void SetFlash(SpritePoly* poly, s32 n) {
+inline void SetFlash(SpritePoly* poly, s32 n)
+{
     poly->SetRGB(n * 195 / 4096 + 60, n * 177 / 4096 + 78, n * 177 / 4096 + 78);
 }
 
-s32 TitleScreen::Update() {
-    if (frames == 0) {
+s32 TitleScreen::Update()
+{
+    if (frames == 0)
+    {
         timer = 30;
         step = eMenu;
         Fade(this, 255, 0, timer, 0, 2);
@@ -177,9 +201,11 @@ s32 TitleScreen::Update() {
     s32 text = -1;
     s32 n;
 
-    switch (step) {
+    switch (step)
+    {
     case eMenuReady:
-        if (SelectItem()) {
+        if (SelectItem())
+        {
             return 2;
         }
         text = item.GetText();
@@ -193,7 +219,8 @@ s32 TitleScreen::Update() {
         DrawLevel();
         goto draw;
     case eLoadMenu:
-        switch (loadResult) {
+        switch (loadResult)
+        {
         case 0:
         case 2:
             timer = 30;
@@ -213,12 +240,14 @@ s32 TitleScreen::Update() {
     draw:
         n = 4096 - Cos(flashUp << 7);
         SetFlash(GetPoly(&parts, 2), n);
-        if (flashUp != 0) {
+        if (flashUp != 0)
+        {
             flashUp--;
         }
         n = 4096 - Cos(flashDown << 7);
         SetFlash(GetPoly(&parts, 3), n);
-        if (flashDown != 0) {
+        if (flashDown != 0)
+        {
             flashDown--;
         }
         item.func_800A0C54(GetPrimTable());
@@ -232,8 +261,10 @@ s32 TitleScreen::Update() {
     }
 
     func_80040630(text, GetPrimTable(), 0);
-    if (timer <= 0) {
-        switch (step) {
+    if (timer <= 0)
+    {
+        switch (step)
+        {
         case eMenu:
         case eLevel:
             step = eMenuReady;
@@ -271,7 +302,8 @@ s32 TitleScreen::Update() {
     return 0;
 }
 
-void TitleScreen::MakeGlobe() {
+void TitleScreen::MakeGlobe()
+{
     Texture image;
 
     image.Load(0x1FFF0000);
@@ -284,20 +316,24 @@ void TitleScreen::MakeGlobe() {
     u16 h = height / ROWS;
 
     s16 v = y;
-    for (s16 row = 0; row < ROWS; row++) {
+    for (s16 row = 0; row < ROWS; row++)
+    {
         s16 u = 0;
-        for (s16 column = 0; column < COLUMNS; column++) {
+        for (s16 column = 0; column < COLUMNS; column++)
+        {
             globe[0][column][row].SetRGB(128, 128, 128);
             globe[0][column][row].tpage = getTPage(image.info->mode, 0, (x + (u >> image.info->mode)) & ~0x7F, v & ~0xFF);
             globe[0][column][row].SetClut(clut);
             s16 u0 = (u + (x << image.info->mode)) & 0xFF;
             s16 v0 = v & 0xFF;
             s16 u1 = u0 + w - 1;
-            if (u1 > 255) {
+            if (u1 > 255)
+            {
                 u1 = 255;
             }
             s16 v1 = v0 + h - 1;
-            if (v1 > 255) {
+            if (v1 > 255)
+            {
                 v1 = 255;
             }
             globe[0][column][row].SetUV0(u0, v0);
@@ -313,7 +349,8 @@ void TitleScreen::MakeGlobe() {
     func_8004D644(view, 0x400, 0x1000, view->x, view->y);
 }
 
-void TitleScreen::DrawGlobe() {
+void TitleScreen::DrawGlobe()
+{
     SVECTOR points[COLUMNS + 1][ROWS + 1];
     PrimXY xy[4];
     Matrix matrix;
@@ -322,9 +359,11 @@ void TitleScreen::DrawGlobe() {
 
     s16 height = 0x200;
     s32 row, column;
-    for (row = 0; row <= ROWS; row++) {
+    for (row = 0; row <= ROWS; row++)
+    {
         s16 angle = 0;
-        for (column = 0; column <= COLUMNS; column++) {
+        for (column = 0; column <= COLUMNS; column++)
+        {
             points[column][row].vx = (Sin(angle) * Cos(height) >> 12) * GLOBE_RADIUS >> 12;
             points[column][row].vy = -Sin(height) * GLOBE_RADIUS >> 12;
             points[column][row].vz = (Cos(angle) * Cos(height) >> 12) * GLOBE_RADIUS >> 12;
@@ -342,8 +381,10 @@ void TitleScreen::DrawGlobe() {
     row = 0;
     SVECTOR (*grid)[ROWS + 1] = points;
     s32 buffer = GetPrimTable()->buffer & 1;
-    for (; row < ROWS; row++) {
-        for (column = 0; column < COLUMNS; column++) {
+    for (; row < ROWS; row++)
+    {
+        for (column = 0; column < COLUMNS; column++)
+        {
             static const PrimXY OFFSET = {0, -32};
             QuadPoly* poly = &globe[buffer][column][row];
 
@@ -370,7 +411,8 @@ void TitleScreen::DrawGlobe() {
             gte_avsz4();
             gte_stszotz(&depth);
             gte_stflg(&flag);
-            if (flag >= 0 && depth > 0) {
+            if (flag >= 0 && depth > 0)
+            {
                 poly->Add(GetPrimTable()->GetTag(128));
             }
         }

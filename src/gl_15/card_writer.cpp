@@ -1,4 +1,4 @@
-#include "card_writer.h"
+#include "gl_15/card_writer.h"
 
 s32 D_800E99E0 = 0;
 s32 D_800E99E4 = 0;
@@ -7,7 +7,8 @@ u32 D_800E99E8[10] = {
 };
 SVECTOR D_800E9A10 = { 0, 0x400, 200, 0 };
 
-CardWriterScreen::CardWriterScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+CardWriterScreen::CardWriterScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     s32 v3 = 1;
     s32 u3 = 0;
     Texture texture;
@@ -46,12 +47,14 @@ CardWriterScreen::CardWriterScreen(s32 type, s32* resultPtr) : EventScreen(type,
     s32 v0 = v;
     s32 w = texture.info->GetWidth() * 4 - 1;
     s32 u1 = u + w;
-    if (u1 >= 256) {
+    if (u1 >= 256)
+    {
         u1--;
     }
     s32 h = texture.info->GetHeight() - 1;
     s32 v1 = v + h;
-    if (v1 >= 256) {
+    if (v1 >= 256)
+    {
         v1--;
     }
     poly->ClearSemiTrans();
@@ -65,7 +68,8 @@ CardWriterScreen::CardWriterScreen(s32 type, s32* resultPtr) : EventScreen(type,
     cluts[0] = texture.info->clut;
     cluts[1] = texture.info->clut + 64;
     cluts[2] = texture.info->clut + 128;
-    switch ((s8)D_800C5640->func_8001CD64(0x89)) {
+    switch ((s8)D_800C5640->func_8001CD64(0x89))
+    {
     case 10:
         card = 0;
         break;
@@ -96,114 +100,150 @@ CardWriterScreen::CardWriterScreen(s32 type, s32* resultPtr) : EventScreen(type,
     }
 }
 
-inline void ShowText(CardWriterScreen* screen) {
+inline void ShowText(CardWriterScreen* screen)
+{
     MessageBox* box = screen->messageBox;
     box->func_800BEC2C(-128, 64, 2, 14, screen->text, 0);
 }
 
-void CardWriterScreen::Step() {
+void CardWriterScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(30);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (type == 0) {
+        if (type == 0)
+        {
             text = D_800E895C;
             state = 100;
-        } else {
+        }
+        else
+        {
             text = D_800E8984;
             state = 10;
         }
         ShowText(this);
         break;
     case 10:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
-            if (messageBox->answer == 0) {
+            if (messageBox->answer == 0)
+            {
                 state = 20;
-            } else if (messageBox->answer == 1) {
+            }
+            else if (messageBox->answer == 1)
+            {
                 result = -2;
                 state = 999;
             }
         }
         break;
     case 20:
-        if (count == 0) {
+        if (count == 0)
+        {
             D_800C8000->func_80035C20(0x16C);
         }
-        if (cardPos.y < -20) {
-            if (type == 1) {
+        if (cardPos.y < -20)
+        {
+            if (type == 1)
+            {
                 state = 30;
-            } else if (type == 2) {
+            }
+            else if (type == 2)
+            {
                 state = 35;
             }
-        } else {
+        }
+        else
+        {
             cardPos.y -= 2;
         }
         break;
     case 30:
         lamp = BLINK;
-        if (count >= 300) {
+        if (count >= 300)
+        {
             lamp = GREEN;
             state = 40;
             D_800C8000->func_80035C20(0x16C);
-        } else if ((count & 15) == 0) {
+        }
+        else if ((count & 15) == 0)
+        {
             D_800C8000->func_80035C20(0x16D);
         }
         break;
     case 35:
         lamp = BLINK;
-        if (count >= 150) {
+        if (count >= 150)
+        {
             lamp = RED;
             state = 40;
             D_800C8000->func_80035C20(0x16E);
-        } else if ((count & 15) == 0) {
+        }
+        else if ((count & 15) == 0)
+        {
             D_800C8000->func_80035C20(0x16D);
         }
         break;
     case 40:
-        if (cardPos.y > 0) {
-            if (type == 1) {
+        if (cardPos.y > 0)
+        {
+            if (type == 1)
+            {
                 text = D_800E899C;
                 result = 1;
-            } else if (type == 2) {
+            }
+            else if (type == 2)
+            {
                 text = D_800E89D0;
                 result = 0;
             }
             ShowText(this);
             state = 100;
-        } else {
+        }
+        else
+        {
             cardPos.y += 2;
         }
         break;
     case 100:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 999;
         }
         break;
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness > 255) {
+        if (brightness > 255)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count > 16) {
+        if (count > 16)
+        {
             lamp = OFF;
             picture->data = 0;
             SetScreenResult(this, result);
@@ -213,30 +253,39 @@ void CardWriterScreen::Step() {
     }
     }
     DrawLamp();
-    if (type != 0) {
+    if (type != 0)
+    {
         DrawCard(&cardPos);
     }
     DrawMachine();
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void CardWriterScreen::DrawLamp() {
+void CardWriterScreen::DrawLamp()
+{
     s32 buffer = func_800BE5F8()->buffer & 1;
 
-    switch (lamp) {
+    switch (lamp)
+    {
     case OFF:
         return;
     case BLINK:
-        if (--lampWait == 0) {
-            if (++lampFrame == 2) {
+        if (--lampWait == 0)
+        {
+            if (++lampFrame == 2)
+            {
                 lampWait = 2;
-            } else {
+            }
+            else
+            {
                 lampWait = 1;
             }
-            if (lampFrame >= 3) {
+            if (lampFrame >= 3)
+            {
                 lampFrame = 0;
             }
         }
@@ -255,7 +304,8 @@ void CardWriterScreen::DrawLamp() {
     polys[buffer].Add(ot->GetTag(0));
 }
 
-void CardWriterScreen::DrawMachine() {
+void CardWriterScreen::DrawMachine()
+{
     Resource models[2];
     Vec3 pos;
     Matrix base;
@@ -283,7 +333,8 @@ void CardWriterScreen::DrawMachine() {
     DrawModel(ot, &models[1], 2);
 }
 
-void CardWriterScreen::DrawCard(Vec3* pos) {
+void CardWriterScreen::DrawCard(Vec3* pos)
+{
     Resource model;
     Matrix base;
     base.Identity();
@@ -301,7 +352,8 @@ void CardWriterScreen::DrawCard(Vec3* pos) {
     DrawModel(ot, &model, 22);
 }
 
-CardWriterScreen::~CardWriterScreen() {
+CardWriterScreen::~CardWriterScreen()
+{
 }
 
 inline s32 TextureInfo::GetHeight() { return h; }

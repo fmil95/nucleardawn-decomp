@@ -1,7 +1,9 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
-    switch (state) {
+s32 Ezako_A_Out::Think(s32 no, Command* cmd)
+{
+    switch (state)
+    {
     case eZAo_Default:
         DebugPrintColor(0x40, 0xFFFF, "eZAo_Default \n");
         break;
@@ -25,33 +27,46 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         break;
     }
     DebugPrintColor(0x40, 0xFFFF, "AttackRange  %d %d [%d] %d\n", unk230, unk2AC, unk2B0, wait);
-    if (no == 1 && cmd->state == 1) {
+    if (no == 1 && cmd->state == 1)
+    {
         unk2B8 = 1;
-        if (abs(unk234) > 120) {
+        if (abs(unk234) > 120)
+        {
             wait = 1;
             state = eZAo_Search;
             unk2AC = GetWeaponRange(GetWeapon0()) / 2;
             no = 12;
             cmd->no = 2;
             cmd->state = 0;
-        } else {
+        }
+        else
+        {
             rot.AddY(unk234);
             no = 13;
             wait = 0;
             cmd->state = 0;
-            if (func_800A510C(1) == 3) {
+            if (func_800A510C(1) == 3)
+            {
                 cmd->no = 0x3041;
-                if (unk2B8 == 1) {
+                if (unk2B8 == 1)
+                {
                     cmd->unk02 = unk2BC;
-                } else {
+                }
+                else
+                {
                     cmd->unk02 = 12;
                 }
                 cmd->unk04 = 1;
-            } else {
+            }
+            else
+            {
                 cmd->no = 0x3040;
-                if (unk2B8 == 1) {
+                if (unk2B8 == 1)
+                {
                     cmd->unk02 = unk2BA;
-                } else {
+                }
+                else
+                {
                     cmd->unk02 = unk2B4;
                 }
                 cmd->unk04 = unk2B6;
@@ -59,19 +74,24 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         }
     }
     s32 motion = D_800CA2E4->unk260->motion;
-    if (motion < 27) {
-        if (motion >= 25) {
+    if (motion < 27)
+    {
+        if (motion >= 25)
+        {
             unk2B0 = 20;
         }
     }
-    if (unk2B0 > 0) {
+    if (unk2B0 > 0)
+    {
         unk2B0--;
         return no;
     }
 
-    switch (state) {
+    switch (state)
+    {
     case eZAo_Default:
-        if (unk246 >= 2) {
+        if (unk246 >= 2)
+        {
             no = 9;
             cmd->no = 10;
             cmd->unk02 = 4000;
@@ -79,27 +99,35 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             state = eZAo_Search;
             break;
         }
-        switch (no) {
+        switch (no)
+        {
         case 7:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 0;
                 wait = 200;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 7;
                 cmd->no = 0;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 11:
-            if (cmd->state != 0) {
+            if (cmd->state != 0)
+            {
                 no = 9;
                 wait = 2;
                 cmd->no = 10;
@@ -108,7 +136,8 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             }
             break;
         case 5:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 wait = 5;
                 cmd->state = 0;
@@ -119,42 +148,59 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         }
         break;
     case eZAo_Search:
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
-                if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2) {
+            if (wait < 0)
+            {
+                if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2)
+                {
                     ResetMotion(0);
                     no = 12;
                     cmd->no = 2;
                     cmd->state = 0;
-                } else {
+                }
+                else
+                {
                     no = 9;
                     cmd->no = 10;
                     cmd->unk02 = 4000;
                     cmd->state = 0;
                 }
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 12:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 13;
                 wait = 0;
                 cmd->state = 0;
-                if (func_800A510C(1) == 3) {
+                if (func_800A510C(1) == 3)
+                {
                     cmd->no = 0x3041;
-                    if (unk2B8 == 1) {
+                    if (unk2B8 == 1)
+                    {
                         cmd->unk02 = unk2BC;
-                    } else {
+                    }
+                    else
+                    {
                         cmd->unk02 = 12;
                     }
                     cmd->unk04 = 1;
-                } else {
+                }
+                else
+                {
                     cmd->no = 0x3040;
-                    if (unk2B8 == 1) {
+                    if (unk2B8 == 1)
+                    {
                         cmd->unk02 = unk2BA;
-                    } else {
+                    }
+                    else
+                    {
                         cmd->unk02 = unk2B4;
                     }
                     cmd->unk04 = unk2B6;
@@ -162,7 +208,8 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             }
             break;
         case 13:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 unk2B8 = 0;
                 wait = (rand() & unk2B4) + 10;
                 no = 0;
@@ -170,26 +217,32 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             }
             break;
         case 9:
-            if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2) {
+            if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2)
+            {
                 ResetMotion(0);
                 no = 12;
                 cmd->no = 2;
                 cmd->state = 0;
-            } else if (cmd->state == 3 && collider.unk1A != D_800CA2E4->unk260->collider.unk1A) {
+            }
+            else if (cmd->state == 3 && collider.unk1A != D_800CA2E4->unk260->collider.unk1A)
+            {
                 no = 11;
                 wait = 2;
                 cmd->no = 0;
                 cmd->unk02 = 0;
                 cmd->unk04 = 0;
                 cmd->state = 0;
-            } else if (cmd->state != 0) {
+            }
+            else if (cmd->state != 0)
+            {
                 no = 0;
                 wait = 2;
                 cmd->state = 0;
             }
             break;
         case 11:
-            if (cmd->state != 0) {
+            if (cmd->state != 0)
+            {
                 no = 0;
                 wait = 2;
                 cmd->state = 0;
@@ -198,20 +251,28 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         }
         break;
     case eZAo_Return:
-        switch (no) {
+        switch (no)
+        {
         case 7:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 9;
                 cmd->no = 0;
-                if (GetFastParam() != NULL) {
+                if (GetFastParam() != NULL)
+                {
                     cmd->data = GetFastParam();
-                } else {
+                }
+                else
+                {
                     DebugPrint(0x40, "Ezako_A_Out GetNavi_IndexError\n");
                 }
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
-                if (unk232 != -1) {
+                if (unk232 != -1)
+                {
                     no = 0;
                     wait = 0;
                     cmd->state = 0;
@@ -221,16 +282,20 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             break;
         case 0:
             ResetMotion(0);
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 ResetMotion(0);
                 no = 7;
                 wait = 100;
                 cmd->no = 0;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
-            if (unk232 != -1) {
+            if (unk232 != -1)
+            {
                 no = 0;
                 wait = 0;
                 cmd->state = 0;
@@ -238,12 +303,15 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
             }
             break;
         case 9:
-            if (unk232 != -1) {
+            if (unk232 != -1)
+            {
                 no = 12;
                 cmd->no = 0;
                 cmd->state = 0;
                 state = eZAo_Search;
-            } else if (cmd->state == 1) {
+            }
+            else if (cmd->state == 1)
+            {
                 no = 0;
                 wait = 5;
                 cmd->state = 0;
@@ -256,38 +324,46 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         }
         break;
     case eZAo_Debug:
-        switch (no) {
+        switch (no)
+        {
         case 5:
             no = 0;
             wait = 20;
             cmd->state = 0;
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 9;
                 cmd->no = 10;
                 cmd->unk02 = 2000;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 9:
-            if (cmd->state == 3) {
+            if (cmd->state == 3)
+            {
                 no = 11;
                 wait = 2;
                 cmd->no = 0;
                 cmd->unk02 = 0;
                 cmd->unk04 = 0;
                 cmd->state = 0;
-            } else if (cmd->state == -2) {
+            }
+            else if (cmd->state == -2)
+            {
                 no = 0;
                 wait = 30;
                 cmd->state = 0;
             }
             break;
         case 11:
-            if (cmd->state != 0) {
+            if (cmd->state != 0)
+            {
                 no = 0;
                 wait = 30;
                 cmd->state = 0;
@@ -296,23 +372,29 @@ s32 Ezako_A_Out::Think(s32 no, Command* cmd) {
         }
         break;
     case eZAo_Dead:
-        switch (no) {
+        switch (no)
+        {
         case 3:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 4;
             }
             break;
         case 4:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 6;
             }
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 3;
                 cmd->no = 1;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;

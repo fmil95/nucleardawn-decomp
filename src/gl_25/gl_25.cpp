@@ -1,13 +1,16 @@
-#include "gl_25.h"
+#include "gl_25/gl_25.h"
 
 s32 D_800E5620 = 0; /* music was playing */
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800E44D8(void) {
+s32 func_800E44D8(void)
+{
     s32 result = -1;
 
-    if (D_800CA2E4->event == 100) {
+    if (D_800CA2E4->event == 100)
+    {
         D_800CA2E4->func_8006B218(0x42, 0x3E, -1, -1);
         D_800CA2E4->func_8006B230(-1, -1, -1, -1);
         D_800CA2E4->func_8006B27C(D_800CA2E4->func_8006AD3C());
@@ -17,7 +20,8 @@ s32 func_800E44D8(void) {
     }
 
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800E5620 = D_800CA2E4->func_8006C398();
         D_800CA2E4->func_8006A5A0();
         D_800CA2E4->unk17C = 0x1F000004;
@@ -56,16 +60,21 @@ s32 func_800E44D8(void) {
         D_800CA2E4->func_8006473C(2, 1, 1, 0x2B);
         D_800CA2E4->func_8006473C(1, 1, 0, 0x11);
     }
-    if (IsEnd()) {
-        if (D_800E5620 != 0) {
+    if (IsEnd())
+    {
+        if (D_800E5620 != 0)
+        {
             D_800CA2E4->func_8006A574();
-        } else {
+        }
+        else
+        {
             D_800CA2E4->func_8006A5A0();
         }
     }
 
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800CA2E4->func_80065CD4(0, 0, 0);
     }
     func_800E4950();
@@ -75,8 +84,10 @@ s32 func_800E44D8(void) {
 }
 
 /* An order can be given: gives it */
-inline void Order(s32 n, s32 order) {
-    if (D_800CA2E4->func_8006393C(n, 1, 1)) {
+inline void Order(s32 n, s32 order)
+{
+    if (D_800CA2E4->func_8006393C(n, 1, 1))
+    {
         D_800CA2E4->func_80063A48(n, order);
     }
 }
@@ -85,32 +96,45 @@ inline s32 IsNoise() { return IsAction(12) || IsAction(13) || IsAction(14); }
 inline s32 IsFirstLost() { return D_800CA2E4->func_800638D4(2) > 0 || D_800CA2E4->func_800638D4(3) > 0; }
 inline s32 IsSecondLost() { return D_800CA2E4->func_80064A50() >= 2 && D_800CA2E4->func_800638D4(4) > 0; }
 
-void func_800E4950(void) {
+void func_800E4950(void)
+{
     SetStep(4);
-    if (IsStep()) {
-        if (IsStepStart()) {
-            if (D_800CA2E4->func_80063C58() == 8) {
-                if (D_800CA2E4->func_80064A50() >= 2) {
+    if (IsStep())
+    {
+        if (IsStepStart())
+        {
+            if (D_800CA2E4->func_80063C58() == 8)
+            {
+                if (D_800CA2E4->func_80064A50() >= 2)
+                {
                     Order(3, 10);
                 }
             }
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_80063A78(9)) {
-                if (D_800CA2E4->func_80064A50() >= 2) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_80063A78(9))
+            {
+                if (D_800CA2E4->func_80064A50() >= 2)
+                {
                     Order(4, 10);
                 }
-                if (IsNoise()) {
+                if (IsNoise())
+                {
                     Order(3, 10);
                 }
             }
-            if (D_800CA2E4->func_80063A78(8)) {
-                if (IsFirstLost()) {
-                    if (D_800CA2E4->func_80064A50() >= 2) {
+            if (D_800CA2E4->func_80063A78(8))
+            {
+                if (IsFirstLost())
+                {
+                    if (D_800CA2E4->func_80064A50() >= 2)
+                    {
                         Order(0, 9);
                     }
                 }
-                if (IsSecondLost()) {
+                if (IsSecondLost())
+                {
                     Order(1, 9);
                 }
             }

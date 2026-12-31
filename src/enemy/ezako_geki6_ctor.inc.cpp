@@ -1,7 +1,8 @@
 /* Compiled as a part of the enemy source of each overlay */
 
 Ezako_Geki6::Ezako_Geki6(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b)
-    : Enemy(info, work, param, a, b) {
+    : Enemy(info, work, param, a, b)
+{
     state = eZGeki6_MoveInRoom;
     wait = 10;
     range0 = GetWeaponRange(GetWeapon0()) / 2;
@@ -9,7 +10,8 @@ Ezako_Geki6::Ezako_Geki6(s32* info, EnemyWork** work, EnemyParam* param, s32 a, 
     unk2B2 = 3;
     isHit = 0;
     unk2B0 = 15;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2BA = 5;
         unk2BC = 3;

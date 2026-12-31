@@ -1,5 +1,5 @@
-#include "fireball.h"
-#include "enemy.h"
+#include "gl_24/fireball.h"
+#include "main/enemy.h"
 
 FloorHeight D_800E9440[] = {
     { 8, -3080, 3080, -803, -803 },
@@ -27,7 +27,8 @@ FloorHeight D_800E9440[] = {
 inline s32 Accelerate(s16 speed, s16 max) { return speed <= max ? speed + 20 : speed; }
 
 inline Fireball::Fireball(Matrix m, s16 newArea, Collider* newOwner, s16 newChildren, s16 newMaxSpeed, s16 newScale)
-    : Task(D_800CA2E4->unk48, 15, 2) {
+    : Task(D_800CA2E4->unk48, 15, 2)
+{
     time = 15;
     speed = 40;
     weapon = 46;
@@ -47,48 +48,62 @@ inline Fireball::Fireball(Matrix m, s16 newArea, Collider* newOwner, s16 newChil
     fire = new Fire(20, rand() % scale + 1);
 }
 
-void Fireball::Move() {
+void Fireball::Move()
+{
     func_80045E88(&matrix, 0, 0, speed);
     speed = Accelerate(speed, maxSpeed);
 
     s32 i = 0;
     s16 z = matrix.t[2];
-    if ((z < 0 ? -z : z) > 0xC08) {
+    if ((z < 0 ? -z : z) > 0xC08)
+    {
         s32 n = area;
         s16 next = z < 0 ? n + 1 : n - 1;
         area = next;
-        for (; D_800E9440[i].area != -1; i++) {
-            if (D_800E9440[i].area == area) {
+        for (; D_800E9440[i].area != -1; i++)
+        {
+            if (D_800E9440[i].area == area)
+            {
                 break;
             }
         }
-        if (D_800E9440[i].area == -1) {
+        if (D_800E9440[i].area == -1)
+        {
             alive = 0;
-        } else {
+        }
+        else
+        {
             matrix.t[2] += z < 0 ? 0x1810 : -0x1810;
         }
     }
-    for (; D_800E9440[i].area != -1 && alive == 1; i++) {
-        if (D_800E9440[i].area == area && D_800E9440[i].min <= matrix.t[2] && D_800E9440[i].max >= matrix.t[2]) {
+    for (; D_800E9440[i].area != -1 && alive == 1; i++)
+    {
+        if (D_800E9440[i].area == area && D_800E9440[i].min <= matrix.t[2] && D_800E9440[i].max >= matrix.t[2])
+        {
             matrix.t[1] = (matrix.t[0] < 0 ? -matrix.t[0] : matrix.t[0]) <= 130 ? D_800E9440[i].middle : D_800E9440[i].side;
             break;
         }
     }
-    if (D_800E9440[i].area == -1) {
+    if (D_800E9440[i].area == -1)
+    {
         alive = 0;
     }
 }
 
-s32 Fireball::Update() {
-    if (time == 0) {
+s32 Fireball::Update()
+{
+    if (time == 0)
+    {
         return 1;
     }
-    if (!alive) {
+    if (!alive)
+    {
         return 2;
     }
     Move();
     DrawFire();
-    if (time == 11 && children > 0) {
+    if (time == 11 && children > 0)
+    {
         speed = Accelerate(speed, maxSpeed);
         Matrix m = matrix;
         func_80045E88(&m, 0, 0, speed);
@@ -96,20 +111,23 @@ s32 Fireball::Update() {
     }
     time--;
     hitKind = CheckHit();
-    if (hitKind != -1) {
+    if (hitKind != -1)
+    {
         alive = 0;
     }
     return 0;
 }
 
-inline void Hit(Fireball* ball, HitInfo* target, s32 weapon, const Vec3& pos) {
+inline void Hit(Fireball* ball, HitInfo* target, s32 weapon, const Vec3& pos)
+{
     Vec3 p;
 
     p = Vec3(pos);
     func_800787B8(target, weapon, p, ball->area, -1, 0, 0x100);
 }
 
-s32 Fireball::CheckHit() {
+s32 Fireball::CheckHit()
+{
     Vec3 p;
     Vec3 pos;
     s32 mask;
@@ -119,21 +137,25 @@ s32 Fireball::CheckHit() {
     matrix.GetTrans(&p);
     pos.Set(&p);
     pos.y -= 80;
-    if (lastPos.x == 0 && lastPos.y == 0 && lastPos.z == 0) {
+    if (lastPos.x == 0 && lastPos.y == 0 && lastPos.z == 0)
+    {
         lastPos = pos;
     }
     height = -309;
     range = 309;
     mask = area;
     Collider* hit = D_800CB61C->func_80076704(mask, (Cylinder*)&pos, height, range, owner);
-    if (hit != NULL) {
+    if (hit != NULL)
+    {
         s32 kind = hit->kind;
 
-        switch (kind) {
+        switch (kind)
+        {
         case 0:
         case 1:
         case 2:
-        case 3: {
+        case 3:
+        {
             Hit(this, &hit->unk30, weapon, pos);
         }
         case 4:
@@ -153,7 +175,8 @@ s32 Fireball::CheckHit() {
     return -1;
 }
 
-void Fireball::DrawFire() {
+void Fireball::DrawFire()
+{
     Vec3 pos;
 
     pos.x = matrix.t[0];
@@ -162,6 +185,7 @@ void Fireball::DrawFire() {
     fire->Update(&pos, -10, area, 0);
 }
 
-Fireball::~Fireball() {
+Fireball::~Fireball()
+{
     delete fire;
 }

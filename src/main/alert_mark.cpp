@@ -1,8 +1,9 @@
 #pragma implementation
-#include "alert_mark.h"
-#include "sound.h"
+#include "main/alert_mark.h"
+#include "main/sound_player.h"
 
-void AlertMark::func_8009003C() {
+void AlertMark::func_8009003C()
+{
     OrderTable* table = GetScreenTable();
     QuadPoly* poly = &polys[table->buffer & 1];
     PrimXY xy[4];
@@ -16,25 +17,34 @@ void AlertMark::func_8009003C() {
     poly->Add(table->GetTag(10));
 }
 
-s32 AlertMark::Update() {
-    if (loops >= 2 && time == 0) {
+s32 AlertMark::Update()
+{
+    if (loops >= 2 && time == 0)
+    {
         return 2;
     }
-    if (D_800C5640->func_8001CD64(0x856)) {
+    if (D_800C5640->func_8001CD64(0x856))
+    {
         return 0;
     }
 
     const s8 times[5] = {20, 4, 4, 4, 0};
 
-    if (--time < 0) {
-        frame++;
+    if (--time < 0)
+    {
+        do
+        {
+            frame++;
+        } while (0);
         time = times[frame];
-        if (time == 0) {
+        if (time == 0)
+        {
             frame = 0;
             time = times[0];
             loops++;
         }
-        if (frame == 1) {
+        if (frame == 1)
+        {
             D_800C8000->func_80035C20(26);
         }
     }
@@ -43,12 +53,8 @@ s32 AlertMark::Update() {
     return 0;
 }
 
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/main/nonmatchings/main/alert_mark", Update__9AlertMark);
-}
-
-AlertMark::AlertMark(Task* parent, u32 id) : Task(parent, id, eEnabled) {
+AlertMark::AlertMark(Task* parent, u32 id) : Task(parent, id, eEnabled)
+{
     texture.Load(0x2AF8002D);
     func_800A3B68(&texture, (TrailPoly*)polys, 0x20, 1, 1, 0, 0);
     time = 4;

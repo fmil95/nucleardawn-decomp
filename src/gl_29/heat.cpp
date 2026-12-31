@@ -1,6 +1,7 @@
-#include "heat.h"
+#include "gl_29/heat.h"
 
-void HeatGauge::DrawFrame() {
+void HeatGauge::DrawFrame()
+{
     PrimXY xy[4];
 
     xy[0].x = xy[2].x = 30;
@@ -15,7 +16,8 @@ void HeatGauge::DrawFrame() {
     poly->Add(table->GetTag(10));
 }
 
-void HeatGauge::DrawBar() {
+void HeatGauge::DrawBar()
+{
     PrimXY xy[4];
     s32 n = *level;
 
@@ -30,14 +32,18 @@ void HeatGauge::DrawBar() {
     poly->Add(GetScreenTable()->GetTag(10));
 }
 
-s32 HeatGauge::Update() {
-    if (*level <= 0x4CC) {
+s32 HeatGauge::Update()
+{
+    if (*level <= 0x4CC)
+    {
         s32 n = D_800CA2E4->frame & 1;
         clut = texture.info->clut + n * 64;
         color.r = 255;
         color.g = 60;
         color.b = 50;
-    } else {
+    }
+    else
+    {
         clut = texture.info->clut;
         color.r = 0;
         color.g = 255;
@@ -48,7 +54,8 @@ s32 HeatGauge::Update() {
     return 0;
 }
 
-HeatGauge::HeatGauge(Task* parent, s32 id, s16* newLevel) : Task(parent, id, 2) {
+HeatGauge::HeatGauge(Task* parent, s32 id, s16* newLevel) : Task(parent, id, 2)
+{
     level = newLevel;
     texture.Load(0x2802000F);
     func_800A3B68(&texture, polys, 0, 1, 1, 0, 0);

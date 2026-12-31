@@ -1,4 +1,4 @@
-#include "load_menu.h"
+#include "gl_02/load_menu.h"
 #include <libmcrd.h>
 
 /* Memory with the saved game */
@@ -27,61 +27,81 @@ const u32 CARD_TEXTURES[] = {
     0x2005007F, 0x20050080, 0x20050081,
 };
 
-s32 LoadMenu::Update() {
+s32 LoadMenu::Update()
+{
     PadManager* pads = D_800C7634;
 
-    switch (step) {
+    switch (step)
+    {
     case eStart:
-        if (pads->pads->IsTriggered(0x20)) {
+        if (pads->pads->IsTriggered(0x20))
+        {
             D_800C8000->func_80035C20(cancelSound);
             *result = 2;
             return 2;
         }
         func_80095DF4();
         break;
-    case eSelect: {
+    case eSelect:
+    {
         s32 choice = func_80094A88();
-        if (choice > 0) {
+        if (choice > 0)
+        {
             s32 last = (u16)y + (u16)height;
 
             SetWindow(last - 46, last - 22);
             SetStep(eAsk, 0);
-        } else if (choice < 0) {
+        }
+        else if (choice < 0)
+        {
             *result = 2;
             return 2;
-        } else {
+        }
+        else
+        {
             func_80095DF4();
         }
         break;
     }
     case eAsk:
-        if (pads->pads->IsTriggered(0x40)) {
+        if (pads->pads->IsTriggered(0x40))
+        {
             D_800C8000->func_80035C20(decideSound);
             SetStep(eLoading, 0);
-        } else if (pads->pads->IsTriggered(0x20)) {
+        }
+        else if (pads->pads->IsTriggered(0x20))
+        {
             SetWindow(-46, 38);
             D_800C8000->func_80035C20(cancelSound);
             SetStep(eSelect, 0);
-        } else {
+        }
+        else
+        {
             func_80095DF4();
         }
         break;
     case eLoaded:
-        if (pads->pads->IsTriggered(0x40)) {
+        if (pads->pads->IsTriggered(0x40))
+        {
             D_800C8000->func_80035C20(decideSound);
             *result = 1;
             return 2;
-        } else if (pads->pads->IsTriggered(0x20)) {
+        }
+        else if (pads->pads->IsTriggered(0x20))
+        {
             D_800C8000->func_80035C20(decideSound);
-            while (!MemCardAccept(channel)) {
+            while (!MemCardAccept(channel))
+            {
             }
             SetStep(0, 0);
         }
         break;
     case eFailed:
-        if (pads->pads->IsTriggered(0x40)) {
+        if (pads->pads->IsTriggered(0x40))
+        {
             D_800C8000->func_80035C20(decideSound);
-            while (!MemCardAccept(channel)) {
+            while (!MemCardAccept(channel))
+            {
             }
             SetStep(0, 0);
         }
@@ -95,11 +115,13 @@ s32 LoadMenu::Update() {
 }
 
 /* The last byte is the sum of the others */
-inline s32 IsValid(s8* save) {
+inline s32 IsValid(s8* save)
+{
     s8 sum = 0;
     u8* data = (u8*)save;
 
-    for (s32 i = 0x200; i < 0x1FFF; i++) {
+    for (s32 i = 0x200; i < 0x1FFF; i++)
+    {
         sum += data[i];
     }
     s32 total = sum;
@@ -107,25 +129,39 @@ inline s32 IsValid(s8* save) {
 }
 
 /* An operation of the memory card has ended */
-void LoadMenu::OnEvent(s32 command, s32 error) {
-    if (command == 3) {
-        if (error == 0 && IsValid(D_800C74C0)) {
+void LoadMenu::OnEvent(s32 command, s32 error)
+{
+    if (command == 3)
+    {
+        if (error == 0 && IsValid(D_800C74C0))
+        {
             D_800C5640->func_8001CE6C(D_800C74C0);
             SetStep(eLoaded, 0);
-        } else {
+        }
+        else
+        {
             SetStep(eFailed, error);
         }
-    } else if (step == eLoading && error == 0 && unk24A8 == 0) {
-        while (!MemCardReadFile(channel, GetName(), (unsigned long*)D_800C74C0, 0, 0x2000)) {
+    }
+    else if (step == eLoading && error == 0 && unk24A8 == 0)
+    {
+        while (!MemCardReadFile(channel, GetName(), (unsigned long*)D_800C74C0, 0, 0x2000))
+        {
         }
-    } else {
+    }
+    else
+    {
         CardMenu::OnEvent(command, error);
-        if (step == eSelect && IsScrolling() <= 0) {
-            if (GetFileCount() < 15) {
+        if (step == eSelect && IsScrolling() <= 0)
+        {
+            if (GetFileCount() < 15)
+            {
                 s32 middle = (top + bottom) / 2;
 
                 SetWindow(middle, middle);
-            } else {
+            }
+            else
+            {
                 lines[0].func_800935C8(0, 0, 0, 255, 0, unk2494, 0, NULL);
                 unk2498 = 1;
             }
@@ -136,14 +172,16 @@ void LoadMenu::OnEvent(s32 command, s32 error) {
 }
 
 /* Background lines and pictures */
-void LoadMenu::DrawParts() {
+void LoadMenu::DrawParts()
+{
     s32 i;
 
     func_800952EC();
 
     LinePrim* lines = new (ot) LinePrim[40];
     i = 40;
-    while (i > 0) {
+    while (i > 0)
+    {
         i--;
         lines[i].SetXY(-140, i * 5 - 96, 149, i * 5 - 96);
         lines[i].SetRGB(24, 32, 32);
@@ -152,15 +190,18 @@ void LoadMenu::DrawParts() {
 
     i = 5;
     QuadPoly* polys = new (ot) QuadPoly[5];
-    while (i > 0) {
+    while (i > 0)
+    {
         i--;
         polys[i] = sprites[i];
         polys[i].Add(ot->GetTag(0));
     }
 }
 
-inline void LoadMenu::SetStep(s32 newStep, s32 error) {
-    switch (newStep) {
+inline void LoadMenu::SetStep(s32 newStep, s32 error)
+{
+    switch (newStep)
+    {
     case eAsk:
         func_80095028(D_800165E8, 3, -1);
         break;
@@ -187,7 +228,8 @@ inline void LoadMenu::SetStep(s32 newStep, s32 error) {
 inline LoadMenu::~LoadMenu() { D_800C6904->delay = 1; }
 
 inline LoadMenu::LoadMenu(Task* parent, s32 id, OrderTable* ot, s32* result)
-    : CardMenu(parent, id, ot, result, 0, CARD_TEXTURES, 2, 3, 4) {
+    : CardMenu(parent, id, ot, result, 0, CARD_TEXTURES, 2, 3, 4)
+{
     D_800C6904->delay = 0;
     *result = -1;
 }

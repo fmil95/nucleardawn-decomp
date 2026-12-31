@@ -1,4 +1,4 @@
-#include "boss.h"
+#include "gl_23/boss.h"
 #include <rand.h>
 
 s16 D_800E9DD8[12] = { 166, 166, 166, 166, 166, 166, 166, 166, 166, 166, 166, 0 };
@@ -43,48 +43,57 @@ MotionSet D_800E9DF0[35] = {
 
 inline s32 GetSector(Enemy* enemy) { return enemy->sector; }
 
-inline void Wait(Boss* boss) {
+inline void Wait(Boss* boss)
+{
     boss->ResetMotion(0x30);
     boss->SetCommand(2, 0, 0, NULL);
 }
 
 /* The player is where the boss is going */
-inline s32 IsAtGoal(Boss* boss) {
+inline s32 IsAtGoal(Boss* boss)
+{
     Player* player = D_800CA2E4->unk260;
     return boss->collider.unk1A == player->collider.unk1A && player->sector == boss->goal;
 }
 
-s32 Boss::Shoot(Command* cmd) {
+s32 Boss::Shoot(Command* cmd)
+{
     cmd->no = 0x3040;
     cmd->unk02 = shots;
     cmd->unk04 = 1;
     cmd->state = 0;
-    if (IsAtGoal(this)) {
+    if (IsAtGoal(this))
+    {
         cmd->unk02 >>= 2;
         bursts = 5;
     }
-    if (mode == eBb_DamageMode) {
+    if (mode == eBb_DamageMode)
+    {
         cmd->unk02 >>= 2;
     }
     unk2A8 = 13;
     return 13;
 }
 
-s32 Boss::Think(s32 no, Command* cmd) {
+s32 Boss::Think(s32 no, Command* cmd)
+{
     s32 next;
 
     frame++;
-    if (no == 9 && IsStuck() == 1) {
+    if (no == 9 && IsStuck() == 1)
+    {
         no = 0;
         mWaitWork = 5;
     }
-    if (no == 1 && cmd->state == 1) {
+    if (no == 1 && cmd->state == 1)
+    {
         mode = eBb_DamageMode;
         no = 0;
         mWaitWork = 1;
         damaged = 1;
     }
-    switch (position) {
+    switch (position)
+    {
     case ePos_CarNo4_Bef:
         DebugPrintColor(0x40, 0xFFFF, "ePos_CarNo4_Bef ");
         break;
@@ -107,43 +116,55 @@ s32 Boss::Think(s32 no, Command* cmd) {
     DebugPrintColor(0x40, 0xFF, "GetCar %d \n ", collider.unk1A + 1);
     DebugPrintColor(0x40, 0xFF, "mWaitWork %d \n ", mWaitWork);
 
-    switch (mode) {
+    switch (mode)
+    {
     case eBb_DamageMode:
         no = ThinkDamage(no, cmd);
         DebugPrintColor(0x40, 0xFF, "eBb_DamageMode %d \n ", bursts);
         break;
     case eBb_Default:
         DebugPrintColor(0x40, 0xFF, "eBb_Default %d \n ", bursts);
-        switch (no) {
+        switch (no)
+        {
         case 5:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 way.time = GetNextSector();
                 no = 9;
                 cmd->no = 1;
                 cmd->data = &way;
                 cmd->state = 0;
                 surprised = 0;
-            } else if (mWaitWork < 0) {
+            }
+            else if (mWaitWork < 0)
+            {
                 way.time = GetNextSector();
                 no = 9;
                 cmd->no = 1;
                 cmd->data = &way;
                 cmd->state = 0;
                 surprised = 0;
-            } else {
+            }
+            else
+            {
                 mWaitWork--;
             }
             break;
         case 0:
-            if (mWaitWork < 0) {
-                if (surprised == 0 && unk232 != -1 && unk232 < 800) {
+            if (mWaitWork < 0)
+            {
+                if (surprised == 0 && unk232 != -1 && unk232 < 800)
+                {
                     Wait(this);
                     no = 12;
                     bursts = 3;
                     surprised = 1;
-                } else {
+                }
+                else
+                {
                     next = GetNextSector();
-                    switch (jump) {
+                    switch (jump)
+                    {
                     case NONE:
                     case TURN:
                         way.time = next;
@@ -154,10 +175,13 @@ s32 Boss::Think(s32 no, Command* cmd) {
                         surprised = 0;
                         break;
                     case JUMP:
-                        if (cmd->state == 2) {
+                        if (cmd->state == 2)
+                        {
                             jumpAgain = 1;
                             SetCommand(1, jumpSector + 1, jumpArea, NULL);
-                        } else {
+                        }
+                        else
+                        {
                             SetCommand(1, jumpSector, jumpArea, NULL);
                         }
                         jump = NONE;
@@ -165,27 +189,38 @@ s32 Boss::Think(s32 no, Command* cmd) {
                         break;
                     }
                 }
-            } else {
+            }
+            else
+            {
                 mWaitWork--;
             }
             break;
         case 9:
-            if (surprised == 0 && unk232 != -1 && unk232 < 800) {
+            if (surprised == 0 && unk232 != -1 && unk232 < 800)
+            {
                 Wait(this);
                 no = 12;
                 bursts = 2;
                 surprised = 1;
-            } else if (cmd->state != 0) {
-                if (damaged == 1) {
+            }
+            else if (cmd->state != 0)
+            {
+                if (damaged == 1)
+                {
                     no = 0;
                     damaged = 0;
                     mWaitWork = 2;
-                } else {
+                }
+                else
+                {
                     Wait(this);
                     no = 12;
-                    if ((rand() & 3) == 0) {
+                    if ((rand() & 3) == 0)
+                    {
                         bursts = maxBursts;
-                    } else {
+                    }
+                    else
+                    {
                         bursts = 0;
                         func_800566C4(0x1E6, 0);
                     }
@@ -193,23 +228,30 @@ s32 Boss::Think(s32 no, Command* cmd) {
             }
             break;
         case 12:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = Shoot(cmd);
             }
             break;
         case 13:
-            if (cmd->state == 1) {
-                if (bursts > 0) {
+            if (cmd->state == 1)
+            {
+                if (bursts > 0)
+                {
                     bursts--;
                     Wait(this);
                     no = 12;
-                } else if (GetSector(this) != goal) {
+                }
+                else if (GetSector(this) != goal)
+                {
                     way.time = goal;
                     no = 9;
                     cmd->no = 1;
                     cmd->data = &way;
                     cmd->state = 0;
-                } else {
+                }
+                else
+                {
                     no = 0;
                     mWaitWork = 5;
                     jump = NONE;
@@ -217,7 +259,8 @@ s32 Boss::Think(s32 no, Command* cmd) {
             }
             break;
         case 11:
-            switch (cmd->state) {
+            switch (cmd->state)
+            {
             case 2:
                 jumpAgain = 1;
                 SetCommand(1, jumpSector + 1, jumpArea, NULL);
@@ -234,21 +277,26 @@ s32 Boss::Think(s32 no, Command* cmd) {
         }
         break;
     case eBb_3:
-        switch (no) {
+        switch (no)
+        {
         case 5:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 mWaitWork = 100;
             }
             break;
         case 0:
-            if (mWaitWork < 0) {
+            if (mWaitWork < 0)
+            {
                 no = 5;
                 cmd->no = 0;
                 cmd->unk02 = 0x41;
                 cmd->unk04 = 1;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 mWaitWork--;
             }
             break;
@@ -258,30 +306,40 @@ s32 Boss::Think(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::ThinkDamage(s32 no, Command* cmd) {
-    switch (no) {
+s32 Boss::ThinkDamage(s32 no, Command* cmd)
+{
+    switch (no)
+    {
     case 0:
-        if (mWaitWork < 0) {
+        if (mWaitWork < 0)
+        {
             func_8005423C(0x30, -1);
             no = 12;
             SetCommand(2, 0, 0, NULL);
             bursts = 1;
-        } else {
+        }
+        else
+        {
             mWaitWork--;
         }
         break;
     case 12:
-        if (cmd->state == 1) {
+        if (cmd->state == 1)
+        {
             no = Shoot(cmd);
         }
         break;
     case 13:
-        if (cmd->state != 0) {
-            if (bursts > 0) {
+        if (cmd->state != 0)
+        {
+            if (bursts > 0)
+            {
                 bursts--;
                 Wait(this);
                 no = 12;
-            } else {
+            }
+            else
+            {
                 way.time = goal;
                 no = 9;
                 cmd->no = 1;
@@ -296,7 +354,8 @@ s32 Boss::ThinkDamage(s32 no, Command* cmd) {
 }
 
 /* Follows the route: next part of the area to go to, -1: none */
-s32 Boss::GetNextSector() {
+s32 Boss::GetNextSector()
+{
     s16 start[] = { 3, 19, 21, 17, 19, 25, 43, -1 };
     s16 car4Bef[] = { 3, 19, 43, -1 };
     s16 car5Bef[] = { 1, 7, 10, 14, 17, 19, 25, 26, 28, 31, 32, 35, 43, -1 };
@@ -308,114 +367,142 @@ s32 Boss::GetNextSector() {
     s32 next = 0;
 
     jump = NONE;
-    if (mode == eBb_Default) {
-        switch (position) {
+    if (mode == eBb_Default)
+    {
+        switch (position)
+        {
         case ePos_Start:
             next = start[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo4_Bef;
                 jumpArea = 3;
                 jumpSector = car4Bef[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo4_Bef:
             next = car4Bef[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo5_Bef;
                 jumpArea = 4;
                 jumpSector = car5Bef[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo5_Bef:
             next = car5Bef[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo6_Bef;
                 jumpArea = 5;
                 jumpSector = car6Bef[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo6_Bef:
             next = car6Bef[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo6_Aft;
                 jumpSector = car6Aft[0];
                 routeIndex = 1;
                 jump = TURN;
                 next = jumpSector;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo6_Aft:
             next = car6Aft[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo5_Aft;
                 jumpArea = 4;
                 jumpSector = car5Aft[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo5_Aft:
             next = car5Aft[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_CarNo4_Aft;
                 jumpArea = 3;
                 jumpSector = car4Aft[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_CarNo4_Aft:
             next = car4Aft[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_End;
                 jumpArea = 2;
                 jumpSector = end[0];
                 routeIndex = 1;
                 jump = JUMP;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         case ePos_End:
             next = end[routeIndex];
-            if (next == -1) {
+            if (next == -1)
+            {
                 position = ePos_Start;
                 jumpArea = 2;
                 jumpSector = start[0];
                 routeIndex = 1;
                 jump = TURN;
                 next = jumpSector;
-            } else {
+            }
+            else
+            {
                 routeIndex++;
             }
             break;
         }
     }
-    if (next != -1) {
+    if (next != -1)
+    {
         goal = next;
     }
     return next;
 }
 
-s32 Boss::Fire() {
+s32 Boss::Fire()
+{
     func_800A7CF0(-1);
     SVec* r = &rot;
     r->vy += unk234;
@@ -428,51 +515,70 @@ s32 Boss::Fire() {
     muzzle.SetTrans(&p);
     func_800452A4(&muzzle, 0, angle, 0);
     func_8004607C(&muzzle, 0x400);
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
-        if (unk230 > 1500) {
-            if (rand() & 3) {
+        if (unk230 > 1500)
+        {
+            if (rand() & 3)
+            {
                 s32 spread = (rand() & 0xFF) | 0x100;
                 func_80045FDC(&muzzle, -spread);
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 3);
                 func_80045FDC(&muzzle, spread * 2);
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 3);
-            } else {
+            }
+            else
+            {
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
             }
-        } else {
+        }
+        else
+        {
             new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
         }
         break;
     case 1:
-        if (unk230 > 1000) {
-            if (rand() & 3) {
+        if (unk230 > 1000)
+        {
+            if (rand() & 3)
+            {
                 s32 spread = (rand() & 0xFF) + 0x80;
                 func_80045FDC(&muzzle, -spread);
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 3);
                 func_80045FDC(&muzzle, spread * 2);
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 4);
-            } else {
+            }
+            else
+            {
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
             }
-        } else {
+        }
+        else
+        {
             new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
         }
         break;
     case 2:
     case 3:
-        if (unk230 > 1000) {
-            if (rand() & 3) {
+        if (unk230 > 1000)
+        {
+            if (rand() & 3)
+            {
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
                 s32 spread = rand() & 0xFF;
                 func_80045FDC(&muzzle, -(spread + 0x80));
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 4);
                 func_80045FDC(&muzzle, spread * 2 + ((rand() & 0x7F) + 0xC0) * 2);
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 4);
-            } else {
+            }
+            else
+            {
                 new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 0);
             }
-        } else {
+        }
+        else
+        {
             new SpreadShot(&muzzle, collider.GetOwner(), 42, &collider, angle, 2);
         }
         break;
@@ -480,24 +586,30 @@ s32 Boss::Fire() {
     return 0;
 }
 
-inline void SavePos(Vec3* pos) {
+inline void SavePos(Vec3* pos)
+{
     D_800C5640->func_8001CDEC(0x672, pos->x);
     D_800C5640->func_8001CDEC(0x674, pos->y);
     D_800C5640->func_8001CDEC(0x676, pos->z);
 }
 
 /* Death */
-s32 Boss::func_800A7314(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A7314(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         unk26C = 0;
     }
-    switch (unk26C) {
+    switch (unk26C)
+    {
     case 0:
         func_800566C4(0x1E8, 0);
         func_8005423C(0x50, -1);
         unk3C = 0;
-        if (cmd->unk02 <= 90) {
-            if (cmd->unk02 >= 88) {
+        if (cmd->unk02 <= 90)
+        {
+            if (cmd->unk02 >= 88)
+            {
                 Vec3* p = &pos;
 
                 p->x = GetPlayerPos().x;
@@ -510,7 +622,8 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
         break;
     case 1:
         func_800A7EC0(1);
-        if (IsDamageEnd()) {
+        if (IsDamageEnd())
+        {
             unk26C++;
         }
         break;
@@ -522,17 +635,24 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
         unk26C++;
         break;
     case 3:
-        if (unk250 > 0) {
-            if (--unk254 == 0) {
+        if (unk250 > 0)
+        {
+            if (--unk254 == 0)
+            {
                 unk254 = unk258;
                 unk258 -= unk258 > 1;
-                if (--unk250 & 1) {
+                if (--unk250 & 1)
+                {
                     func_80056FA8(unk184, 1);
-                } else {
+                }
+                else
+                {
                     func_80056FA8(unk184, 0);
                 }
             }
-        } else {
+        }
+        else
+        {
             unk26C = 4;
             func_80056FA8(unk184, 1);
         }
@@ -550,11 +670,15 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
 }
 
 /* Leaves the item behind */
-s32 Boss::func_800A770C(s32 no, Command* cmd) {
-    if (no != unk1EC || unk270 == 0) {
-        if (item != -1) {
+s32 Boss::func_800A770C(s32 no, Command* cmd)
+{
+    if (no != unk1EC || unk270 == 0)
+    {
+        if (item != -1)
+        {
             s32 level = 0;
-            switch (GetLevel()) {
+            switch (GetLevel())
+            {
             case 0:
                 level = 1;
                 break;
@@ -568,7 +692,8 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
                 level = 8;
                 break;
             }
-            if (itemLevels & level) {
+            if (itemLevels & level)
+            {
                 s32 count = (item >> 8) & 0x7F;
                 Vec3 p;
 
@@ -579,7 +704,9 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
         }
         cmd->state = 0;
         unk270 = 1;
-    } else {
+    }
+    else
+    {
         no = 0x600;
         cmd->state = 0;
     }
@@ -587,14 +714,18 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
 }
 
 /* Does not get to another part of the area any more */
-s32 Boss::IsStuck() {
+s32 Boss::IsStuck()
+{
     s32 stuck = 0;
 
-    if (lastSector == GetSector(this)) {
+    if (lastSector == GetSector(this))
+    {
         stuckTime++;
-        if (stuckTime > 50) {
+        if (stuckTime > 50)
+        {
             ResetMotion(0x30);
-            switch (position) {
+            switch (position)
+            {
             case ePos_Start:
             case ePos_CarNo4_Bef:
             case ePos_CarNo5_Bef:
@@ -611,7 +742,9 @@ s32 Boss::IsStuck() {
             stuckTime = 0;
             stuck = 1;
         }
-    } else {
+    }
+    else
+    {
         lastSector = GetSector(this);
         stuckTime = 0;
     }
@@ -619,36 +752,48 @@ s32 Boss::IsStuck() {
 }
 
 /* Jump to another area */
-s32 Boss::func_800A6A10(s32 no, Command* cmd) {
-    if (no != unk1EC || jumpAgain == 1) {
+s32 Boss::func_800A6A10(s32 no, Command* cmd)
+{
+    if (no != unk1EC || jumpAgain == 1)
+    {
         jumpAgain = 0;
-        if (cmd->unk02 >= 0 && cmd->unk04 >= 0 && !func_80055D10(9, cmd->unk04, cmd->unk02)) {
+        if (cmd->unk02 >= 0 && cmd->unk04 >= 0 && !func_80055D10(9, cmd->unk04, cmd->unk02))
+        {
             unk3C = 3;
             cmd->state = 0;
             unk200 = -1;
-        } else {
+        }
+        else
+        {
             cmd->state = 2;
         }
-    } else if (unk38 <= 0) {
+    }
+    else if (unk38 <= 0)
+    {
         func_800566C4(0xAA, 0);
         ResetMotion(0);
         cmd->state = 1;
         unk200 = 5;
     }
-    if (cmd->state == 1) {
+    if (cmd->state == 1)
+    {
         return 11;
     }
     return no;
 }
 
 /* Hit */
-s32 Boss::func_800A6B14(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A6B14(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         ResetMotion(0x10);
         cmd->state = 0;
         unk200 = -1;
         func_800566C4(0x1E7, 0);
-    } else if (IsDamageEnd()) {
+    }
+    else if (IsDamageEnd())
+    {
         cmd->state = 1;
         unk200 = 45;
         no = 1;
@@ -657,15 +802,19 @@ s32 Boss::func_800A6B14(s32 no, Command* cmd) {
 }
 
 /* Attack */
-s32 Boss::func_800A6F30(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A6F30(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         func_8005423C(cmd->no >> 8, -1);
         cmd->state = 0;
         shootStep = 0;
     }
-    switch (shootStep) {
+    switch (shootStep)
+    {
     case 0:
-        if (--cmd->unk02 <= 0) {
+        if (--cmd->unk02 <= 0)
+        {
             shootStep = 1;
         }
         break;
@@ -674,14 +823,19 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
         shootStep = 2;
         /* fallthrough */
     case 2:
-        if (func_80056CAC(0) == 1) {
+        if (func_80056CAC(0) == 1)
+        {
             Fire();
         }
-        if (func_80056DB8(1)) {
-            if (cmd->unk04 > 1) {
+        if (func_80056DB8(1))
+        {
+            if (cmd->unk04 > 1)
+            {
                 shootStep = 1;
                 cmd->unk04--;
-            } else {
+            }
+            else
+            {
                 func_8005423C(cmd->no >> 8, -1);
                 shootStep = 3;
                 cmd->state = 1;
@@ -697,7 +851,8 @@ s32 Boss::func_800A6F30(s32 no, Command* cmd) {
 
 Boss::~Boss() {}
 
-Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     mWaitWork = 92;
     frame = 0;
     mode = eBb_Default;
@@ -713,7 +868,8 @@ Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy
     position = ePos_Start;
     way.dir = 0x7FFF;
     lastSector = GetSector(this);
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         shots = 10;
         maxBursts = 2;

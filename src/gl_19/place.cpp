@@ -1,4 +1,4 @@
-#include "place.h"
+#include "gl_19/place.h"
 
 const char* D_800E4CA0[] = { "Church, 1F", "By stairs", NULL };
 const char* D_800E4CC8[] = { "Church, 1F", "Front entrance", NULL };

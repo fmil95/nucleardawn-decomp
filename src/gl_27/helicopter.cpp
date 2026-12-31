@@ -1,10 +1,11 @@
-#include "helicopter.h"
-#include "../gl_20/flash.h"
+#include "gl_27/helicopter.h"
+#include "gl_20/flash.h"
 #include "menu.h"
-#include "gte_turn.h"
+#include "main/gte_turn.h"
 #include <inline_c.h>
 
-extern "C" {
+extern "C"
+{
 void func_800702C4(FlyVec* v);                 /* normalize */
 void func_80039FC0(s32 voice, s32 left, s32 right);
 }
@@ -15,7 +16,8 @@ inline void Create(Ref<Model>& model) { model = new Model; }
 
 void SetVolume(Voice* voice, MATRIX* m, s32 far, s32 near, s32 min);
 
-Helicopter::Helicopter(Task* parent, s32 id, EnemyParam* param, EnemyState* state) : Task(parent, id, 2), no(param->unk00) {
+Helicopter::Helicopter(Task* parent, s32 id, EnemyParam* param, EnemyState* state) : Task(parent, id, 2), no(param->unk00)
+{
     maxEnergy = state->energy;
     energy = state->energy;
     time = 0;
@@ -34,20 +36,25 @@ Helicopter::Helicopter(Task* parent, s32 id, EnemyParam* param, EnemyState* stat
     D_800CA2E4->func_800636E8(no);
 }
 
-Helicopter::~Helicopter() {
+Helicopter::~Helicopter()
+{
     D_800CA2E4->func_80063E08(&voice);
     delete motion;
 }
 
-s32 Helicopter::Update() {
+s32 Helicopter::Update()
+{
     SetVolume(&voice, &models[0]->unk0C, 12000, 3000, 0x400);
     s32 damage = collider.unk30.damage;
     BoxCollider* box = &collider;
-    if (damage > 0 && energy != 0 && !(flags >> 4 & 1)) {
+    if (damage > 0 && energy != 0 && !(flags >> 4 & 1))
+    {
         delete motion;
         FlyMotion* next = NULL;
-        if (energy < damage) {
-            if (energy != 0) {
+        if (energy < damage)
+        {
+            if (energy != 0)
+            {
                 D_800CA2E4->func_80063500(no);
                 box->Disable();
             }
@@ -61,7 +68,9 @@ s32 Helicopter::Update() {
             r.vz = 0;
             FlyMotion* crash = new Crash(NULL, 120);
             next = new MoveTo(crash, &p, &r, 180);
-        } else {
+        }
+        else
+        {
             energy -= damage;
         }
         motion = new Hit(next, 30);
@@ -70,26 +79,35 @@ s32 Helicopter::Update() {
 
     FlyMotion* next = motion->Step(this);
     Move();
-    if (next == NULL) {
+    if (next == NULL)
+    {
         next = motion->TakeNext();
         delete motion;
-        if (next == NULL) {
+        if (next == NULL)
+        {
             s32 end = 18000;
 
-            if (GetLevel() == 2) {
+            if (GetLevel() == 2)
+            {
                 end = 5400;
             }
-            if (time < end) {
+            if (time < end)
+            {
                 next = NewPatrol();
-            } else {
+            }
+            else
+            {
                 FlyVec p;
                 FlyVec r;
                 p.Set(-400, -1000, 10000);
-                if (rot.vy < 0) {
+                if (rot.vy < 0)
+                {
                     r.vx = -0x71;
                     r.vy = 0x800;
                     r.vz = -0xAA;
-                } else {
+                }
+                else
+                {
                     r.vx = -0x71;
                     r.vy = -0x800;
                     r.vz = 0xAA;
@@ -104,13 +122,15 @@ s32 Helicopter::Update() {
     }
     motion = next;
 
-    if ((time & 3) == 0 && rand() < ((maxEnergy - energy) << 15) / maxEnergy) {
+    if ((time & 3) == 0 && rand() < ((maxEnergy - energy) << 15) / maxEnergy)
+    {
         Vec3 p;
         Matrix* m = &models[0]->local;
         p.Set(m->t[0], m->t[1] - 200, m->t[2]);
         new Effect(D_800CA374, 0x34, 0, 0x91, 0, 0, p);
     }
-    if ((flags >> 4 & 1) && time == 90) {
+    if ((flags >> 4 & 1) && time == 90)
+    {
         D_800CA2E4->func_800635D0(no);
         D_800CA2E4->func_800635D0(no);
     }
@@ -118,13 +138,15 @@ s32 Helicopter::Update() {
     return flags >> 2 & 2;
 }
 
-FlyMotion* Helicopter::NewPatrol() {
+FlyMotion* Helicopter::NewPatrol()
+{
     FlyVec p;
     FlyVec r;
     FlyVec min;
     FlyVec max;
 
-    if (pos.X() > 0) {
+    if (pos.X() > 0)
+    {
         p.Set(-600, -1400, pos.Z() + 800);
         r.vx = -0x5B;
         r.vy = 0x71;
@@ -135,7 +157,9 @@ FlyMotion* Helicopter::NewPatrol() {
         max.vx = 2000;
         max.vy = -1580;
         max.vz = 200;
-    } else {
+    }
+    else
+    {
         p.Set(1200, -1600, pos.Z() + 800);
         r.vx = -0x5B;
         r.vy = -0x71;
@@ -147,14 +171,16 @@ FlyMotion* Helicopter::NewPatrol() {
         max.vy = -1380;
         max.vz = 0;
     }
-    if (max.vz < p.vz) {
+    if (max.vz < p.vz)
+    {
         p.vz = min.vz;
     }
     FlyMotion* move = new MoveTo(NULL, &p, &r, 60);
     return new Patrol(move, &min, &max, 900);
 }
 
-void Helicopter::Move() {
+void Helicopter::Move()
+{
     pos.Add(&motion->move);
     rot.Add(&motion->turn);
     func_80045694(&models[0]->local, rot.vx + Sin(time * 32) / 128, rot.vy, rot.vz + Cos(time * 32) / 128);
@@ -170,7 +196,8 @@ void Helicopter::Move() {
     collider.SetTurn(rot.vy);
 }
 
-void Helicopter::CreateModels(Model* parent) {
+void Helicopter::CreateModels(Model* parent)
+{
     Create(models[0]);
     Create(models[1]);
     Create(models[2]);
@@ -214,17 +241,21 @@ void Helicopter::CreateModels(Model* parent) {
 inline s32 IsFree(LineHit* hit) { return hit->unk24 == NULL || hit->unk24->GetType() == 4; }
 
 /* Time the player has to aim before it evades */
-inline s32 GetWait() {
-    if (GetLevel() == 2) {
+inline s32 GetWait()
+{
+    if (GetLevel() == 2)
+    {
         return 20;
     }
-    if (GetLevel() == 1) {
+    if (GetLevel() == 1)
+    {
         return 30;
     }
     return 48;
 }
 
-inline Patrol::Patrol(FlyMotion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime) : FlyMotion(next) {
+inline Patrol::Patrol(FlyMotion* next, FlyVec* newMin, FlyVec* newMax, s32 newTime) : FlyMotion(next)
+{
     min = *newMin;
     max = *newMax;
     speed = 1;
@@ -235,55 +266,76 @@ inline Patrol::Patrol(FlyMotion* next, FlyVec* newMin, FlyVec* newMax, s32 newTi
     dir.Set(0, 0, 0);
 }
 
-FlyMotion* Patrol::Step(Helicopter* heli) {
+FlyMotion* Patrol::Step(Helicopter* heli)
+{
     FlyVec p;
 
     p.SetTrans(GetLocal(GetPlayerBody()->list.bones[0].model));
-    if (p.GetX() * heli->models[0]->local.t[0] >= 0) {
+    if (p.GetX() * heli->models[0]->local.t[0] >= 0)
+    {
         lostTime = 60;
-    } else if (lostTime > 0) {
+    }
+    else if (lostTime > 0)
+    {
         lostTime--;
-    } else {
+    }
+    else
+    {
         return NULL;
     }
 
     Matrix* m = &heli->models[0]->local;
-    if (m->m[0][0] * (p.GetX() - m->t[0]) + m->m[1][0] * (p.GetY() - m->t[1]) + m->m[2][0] * (p.GetZ() - m->t[2]) < 0) {
+    if (m->m[0][0] * (p.GetX() - m->t[0]) + m->m[1][0] * (p.GetY() - m->t[1]) + m->m[2][0] * (p.GetZ() - m->t[2]) < 0)
+    {
         dir.vx += heli->models[0]->local.m[0][0] / speed;
         dir.vz += heli->models[0]->local.m[2][0] / speed;
         turn.vy = -2;
-    } else {
+    }
+    else
+    {
         dir.vx -= heli->models[0]->local.m[0][0] / speed;
         dir.vz -= heli->models[0]->local.m[2][0] / speed;
         turn.vy = 2;
     }
 
     s32 inside = 1;
-    if (heli->pos.X() < min.vx) {
+    if (heli->pos.X() < min.vx)
+    {
         dir.vx += 0x2000 / speed;
         inside = 0;
-    } else if (heli->pos.X() > max.vx) {
+    }
+    else if (heli->pos.X() > max.vx)
+    {
         dir.vx -= 0x2000 / speed;
         inside = 0;
     }
-    if (heli->pos.Y() < min.vy) {
+    if (heli->pos.Y() < min.vy)
+    {
         dir.vy += 0x2000 / speed;
         inside = 0;
-    } else if (heli->pos.Y() > max.vy) {
+    }
+    else if (heli->pos.Y() > max.vy)
+    {
         dir.vy -= 0x2000 / speed;
         inside = 0;
     }
-    if (heli->pos.Z() < min.vz) {
+    if (heli->pos.Z() < min.vz)
+    {
         dir.vz += 0x2000 / speed;
-    } else if (heli->pos.Z() > max.vz) {
+    }
+    else if (heli->pos.Z() > max.vz)
+    {
         dir.vz -= 0x2000 / speed;
-    } else if (inside) {
+    }
+    else if (inside)
+    {
         MATRIX* view = &heli->models[0]->unk0C;
         s32 x = view->m[0][2];
         s32 z = view->m[2][2];
         s32 length = SquareRoot12((x * x + z * z) >> 12);
 
-        if (length != 0) {
+        if (length != 0)
+        {
             x = (x << 12) / length;
             z = (z << 12) / length;
 
@@ -294,7 +346,8 @@ FlyMotion* Patrol::Step(Helicopter* heli) {
             s32 dz = other->t[2] - own->t[2];
             s32 distance = SquareRoot12((dx * dx + dz * dz) >> 12);
 
-            if (distance != 0 && (dx * x + dz * z) / distance > Cos(56)) {
+            if (distance != 0 && (dx * x + dz * z) / distance > Cos(56))
+            {
                 Vec3 from;
                 Vec3 to;
                 Matrix* m = GetLocal(heli->models[0]);
@@ -316,8 +369,10 @@ FlyMotion* Patrol::Step(Helicopter* heli) {
 
                 LineHit hit;
                 D_800CB61C->func_8007669C(0, &from, &to, &hit, &heli->collider, 0);
-                if (IsFree(&hit)) {
-                    if (gunWait <= 0) {
+                if (IsFree(&hit))
+                {
+                    if (gunWait <= 0)
+                    {
                         gunWait = 90;
                         speed = 1;
                         return new Gun(this, 60);
@@ -327,48 +382,60 @@ FlyMotion* Patrol::Step(Helicopter* heli) {
             }
         }
     }
-    if (gunWait < 8) {
+    if (gunWait < 8)
+    {
         gunWait++;
-    } else if (gunWait > 8) {
+    }
+    else if (gunWait > 8)
+    {
         gunWait--;
     }
     func_800702C4(&dir);
 
     s32 limit = GetWait();
-    if (D_800CA2E4->func_80063BD0(&heli->collider)) {
-        if (evadeWait <= 0) {
+    if (D_800CA2E4->func_80063BD0(&heli->collider))
+    {
+        if (evadeWait <= 0)
+        {
             speed = 1;
             evadeWait = limit;
             return new Evade(this, 24, 64);
         }
         evadeWait--;
-    } else if (evadeWait < limit) {
+    }
+    else if (evadeWait < limit)
+    {
         evadeWait++;
     }
-    if (speed < 16) {
+    if (speed < 16)
+    {
         speed += 2;
     }
     move.Set(dir.vx * speed >> 12, dir.vy * speed >> 12, dir.vz * speed >> 12);
-    if (time <= 0) {
+    if (time <= 0)
+    {
         return NULL;
     }
     time--;
     return this;
 }
 
-inline Evade::Evade(FlyMotion* next, s16 newSpeed, s16 newTime) : FlyMotion(next) {
+inline Evade::Evade(FlyMotion* next, s16 newSpeed, s16 newTime) : FlyMotion(next)
+{
     speed = 1;
     maxSpeed = newSpeed;
     time = newTime;
     dir.Set(0, 0, 0);
 }
 
-FlyMotion* Evade::Step(Helicopter* heli) {
+FlyMotion* Evade::Step(Helicopter* heli)
+{
     Matrix* m = &GetPlayerBody()->list.bones[0].model->local;
     Matrix33 side;
     s32 angle = 0x555;
 
-    if (m->m[0][0] * (heli->pos.X() - m->t[0]) + m->m[1][0] * (heli->pos.Y() - m->t[1]) + m->m[2][0] * (heli->pos.Z() - m->t[2]) < 0) {
+    if (m->m[0][0] * (heli->pos.X() - m->t[0]) + m->m[1][0] * (heli->pos.Y() - m->t[1]) + m->m[2][0] * (heli->pos.Z() - m->t[2]) < 0)
+    {
         angle = -0x555;
     }
     gte_SetRotMatrix(m);
@@ -377,14 +444,20 @@ FlyMotion* Evade::Step(Helicopter* heli) {
     dir.vz += side.m[2][2] / 4;
     func_800702C4(&dir);
     move.Set(dir.vx * speed >> 12, dir.vy * speed >> 12, dir.vz * speed >> 12);
-    if (time == 0) {
+    if (time == 0)
+    {
         return NULL;
     }
-    if (speed > time * 2) {
+    if (speed > time * 2)
+    {
         speed -= 2;
-    } else if (speed < maxSpeed) {
+    }
+    else if (speed < maxSpeed)
+    {
         speed += 8;
-    } else {
+    }
+    else
+    {
         speed = maxSpeed;
     }
     time--;
@@ -394,30 +467,37 @@ FlyMotion* Evade::Step(Helicopter* heli) {
 inline FlyMotion::~FlyMotion() { delete next; }
 
 /* For the derived classes. The original has no copy of it (config/inline_order.txt) */
-inline MoveTo::MoveTo(FlyMotion* next, s16 newTime) : FlyMotion(next) {
+inline MoveTo::MoveTo(FlyMotion* next, s16 newTime) : FlyMotion(next)
+{
     time = newTime;
     left = newTime;
 }
 
-inline MoveTo::MoveTo(FlyMotion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime) : FlyMotion(next) {
+inline MoveTo::MoveTo(FlyMotion* next, FlyVec* newPos, FlyVec* newRot, s32 newTime) : FlyMotion(next)
+{
     time = newTime;
     left = newTime;
     pos.Copy(newPos);
     rot.Copy(newRot);
 }
 
-FlyMotion* MoveTo::Step(Helicopter* heli) {
-    if (left <= 0) {
+FlyMotion* MoveTo::Step(Helicopter* heli)
+{
+    if (left <= 0)
+    {
         move.Set(pos.X() - heli->pos.X(), pos.vy - heli->pos.Y(), pos.vz - heli->pos.Z());
         turn.Set(rot.X() - heli->rot.X(), rot.vy - heli->rot.Y(), rot.vz - heli->rot.Z());
         return NULL;
     }
-    if (left < time) {
+    if (left < time)
+    {
         s32 t = -Cos((left << 11) / time) / 2 + 0x800;
 
         move.Set(pos.vx + (t * posWay.vx >> 12) - heli->pos.X(), pos.vy + (t * posWay.vy >> 12) - heli->pos.Y(), pos.vz + (t * posWay.vz >> 12) - heli->pos.Z());
         turn.Set(rot.vx + (t * rotWay.vx >> 12) - heli->rot.X(), rot.vy + (t * rotWay.vy >> 12) - heli->rot.Y(), rot.vz + (t * rotWay.vz >> 12) - heli->rot.Z());
-    } else {
+    }
+    else
+    {
         posWay.Sub(&heli->pos, &pos);
         rotWay.Sub(&heli->rot, &rot);
         move.Set(0, 0, 0);
@@ -427,7 +507,8 @@ FlyMotion* MoveTo::Step(Helicopter* heli) {
     return this;
 }
 
-Gun::Gun(FlyMotion* next, s16 newTime) : FlyMotion(next) {
+Gun::Gun(FlyMotion* next, s16 newTime) : FlyMotion(next)
+{
     time = newTime;
     glow = new GlowNode;
     glow->flags &= ~1;
@@ -438,17 +519,22 @@ Gun::Gun(FlyMotion* next, s16 newTime) : FlyMotion(next) {
     glow->model->unk08 &= ~1;
 }
 
-FlyMotion* Gun::Step(Helicopter* heli) {
-    if ((time & 3) == 0) {
+FlyMotion* Gun::Step(Helicopter* heli)
+{
+    if ((time & 3) == 0)
+    {
         new Flash(heli, 0, &muzzles[0], 0);
         new Flash(heli, 0, &muzzles[1], 0);
         D_800CA2E4->func_80064020(0x1A9, 0x800);
     }
-    if (glow->flags & 1) {
+    if (glow->flags & 1)
+    {
         s32 size = (time & 3) + 1;
 
         glow->color.Set(size << 10, size * 0x380, size * 0x380);
-    } else {
+    }
+    else
+    {
         glow->flags |= 1;
         glow->model->func_8004F2E0(heli->models[0]);
         glow->model->local.SetTrans(0, 0, 400);
@@ -468,22 +554,28 @@ FlyMotion* Gun::Step(Helicopter* heli) {
     to.x = x;
     to.y = y;
     to.z = z;
-    if (from.x < to.x) {
+    if (from.x < to.x)
+    {
         to.x += (time - 15) * 2;
-    } else {
+    }
+    else
+    {
         to.x -= (time - 15) * 2;
     }
 
     LineHit hit;
     D_800CB61C->func_8007669C(0, &from, &to, &hit, &heli->collider, 1);
     ColliderBase* other = hit.unk24;
-    if (other != NULL) {
-        if (other->kind == 0) {
+    if (other != NULL)
+    {
+        if (other->kind == 0)
+        {
             Vec3 p = *(Vec3*)heli->models[0]->local.t;
 
             func_800787B8(&other->unk30, 0x23, p, 0, -1, 0, 0x100);
         }
-        if ((time & 3) == 0) {
+        if ((time & 3) == 0)
+        {
             Vec3 p = hit.pos;
 
             new Effect(D_800CA374, 0x35, 0, 0x91, 0, 0, p);
@@ -502,17 +594,22 @@ FlyMotion* Gun::Step(Helicopter* heli) {
     gte_rtirtr();
     gte_stlvnl(&muzzles[1]);
 
-    if (time <= 0) {
-        if (D_800CA2E4->func_80063BD0(&heli->collider)) {
+    if (time <= 0)
+    {
+        if (D_800CA2E4->func_80063BD0(&heli->collider))
+        {
             FlyVec p;
             FlyVec r;
 
-            if (heli->pos.X() > 0) {
+            if (heli->pos.X() > 0)
+            {
                 p.Set(-600, -1400, -200);
                 r.vx = -0x5B;
                 r.vy = 0x71;
                 r.vz = 0x5B;
-            } else {
+            }
+            else
+            {
                 p.Set(1200, -1600, -600);
                 r.vx = -0x5B;
                 r.vy = -0x71;
@@ -534,12 +631,17 @@ FlyMotion* Gun::Step(Helicopter* heli) {
 
 inline Hit::Hit(FlyMotion* next, s16 time) : MoveTo(next, time) {}
 
-FlyMotion* Hit::Step(Helicopter* heli) {
-    if (time <= left) {
-        if (heli->pos.X() < 0) {
+FlyMotion* Hit::Step(Helicopter* heli)
+{
+    if (time <= left)
+    {
+        if (heli->pos.X() < 0)
+        {
             pos.Set(-1200, heli->pos.Y() + 200, heli->pos.Z() - 3200);
             rot.Set(-0x71, 0, -0x155);
-        } else {
+        }
+        else
+        {
             pos.Set(1600, heli->pos.Y() + 200, heli->pos.Z() - 3200);
             rot.Set(-0x71, 0, 0x155);
         }
@@ -554,7 +656,8 @@ FlyMotion* Hit::Step(Helicopter* heli) {
     move.Set(pos.vx + (t * posWay.vx >> 12) - heli->pos.X(), pos.vy + (t * posWay.vy >> 12) - heli->pos.Y(), pos.vz + (t * posWay.vz >> 12) - heli->pos.Z());
     t = 0x1000 - Cos((left << 10) / time);
     turn.Set(Sin(t) >> 9, 0, Sin(t) >> 8);
-    if (left <= 0) {
+    if (left <= 0)
+    {
         turn.Set(startRot.X() - heli->rot.X(), startRot.vy - heli->rot.Y(), startRot.vz - heli->rot.Z());
         return NULL;
     }
@@ -564,8 +667,10 @@ FlyMotion* Hit::Step(Helicopter* heli) {
 
 inline Crash::Crash(FlyMotion* next, s16 time) : MoveTo(next, time) {}
 
-FlyMotion* Crash::Step(Helicopter* heli) {
-    if (time <= left) {
+FlyMotion* Crash::Step(Helicopter* heli)
+{
+    if (time <= left)
+    {
         pos.Set(0, -600, 4000);
         rot.Set(-0x5B, -0x555, -0x2AA);
         posWay.Sub(&heli->pos, &pos);
@@ -575,13 +680,17 @@ FlyMotion* Crash::Step(Helicopter* heli) {
     s32 t = -Cos((left << 11) / time) / 2 + 0x800;
     move.Set(pos.vx + (t * posWay.vx >> 12) - heli->pos.X(), pos.vy + (t * posWay.vy >> 12) - heli->pos.Y(), pos.vz + (t * posWay.vz >> 12) - heli->pos.Z());
     turn.Set(rot.vx + (t * rotWay.vx >> 12) - heli->rot.X(), rot.vy + (t * rotWay.vy >> 12) - heli->rot.Y(), rot.vz + (t * rotWay.vz >> 12) - heli->rot.Z());
-    if ((left & 15) == 0) {
+    if ((left & 15) == 0)
+    {
         new Effect(heli->GetParent(), 0x30, 0, heli->GetId(), 0, 0, *(Vec3*)heli->models[0]->local.t);
         D_800C8978->func_80040210(6);
     }
-    if (left < 19) {
+    if (left < 19)
+    {
         heli->flags |= 8;
-    } else {
+    }
+    else
+    {
         left--;
     }
     return this;
@@ -589,21 +698,30 @@ FlyMotion* Crash::Step(Helicopter* heli) {
 
 inline Attack::Attack(FlyMotion* next) : FlyMotion(next) { time = 0; }
 
-FlyMotion* Attack::Step(Helicopter* heli) {
-    if (time == 10) {
+FlyMotion* Attack::Step(Helicopter* heli)
+{
+    if (time == 10)
+    {
         new Missile(heli->GetParent(), 0, heli->models[0], 560, 120, 380, 190, -400, 3100, 60);
-    } else if (time == 20) {
+    }
+    else if (time == 20)
+    {
         new Missile(heli->GetParent(), 0, heli->models[0], -560, 120, 380, -190, -400, 3100, 60);
-    } else if (time == 30) {
+    }
+    else if (time == 30)
+    {
         new Missile(heli->GetParent(), 0, heli->models[0], 400, 120, 380, -190, -400, 3100, 60);
-    } else if (time == 40) {
+    }
+    else if (time == 40)
+    {
         new Missile(heli->GetParent(), 0, heli->models[0], -400, 120, 380, 0, -330, 3390, 60);
     }
     time++;
     return this;
 }
 
-Missile::Missile(Task* parent, s32 id, Model* base, s32 x, s32 y, s32 z, s32 goalX, s32 goalY, s32 goalZ, s32 newTime) : Task(parent, id, 2) {
+Missile::Missile(Task* parent, s32 id, Model* base, s32 x, s32 y, s32 z, s32 goalX, s32 goalY, s32 goalZ, s32 newTime) : Task(parent, id, 2)
+{
     time = newTime;
     left = newTime;
     Create(model);
@@ -620,41 +738,52 @@ Missile::Missile(Task* parent, s32 id, Model* base, s32 x, s32 y, s32 z, s32 goa
     object.resource.func_80031C04(D_800C7664, 0x1453000F);
 }
 
-s32 Missile::Update() {
-    if (left == time - 2) {
+s32 Missile::Update()
+{
+    if (left == time - 2)
+    {
         D_800CA2E4->func_80063E4C(0x1A9, &voice, 0, (Vec3*)model->local.t, 0);
         SetVolume(&voice, &model->unk0C, 12000, 3000, 0x400);
     }
 
     s32 t = Sin((left << 10) / time);
     model->local.SetTrans(goal.vx + (t * way.vx >> 12), goal.vy + (t * way.vy >> 12), goal.vz + (t * way.vz >> 12));
-    if ((left & 1) == 0) {
+    if ((left & 1) == 0)
+    {
         new Effect(GetParent(), 0x31, 0, GetId(), 0, 0, *(Vec3*)model->local.t);
     }
-    if (--left == 0) {
+    if (--left == 0)
+    {
         new Effect(GetParent(), 0x30, 0, GetId(), 0, 0, *(Vec3*)model->local.t);
         return 2;
     }
     return 0;
 }
 
-void SetVolume(Voice* voice, MATRIX* m, s32 far, s32 near, s32 min) {
+void SetVolume(Voice* voice, MATRIX* m, s32 far, s32 near, s32 min)
+{
     s32 x = m->t[0];
     s32 y = m->t[1];
     s32 z = m->t[2];
     s32 distance = SquareRoot12((x * x + y * y + z * z) >> 12);
     s32 volume;
 
-    if (distance < near) {
+    if (distance < near)
+    {
         volume = 0x1000;
-    } else if (distance > far) {
+    }
+    else if (distance > far)
+    {
         volume = 0;
-    } else {
+    }
+    else
+    {
         volume = ((far + near - distance) << 12) / (far - near);
     }
     volume = volume * (0x1000 - min) >> 12;
     distance = SquareRoot12((x * x + z * z) >> 12);
-    if (distance > 0) {
+    if (distance > 0)
+    {
         s32 side = (x << 12) / distance;
         s32 left = 0x1000 - side;
         s32 right = side;
@@ -667,7 +796,9 @@ void SetVolume(Voice* voice, MATRIX* m, s32 far, s32 near, s32 min) {
         right += min;
 
         func_80039FC0(voice->no, (s16)left, (s16)right);
-    } else {
+    }
+    else
+    {
         func_80039FC0(voice->no, 0x1000, 0x1000);
     }
 }

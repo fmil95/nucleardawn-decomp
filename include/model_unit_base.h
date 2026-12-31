@@ -3,11 +3,12 @@
 
 #pragma interface
 
-#include "z_table.h"
+#include "main/z_table.h"
 #include "material.h"
 
 /* The start of a polygon in the file */
-struct FaceHead {
+struct FaceHead
+{
     u16 kind;
     u8 size; /* in words */
     u8 material;
@@ -15,7 +16,8 @@ struct FaceHead {
 };
 
 /* Some polygons of a model, all of the same kind */
-class PSxModelUnit {
+class PSxModelUnit
+{
 public:
     PSxModelUnit* next;
     s32 count;
@@ -23,8 +25,10 @@ public:
     PSxModelUnit(const FaceHead* faces, s32 max); /* takes the first ones, up to another kind */
     void* operator new(size_t size) { return malloc3(size); }
     void* operator new(size_t size, void* place) { return place; }
-    void operator delete(void* ptr) {
-        if (ptr != NULL) {
+    void operator delete(void* ptr)
+    {
+        if (ptr != NULL)
+        {
             free3(ptr);
         }
     }

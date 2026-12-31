@@ -10,19 +10,22 @@
 #include <libgte.h>
 #include <libgpu.h>
 
-extern "C" {
+extern "C"
+{
 void* malloc3(u32 size);
 void free3(void* ptr);
 void func_8003A098(s32 voice);
 int rand(void);
 }
 
-struct Vec3 {
+struct Vec3
+{
     s32 x, y, z;
 
     Vec3* GetPtr() const { return (Vec3*)this; }
 
-    void Set(s32 nx, s32 ny, s32 nz) {
+    void Set(s32 nx, s32 ny, s32 nz)
+    {
         x = nx;
         y = ny;
         z = nz;
@@ -32,7 +35,8 @@ struct Vec3 {
     void SetX(const s32& n) { x = n; }
     void SetZ(const s32& n) { z = n; }
 
-    void Set(const Vec3* v) {
+    void Set(const Vec3* v)
+    {
         x = v->x;
         y = v->y;
         z = v->z;
@@ -40,20 +44,23 @@ struct Vec3 {
 
     void Set(const struct ShortPos* v);
 
-    void Sub(const Vec3* a, const Vec3* b) {
+    void Sub(const Vec3* a, const Vec3* b)
+    {
         x = a->x - b->x;
         y = a->y - b->y;
         z = a->z - b->z;
     }
 
-    void Copy(const long* v) {
+    void Copy(const long* v)
+    {
         x = v[0];
         y = v[1];
         z = v[2];
     }
 };
 
-struct ShortPos {
+struct ShortPos
+{
     s16 x, y, z, w;
 
     s16 GetX() const { return x; }
@@ -61,14 +68,17 @@ struct ShortPos {
     s16 GetZ() const { return z; }
 };
 
-inline void Vec3::Set(const ShortPos* v) {
+inline void Vec3::Set(const ShortPos* v)
+{
     x = v->x;
     y = v->y;
     z = v->z;
 }
 
-struct LVec : public VECTOR {
-    void Set(s32 nx, s32 ny, s32 nz) {
+struct LVec : public VECTOR
+{
+    void Set(s32 nx, s32 ny, s32 nz)
+    {
         vx = nx;
         vy = ny;
         vz = nz;
@@ -77,21 +87,25 @@ struct LVec : public VECTOR {
 
 struct SVec;
 
-struct Matrix : public MATRIX {
-    void Identity() {
+struct Matrix : public MATRIX
+{
+    void Identity()
+    {
         s32* w = (s32*)this;
         w[1] = w[3] = 0;
         w[0] = w[2] = w[4] = 0x1000;
         t[0] = t[1] = t[2] = 0;
     }
 
-    void SetTrans(s32 x, s32 y, s32 z) {
+    void SetTrans(s32 x, s32 y, s32 z)
+    {
         t[0] = x;
         t[1] = y;
         t[2] = z;
     }
 
-    void ResetRot() {
+    void ResetRot()
+    {
         s32* w = (s32*)this;
         w[1] = w[3] = 0;
         w[0] = w[2] = w[4] = 0x1000;
@@ -99,13 +113,15 @@ struct Matrix : public MATRIX {
 
     void SetTrans(Vec3* pos) { SetTrans(pos->x, pos->y, pos->z); }
     void SetTrans(const Vec3& pos) { SetTrans(pos.GetPtr()); }
-    void GetTrans(Vec3* out) {
+    void GetTrans(Vec3* out)
+    {
         out->x = t[0];
         out->y = t[1];
         out->z = t[2];
     }
     void SetRot(SVec* rot);
-    void Copy(const Matrix* m) {
+    void Copy(const Matrix* m)
+    {
         s32* to = (s32*)this;
         const s32* from = (const s32*)m;
 
@@ -119,57 +135,68 @@ struct Matrix : public MATRIX {
 };
 
 /* MATRIX without the translation */
-struct Matrix33 {
+struct Matrix33
+{
     s16 m[3][3];
 
     void SetRot(SVec* rot);
 };
 
 /* Directions of three lights */
-struct LightMatrix {
+struct LightMatrix
+{
     s16 m[3][3];
     s16 pad;
 
-    LightMatrix() {
+    LightMatrix()
+    {
         s32* w = (s32*)this;
         w[1] = w[3] = 0;
         w[0] = w[2] = w[4] = 0x1000;
     }
-    void Clear(s32 i) {
+    void Clear(s32 i)
+    {
         m[i][0] = 0;
         m[i][1] = 0;
         m[i][2] = 0;
     }
-    void Set(s32 i, const SVECTOR* v) {
+    void Set(s32 i, const SVECTOR* v)
+    {
         m[i][0] = v->vx;
         m[i][1] = v->vy;
         m[i][2] = v->vz;
     }
 };
 
-struct SVec2 {
+struct SVec2
+{
     s16 x, y;
 
     void Set(s32 nx, s32 ny) { x = nx; y = ny; }
     s32 GetY() const { return y; }
 };
 
-struct SVec : public SVECTOR {
-    void Set(s16 nx, s16 ny, s16 nz) {
+struct SVec : public SVECTOR
+{
+    void Set(s16 nx, s16 ny, s16 nz)
+    {
         vx = nx;
         vy = ny;
         vz = nz;
     }
-    void SetAngles(s32 nx, s32 ny, s32 nz) {
+    void SetAngles(s32 nx, s32 ny, s32 nz)
+    {
         vx = nx;
         vy = ny;
         vz = nz;
     }
-    void Set(Vec3* v) {
+    void Set(Vec3* v)
+    {
         vz = v->z;
         *(s32*)&vx = (u16)v->x | (v->y << 16);
     }
-    void Copy(const SVec* v) {
+    void Copy(const SVec* v)
+    {
         vz = v->vz;
         *(s32*)&vx = *(s32*)&v->vx;
     }
@@ -182,15 +209,17 @@ struct SVec : public SVECTOR {
 
 /* ---- lists ---- */
 
-#include "link.h"
-#include "tree.h"
+#include "main/link.h"
+#include "main/tree.h"
 
-class Link : public LinkBase {
+class Link : public LinkBase
+{
 public:
     void* owner;
 
     Link();
-    Link(void* newOwner) {
+    Link(void* newOwner)
+    {
         prev = this;
         next = this;
         owner = newOwner;
@@ -201,66 +230,7 @@ public:
 
 /* ---- reference counting ---- */
 
-class RefObj {
-public:
-    s32 refCount;
-
-    RefObj() { refCount = 0; }
-    void* operator new(size_t size) { return malloc3(size); }
-    void operator delete(void* ptr) {
-        if (ptr != NULL) {
-            free3(ptr);
-        }
-    }
-    virtual ~RefObj() {}
-};
-
-/* Smart pointer to a RefObj. The code is shared by all pointer types, so it
- * is instantiated for the base class only. */
-template <class T>
-class RefPtr {
-public:
-    T* ptr;
-
-    void* operator new[](size_t size) { return malloc3(size); }
-    void operator delete[](void* ptr) {
-        if (ptr != NULL) {
-            free3(ptr);
-        }
-    }
-    RefPtr() { ptr = NULL; }
-    ~RefPtr() { Release(); }
-
-    void Assign(T* p);
-    void Release();
-    void Clear() {
-        if (ptr != NULL) {
-            if (--ptr->refCount == 0) {
-                delete ptr;
-            }
-            ptr = NULL;
-        }
-    }
-};
-
-template <class T>
-class Ref : public RefPtr<RefObj> {
-public:
-    Ref() {}
-    Ref(T* p) { Assign(p); }
-
-    T* operator->() { return (T*)ptr; }
-    operator T*() { return (T*)ptr; }
-
-    void operator=(T* p) {
-        if (p != NULL) {
-            Assign(p);
-        }
-    }
-
-    void operator=(const Ref<T>& other) { Assign(other.ptr); }
-    void Create() { *this = new T; }
-};
+#include "main/ref_ptr.h"
 
 /* ---- resources ---- */
 
@@ -273,55 +243,15 @@ class ZTable;
 /* Draw a model; without materials: the ones of the file */
 extern "C" void func_80046D5C(ModelData* model, ZTable* ot, s32 pri, const Material* materials);
 
-
 #include "model_data.h"
 
-typedef ResourceList<ModelData> ModelFile;
-
-class ResourceTable : public ModelFile {
-public:
-    ResourceTable();
-    ~ResourceTable();
-    ModelFile* func_8003183C(void* data); /* add */
-    ModelFile* func_80031D18(ModelFile* file); /* remove */
-    ModelFile* func_80031CF8(u32 id);                       /* find */
-    void* operator new(size_t size) { return malloc3(size); }
-    void operator delete(void* ptr);
-};
-
-extern ResourceTable* D_800C7664;
-
-class Resource : public ResourceRef<ModelData> {
-public:
-    Material* materials; /* own copy, NULL: the ones of the file */
-
-    Resource();
-    Resource(Material* newMaterials) { materials = newMaterials; }
-    ~Resource();
-    ModelFile* func_80031C04(ModelFile* table, u32 id); /* load */
-    ModelFile* func_80031BB4(ModelFile* table); /* free */
-    s32 func_80031B10();                           /* copy the colors: they can be changed */
-    void Load(u32 id) { func_80031C04(D_800C7664, id); }
-    ModelFile* Free() { return func_80031BB4(D_800C7664); }
-    ModelData* GetModel();
-    void SetColor(s32 part, u8 r, u8 g, u8 b) {
-        if (materials != NULL) {
-            ((u8*)materials)[part * 8] = r;
-            ((u8*)materials)[part * 8 + 1] = g;
-            ((u8*)materials)[part * 8 + 2] = b;
-        }
-    }
-    void Draw(void* ot, s32 pri) {
-        if (info != NULL) {
-            func_80046D5C(info, (ZTable*)ot, pri, materials);
-        }
-    }
-};
+#include "main/resource.h"
 
 /* ---- models ---- */
 
 /* Place in the tree of models */
-class ModelLink {
+class ModelLink
+{
 public:
     ChainNode node;
     class Model* owner;
@@ -329,7 +259,8 @@ public:
     ModelLink(class Model* newOwner) { owner = newOwner; }
 };
 
-class Model : public RefObj {
+class Model : public RefObj
+{
 public:
     s32 unk08;
     Matrix unk0C;
@@ -346,7 +277,8 @@ public:
 inline Matrix* GetLocal(Model* model) { return &model->local; }
 inline Model* GetOwner(ModelLink* link) { return link->owner; }
 
-inline Model* GetParent(Model* model) {
+inline Model* GetParent(Model* model)
+{
     ModelLink* parent = (ModelLink*)model->link.node.parent;
 
     return parent != NULL ? GetOwner(parent) : NULL;
@@ -356,7 +288,8 @@ inline Model* GetParent(Model* model) {
 
 class DrawObj;
 
-struct ObjList {
+struct ObjList
+{
     u8 unk00[8];
     u16 unk08;
     u16 flags;
@@ -369,7 +302,8 @@ struct ObjList {
     void func_80032024(DrawObj* obj); /* insert */
 };
 
-class DrawObj : public Link {
+class DrawObj : public Link
+{
 public:
     Resource resource;
     Ref<Model> model;
@@ -379,8 +313,10 @@ public:
 
     DrawObj();
     void* operator new[](size_t size) { return malloc3(size); }
-    void operator delete[](void* ptr) {
-        if (ptr != NULL) {
+    void operator delete[](void* ptr)
+    {
+        if (ptr != NULL)
+        {
             free3(ptr);
         }
     }
@@ -393,7 +329,8 @@ public:
 };
 
 template <class T>
-struct List {
+struct List
+{
     Link glows;
     Link link;
 
@@ -402,22 +339,25 @@ struct List {
 };
 
 template <class T>
-void List<T>::Add(T* node) {
+void List<T>::Add(T* node)
+{
     link.func_80044FE8(node);
 }
 
 template <class T>
-void List<T>::AddGlow(T* node) {
+void List<T>::AddGlow(T* node)
+{
     glows.func_80044FE8(node);
 }
 
 /* ---- tasks ---- */
 
-#include "task.h"
+#include "main/task.h"
 
 /* ---- matrices ---- */
 
-extern "C" {
+extern "C"
+{
 void func_8002FBF8(MATRIX* m); /* multiply to the GTE matrix */
 void func_80045F20(MATRIX* m); /* store the GTE matrix */
 void func_80045FDC(MATRIX* m, s32 angle); /* rotate z */
@@ -437,34 +377,51 @@ inline void Matrix::SetRot(SVec* rot) { func_80045694(this, rot->vx, rot->vy, ro
 /* Sine table, 0 to 90 degrees */
 extern s16 D_800C8C08[];
 
-inline s32 Sin(s32 angle) {
+inline s32 Sin(s32 angle)
+{
     angle &= 0xFFF;
-    if (angle <= 0x400) {
+    if (angle <= 0x400)
+    {
         return D_800C8C08[angle];
-    } else if (angle <= 0x800) {
+    }
+    else if (angle <= 0x800)
+    {
         return D_800C8C08[0x800 - angle];
-    } else if (angle <= 0xC00) {
+    }
+    else if (angle <= 0xC00)
+    {
         return -D_800C8C08[angle - 0x800];
-    } else {
+    }
+    else
+    {
         return -D_800C8C08[0x1000 - angle];
     }
 }
 
-inline s32 Cos(s32 angle) {
+inline s32 Cos(s32 angle)
+{
     angle &= 0xFFF;
-    if (angle <= 0x400) {
+    if (angle <= 0x400)
+    {
         return D_800C8C08[0x400 - angle];
-    } else if (angle <= 0x800) {
+    }
+    else if (angle <= 0x800)
+    {
         return -D_800C8C08[angle - 0x400];
-    } else if (angle <= 0xC00) {
+    }
+    else if (angle <= 0xC00)
+    {
         return -D_800C8C08[0xC00 - angle];
-    } else {
+    }
+    else
+    {
         return D_800C8C08[angle - 0xC00];
     }
 }
 
 /* Moves a position along the ground */
-inline void Move(Vec3* pos, s16 angle, s32 distance) {
+inline void Move(Vec3* pos, s16 angle, s32 distance)
+{
     pos->x += Sin(angle) * distance >> 12;
     pos->z += Cos(angle) * distance >> 12;
 }
@@ -473,29 +430,10 @@ inline void Move(Vec3* pos, s16 angle, s32 distance) {
 
 class Collider;
 
-/* Attack a collider was hit with */
-struct HitInfo {
-    s8 wasHit;
-    s8 range;     /* 4: normal */
-    s16 weapon;
-    s16 damage;
-    s16 angle;    /* where it came from */
-    Vec3 place;   /* of the attacker */
-    s32 part;     /* that was hit, -1: any */
-    Vec3* pos;    /* of the collider */
-    s16* area;
-
-    HitInfo();    /* func_80078CA4 */
-    void SetOwner(Vec3* newPos, s16* newArea) {
-        pos = newPos;
-        area = newArea;
-    }
-    s32 GetRange() { return range; }
-    s32 GetDamage() { return damage; }
-};
-
+#include "main/hit_info.h"
 /* Voices of a sound that follows an object */
-struct Voice {
+struct Voice
+{
     s16 no; /* -1: none */
     s16 unk02;
 
@@ -505,9 +443,10 @@ struct Voice {
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-#include "collider.h"
+#include "main/collider.h"
 
-struct Player {
+struct Player
+{
     u8 unk00[0x24];
     s16 motion;
     u8 unk26[0x16];
@@ -521,7 +460,8 @@ struct Player {
     u8 unk6C[0xC];
     Collider collider;
     u8 unkD0[0xB0];
-    struct {
+    struct
+    {
         u8 unk00[0xA];
         s16 unk0A;
     }* unk180;
@@ -550,15 +490,18 @@ struct Player {
     u8 unk218[0x30];
     s8 unk248;
     u8 unk249[7];
-    struct {
+    struct
+    {
         u8 unk00[0x1C];
         u8 state;
 
-        s32 IsVisible() {
+        s32 IsVisible()
+        {
             u8 n = state;
             s32 result = 0;
 
-            if (n != 0) {
+            if (n != 0)
+            {
                 result = n != 1;
             }
             return result;
@@ -579,7 +522,8 @@ struct Player {
 };
 
 /* A place for the camera in the current part of the area */
-struct CameraSpot {
+struct CameraSpot
+{
     s8 sector; /* -1: none */
     s8 zoom;
 };
@@ -590,12 +534,14 @@ struct FoundList;
 extern "C" void func_80076510(FoundList* list); /* clear */
 
 /* Colliders that were found around a place: found_list.h */
-struct FoundList {
+struct FoundList
+{
     s32 count;
     FoundCollider* first;
     FoundCollider* last;
 
-    FoundList() {
+    FoundList()
+    {
         count = 0;
         last = NULL;
         first = NULL;
@@ -604,7 +550,8 @@ struct FoundList {
 };
 
 /* Runs the script of a stage; its error messages call it "Scenario" */
-class Scenario {
+class Scenario
+{
 public:
     u32 unk00;
     Task* unk04;
@@ -700,15 +647,19 @@ public:
     void* unk284[2];
     u8 unk28C[0x18];
     class TravelText* unk2A4;
-    struct OutsideView {
+    struct OutsideView
+    {
         u8 unk00[0x58];
-        struct {
+        struct
+        {
             u8 unk00[0x10];
             u32 flags;
             u8 unk14[0x1C];
-            struct {
+            struct
+            {
                 u8 unk00[0x16C];
-                struct {
+                struct
+                {
                     u8 unk00[0x18];
                     Model* model;
                 }* unk16C;
@@ -751,8 +702,10 @@ public:
     Scenario(Task* parent, s32 id, s32 isDemo); /* func_8005911C */
     ~Scenario();                               /* func_8005952C */
     void* operator new(size_t size) { return malloc3(size); }
-    void operator delete(void* ptr) {
-        if (ptr != NULL) {
+    void operator delete(void* ptr)
+    {
+        if (ptr != NULL)
+        {
             free3(ptr);
         }
     }
@@ -971,7 +924,8 @@ public:
     void func_80069DA4();
     void func_8006A6B0();
     void func_8006A6B8();
-    void SetCamera(s32 area, Matrix* m) {
+    void SetCamera(s32 area, Matrix* m)
+    {
         cameraArea = area;
         camera.Copy(m);
     }
@@ -1113,18 +1067,21 @@ inline s32 IsStepMain() { return D_800CA2E4->mode == 1 || (D_800CA2E4->event == 
 inline s32 IsCommand(s32 n) { return D_800CA2E4->func_800643C8() == n; }
 inline s32 GetLevel() { return D_800CA2E4->func_80064A50(); } /* difficulty */
 /* unk1D4 of the player */
-struct PlayerFlags {
+struct PlayerFlags
+{
     u8 unk0;
     u8 isLocked : 1;
     u8 unk1 : 6;
     u8 isLastShot : 1; /* it has to reload */
 };
 
-inline s32 CanLockPlayer() {
+inline s32 CanLockPlayer()
+{
     s32 result = 0;
     Player* player = D_800CA2E4->unk260;
 
-    if (player->unk1D0 == 3 && !((PlayerFlags*)&player->unk1D4)->isLocked) {
+    if (player->unk1D0 == 3 && !((PlayerFlags*)&player->unk1D4)->isLocked)
+    {
         result = 1;
     }
     return result;
@@ -1134,62 +1091,19 @@ inline s32 IsAction(s32 n) { return D_800CA2E4->func_8006676C(n, -1, -1, -1); }
 
 /* ---- game flags ---- */
 
-#include "flag_table.h"
+#include "main/flag_table.h"
 
 /* ---- textures ---- */
 
-struct TextureInfo {
-    u8 mode; /* 0: 4 bit, 1: 8 bit, 2: 16 bit */
-    u16 clut;
-    u16 tpage;
-    u8 u, v;
-    s16 w, h;
-
-    s32 GetWidth();
-    s32 GetHeight();
-    /* Place in the video memory */
-    s32 GetX() { return (u >> (2 - mode)) + ((tpage << 6) & 0x3FF); }
-    s32 GetY() { return v + ((tpage << 4) & 0x100); }
-};
-
-typedef ResourceList<TextureInfo> TextureFile;
-
-class TextureTable : public TextureFile {
-public:
-    TextureTable();
-    ~TextureTable();
-    void* operator new(size_t size) { return malloc3(size); }
-    void operator delete(void* ptr) {
-        if (ptr != NULL) {
-            free3(ptr);
-        }
-    }
-    TextureFile* func_8002F164(TextureFile* file); /* remove */
-    TextureFile* func_8002F184(u32 id);                          /* the same */
-    /* Add; the pictures in the format of the SDK, with "EOF" behind, go to the video memory */
-    TextureFile* func_8002F1A4(void* data, u32* pictures);
-};
-
-extern TextureTable* D_800C765C;
-
-class Texture : public ResourceRef<TextureInfo> {
-public:
-    Texture();
-    ~Texture();
-    TextureFile* func_8002F074(TextureFile* table, u32 id); /* load */
-    TextureFile* func_8002F054(TextureFile* table);         /* free */
-    s16 GetWidth() { return info->w << (2 - info->mode); }
-    s16 GetHeight() { return info->h; }
-    s32 GetClut() { return info->clut; }
-    s32 GetClut(s32 no) { return info->clut + (no << 6); }
-    void Load(u32 id) { func_8002F074(D_800C765C, id); }
-};
+#include "main/texture.h"
 
 /* ---- primitives ---- */
 
-class PolyFT4 : public POLY_FT4 {
+class PolyFT4 : public POLY_FT4
+{
 public:
-    void Init(u8 newCode, u32 len) {
+    void Init(u8 newCode, u32 len)
+    {
         *(u32*)&tag = (len << 24) | 0xFFFFFF;
         code = newCode;
     }
@@ -1211,7 +1125,8 @@ public:
 };
 
 /* Double buffered ordering table */
-class OrderTableBase {
+class OrderTableBase
+{
 public:
     u8 unk00[0xA];
     u16 buffer;
@@ -1219,7 +1134,8 @@ public:
     virtual ~OrderTableBase();
 };
 
-class OrderTable : public OrderTableBase {
+class OrderTable : public OrderTableBase
+{
 public:
     s32 unk10[3];
     u32* ot[2];
@@ -1234,27 +1150,9 @@ public:
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-/* Position and lens of the camera of a world */
-struct ViewPoint : public Matrix {
-    SVec sides[4];  /* normals of the planes at the sides of the view */
-    Vec3 min;       /* box around the part of the world that is visible */
-    Vec3 max;
-    Vec3 middle;    /* the positions are relative to it */
-    Vec3 pos;
-    s32 left;       /* sides at the far plane */
-    s32 top;
-    s32 right;
-    s32 bottom;
-    u16 nearZ;
-    u16 farZ;
-    u32 distance;
-
-    ViewPoint();
-    void func_8004D644(u32 zoom, u32 distance, s32 nearZ, s32 farZ); /* lens */
-    void SetZoom(s32 zoom) { func_8004D644(zoom, distance, nearZ, farZ); }
-};
-
-struct World {
+#include "main/view_point.h"
+struct World
+{
     u8 unk00[0x1C];
     Model* camera;
     ObjList objects;
@@ -1274,7 +1172,7 @@ struct World {
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-#include "vibrator.h"
+#include "main/vibrator.h"
 
 extern World* D_800C8004;
 
@@ -1287,31 +1185,34 @@ inline OrderTable* GetScreenTable() { return &D_800C8004->table; }
 
 /* ---- files and disc ---- */
 
-#include "disc_drive.h"
-#include "file_loader.h"
+#include "main/disc_drive.h"
+#include "main/file_loader.h"
 
 /* ---- debugging ---- */
 
-#include "debug_printer.h"
+#include "main/debug_printer.h"
 
 /* It prints nothing in this version */
 inline void PrintDebug(s32, const char*, ...) {}
 
 /* ---- pads ---- */
 
-#include "pads.h"
+#include "main/pads.h"
 
-inline void DrawModel(void* ot, Resource* model, s32 pri) {
-    if (model->info != NULL) {
+inline void DrawModel(void* ot, Resource* model, s32 pri)
+{
+    if (model->info != NULL)
+    {
         func_80046D5C(model->info, (ZTable*)ot, pri, model->materials);
     }
 }
 
-#include "screen.h"
+#include "main/screen.h"
 #include "flat_poly.h"
-#include "play_camera.h"
+#include "main/camera.h"
 
-inline void GetCameraPos(Vec3* out) {
+inline void GetCameraPos(Vec3* out)
+{
     PlayCamera* camera = D_800CC5FC;
 
     out->x = camera->pos.x;
@@ -1319,11 +1220,12 @@ inline void GetCameraPos(Vec3* out) {
     out->z = camera->pos.z;
 }
 inline void GetCameraAngles(SVec* out) { out->Copy(&D_800CC5FC->rot); }
-#include "main_program.h"
+#include "main/main_program.h"
 
 /* ---- collision ---- */
 
-struct Cylinder {
+struct Cylinder
+{
     Vec3 pos;
     s16 radius;
     s16 height;
@@ -1332,7 +1234,8 @@ struct Cylinder {
 class BoxPlatform;
 
 /* Nearest thing on a line */
-struct LineHit {
+struct LineHit
+{
     s32 distance;
     s16 unk04;
     s16 unk06;
@@ -1344,7 +1247,8 @@ struct LineHit {
     ColliderBase* unk24;
     s32 unk28;
 
-    void Reset() {
+    void Reset()
+    {
         unk08 = 0;
         unk10 = 0;
         unk14 = 0;
@@ -1353,20 +1257,24 @@ struct LineHit {
         unk04 = -1;
         unk06 = -1;
     }
-    void Clear() {
+    void Clear()
+    {
         Reset();
         unk28 = 0;
         unk24 = NULL;
     }
-    LineHit() {
+    LineHit()
+    {
         Reset();
         Clear();
     }
     s32 GetKind() { return unk24 != NULL ? unk24->kind : -1; } /* -1: nothing */
-    s32 IsKind(s32 n) {
+    s32 IsKind(s32 n)
+    {
         s32 result = 0;
 
-        if (unk24 != NULL) {
+        if (unk24 != NULL)
+        {
             result = unk24->kind == n;
         }
         return result;
@@ -1374,18 +1282,27 @@ struct LineHit {
 };
 
 /* Model of an area */
-class ModelRef {
+class ModelRef
+{
 public:
     Model* ptr;
 
     ModelRef() { ptr = NULL; }
     ~ModelRef() { Release(); }
     void Release(); /* func_80077BE0 */
+    void Set(Model* p)
+    {
+        if (p != NULL)
+        {
+            ((RefPtr<RefObj>*)this)->Assign(p);
+        }
+    }
     operator Model*() { return ptr; }
     Model* operator->() { return ptr; }
 };
 
-class CollisionManager {
+class CollisionManager
+{
 public:
     ColliderList* areas;
     ColliderList* colliders; /* the player and the enemies */
@@ -1401,7 +1318,8 @@ public:
     s16 isInside; /* walls are only searched close to the line */
     s16 unkB2;
     /* what func_80072B40 works with */
-    struct {
+    struct
+    {
         s32 area;
         Vec3* from;
         Vec3* to;
@@ -1411,7 +1329,8 @@ public:
         ColliderBase* result;
     } line;
     /* func_80074050 */
-    struct {
+    struct
+    {
         ColliderBase* body;
         s16 angle;
         s32 range;
@@ -1420,7 +1339,8 @@ public:
         s32 result;
     } push;
     /* func_800717A8 */
-    struct {
+    struct
+    {
         s32 area;
         Vec3* pos;
         s32 depth;
@@ -1428,7 +1348,8 @@ public:
         s32 result;
     } floor;
 
-    void SetLine(s32 area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, s32 mask) {
+    void SetLine(s32 area, Vec3* from, Vec3* to, LineHit* hit, ColliderBase* self, s32 mask)
+    {
         line.area = area;
         line.from = from;
         line.to = to;
@@ -1436,7 +1357,8 @@ public:
         line.self = self;
         line.mask = mask;
     }
-    void SetPush(ColliderBase* body, s16 angle, s32 range, LineHit* hit, s32 mask) {
+    void SetPush(ColliderBase* body, s16 angle, s32 range, LineHit* hit, s32 mask)
+    {
         push.body = body;
         push.angle = angle;
         push.range = range;
@@ -1460,8 +1382,10 @@ public:
     CollisionManager();  /* func_800710B8 */
     ~CollisionManager(); /* func_80071510 */
     void* operator new(size_t size) { return malloc3(size); }
-    void operator delete(void* ptr) {
-        if (ptr != NULL) {
+    void operator delete(void* ptr)
+    {
+        if (ptr != NULL)
+        {
             free3(ptr);
         }
     }
@@ -1485,9 +1409,12 @@ public:
 extern CollisionManager* D_800CB61C;
 
 template <class T>
-inline void RefPtr<T>::Release() {
-    if (ptr != NULL) {
-        if (--ptr->refCount == 0) {
+inline void RefPtr<T>::Release()
+{
+    if (ptr != NULL)
+    {
+        if (--ptr->refCount == 0)
+        {
             delete ptr;
         }
         ptr = NULL;

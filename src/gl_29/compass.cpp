@@ -1,13 +1,17 @@
-#include "compass.h"
+#include "gl_29/compass.h"
 
-void Compass::Draw2D() {
-    for (s32 i = 0; i < COUNT; i++) {
+void Compass::Draw2D()
+{
+    for (s32 i = 0; i < COUNT; i++)
+    {
         PrimXY xy[4];
 
-        if (pos[i].y < -120) {
+        if (pos[i].y < -120)
+        {
             pos[i].y += 288;
         }
-        if (pos[i].y >= 168) {
+        if (pos[i].y >= 168)
+        {
             pos[i].y -= 288;
         }
         xy[0].x = xy[2].x = pos[i].x;
@@ -22,20 +26,24 @@ void Compass::Draw2D() {
     }
 }
 
-s32 Compass::Update() {
-    for (s32 i = 0; i < COUNT; i++) {
+s32 Compass::Update()
+{
+    for (s32 i = 0; i < COUNT; i++)
+    {
         pos[i].y += -*turn >> 3;
     }
     Draw2D();
     return 0;
 }
 
-Compass::Compass(Task* parent, s32 id, s16* newTurn) : Task(parent, id, 2) {
+Compass::Compass(Task* parent, s32 id, s16* newTurn) : Task(parent, id, 2)
+{
     Texture texture;
 
     texture.Load(0x28020009);
     s32 y = 119;
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         func_800A3B68(&texture, polys[i], 0x1FE0, 1, 1, 0, 0);
         pos[i].y = y;
         pos[i].x = -136;

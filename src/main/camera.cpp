@@ -1,39 +1,46 @@
-#pragma implementation "play_camera.h"
+#pragma implementation "camera.h"
 #include "game.h"
-#include "matrix_stack.h"
-#include "panorama.h"
+#include "main/camera.h"
+#include "main/matrix_stack.h"
+#include "main/panorama.h"
 #include "poly.h"
 #include "prim.h"
-#include "event_screen.h"
+#include "main/event_screen.h"
 #include "scratch_stack.h"
 #include <libgte.h>
 
-struct ShakeKind {
+struct ShakeKind
+{
     s16 speed;
     s16 mask; /* of the frames without a new target */
     s16 x, y, z;
 };
 
-struct Kick {
+struct Kick
+{
     s16 x, y, z;
 };
 
-extern ShakeKind D_800CC5C8[];
-extern s16 D_800CC5E6;   /* speed of the kick */
-extern Kick D_800CC5E8[2]; /* size of the kick: angles, position */
-extern s32 D_800CC5F4;
-extern s32 D_800CC5F8;
-extern s16 D_800CC600;
-extern SVec D_800CC604; /* added to the angles */
 
 extern "C" s32 func_80093490(s16 from, s16 to); /* difference of two angles */
 
-inline void PrintDebug(s32, s32, const char*, ...) {
+ShakeKind D_800CC5C8[3] = { { 512, 1, 64, 32, 16 }, { 512, 1, 128, 128, 64 }, { 1024, 1, 256, 128, 32 } };
+s16 D_800CC5E6 = 512; /* speed of the kick */
+Kick D_800CC5E8[2] = { { 32, 0, 0 }, { 0, -48, 0 } }; /* size of the kick: angles, position */
+s32 D_800CC5F4 = 0;
+s32 D_800CC5F8 = 0;
+PlayCamera* D_800CC5FC = NULL;
+s16 D_800CC600 = 0;
+SVECTOR D_800CC604 = { 0, 0, 0, 0 }; /* added to the angles */
+
+inline void PrintDebug(s32, s32, const char*, ...)
+{
 }
 
 inline s32 PackXY(s32 x, s32 y) { return (x & 0xFFFF) | y << 16; }
 
-PlayCamera::PlayCamera(Task* parent, s32 id, s32 endId) : Task(parent, id, 2) {
+PlayCamera::PlayCamera(Task* parent, s32 id, s32 endId) : Task(parent, id, 2)
+{
     mode = eNone;
     isFixed = 0;
     frame = 0;
@@ -59,7 +66,8 @@ PlayCamera::PlayCamera(Task* parent, s32 id, s32 endId) : Task(parent, id, 2) {
     lastPart = 0;
     darkParts = 0;
     lastDarkParts = 0;
-    for (s32 i = 0; i < 32; i++) {
+    for (s32 i = 0; i < 32; i++)
+    {
         unk108[i] = 0;
     }
     lightTime = -1;
@@ -88,19 +96,25 @@ PlayCamera::PlayCamera(Task* parent, s32 id, s32 endId) : Task(parent, id, 2) {
     D_800CC600 = -0x2C0;
 }
 
-inline PlayCamera::~PlayCamera() {
-    if (end != NULL) {
+inline PlayCamera::~PlayCamera()
+{
+    if (end != NULL)
+    {
         end->isDone = 1;
     }
     delete panorama;
 }
 
-inline void PlayCamera::func_8007B010() {
+inline void PlayCamera::func_8007B010()
+{
     D_800C7660->func_80030F54();
-    if (!isFixed) {
+    if (!isFixed)
+    {
         func_80045694(&view, rot.vx, rot.vy, rot.vz);
         view.SetTrans(&pos);
-    } else {
+    }
+    else
+    {
         s32 x = view.t[0];
         s32 y = view.t[1];
         s32 z = view.t[2];
@@ -113,9 +127,11 @@ inline void PlayCamera::func_8007B010() {
     D_800C7660->func_80030EFC();
 }
 
-s32 PlayCamera::Update() {
+s32 PlayCamera::Update()
+{
     D_800CA2E4->func_8005CE44();
-    switch (mode) {
+    switch (mode)
+    {
     case eNone:
         break;
     case eTarget:
@@ -137,8 +153,10 @@ s32 PlayCamera::Update() {
     return 0;
 }
 
-inline void PlayCamera::func_8007AF8C(s32 newMode) {
-    switch (newMode) {
+inline void PlayCamera::func_8007AF8C(s32 newMode)
+{
+    switch (newMode)
+    {
     case eNone:
     case eFree:
         break;
@@ -155,34 +173,43 @@ inline void PlayCamera::func_8007AF8C(s32 newMode) {
     mode = newMode;
 }
 
-inline void PlayCamera::func_8007AF44(s16 newZoom) {
+inline void PlayCamera::func_8007AF44(s16 newZoom)
+{
     zoom = newZoom;
     D_800C8004->view.SetZoom(zoom);
 }
 
-inline void PlayCamera::func_8007AF14() {
+inline void PlayCamera::func_8007AF14()
+{
     func_8007AE98(0);
     unkF4 = 0;
     kick = 0;
 }
 
-inline void PlayCamera::func_8007AED4(s32 kind, s32 time, s16 level, s16 step) {
-    if (shakeTime >= 0) {
+inline void PlayCamera::func_8007AED4(s32 kind, s32 time, s16 level, s16 step)
+{
+    if (shakeTime >= 0)
+    {
         isShaking = 1;
         shakeKind = kind;
         shakeLevel = level;
         shakeStep = step;
-        if (kind != -1) {
+        if (kind != -1)
+        {
             shakeTime = time;
-        } else {
+        }
+        else
+        {
             shakeTime = 0;
         }
         kick = 0;
     }
 }
 
-inline void PlayCamera::func_8007AE98(s32 isSlow) {
-    if (!isSlow) {
+inline void PlayCamera::func_8007AE98(s32 isSlow)
+{
+    if (!isSlow)
+    {
         isShaking = 0;
         shakeTime = 0;
         shakeKind = -1;
@@ -193,21 +220,27 @@ inline void PlayCamera::func_8007AE98(s32 isSlow) {
         shakeTarget.vx = 0;
         shakeTarget.vy = 0;
         shakeTarget.vz = 0;
-    } else {
+    }
+    else
+    {
         shakeTime = 0;
     }
 }
 
 inline s32 PlayCamera::func_8007AE8C() { return shakeTime != 0; }
 
-void PlayCamera::func_80079A48() {
-    if (isShaking) {
-        if (shakeTime > 0) {
+void PlayCamera::func_80079A48()
+{
+    if (isShaking)
+    {
+        if (shakeTime > 0)
+        {
             shakeTime--;
         }
         s16 speed = D_800CC5C8[shakeKind].speed;
 
-        if (!(frame & D_800CC5C8[shakeKind].mask)) {
+        if (!(frame & D_800CC5C8[shakeKind].mask))
+        {
             s16 x = D_800CC5C8[shakeKind].x;
             s16 y = D_800CC5C8[shakeKind].y;
             s16 z = D_800CC5C8[shakeKind].z;
@@ -219,49 +252,63 @@ void PlayCamera::func_80079A48() {
         shake.vx += (shakeTarget.vx - shake.vx) * speed >> 12;
         shake.vy += (shakeTarget.vy - shake.vy) * speed >> 12;
         shake.vz += (shakeTarget.vz - shake.vz) * speed >> 12;
-        if (shakeTime == 0) {
+        if (shakeTime == 0)
+        {
             shakeLevel -= shakeStep;
-            if (shakeLevel <= 0) {
+            if (shakeLevel <= 0)
+            {
                 func_8007AE98(0);
             }
-        } else if (shakeLevel < 0x1000) {
+        }
+        else if (shakeLevel < 0x1000)
+        {
             shakeLevel += shakeStep;
-            if (shakeLevel > 0x1000) {
+            if (shakeLevel > 0x1000)
+            {
                 shakeLevel = 0x1000;
             }
         }
         rot.vx += shake.vx * shakeLevel >> 12;
         rot.vy += shake.vy * shakeLevel >> 12;
         rot.vz += shake.vz * shakeLevel >> 12;
-    } else if (kick > 0) {
+    }
+    else if (kick > 0)
+    {
         s32 n;
 
-        if (mode == ePanorama) {
+        if (mode == ePanorama)
+        {
             n = 0;
             rot.vx += Sin(kick) * D_800CC5E8[n].x >> 12;
             rot.vy += Sin(kick) * D_800CC5E8[n].y >> 12;
             rot.vz += Sin(kick) * D_800CC5E8[n].z >> 12;
-        } else {
+        }
+        else
+        {
             n = 1;
             pos.x += Sin(kick) * D_800CC5E8[n].x >> 12;
             pos.y += Sin(kick) * D_800CC5E8[n].y >> 12;
             pos.z += Sin(kick) * D_800CC5E8[n].z >> 12;
         }
         kick -= D_800CC5E6;
-        if (kick < 0) {
+        if (kick < 0)
+        {
             kick = 0;
         }
     }
 }
 
-inline void PlayCamera::func_8007AE84() {
+inline void PlayCamera::func_8007AE84()
+{
 }
 
-inline void PlayCamera::func_8007AD9C() {
+inline void PlayCamera::func_8007AD9C()
+{
     Vec3 d;
 
     D_800C7660->func_80030F54();
-    if (!isFixed) {
+    if (!isFixed)
+    {
         d.Sub(&target, &pos);
 
         s32 distance = SquareRoot0(d.x * d.x + d.z * d.z);
@@ -273,24 +320,33 @@ inline void PlayCamera::func_8007AD9C() {
     D_800C7660->func_80030EFC();
 }
 
-inline void PlayCamera::func_8007AD94() {
+inline void PlayCamera::func_8007AD94()
+{
 }
 
-void PlayCamera::func_8007A180() {
+void PlayCamera::func_8007A180()
+{
     Vec3 d;
 
     D_800C7660->func_80030F54();
-    if (!isFixed) {
+    if (!isFixed)
+    {
         s32 n = turnTime;
 
-        if (n == 0) {
+        if (n == 0)
+        {
             d.Sub(&target, &pos);
-        } else {
+        }
+        else
+        {
             turnTime = n - 1;
-            if (turnTime == 0) {
+            if (turnTime == 0)
+            {
                 d.Sub(&target, &pos);
                 func_8007AF44(oldZoom);
-            } else {
+            }
+            else
+            {
                 d.Sub(&turnTarget, &pos);
             }
         }
@@ -304,10 +360,12 @@ void PlayCamera::func_8007A180() {
     D_800C7660->func_80030EFC();
 }
 
-inline void PlayCamera::func_8007AD8C() {
+inline void PlayCamera::func_8007AD8C()
+{
 }
 
-void PlayCamera::func_8007A30C(void* picture, void* data, s32 newPart) {
+void PlayCamera::func_8007A30C(void* picture, void* data, s32 newPart)
+{
     panorama->func_80089C5C(picture, data);
     SetScratchStack(SCRATCH_END);
     panorama->func_800885D8();
@@ -321,27 +379,37 @@ void PlayCamera::func_8007A30C(void* picture, void* data, s32 newPart) {
     part = newPart;
 }
 
-void PlayCamera::func_8007A408() {
+void PlayCamera::func_8007A408()
+{
     Vec3 d;
     SVec old;
 
-    if (!panorama->loaded) {
+    if (!panorama->loaded)
+    {
         return;
     }
     D_800C7660->func_80030F54();
-    if (!panorama->data->isStill) {
-        if (!isFixed) {
+    if (!panorama->data->isStill)
+    {
+        if (!isFixed)
+        {
             old = rot;
             s32 n = turnTime;
 
-            if (n == 0) {
+            if (n == 0)
+            {
                 d.Sub(&target, &pos);
-            } else {
+            }
+            else
+            {
                 turnTime = n - 1;
-                if (turnTime == 0) {
+                if (turnTime == 0)
+                {
                     d.Sub(&target, &pos);
                     func_8007AF44(oldZoom);
-                } else {
+                }
+                else
+                {
                     d.Sub(&turnTarget, &pos);
                 }
             }
@@ -355,7 +423,8 @@ void PlayCamera::func_8007A408() {
             s16 xEdge = 0x1C0;
             s16 yEdge = 0x240;
 
-            if (abs(panorama->data->yMin) + abs(panorama->data->yMax) >= 0x1000) {
+            if (abs(panorama->data->yMin) + abs(panorama->data->yMax) >= 0x1000)
+            {
                 xEdge = 0;
             }
 
@@ -370,13 +439,17 @@ void PlayCamera::func_8007A408() {
             angle = func_80093490(middle, rot.vx);
             low = panorama->data->xMin;
             lowAngle = low;
-            if (angle <= low + xEdge) {
+            if (angle <= low + xEdge)
+            {
                 rot.vx = xEdge + (middle + lowAngle);
                 PrintDebug(1, 255, "CAMERA X UNDER\n");
-            } else {
+            }
+            else
+            {
                 high = panorama->data->xMax;
                 highAngle = high;
-                if (angle >= high - xEdge) {
+                if (angle >= high - xEdge)
+                {
                     rot.vx = middle + highAngle - xEdge;
                     PrintDebug(1, 255, "CAMERA X OVER\n");
                 }
@@ -385,18 +458,23 @@ void PlayCamera::func_8007A408() {
             angle = func_80093490(middle, rot.vy);
             low = panorama->data->yMin;
             lowAngle = low;
-            if (angle <= low + yEdge) {
+            if (angle <= low + yEdge)
+            {
                 rot.vy = yEdge + (middle + lowAngle);
                 PrintDebug(1, 255, "CAMERA Y UNDER\n");
-            } else {
+            }
+            else
+            {
                 high = panorama->data->yMax;
                 highAngle = high;
-                if (angle >= high - yEdge) {
+                if (angle >= high - yEdge)
+                {
                     rot.vy = middle + highAngle - yEdge;
                     PrintDebug(1, 255, "CAMERA Y OVER\n");
                 }
             }
-            if (D_800CC604.vx != 0 || D_800CC604.vy != 0 || D_800CC604.vz != 0) {
+            if (D_800CC604.vx != 0 || D_800CC604.vy != 0 || D_800CC604.vz != 0)
+            {
                 s32 x = func_80093490(old.vx, rot.vx + D_800CC604.vx);
                 s32 y = func_80093490(old.vy, rot.vy + D_800CC604.vy);
                 s32 z = func_80093490(old.vz, rot.vz + D_800CC604.vz);
@@ -406,14 +484,20 @@ void PlayCamera::func_8007A408() {
                 rot.vz = old.vz + ((s16)z >> 2);
             }
             D_800CC5F4 = 20;
-            if (!(frame & 0x7F)) {
+            if (!(frame & 0x7F))
+            {
                 s32 n = rand();
 
-                if (!(n & 15)) {
+                if (!(n & 15))
+                {
                     D_800CC5F8 = 64;
-                } else if (!(n & 7)) {
+                }
+                else if (!(n & 7))
+                {
                     D_800CC5F8 = 48;
-                } else {
+                }
+                else
+                {
                     D_800CC5F8 = 32;
                 }
             }
@@ -421,7 +505,9 @@ void PlayCamera::func_8007A408() {
         rot.vx &= 0xFFF;
         rot.vy &= 0xFFF;
         rot.vz &= 0xFFF;
-    } else if (!isFixed) {
+    }
+    else if (!isFixed)
+    {
         s32 x = panorama->rot.vx;
 
         rot.vx = D_800CC600 - x;
@@ -431,29 +517,38 @@ void PlayCamera::func_8007A408() {
 
     s32 isDark = 0;
 
-    if (darkParts & (1 << part)) {
+    if (darkParts & (1 << part))
+    {
         isDark = 1;
         panorama->isDark = 1;
-    } else {
+    }
+    else
+    {
         panorama->isDark = 0;
     }
-    if (part == lastPart && (lastDarkParts & ~darkParts & (1 << part))) {
+    if (part == lastPart && (lastDarkParts & ~darkParts & (1 << part)))
+    {
         lightTime = 0;
     }
-    if (lightTime >= 0) {
+    if (lightTime >= 0)
+    {
         isDark = lightTime >= 2;
-        if (lightTime >= 3) {
+        if (lightTime >= 3)
+        {
             isDark = 0;
         }
-        if (lightTime >= 4) {
+        if (lightTime >= 4)
+        {
             isDark = 1;
         }
         lightTime++;
-        if (lightTime >= 14) {
+        if (lightTime >= 14)
+        {
             lightTime = -1;
         }
     }
-    if (isDark == 1) {
+    if (isDark == 1)
+    {
         OrderTable* table = &D_800C8004->table;
 
         light[frame & 1].Add(table->GetTag(12));
@@ -470,7 +565,8 @@ void PlayCamera::func_8007A408() {
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/camera", func_8007A408__10PlayCamera); }
 
-inline void PlayCamera::func_8007AD4C() {
+inline void PlayCamera::func_8007AD4C()
+{
     Vec3* old = &oldPos;
 
     old->x = pos.x;
@@ -480,7 +576,8 @@ inline void PlayCamera::func_8007AD4C() {
     oldZoom = zoom;
 }
 
-inline void PlayCamera::func_8007ACD0() {
+inline void PlayCamera::func_8007ACD0()
+{
     Vec3* old = &oldPos;
 
     pos.x = old->x;
@@ -490,19 +587,24 @@ inline void PlayCamera::func_8007ACD0() {
     func_8007AF44(oldZoom);
 }
 
-inline CameraEnd::CameraEnd(PlayCamera* newCamera, Task* parent, s32 id) : Task(parent, id, 2) {
+inline CameraEnd::CameraEnd(PlayCamera* newCamera, Task* parent, s32 id) : Task(parent, id, 2)
+{
     camera = newCamera;
     isDone = 0;
 }
 
-inline CameraEnd::~CameraEnd() {
+inline CameraEnd::~CameraEnd()
+{
 }
 
-inline s32 CameraEnd::Update() {
-    if (isDone == 1) {
+inline s32 CameraEnd::Update()
+{
+    if (isDone == 1)
+    {
         return 1;
     }
-    if (camera->mode == PlayCamera::ePanorama && camera->panorama != NULL && camera->panorama->loaded) {
+    if (camera->mode == PlayCamera::ePanorama && camera->panorama != NULL && camera->panorama->loaded)
+    {
         SetScratchStack(SCRATCH_END);
         camera->panorama->func_80088924(&rot);
         ResetScratchStack();

@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_11/talk.h"
 
 const char* D_800E4E5C[] = { "Key for the", "control device.", "Turn the key?", "/yesno", NULL };
 const char* D_800E4EA4[] = { "You have stopped the", "missiles from launching.", NULL };

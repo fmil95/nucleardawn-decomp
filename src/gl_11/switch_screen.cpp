@@ -1,6 +1,7 @@
-#include "switch_screen.h"
+#include "gl_11/switch_screen.h"
 
-struct ShortVec3 {
+struct ShortVec3
+{
     s16 x, y, z;
 };
 
@@ -8,31 +9,39 @@ ShortVec3 D_800E5DD8 = { -39, -12, 392 };
 ShortVec3 D_800E5DE0 = { 578, -68, 0 };
 s16 D_800E5DE6 = 0; /* angle of the lever */
 
-void SwitchScreen::Step() {
+void SwitchScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(9);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (type == 0) {
+        if (type == 0)
+        {
             text = D_800E4F24;
             state = 100;
-        } else {
+        }
+        else
+        {
             text = D_800E4FA0;
             MessageBox* box = messageBox;
             box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
@@ -40,37 +49,44 @@ void SwitchScreen::Step() {
             state = 102;
         }
         break;
-    case 100: {
+    case 100:
+    {
         MessageBox* box = messageBox;
         box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
         state++;
         break;
     }
     case 101:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             messageBox->func_800BF9D4();
             result = 1;
             state = 300;
         }
-        if (messageBox->answer == 1) {
+        if (messageBox->answer == 1)
+        {
             messageBox->func_800BF9D4();
             result = 0;
             state = 200;
         }
         break;
     case 102:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 200;
         }
         break;
-    case 200: {
+    case 200:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -79,10 +95,12 @@ void SwitchScreen::Step() {
     }
     case 300:
         D_800E5DE6 -= 34;
-        if (count == 13) {
+        if (count == 13)
+        {
             D_800C8000->func_80035C20(0x134);
         }
-        if (D_800E5DE6 < -900) {
+        if (D_800E5DE6 < -900)
+        {
             state++;
         }
         break;
@@ -90,7 +108,8 @@ void SwitchScreen::Step() {
         state++;
         break;
     case 302:
-        if (count >= 15) {
+        if (count >= 15)
+        {
             text = D_800E4F6C;
             MessageBox* box = messageBox;
             box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
@@ -98,7 +117,8 @@ void SwitchScreen::Step() {
         }
         break;
     case 303:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 200;
         }
@@ -106,12 +126,14 @@ void SwitchScreen::Step() {
     }
     DrawLever(&pos);
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void SwitchScreen::DrawLever(Vec3* pos) {
+void SwitchScreen::DrawLever(Vec3* pos)
+{
     Resource model;
     Matrix base;
     base.Identity();
@@ -130,18 +152,23 @@ void SwitchScreen::DrawLever(Vec3* pos) {
     DrawModel(ot, &model, 0);
 }
 
-SwitchScreen::~SwitchScreen() {
+SwitchScreen::~SwitchScreen()
+{
 }
 
-SwitchScreen::SwitchScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+SwitchScreen::SwitchScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     this->type = type;
     this->resultPtr = resultPtr;
     pos.x = D_800E5DD8.x;
     pos.y = D_800E5DD8.y;
     pos.z = D_800E5DD8.z;
-    if (this->type == 0) {
+    if (this->type == 0)
+    {
         D_800E5DE6 = 0;
-    } else {
+    }
+    else
+    {
         D_800E5DE6 = -850;
     }
     result = 0;

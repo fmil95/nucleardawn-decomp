@@ -1,8 +1,9 @@
 #pragma implementation
-#include "alarm_screen.h"
+#include "main/alarm_screen.h"
 #include "prim.h"
 
-AlarmScreen::AlarmScreen(Task* parent, u32 id, s32 newFlag) : Task(parent, id, eEnabled) {
+AlarmScreen::AlarmScreen(Task* parent, u32 id, s32 newFlag) : Task(parent, id, eEnabled)
+{
     *(u32*)&polys[0].xy0 = 0xFF88FF60;
     *(u32*)&polys[0].xy1 = 0xFF8800A0;
     *(u32*)&polys[0].xy2 = 0x0078FF60;
@@ -16,15 +17,18 @@ AlarmScreen::AlarmScreen(Task* parent, u32 id, s32 newFlag) : Task(parent, id, e
     flag = newFlag;
 }
 
-s32 AlarmScreen::Update() {
-    if (flag != 0 && D_800C5640->func_8001CD64(flag) == 3) {
+s32 AlarmScreen::Update()
+{
+    if (flag != 0 && D_800C5640->func_8001CD64(flag) == 3)
+    {
         return 2;
     }
     angle += 0x40;
 
     s32 red = (Sin(angle) >> 6) + 0x80;
 
-    if (red == 0x100) {
+    if (red == 0x100)
+    {
         red = 0xFF;
     }
     color.r = red;
@@ -42,6 +46,7 @@ s32 AlarmScreen::Update() {
 
 AlarmScreen::~AlarmScreen() {}
 
-extern "C" AlarmScreen* func_800B9A14(Task* parent, u32 id, s32 flag) {
+extern "C" AlarmScreen* func_800B9A14(Task* parent, u32 id, s32 flag)
+{
     return new AlarmScreen(parent, id, flag);
 }

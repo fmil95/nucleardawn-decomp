@@ -1,11 +1,12 @@
-#include "gte_turn.h"
+#include "main/gte_turn.h"
 #include "sin_cos.h"
 #include "gte_matrix.h"
 
 #define SCRATCH_MATRIX ((MATRIX*)0x1F8003DC)
 #define SCRATCH_TRANS ((s32*)0x1F8003F0)
 
-extern "C" {
+extern "C"
+{
 void func_8004616C(MATRIX* m, s32 sinX, s32 cosX, s32 sinY, s32 cosY, s32 sinZ, s32 cosZ);
 void func_800462B4(MATRIX* m, s32 sinX, s32 cosX, s32 sinY, s32 cosY, s32 sinZ, s32 cosZ);
 void func_80046134(MATRIX* m); /* transpose */
@@ -13,16 +14,20 @@ void func_80046134(MATRIX* m); /* transpose */
 
 /* The GTE takes 16 bits: a number is split in two, of the same sign */
 #define SPLIT(value, low, high)       \
-    if (value < 0) {                  \
+    if (value < 0)                    \
+    {                                 \
         low = -value;                 \
         high = -(low >> 15);          \
         low = -(low & 0x7FFF);        \
-    } else {                          \
+    }                                 \
+    else                              \
+    {                                 \
         high = value >> 15;           \
         low = value & 0x7FFF;         \
     }
 
-void func_8002F5D0(s32 x, s32 y, s32 z) {
+void func_8002F5D0(s32 x, s32 y, s32 z)
+{
     s32 sinX, sinY, sinZ;
 
     SIN_COS(x, sinX, x);
@@ -32,7 +37,8 @@ void func_8002F5D0(s32 x, s32 y, s32 z) {
     gte_SetRotMatrix(SCRATCH_MATRIX);
 }
 
-void func_8002F8E4(s32 x, s32 y, s32 z) {
+void func_8002F8E4(s32 x, s32 y, s32 z)
+{
     s32 sinX, sinY, sinZ;
 
     SIN_COS(x, sinX, x);
@@ -44,7 +50,8 @@ void func_8002F8E4(s32 x, s32 y, s32 z) {
 
 void func_8002FBF8(MATRIX* m) { MultRotation(m); }
 
-void func_8002FCD0(s32 x, s32 y, s32 z) {
+void func_8002FCD0(s32 x, s32 y, s32 z)
+{
     s32 highX, highY, highZ;
     s32 lowX, lowY, lowZ;
     s32 r;
@@ -70,7 +77,8 @@ void func_8002FCD0(s32 x, s32 y, s32 z) {
     gte_getTR(tx, ty, tz);
     gte_ldtr(x + tx, y + ty, z + tz);
 }
-inline void TurnX(s32 sin, s32 cos, MATRIX* out) {
+inline void TurnX(s32 sin, s32 cos, MATRIX* out)
+{
     gte_ReadRotX(out);
     gte_ldIR(0, cos, sin);
     gte_rtir();
@@ -81,7 +89,8 @@ inline void TurnX(s32 sin, s32 cos, MATRIX* out) {
     gte_stclmv(&out->m[0][2]);
 }
 
-inline void TurnY(s32 sin, s32 cos, MATRIX* out) {
+inline void TurnY(s32 sin, s32 cos, MATRIX* out)
+{
     gte_ReadRotY(out);
     gte_ldIR(sin, 0, cos);
     gte_rtir();
@@ -92,7 +101,8 @@ inline void TurnY(s32 sin, s32 cos, MATRIX* out) {
     gte_stclmv(&out->m[0][0]);
 }
 
-inline void TurnZ(s32 sin, s32 cos, MATRIX* out) {
+inline void TurnZ(s32 sin, s32 cos, MATRIX* out)
+{
     gte_ReadRotZ(out);
     gte_ldIR(cos, sin, 0);
     gte_rtir();
@@ -103,28 +113,32 @@ inline void TurnZ(s32 sin, s32 cos, MATRIX* out) {
     gte_stclmv(&out->m[0][1]);
 }
 
-void func_8002FDD8(s32 angle, MATRIX* out) {
+void func_8002FDD8(s32 angle, MATRIX* out)
+{
     s32 sin;
 
     SIN_COS(angle, sin, angle);
     TurnX(sin, angle, out);
 }
 
-void func_8002FF50(s32 angle, MATRIX* out) {
+void func_8002FF50(s32 angle, MATRIX* out)
+{
     s32 sin;
 
     SIN_COS(angle, sin, angle);
     TurnY(sin, angle, out);
 }
 
-void func_800300C4(s32 angle, MATRIX* out) {
+void func_800300C4(s32 angle, MATRIX* out)
+{
     s32 sin;
 
     SIN_COS(angle, sin, angle);
     TurnZ(sin, angle, out);
 }
 
-void func_80030238(s32 x, s32 y, s32 z, MATRIX* out) {
+void func_80030238(s32 x, s32 y, s32 z, MATRIX* out)
+{
     s32 sinX, sinY, sinZ;
     s32 xz;
     s32 a, b, c;
@@ -151,7 +165,8 @@ void func_80030238(s32 x, s32 y, s32 z, MATRIX* out) {
     gte_stclmv(&out->m[0][0]);
 }
 
-void func_80030670(s32 x, s32 y, s32 z, MATRIX* out) {
+void func_80030670(s32 x, s32 y, s32 z, MATRIX* out)
+{
     s32 sinX, sinY, sinZ;
     s32 xz;
     s32 a, b, c;
@@ -178,7 +193,8 @@ void func_80030670(s32 x, s32 y, s32 z, MATRIX* out) {
     gte_stclmv(&out->m[0][2]);
 }
 
-void func_80030AC0(s32 sin, s32 cos, MATRIX* out) {
+void func_80030AC0(s32 sin, s32 cos, MATRIX* out)
+{
     gte_ReadRotY(out);
     gte_ldIR(sin, 0, cos);
     gte_rtir();
@@ -189,7 +205,8 @@ void func_80030AC0(s32 sin, s32 cos, MATRIX* out) {
     gte_stclmv(&out->m[0][0]);
 }
 
-void func_80030B4C(s32 x, s32 y, s32 z, s32* out) {
+void func_80030B4C(s32 x, s32 y, s32 z, s32* out)
+{
     s32 highX, highY, highZ;
     s32 r;
 
@@ -218,7 +235,8 @@ void func_80030B4C(s32 x, s32 y, s32 z, s32* out) {
     out[2] = z + r;
 }
 
-void func_80030C58(s32 x, s32 y, s32 z, s32* out) {
+void func_80030C58(s32 x, s32 y, s32 z, s32* out)
+{
     s32 highX, highY, highZ;
     s32 r;
 
@@ -241,7 +259,8 @@ void func_80030C58(s32 x, s32 y, s32 z, s32* out) {
     out[2] += r;
 }
 
-void func_80030D58(MATRIX* m) {
+void func_80030D58(MATRIX* m)
+{
     TransposeMatrix(m, SCRATCH_MATRIX);
     gte_SetRotMatrix(SCRATCH_MATRIX);
     SCRATCH_MATRIX->t[0] = -m->t[0];
@@ -251,12 +270,14 @@ void func_80030D58(MATRIX* m) {
     gte_SetTransVector(SCRATCH_TRANS);
 }
 
-void func_80030E24(MATRIX* m) {
+void func_80030E24(MATRIX* m)
+{
     TransposeMatrix(m, SCRATCH_MATRIX);
     gte_SetRotMatrix(SCRATCH_MATRIX);
 }
 
-void func_80030E78() {
+void func_80030E78()
+{
     gte_ReadRot(SCRATCH_MATRIX);
     func_80046134(SCRATCH_MATRIX);
     gte_SetRotMatrix(SCRATCH_MATRIX);

@@ -4,10 +4,11 @@
 #pragma interface
 
 #include "game.h"
-#include "z_table.h"
+#include "main/z_table.h"
 
 /* Draws a list of objects. The files that use it see it as an OrderTable: scene.h */
-class PanTable : public ZTable {
+class PanTable : public ZTable
+{
 public:
     Link objects; /* of DrawObj */
 

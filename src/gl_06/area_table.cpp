@@ -1,4 +1,4 @@
-#include "area_table.h"
+#include "gl_06/area_table.h"
 
 PartPlace D_800DFF08[2] = {
     { { 0, 0, 7, 16 }, 680, 0, -2960, 0, { 1, 1 }, 2, 236 },

@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_RP::Ezako_RP(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_RP::Ezako_RP(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     state = 0;
     wait = 10;
     range = GetWeaponRange(GetWeapon0()) * 2 / 3;

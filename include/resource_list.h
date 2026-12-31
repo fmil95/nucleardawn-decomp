@@ -4,11 +4,12 @@
 /* Files of textures and models that are in memory. An id has the number of the file in the upper half and
  * the number of the info in the lower one. */
 
-#include "link.h"
+#include "main/link.h"
 
 /* A file; the head of the list is an empty one */
 template <class T>
-class ResourceList : public LinkBase {
+class ResourceList : public LinkBase
+{
 public:
     u32 id;
     u16 useCount; /* references */
@@ -25,7 +26,8 @@ public:
 
 /* Reference to an info */
 template <class T>
-class ResourceRef {
+class ResourceRef
+{
 public:
     T* info;
 

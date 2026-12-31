@@ -1,20 +1,23 @@
 #pragma implementation
-#include "number_panel.h"
+#include "main/number_panel.h"
 
 static const SVec2 panelPos = { -80, -96 };
 
-NumberPanel::NumberPanel() {
+NumberPanel::NumberPanel()
+{
     Texture texture;
 
     texture.Load(0x2AF8001B);
-    for (s32 i = 0; i < CLUTS; i++) {
+    for (s32 i = 0; i < CLUTS; i++)
+    {
         cluts[i] = texture.GetClut(i);
     }
 
     s16 x = panelPos.x;
     s16 y = panelPos.y;
 
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         func_8007D4A8(&polys[i][0], x, y, 0x80, &texture, 0);
         polys[i][1] = polys[i][0];
         x += 32;
@@ -22,7 +25,8 @@ NumberPanel::NumberPanel() {
     frame = 0;
 }
 
-void NumberPanel::func_8007D350(s32 minutes10, s32 minutes, s32 seconds10, s32 seconds, s32 time, s32) {
+void NumberPanel::func_8007D350(s32 minutes10, s32 minutes, s32 seconds10, s32 seconds, s32 time, s32)
+{
     s32 digits[COUNT];
     s32 buffer = frame & 1;
 
@@ -34,16 +38,22 @@ void NumberPanel::func_8007D350(s32 minutes10, s32 minutes, s32 seconds10, s32 s
 
     s32 isBright = 1;
 
-    if (minutes10 == 0 && minutes == 0 && seconds10 == 0) {
+    if (minutes10 == 0 && minutes == 0 && seconds10 == 0)
+    {
         isBright = time % 2 == 0;
     }
 
-    for (s32 i = 0; i < COUNT; i++) {
-        if (digits[i] != -1) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
+        if (digits[i] != -1)
+        {
             polys[i][buffer].SetClut(cluts[digits[i]]);
-            if (isBright) {
+            if (isBright)
+            {
                 polys[i][buffer].SetRGB(0x80, 0x80, 0x80);
-            } else {
+            }
+            else
+            {
                 polys[i][buffer].SetRGB(0x40, 0x40, 0x40);
             }
             polys[i][buffer].Add(((OrderTable*)&D_800C8004->objects)->GetTag(0));
@@ -52,7 +62,8 @@ void NumberPanel::func_8007D350(s32 minutes10, s32 minutes, s32 seconds10, s32 s
     frame++;
 }
 
-void NumberPanel::func_8007D4A8(QuadPoly* poly, s16 x, s16 y, u8 light, Texture* texture, s32 no) {
+void NumberPanel::func_8007D4A8(QuadPoly* poly, s16 x, s16 y, u8 light, Texture* texture, s32 no)
+{
     no <<= 6; /* one row of palettes for each picture */
     poly->SetTPage(texture->info->tpage | 0x20);
     poly->SetClut(texture->info->clut + no);

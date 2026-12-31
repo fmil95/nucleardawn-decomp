@@ -1,14 +1,18 @@
-#include "move_player.h"
+#include "gl_08/move_player.h"
 
 #ifdef NON_MATCHING /* the angle is stored for the call of func_80087714 too early */
-void MovePlayer(Scenario* scenario, s16 area, s16 type, Vec3* pos, s16 angle) {
-    if (scenario->unk260 == NULL) {
+void MovePlayer(Scenario* scenario, s16 area, s16 type, Vec3* pos, s16 angle)
+{
+    if (scenario->unk260 == NULL)
+    {
         return;
     }
-    if (D_800C8280[scenario->func_80064480()].unk01 == 0) {
+    if (D_800C8280[scenario->func_80064480()].unk01 == 0)
+    {
         D_800CA2EC->func_8007F488();
     }
-    if (D_800C8280[scenario->func_80064480()].unk01 == 1) {
+    if (D_800C8280[scenario->func_80064480()].unk01 == 1)
+    {
         scenario->func_80061600(0);
     }
     StoreImage(&D_800CA284, (u_long*)0x80117000);
@@ -27,10 +31,12 @@ void MovePlayer(Scenario* scenario, s16 area, s16 type, Vec3* pos, s16 angle) {
     DrawSync(0);
     LoadImage(&D_800CA284, (u_long*)0x80117000);
     DrawSync(0);
-    if (D_800C8280[scenario->func_80064480()].unk01 == 1) {
+    if (D_800C8280[scenario->func_80064480()].unk01 == 1)
+    {
         scenario->func_80061690(0);
     }
-    if (scenario->unk260 != NULL) {
+    if (scenario->unk260 != NULL)
+    {
         scenario->unk260->unk248 = 0;
     }
     D_800CA40C->func_8006958C();

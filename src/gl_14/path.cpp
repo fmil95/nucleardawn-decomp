@@ -1,4 +1,4 @@
-#include "path.h"
+#include "gl_14/path.h"
 
 const s16* const D_800E8610[2] = { D_800E8618, D_800E8674 };
 const s16 D_800E8618[] = {

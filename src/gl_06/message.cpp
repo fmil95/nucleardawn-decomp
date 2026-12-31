@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_06/message.h"
 
 const char* D_800DFFDC[] = { "Must be the train's", "power control meter.\n", NULL };
 const char* D_800E0004[] = { "A row of pressure gauges.", NULL };

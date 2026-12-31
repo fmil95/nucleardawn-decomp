@@ -63,7 +63,7 @@ TARGETS = {
     "gl_29": "Helicopter stage",
 }
 
-INCLUDE_ASM = re.compile(r'^\s*INCLUDE_ASM\("(?:\.\./)*asm/\w+/nonmatchings/([^"]+)",\s*(\w+)\)', re.M)
+INCLUDE_ASM = re.compile(r'^\s*(?:extern "C" \{ *)?INCLUDE_ASM\("(?:\.\./)*asm/\w+/nonmatchings/([^"]+)",\s*(\w+)\)', re.M)
 
 
 # --- measuring ----------------------------------------------------------------

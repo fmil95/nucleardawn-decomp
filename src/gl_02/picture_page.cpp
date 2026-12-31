@@ -1,4 +1,4 @@
-#include "picture_page.h"
+#include "gl_02/picture_page.h"
 
 const PageInfo PAGES[] = {
     {
@@ -68,13 +68,16 @@ const PageInfo PAGES[] = {
     },
 };
 
-void PicturePage::MakePolys() {
+void PicturePage::MakePolys()
+{
     const PagePicture* picture = info->pictures[D_800C5628];
 
-    for (s32 i = 0; i < PageInfo::PICTURES; i++) {
+    for (s32 i = 0; i < PageInfo::PICTURES; i++)
+    {
         s32 id = picture->texture;
 
-        if (id != 0) {
+        if (id != 0)
+        {
             shown |= 1 << i;
             Texture image;
             image.Load(id);
@@ -100,14 +103,17 @@ void PicturePage::MakePolys() {
             ty = image.info->GetY();
             tpage = getTPage(image.info->mode, 1, tx, ty);
             clut = image.info->clut;
-            if (w < 256) {
+            if (w < 256)
+            {
                 w1 = w;
                 w2 = 0;
                 u1 = w;
                 u2 = 0;
                 start = 0;
                 tpage2 = tpage;
-            } else {
+            }
+            else
+            {
                 w1 = 255;
                 w2 = w - 256;
                 u1 = 255;
@@ -116,7 +122,8 @@ void PicturePage::MakePolys() {
                 s32 x2 = tx + (256 >> shift);
                 tpage2 = getTPage(image.info->mode, 1, x2, ty);
             }
-            if (h + ty == 256) {
+            if (h + ty == 256)
+            {
                 h--;
             }
             left->SetRGB(128, 128, 128);
@@ -136,20 +143,25 @@ void PicturePage::MakePolys() {
     }
 }
 
-s32 PicturePage::Update() {
+s32 PicturePage::Update()
+{
     s32 result = 0;
     s32 old = step;
     PadManager* pads = D_800C7634;
 
-    switch (old) {
+    switch (old)
+    {
     case eLoad:
-        if (*count == 1) {
+        if (*count == 1)
+        {
             s32 loaded = 0;
 
-            if (D_800C74D8->func_8003B760(imageFile) == 7) {
+            if (D_800C74D8->func_8003B760(imageFile) == 7)
+            {
                 loaded = D_800C74D8->func_8003B760(packFile) == 7;
             }
-            if (loaded) {
+            if (loaded)
+            {
                 s32 id = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
 
                 MakePolys();
@@ -163,7 +175,8 @@ s32 PicturePage::Update() {
         break;
     case eShow:
         Show();
-        if ((pads->pads->IsTriggered(0x800) || pads->pads->IsTriggered(0x40)) || (no == LAST && frames > 150)) {
+        if ((pads->pads->IsTriggered(0x800) || pads->pads->IsTriggered(0x40)) || (no == LAST && frames > 150))
+        {
             step++;
         }
         break;
@@ -172,25 +185,32 @@ s32 PicturePage::Update() {
         step++;
     case eClose:
         Show();
-        if (frames >= 59) {
+        if (frames >= 59)
+        {
             result = 2;
         }
         break;
     }
-    if (old != step) {
+    if (old != step)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     total++;
     return result;
 }
 
-void PicturePage::Show() {
+void PicturePage::Show()
+{
     s32 buffer = total & 1;
 
-    for (s32 i = PageInfo::PICTURES - 1; i >= 0; i--) {
-        if (shown & (1 << i)) {
+    for (s32 i = PageInfo::PICTURES - 1; i >= 0; i--)
+    {
+        if (shown & (1 << i))
+        {
             polys[i].Add(GetScreenTable(), buffer, 2);
         }
     }
@@ -198,7 +218,8 @@ void PicturePage::Show() {
 
 PicturePage::~PicturePage() { ++*count; }
 
-PicturePage::PicturePage(Task* parent, s32 id, s32 newNo, s32* newCount) : Task(parent, id, 2) {
+PicturePage::PicturePage(Task* parent, s32 id, s32 newNo, s32* newCount) : Task(parent, id, 2)
+{
     no = newNo;
     info = &PAGES[no];
     imageFile = info->imageFile;

@@ -1,4 +1,4 @@
-#include "unpacker.h"
+#include "main/unpacker.h"
 
 #define READ_STEP(step)     \
     step = ReadBit() << 2;  \
@@ -7,16 +7,23 @@
 
 /* The next byte: the same one, a new one or a small step from the last one */
 #define READ_BYTE(value)             \
-    if (ReadBit()) {                 \
-        if (ReadBit()) {             \
+    if (ReadBit())                   \
+    {                                \
+        if (ReadBit())               \
+        {                            \
             value = Read8Bits();     \
-        } else {                     \
+        }                            \
+        else                         \
+        {                            \
             s32 step;                \
                                      \
-            if (!ReadBit()) {        \
+            if (!ReadBit())          \
+            {                        \
                 READ_STEP(step)      \
                 step += 1;           \
-            } else {                 \
+            }                        \
+            else                     \
+            {                        \
                 READ_STEP(step)      \
                 step -= 8;           \
             }                        \
@@ -25,10 +32,12 @@
         }                            \
     }
 
-void Unpacker::Read(u32* out, s32 count) {
+void Unpacker::Read(u32* out, s32 count)
+{
     s32 value = last;
 
-    while (count > 0) {
+    while (count > 0)
+    {
         u32 word;
 
         READ_BYTE(value);
@@ -45,7 +54,8 @@ void Unpacker::Read(u32* out, s32 count) {
     last = value;
 }
 
-void Unpacker::SetData(u32* newData, s32 newSize) {
+void Unpacker::SetData(u32* newData, s32 newSize)
+{
     data = newData;
     next = newData;
     size = newSize;

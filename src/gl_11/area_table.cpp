@@ -1,4 +1,4 @@
-#include "area_table.h"
+#include "gl_11/area_table.h"
 
 const AreaPlace D_800E4D88[8] = {
     { { 14, 12, 13, 13 }, -200, 0, 7080, 195, { 192, 193 } },

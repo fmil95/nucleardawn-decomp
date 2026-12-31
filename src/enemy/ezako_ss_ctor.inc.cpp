@@ -1,14 +1,21 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_SS::Ezako_SS(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
-    if (GetFastParam() != NULL) {
-        if (GetFastParam()->dir == eEsdSit) {
+Ezako_SS::Ezako_SS(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
+    if (GetFastParam() != NULL)
+    {
+        if (GetFastParam()->dir == eEsdSit)
+        {
             state = eZSS_Default;
-        } else {
+        }
+        else
+        {
             state = eZSS_Rolling;
             dir = GetFastParam()->dir;
         }
-    } else {
+    }
+    else
+    {
         DebugPrint(0x40, "Ezako_SS FastParam_Error\n");
     }
     wait = 10;
@@ -24,7 +31,8 @@ Ezako_SS::Ezako_SS(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b)
     checkBoxTime = 0;
     unk2C8 = 0;
     unk2C2 = 0;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2CA = 5;
         unk2CC = 3;

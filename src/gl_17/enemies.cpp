@@ -1,4 +1,4 @@
-#include "enemies.h"
+#include "gl_17/enemies.h"
 
 s16 D_800DE120[4] = { 0x7FFF, 0, 0, 0x7FFF };
 u8 D_800DE128[4] = { 1, 3, 4, 1 };

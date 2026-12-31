@@ -1,4 +1,4 @@
-#include "text.h"
+#include "gl_28/text.h"
 
 const char* D_800E46E0[] = {
     "/n",

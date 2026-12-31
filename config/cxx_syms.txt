@@ -558,3 +558,4 @@ __6LasersP4Taskii = 0x800E2274;
 __6BlastsP4Taskii = 0x800E206C;
 __5RailsP4Taskii = 0x800E4608;
 __9LensFlareP4TaskiP4Vec3UcUcPs = 0x800DBFAC;
+__16CollisionManager = 0x800710B8;

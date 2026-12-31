@@ -1,4 +1,4 @@
-#include "staff_roll.h"
+#include "gl_02/staff_roll.h"
 
 #define END_TEXTURE 0x0FFFFFFF
 
@@ -94,7 +94,8 @@ const RollPicture ROLL_PICTURES[] = {
     {0x284D0000, 96, 224, 96, 20}, {0x0FFFFFFF, 0, 0, 0, 26120},
 };
 
-StaffRoll::StaffRoll(Task* parent, s32 id, s32* newCount) : Task(parent, id, 2) {
+StaffRoll::StaffRoll(Task* parent, s32 id, s32* newCount) : Task(parent, id, 2)
+{
     imageFile = 120;
     packFile = 121;
     imageFile2 = 250;
@@ -107,10 +108,12 @@ StaffRoll::StaffRoll(Task* parent, s32 id, s32* newCount) : Task(parent, id, 2) 
     paused = 0;
 }
 
-void StaffRoll::Setup(s32) {
+void StaffRoll::Setup(s32)
+{
     Texture image;
 
-    for (s32 i = 0; ROLL_TEXTURES[i] != END_TEXTURE; i++) {
+    for (s32 i = 0; ROLL_TEXTURES[i] != END_TEXTURE; i++)
+    {
         image.Load(ROLL_TEXTURES[i]);
         textures[i].tpage = image.info->tpage;
         textures[i].clut = image.info->clut;
@@ -135,33 +138,40 @@ void StaffRoll::Setup(s32) {
     stop = -1;
     RollLine* line = lines;
     s32 i;
-    for (i = 0; i < MAX_LINES; i++, line++) {
+    for (i = 0; i < MAX_LINES; i++, line++)
+    {
         line->no = RollLine::eFree;
     }
     line = shadows;
-    for (i = 0; i < MAX_LINES; i++, line++) {
+    for (i = 0; i < MAX_LINES; i++, line++)
+    {
         line->no = RollLine::eFree;
     }
     pictureCount = 0;
-    for (const RollPicture* picture = ROLL_PICTURES; picture->texture != END_TEXTURE; picture++) {
+    for (const RollPicture* picture = ROLL_PICTURES; picture->texture != END_TEXTURE; picture++)
+    {
         pictureCount++;
     }
 }
 
 /* The first group of textures is in memory */
-inline s32 StaffRoll::IsLoaded() {
+inline s32 StaffRoll::IsLoaded()
+{
     s32 result = 0;
 
-    if (D_800C74D8->func_8003B760(imageFile) == 7) {
+    if (D_800C74D8->func_8003B760(imageFile) == 7)
+    {
         result = D_800C74D8->func_8003B760(packFile) == 7;
     }
     return result;
 }
 
-inline s32 StaffRoll::IsSecondLoaded() {
+inline s32 StaffRoll::IsSecondLoaded()
+{
     s32 result = 0;
 
-    if (D_800C74D8->func_8003B760(imageFile2) == 7) {
+    if (D_800C74D8->func_8003B760(imageFile2) == 7)
+    {
         result = D_800C74D8->func_8003B760(packFile2) == 7;
     }
     return result;
@@ -169,15 +179,18 @@ inline s32 StaffRoll::IsSecondLoaded() {
 
 inline s32 IsSkipped(Pad* pad) { return pad->IsTriggered(0x800) || pad->IsTriggered(0x20); }
 
-s32 StaffRoll::Update() {
+s32 StaffRoll::Update()
+{
     s32 result = 0;
     s32 old = step;
     PadManager* pads = D_800C7634;
 
     func_800DCCC4(64, 0xFF00, "mSW %d %d \n", old, *count);
-    switch (step) {
+    switch (step)
+    {
     case eStart:
-        if (*count == 1) {
+        if (*count == 1)
+        {
             step = eLoad;
         }
         break;
@@ -187,7 +200,8 @@ s32 StaffRoll::Update() {
         step++;
     case eWait:
         func_800DCCC4(64, 0xFF00, "gMenuPackFile Closed?\n");
-        if (IsLoaded()) {
+        if (IsLoaded())
+        {
             func_800DCCC4(64, 0xFF00, "gMenuPackFile %d %d \n", step, *count);
             texture = (s32)D_800C765C->func_8002F1A4((TextureFile*)image, (u32*)pack);
             image2 = D_800C74D8->func_8003B5A4(imageFile2, 1);
@@ -196,7 +210,8 @@ s32 StaffRoll::Update() {
         }
         break;
     case eWaitSecond:
-        if (IsSecondLoaded()) {
+        if (IsSecondLoaded())
+        {
             func_800DCCC4(64, 0xFF00, "gMenuPackFile %d %d \n", step, *count);
             texture2 = (s32)D_800C765C->func_8002F1A4((TextureFile*)image2, (u32*)pack2);
             Setup(0);
@@ -212,9 +227,12 @@ s32 StaffRoll::Update() {
         break;
     case eShow:
         paused = 0;
-        if (Roll()) {
+        if (Roll())
+        {
             step++;
-        } else if (IsSkipped(pads->pads)) {
+        }
+        else if (IsSkipped(pads->pads))
+        {
             step++;
         }
         break;
@@ -224,38 +242,47 @@ s32 StaffRoll::Update() {
         step++;
     case eClose:
         Roll();
-        if (frames >= 119) {
+        if (frames >= 119)
+        {
             result = 2;
             ++*count;
         }
         break;
     }
-    if (old != step) {
+    if (old != step)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     total++;
     return result;
 }
 
-s32 StaffRoll::Roll() {
+s32 StaffRoll::Roll()
+{
     ShowBack();
 
     s32 result = 0;
     const RollPicture* picture = &ROLL_PICTURES[next];
     func_800DCCC4(64, 255, "mDrawPic %d %d %x\n", next, picture->wait - next + 10, picture->texture);
     func_800DCCC4(64, 255, "mED %d ( %d, %d ) \n", stop, frame, FRAMES);
-    switch (mode) {
+    switch (mode)
+    {
     case 0:
         mode = 1;
         break;
     case 1:
-        if (wait < 0) {
+        if (wait < 0)
+        {
             AddNext();
             picture = &ROLL_PICTURES[next];
             wait = picture->wait - 6;
-        } else if (paused == 0) {
+        }
+        else if (paused == 0)
+        {
             wait--;
         }
         Step();
@@ -264,37 +291,44 @@ s32 StaffRoll::Roll() {
         break;
     }
     frame++;
-    if (frame + 10 >= FRAMES) {
+    if (frame + 10 >= FRAMES)
+    {
         result = 1;
     }
     return result;
 }
 
-inline void SetUV0(QuadPoly* poly, s32 u, s32 v) {
+inline void SetUV0(QuadPoly* poly, s32 u, s32 v)
+{
     poly->uv0.u = u;
     poly->uv0.v = v;
 }
 
-inline void SetUV1(QuadPoly* poly, s32 u, s32 v) {
+inline void SetUV1(QuadPoly* poly, s32 u, s32 v)
+{
     poly->uv1.u = u;
     poly->uv1.v = v;
 }
 
-inline void SetUV2(QuadPoly* poly, s32 u, s32 v) {
+inline void SetUV2(QuadPoly* poly, s32 u, s32 v)
+{
     poly->uv2.u = u;
     poly->uv2.v = v;
 }
 
-inline void SetUV3(QuadPoly* poly, s32 u, s32 v) {
+inline void SetUV3(QuadPoly* poly, s32 u, s32 v)
+{
     poly->uv3.u = u;
     poly->uv3.v = v;
 }
 
 /* Number of the texture in the list, -1 for the end */
-inline s32 GetTextureNo(u32 texture) {
+inline s32 GetTextureNo(u32 texture)
+{
     s32 no = 0;
 
-    switch (texture) {
+    switch (texture)
+    {
     case 0x28400000:
         break;
     case 0x28400001:
@@ -328,15 +362,18 @@ inline s32 GetTextureNo(u32 texture) {
     return no;
 }
 
-s32 StaffRoll::AddLine(s32 n) {
+s32 StaffRoll::AddLine(s32 n)
+{
     const RollPicture* picture = &ROLL_PICTURES[next];
     RollLine* line = &lines[n];
     s32 no = GetTextureNo(picture->texture);
 
-    if (next == pictureCount - 1) {
+    if (next == pictureCount - 1)
+    {
         stop = 620;
     }
-    if (no == -1) {
+    if (no == -1)
+    {
         return 1;
     }
     line->tpage = textures[no].tpage;
@@ -363,15 +400,18 @@ s32 StaffRoll::AddLine(s32 n) {
     return 0;
 }
 
-s32 StaffRoll::AddShadow(s32 n) {
+s32 StaffRoll::AddShadow(s32 n)
+{
     const RollPicture* picture = &ROLL_PICTURES[next];
     RollLine* line = &shadows[n];
     s32 no = GetTextureNo(picture->texture);
 
-    if (next == pictureCount - 1) {
+    if (next == pictureCount - 1)
+    {
         stop = 620;
     }
-    if (no == -1) {
+    if (no == -1)
+    {
         return 1;
     }
     line->tpage = textures[no].tpage;
@@ -390,11 +430,13 @@ s32 StaffRoll::AddShadow(s32 n) {
     poly->SetClut(line->clut);
     poly->SetRGB(32, 8, 8);
     s32 right = line->u + line->width;
-    if (right >= 255) {
+    if (right >= 255)
+    {
         right = 255;
     }
     s32 bottom = line->v + RollLine::HEIGHT;
-    if (bottom >= 255) {
+    if (bottom >= 255)
+    {
         bottom = 255;
     }
     SetUV0(poly, line->u, line->v);
@@ -405,43 +447,61 @@ s32 StaffRoll::AddShadow(s32 n) {
     return 0;
 }
 
-inline void StaffRoll::AddNext() {
+inline void StaffRoll::AddNext()
+{
     RollLine* line = lines;
     s32 i;
 
-    for (i = 0; i < MAX_LINES; i++, line++) {
-        if (line->no == RollLine::eFree) {
-            if (AddLine(i) == 0) {
+    for (i = 0; i < MAX_LINES; i++, line++)
+    {
+        if (line->no == RollLine::eFree)
+        {
+            if (AddLine(i) == 0)
+            {
                 next++;
             }
             break;
         }
     }
-    if (i > MAX_LINES) {
+    if (i > MAX_LINES)
+    {
         func_800DCCB0(64, "Ending Error! Packet\n");
     }
 }
 
-void StaffRoll::Step() {
+void StaffRoll::Step()
+{
     RollLine* line = lines;
 
-    for (s32 i = 0; i < MAX_LINES; i++, line++) {
-        if (D_800C8014 != NULL) {
+    for (s32 i = 0; i < MAX_LINES; i++, line++)
+    {
+        if (D_800C8014 != NULL)
+        {
             D_800C8014->func_80038BC8(0x8000, 0xFF00, "AT: %d %d \n", i, line->no);
         }
-        if (line->no >= 0) {
-            switch (stop) {
+        if (line->no >= 0)
+        {
+            switch (stop)
+            {
             case -1:
-                if (paused == 0) {
+                if (paused == 0)
+                {
                     line->y--;
                 }
-                if (line->y >= 61 && line->y <= 113) {
+                if (line->y >= 61 && line->y <= 113)
+                {
                     line->bright += 4;
-                } else if (line->y < -50) {
+                }
+                else if (line->y < -50)
+                {
                     line->bright -= 3;
-                } else if (line->y >= 114) {
+                }
+                else if (line->y >= 114)
+                {
                     line->bright = 1;
-                } else {
+                }
+                else
+                {
                     line->bright = 255;
                 }
                 line->bright %= 256;
@@ -450,43 +510,55 @@ void StaffRoll::Step() {
                 break;
             default:
                 stop--;
-                if (paused == 0) {
+                if (paused == 0)
+                {
                     line->y--;
                 }
-                if (line->y >= 61 && line->y <= 113) {
+                if (line->y >= 61 && line->y <= 113)
+                {
                     line->bright += 4;
                 }
                 line->bright %= 256;
                 break;
             }
-            if (line->y >= -136) {
+            if (line->y >= -136)
+            {
                 ShowLine(i);
-            } else {
+            }
+            else
+            {
                 line->no = RollLine::eGone;
             }
-        } else if (line->no < RollLine::eFree) {
+        }
+        else if (line->no < RollLine::eFree)
+        {
             line->no++;
         }
     }
 }
 
-inline void AddFar(QuadPoly* poly) {
+inline void AddFar(QuadPoly* poly)
+{
     u32* tag = ((OrderTable*)&D_800C74D4->world->objects)->func_80046B18(0x7FFF);
 
-    if (tag != NULL) {
+    if (tag != NULL)
+    {
         poly->Add(tag);
     }
 }
 
-inline void AddFar(FlatPoly* poly) {
+inline void AddFar(FlatPoly* poly)
+{
     u32* tag = ((OrderTable*)&D_800C74D4->world->objects)->func_80046B18(0x7FFF);
 
-    if (tag != NULL) {
+    if (tag != NULL)
+    {
         poly->Add(tag);
     }
 }
 
-void StaffRoll::ShowLine(s32 n) {
+void StaffRoll::ShowLine(s32 n)
+{
     RollLine* line = &lines[n];
     s32 x = line->half;
     s32 y = line->y;
@@ -502,11 +574,13 @@ void StaffRoll::ShowLine(s32 n) {
     poly->SetClut(line->clut);
     poly->SetRGB(line->bright, line->bright, line->bright);
     s32 right = line->u + line->width;
-    if (right >= 255) {
+    if (right >= 255)
+    {
         right = 255;
     }
     s32 bottom = line->v + RollLine::HEIGHT;
-    if (bottom >= 255) {
+    if (bottom >= 255)
+    {
         bottom = 255;
     }
     SetUV0(poly, line->u, line->v);
@@ -517,13 +591,15 @@ void StaffRoll::ShowLine(s32 n) {
     AddFar(poly);
 }
 
-void StaffRoll::ShowBack() {
+void StaffRoll::ShowBack()
+{
     FlatPoly* poly = &back[GetPrimTable()->buffer & 1];
 
     AddFar(poly);
 }
 
-inline StaffRoll::~StaffRoll() {
+inline StaffRoll::~StaffRoll()
+{
     D_800C74D8->func_8003B848(packFile);
     D_800C74D8->func_8003B848(imageFile);
     D_800C74D8->func_8003B848(packFile2);

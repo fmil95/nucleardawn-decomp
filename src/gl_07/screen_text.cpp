@@ -1,4 +1,4 @@
-#include "screen_text.h"
+#include "gl_07/screen_text.h"
 
 const char* D_800E3D1C[] = { "There's a slot below", "the statue.", NULL };
 const char* D_800E3D40[] = { "Pendant placed in slot.", NULL };

@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_09/message.h"
 
 const char* D_800E77BC[] = { "Looks like an artificial", "blood generator.", "The blood pack has ", "been removed.", NULL };
 const char* D_800E7844[] = { "Looks like an artificial", "blood generator.", "There is a blood pack", "inserted.", "Take the blood pack?", "/yesno", NULL };

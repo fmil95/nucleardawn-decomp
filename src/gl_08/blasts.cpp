@@ -1,5 +1,5 @@
-#include "blasts.h"
-#include "model_effect.h"
+#include "gl_08/blasts.h"
+#include "gl_08/model_effect.h"
 
 ShortVec3 D_800E7C88[] = {
     { 0, 300, 2500 },
@@ -7,22 +7,29 @@ ShortVec3 D_800E7C88[] = {
     { 0, 300, 3700 },
 };
 
-s32 Blasts::Update() {
-    switch (step) {
+s32 Blasts::Update()
+{
+    switch (step)
+    {
     case 0:
-        if (flag != 0 && D_800C5640->func_8001CBD8(flag, 0)) {
+        if (flag != 0 && D_800C5640->func_8001CBD8(flag, 0))
+        {
             time = 40;
             step++;
         }
         break;
-    case 1: {
+    case 1:
+    {
         Vec3 p;
 
-        if (D_800C5640->func_8001CBD8(flag, 0) == 0) {
+        if (D_800C5640->func_8001CBD8(flag, 0) == 0)
+        {
             step = 0;
         }
-        if (D_800CA2E4->unk76 < 5) {
-            if (rand() < 0x800) {
+        if (D_800CA2E4->unk76 < 5)
+        {
+            if (rand() < 0x800)
+            {
                 Matrix m;
                 s16 angle = (rand() & 1) * 990;
 
@@ -33,7 +40,8 @@ s32 Blasts::Update() {
                 m.SetTrans(&p);
                 new ModelEffect(this, 8, &m, 0, 0, 0);
             }
-            if (--time == 0) {
+            if (--time == 0)
+            {
                 time = rand() % 30 + 30;
                 u8 no = rand() % 3;
                 p.x = D_800E7C88[no].x;
@@ -48,7 +56,8 @@ s32 Blasts::Update() {
     return 0;
 }
 
-Blasts::Blasts(Task* parent, s32 id, s32 flag) : Task(parent, id, 2) {
+Blasts::Blasts(Task* parent, s32 id, s32 flag) : Task(parent, id, 2)
+{
     this->flag = flag;
     step = 0;
 }

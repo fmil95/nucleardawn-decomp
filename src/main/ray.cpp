@@ -1,16 +1,32 @@
 #pragma implementation
-#include "ray.h"
-#include "main_program.h"
+#include "main/ray.h"
+#include "main/main_program.h"
 #include "gte_ext.h"
 #include <inline_c.h>
 
+RayKind D_800CEDFC[10] = {
+    { 3, 70, 20, 254, 198, 64, 0 },
+    { 120, 80, 1, 254, 86, 30, 0 },
+    { 250, 80, 1, 254, 86, 30, 0 },
+    { 250, 80, 1, 50, 80, 128, 0 },
+    { 600, 60, 4, 255, 67, 5, 0 },
+    { 100, 60, 1, 255, 67, 5, 0 },
+    { 700, 60, 4, 255, 67, 5, 0 },
+    { 4300, 100, 14, 255, 67, 5, 0 },
+    { 200, 255, 6, 254, 86, 30, 0 },
+    { 200, 255, 3, 120, 120, 255, 0 },
+};
+
 /* Adds a primitive at a depth of the world */
-static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset) {
+static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset)
+{
     s32 n = table->func_80046ACC(z);
 
-    if (n >= 0) {
+    if (n >= 0)
+    {
         n += offset;
-        if (n >= 0 && n < table->unk24) {
+        if (n >= 0 && n < table->unk24)
+        {
             u32* tag = table->GetTag(n);
 
             addPrim(tag, prim);
@@ -18,7 +34,8 @@ static inline void AddAt(OrderTable* table, void* prim, s32 z, s32 offset) {
     }
 }
 
-void Ray::DrawRay() {
+void Ray::DrawRay()
+{
     PrimXY xy[4];
     Vec3 dir;
     Matrix33 rot;
@@ -26,31 +43,40 @@ void Ray::DrawRay() {
     long otz;
     s32 isFirst = 0;
 
-    if ((D_800CA2E4->unk74 != 0 || pri == -2) && !D_800CA2E4->func_80067B58()) {
+    if ((D_800CA2E4->unk74 != 0 || pri == -2) && !D_800CA2E4->func_80067B58())
+    {
         isFirst = 1;
     }
-    if (isFirst) {
+    if (isFirst)
+    {
         pri = 0;
     }
-    if (D_800CA2E4->unk74 != 0) {
-        if (D_800CA2E4->func_80067A00(area, (Vec3*)matrix.t)) {
+    if (D_800CA2E4->unk74 != 0)
+    {
+        if (D_800CA2E4->func_80067A00(area, (Vec3*)matrix.t))
+        {
             visible = 0;
-        } else {
+        }
+        else
+        {
             visible = -1;
         }
     }
-    if (visible < 0) {
+    if (visible < 0)
+    {
         return;
     }
 
     s32 order = D_800CA2E4->func_800677C0(area, pri, &matrix, 0, 0);
-    if (order < 0) {
+    if (order < 0)
+    {
         return;
     }
     gte_ldv3(&corners[0], &corners[1], &corners[2]);
     gte_rtpt();
     gte_stflg(&flag);
-    if (flag < 0) {
+    if (flag < 0)
+    {
         return;
     }
     gte_stsxy3c(&xy[0]);
@@ -72,7 +98,8 @@ void Ray::DrawRay() {
     AddAt((OrderTable*)&D_800C74D4->world->objects, &modes[D_800C8004->objects.flags & 1], otz << 2, order);
 }
 
-void Ray::Start(Matrix* m, s8 newKind, s32 newArea) {
+void Ray::Start(Matrix* m, s8 newKind, s32 newArea)
+{
     area = newArea;
     kind = newKind;
     matrix.Copy(m);
@@ -103,12 +130,15 @@ void Ray::Start(Matrix* m, s8 newKind, s32 newArea) {
     visible = 0;
 }
 
-s32 Ray::Update() {
-    if (time-- < 0) {
+s32 Ray::Update()
+{
+    if (time-- < 0)
+    {
         return 2;
     }
     DrawRay();
-    if (kind == 0) {
+    if (kind == 0)
+    {
         speed.y += 7;
     }
     matrix.t[0] += speed.x;
@@ -117,7 +147,8 @@ s32 Ray::Update() {
     return 0;
 }
 
-Ray::Ray(Task* parent, u32 id, s32 newPri, Matrix* m, s8 newKind, s32 newArea) : Task(parent, id, eEnabled) {
+Ray::Ray(Task* parent, u32 id, s32 newPri, Matrix* m, s8 newKind, s32 newArea) : Task(parent, id, eEnabled)
+{
     Start(m, newKind, newArea);
     pri = newPri;
 }

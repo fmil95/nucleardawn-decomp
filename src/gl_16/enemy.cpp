@@ -1,5 +1,5 @@
-#include "enemies.h"
-#include "guard_talk.h"
+#include "gl_16/enemy.h"
+#include "gl_16/guard_talk.h"
 
 s16 D_800E4CA8[] = { 0x7FFF, 29, 22, 18, 0x7FFF, 29, 100, 22, 2, 18, 2, 0x7FFF, 0x7FFF };
 
@@ -262,9 +262,11 @@ EnemyInfo D_800E4ECC[] = {
     },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
+s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b)
+{
     EnemyInfo* info = &D_800E4ECC[param->no];
     EnemyHead head;
     EnemyWork** work;
@@ -273,7 +275,8 @@ s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
     param->stat = head.stat;
     work = func_80058D04(param);
     (*work)->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 1:
         new Ezako_A(&info->unk10, work, param, a, b);
         break;

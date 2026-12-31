@@ -1,4 +1,4 @@
-#include "item_table.h"
+#include "gl_10/item_table.h"
 
 u8 D_800DE418[3][4] = {
     { 0x58, 0x58, 0x00, 0x00 },

@@ -1,11 +1,14 @@
-#include "create.h"
+#include "gl_20/create.h"
 
-extern "C" {
+extern "C"
+{
 
-Task* func_800DBE78(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag) {
+Task* func_800DBE78(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag)
+{
     Task* task = NULL;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0xFFF11E00:
         task = func_800BB124(0, b, a, 0, flag, parent, id);
         break;

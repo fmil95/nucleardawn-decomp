@@ -1,4 +1,4 @@
-#include "system_screen.h"
+#include "gl_07/system_screen.h"
 
 u32 D_800E4908[15] = {
     0x10090033, 0x10090034, 0x10090035, 0x10090036, 0x10090037, 0x10090038, 0x10090039, 0x1009003A,
@@ -14,7 +14,8 @@ s32 D_800E4968 = 0; /* the third button is visible */
 s32 D_800E496C = 0; /* a button is selected */
 s32 D_800E4970 = 0;
 
-SystemScreen::SystemScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+SystemScreen::SystemScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     s32 i;
 
     this->type = type;
@@ -44,7 +45,8 @@ SystemScreen::SystemScreen(s32 type, s32* resultPtr) : EventScreen(type, resultP
     polys[FADE][0].SetColor1(255, 255, 255);
     polys[FADE][0].SetColor2(255, 255, 255);
     polys[FADE][0].SetColor3(255, 255, 255);
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < 3; i++)
+    {
         polys[i][0].SetSemiTrans();
         polys[i][1] = polys[i][0];
         SetDrawTPage(&modes[0], 0, 1, 0x40);
@@ -52,33 +54,41 @@ SystemScreen::SystemScreen(s32 type, s32* resultPtr) : EventScreen(type, resultP
     }
 }
 
-void SystemScreen::Step() {
+void SystemScreen::Step()
+{
     PadManager* pad = D_800C7634;
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(17);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state = 10;
         }
         break;
     }
     case 10:
-        if (FadeIn() != 0) {
+        if (FadeIn() != 0)
+        {
             DrawPage(&pagePos, D_800E4908[0]);
             DrawPage(&pagePos, D_800E4908[1]);
             DrawPage(&pagePos, D_800E4908[2]);
-        } else {
+        }
+        else
+        {
             state = 100;
         }
         break;
@@ -86,19 +96,24 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[0]);
         DrawPage(&pagePos, D_800E4908[1]);
         DrawPage(&pagePos, D_800E4908[2]);
-        if (pad->pads->trigger & 0x8000) {
+        if (pad->pads->trigger & 0x8000)
+        {
             cursor--;
-            if (cursor < 0) {
+            if (cursor < 0)
+            {
                 cursor = 0;
             }
         }
-        if (pad->pads->trigger & 0x2000) {
+        if (pad->pads->trigger & 0x2000)
+        {
             cursor++;
-            if (cursor > 1) {
+            if (cursor > 1)
+            {
                 cursor = 1;
             }
         }
-        if (pad->pads->trigger & 0x40) {
+        if (pad->pads->trigger & 0x40)
+        {
             selected = cursor;
             D_800E496C = 1;
             D_800C8000->func_80035C20(11);
@@ -106,13 +121,18 @@ void SystemScreen::Step() {
         }
         break;
     case 101:
-        if (cursor == 0) {
+        if (cursor == 0)
+        {
             state = 200;
-        } else if (cursor == 1) {
+        }
+        else if (cursor == 1)
+        {
             D_800E496C = 0;
             D_800E4968 = 0;
             state = 900;
-        } else {
+        }
+        else
+        {
             state = 100;
         }
         break;
@@ -120,19 +140,24 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[4]);
         DrawPage(&pagePos, D_800E4908[3]);
         D_800E4968 = 1;
-        if (pad->pads->trigger & 0x8000) {
+        if (pad->pads->trigger & 0x8000)
+        {
             cursor--;
-            if (cursor < 0) {
+            if (cursor < 0)
+            {
                 cursor = 0;
             }
         }
-        if (pad->pads->trigger & 0x2000) {
+        if (pad->pads->trigger & 0x2000)
+        {
             cursor++;
-            if (cursor > 2) {
+            if (cursor > 2)
+            {
                 cursor = 2;
             }
         }
-        if (pad->pads->trigger & 0x40) {
+        if (pad->pads->trigger & 0x40)
+        {
             selected = cursor;
             D_800E496C = 1;
             D_800C8000->func_80035C20(11);
@@ -140,13 +165,18 @@ void SystemScreen::Step() {
         }
         break;
     case 201:
-        if (cursor == 1) {
+        if (cursor == 1)
+        {
             D_800E496C = 0;
             D_800E4968 = 0;
             state = 900;
-        } else if (cursor == 2) {
+        }
+        else if (cursor == 2)
+        {
             state = 300;
-        } else {
+        }
+        else
+        {
             state = 200;
         }
         break;
@@ -154,19 +184,24 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[4]);
         DrawPage(&pagePos, D_800E4908[5]);
         D_800E4968 = 0;
-        if (pad->pads->trigger & 0x8000) {
+        if (pad->pads->trigger & 0x8000)
+        {
             cursor--;
-            if (cursor < 0) {
+            if (cursor < 0)
+            {
                 cursor = 0;
             }
         }
-        if (pad->pads->trigger & 0x2000) {
+        if (pad->pads->trigger & 0x2000)
+        {
             cursor++;
-            if (cursor > 2) {
+            if (cursor > 2)
+            {
                 cursor = 2;
             }
         }
-        if (pad->pads->trigger & 0x40) {
+        if (pad->pads->trigger & 0x40)
+        {
             selected = cursor;
             D_800E496C = 1;
             D_800C8000->func_80035C20(11);
@@ -174,9 +209,12 @@ void SystemScreen::Step() {
         }
         break;
     case 301:
-        if (cursor == 1) {
+        if (cursor == 1)
+        {
             state = 400;
-        } else {
+        }
+        else
+        {
             state = 300;
         }
         break;
@@ -184,19 +222,24 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[11]);
         DrawPage(&pagePos, D_800E4908[10]);
         D_800E4968 = 1;
-        if (pad->pads->trigger & 0x8000) {
+        if (pad->pads->trigger & 0x8000)
+        {
             cursor--;
-            if (cursor < 0) {
+            if (cursor < 0)
+            {
                 cursor = 0;
             }
         }
-        if (pad->pads->trigger & 0x2000) {
+        if (pad->pads->trigger & 0x2000)
+        {
             cursor++;
-            if (cursor > 2) {
+            if (cursor > 2)
+            {
                 cursor = 2;
             }
         }
-        if (pad->pads->trigger & 0x40) {
+        if (pad->pads->trigger & 0x40)
+        {
             selected = cursor;
             D_800E496C = 1;
             D_800C8000->func_80035C20(11);
@@ -204,11 +247,16 @@ void SystemScreen::Step() {
         }
         break;
     case 401:
-        if (cursor == 0) {
+        if (cursor == 0)
+        {
             state = 300;
-        } else if (cursor == 2) {
+        }
+        else if (cursor == 2)
+        {
             state = 500;
-        } else {
+        }
+        else
+        {
             state = 400;
         }
         break;
@@ -223,18 +271,22 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[13]);
         DrawPage(&pagePos, D_800E4908[14]);
         DrawPage(&pagePos, D_800E4908[12]);
-        if (count >= 20) {
+        if (count >= 20)
+        {
             state = 600;
             result = 1;
         }
         break;
-    case 600: {
+    case 600:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             D_800E496C = 0;
@@ -247,15 +299,19 @@ void SystemScreen::Step() {
         DrawPage(&pagePos, D_800E4908[9]);
         DrawPage(&pagePos, D_800E4908[8]);
         DrawPage(&pagePos, D_800E4908[7]);
-        if (count >= 60) {
+        if (count >= 60)
+        {
             state = 100;
         }
         break;
     }
-    if (pad->pads->trigger & 0x20) {
-        if (state < 500) {
+    if (pad->pads->trigger & 0x20)
+    {
+        if (state < 500)
+        {
             result = 0;
-            if (state != 600) {
+            if (state != 600)
+            {
                 state = 600;
             }
         }
@@ -264,28 +320,37 @@ void SystemScreen::Step() {
     DrawPage(&cursorPos, D_800E4944[0]);
     DrawCursor(D_800E4968);
     DrawSelected(D_800E496C);
-    if (D_800E4970 >= 2) {
+    if (D_800E4970 >= 2)
+    {
         D_800E4970 = 0;
-        if (D_800E4964 == 0) {
+        if (D_800E4964 == 0)
+        {
             D_800E495C = 255;
             D_800E4960 = 255;
             D_800E4964 = 200;
-        } else {
+        }
+        else
+        {
             D_800E495C = 255;
             D_800E4960 = 160;
             D_800E4964 = 0;
         }
-    } else {
+    }
+    else
+    {
         D_800E4970++;
     }
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void SystemScreen::DrawCursor(s32 visible) {
-    if (visible) {
+void SystemScreen::DrawCursor(s32 visible)
+{
+    if (visible)
+    {
         s32 n = func_800BE5F8()->buffer & 1;
         s32 x = D_800E4950[2].x;
         s32 y = D_800E4950[2].y;
@@ -298,9 +363,12 @@ void SystemScreen::DrawCursor(s32 visible) {
     }
 }
 
-void SystemScreen::DrawSelected(s32 visible) {
-    if (visible) {
-        if (selected == 2) {
+void SystemScreen::DrawSelected(s32 visible)
+{
+    if (visible)
+    {
+        if (selected == 2)
+        {
             selected = lastSelected;
             return;
         }
@@ -318,7 +386,8 @@ void SystemScreen::DrawSelected(s32 visible) {
     }
 }
 
-void SystemScreen::DrawFade(s16 brightness) {
+void SystemScreen::DrawFade(s16 brightness)
+{
     s32 n = func_800BE5F8()->buffer & 1;
 
     polys[FADE][n].SetColor0(brightness, brightness, brightness);
@@ -329,21 +398,25 @@ void SystemScreen::DrawFade(s16 brightness) {
     modes[n].Add(ot->GetTag(10));
 }
 
-inline void SetColor(ModelData* data, s32 r, s32 g, s32 b) {
+inline void SetColor(ModelData* data, s32 r, s32 g, s32 b)
+{
     ((s8*)data->color)[0] = r;
     ((s8*)data->color)[1] = g;
     ((s8*)data->color)[2] = b;
 }
 
-inline void SetIdColor(Resource* model, s32 r, s32 g, s32 b) {
-    if (model->materials != 0) {
+inline void SetIdColor(Resource* model, s32 r, s32 g, s32 b)
+{
+    if (model->materials != 0)
+    {
         ((u8*)model->materials)[0] = r;
         ((u8*)model->materials)[1] = g;
         ((u8*)model->materials)[2] = b;
     }
 }
 
-void SystemScreen::DrawPage(Vec3* pos, u32 id) {
+void SystemScreen::DrawPage(Vec3* pos, u32 id)
+{
     Resource model;
     Matrix base;
     base.Identity();
@@ -355,7 +428,8 @@ void SystemScreen::DrawPage(Vec3* pos, u32 id) {
     func_8004DF6C(&view, *(Vec3*)m.t);
     func_8002FBF8(&m);
     model.func_80031C04(D_800C7664, id);
-    if (id == 0x1009004C) {
+    if (id == 0x1009004C)
+    {
         s32 r = D_800E495C;
         s32 g = D_800E4960;
         s32 b = D_800E4964;
@@ -365,17 +439,20 @@ void SystemScreen::DrawPage(Vec3* pos, u32 id) {
     DrawModel(ot, &model, 0);
 }
 
-s16 SystemScreen::FadeIn() {
+s16 SystemScreen::FadeIn()
+{
     s16 brightness = 255 - count * 16;
 
-    if (brightness < 0) {
+    if (brightness < 0)
+    {
         brightness = 0;
     }
     DrawFade(brightness);
     return brightness;
 }
 
-SystemScreen::~SystemScreen() {
+SystemScreen::~SystemScreen()
+{
 }
 
 ModelData* Resource::GetModel() { return info; }

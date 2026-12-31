@@ -1,24 +1,29 @@
 #pragma implementation "z_table.h"
 
-#include "z_table.h"
+#include "main/z_table.h"
 
 inline ZTable::ZTable(s32 priority, s32 size, s32 newCount, s32 newMin, s32 newMax)
-    : TagTable(priority, size, newCount) {
+    : TagTable(priority, size, newCount)
+{
     entries = NULL;
     func_80046444(newMin, newMax);
 }
 
-inline ZTable::~ZTable() {
-    if (entries != NULL) {
+inline ZTable::~ZTable()
+{
+    if (entries != NULL)
+    {
         free3(entries);
     }
 }
 
 /* The entries are not proportional to the depth: the near ones are finer */
-void ZTable::func_80046444(s32 newMin, s32 newMax) {
+void ZTable::func_80046444(s32 newMin, s32 newMax)
+{
     s32 n = (u32)(newMax - newMin + 3) >> 2;
 
-    if (entries != NULL) {
+    if (entries != NULL)
+    {
         free3(entries);
     }
     entries = (u16*)malloc3(n * sizeof(u16));
@@ -28,7 +33,8 @@ void ZTable::func_80046444(s32 newMin, s32 newMax) {
     s32 z = range;
     s32 last = count - 1;
 
-    do {
+    do
+    {
         z -= 4;
         entry--;
 

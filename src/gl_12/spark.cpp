@@ -1,6 +1,7 @@
-#include "spark.h"
+#include "gl_12/spark.h"
 
-Spark::Spark(Task* parent, s32 id) : AnimSprite(parent, id) {
+Spark::Spark(Task* parent, s32 id) : AnimSprite(parent, id)
+{
     size = rand() % 20 + 10;
     timer = 14;
     color = 0x7F;
@@ -13,7 +14,8 @@ Spark::Spark(Task* parent, s32 id) : AnimSprite(parent, id) {
     func_800BFD90(1);
 }
 
-void Spark::DrawSpark() {
+void Spark::DrawSpark()
+{
     PrimXY xy[4];
     s32 w = (size + rand() % 8) * scale >> 12;
     s32 h = (size + rand() % 8) * scale >> 12;
@@ -35,13 +37,16 @@ void Spark::DrawSpark() {
     addPrim(tag, poly);
 }
 
-s32 Spark::Update() {
-    if (timer-- < 0) {
+s32 Spark::Update()
+{
+    if (timer-- < 0)
+    {
         return 2;
     }
     scale += 800;
     color -= 6;
-    if (timer == 5) {
+    if (timer == 5)
+    {
         func_800BFD60(13);
         blend = 0x40;
     }
@@ -50,5 +55,6 @@ s32 Spark::Update() {
     return 0;
 }
 
-Spark::~Spark() {
+Spark::~Spark()
+{
 }

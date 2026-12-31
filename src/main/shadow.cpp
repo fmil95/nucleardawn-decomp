@@ -1,8 +1,8 @@
-#include "shadow.h"
-#include "event_screen.h"
+#include "main/shadow.h"
+#include "main/event_screen.h"
 #include "gte_ext.h"
 #include "prim.h"
-#include "texture_poly.h"
+#include "main/texture_poly.h"
 
 inline void LoadVertex0(s32 xy, s32 z);
 inline void LoadVertex1(s32 xy, s32 z);
@@ -17,18 +17,22 @@ inline u32 GetZ2() { u32 z; __asm__ volatile("mfc2 %0, $18" : "=r"(z)); return z
 inline u32 GetZ3() { u32 z; __asm__ volatile("mfc2 %0, $19" : "=r"(z)); return z; }
 
 template <class T>
-inline void AddPrim(OrderTable* table, T* prim, s32 z, s32 offset) {
+inline void AddPrim(OrderTable* table, T* prim, s32 z, s32 offset)
+{
     s32 pri = table->func_80046ACC(z);
 
-    if (pri >= 0) {
+    if (pri >= 0)
+    {
         pri += offset;
-        if (pri >= 0 && pri < table->unk24) {
+        if (pri >= 0 && pri < table->unk24)
+        {
             addPrim(table->GetTag(pri), prim);
         }
     }
 }
 
-Shadow::Shadow() {
+Shadow::Shadow()
+{
     Texture texture;
     s32 size = 100 << (D_800CA2E4->func_80067B58() ^ 1);
 
@@ -40,7 +44,8 @@ Shadow::Shadow() {
     func_800A3B68(&texture, polys, 0x40, 1, 1, 0, 0);
 }
 
-void Shadow::func_800790E0(Vec3* pos, s32 pri, s32 area, s32 size, s32 color) {
+void Shadow::func_800790E0(Vec3* pos, s32 pri, s32 area, s32 size, s32 color)
+{
     s8 colors[2][3] = { { 0x30, 0x30, 0x30 }, { 0x97, 0x97, 0x97 } };
     s32 xy[4];
     Matrix m;
@@ -80,24 +85,29 @@ void Shadow::func_800790E0(Vec3* pos, s32 pri, s32 area, s32 size, s32 color) {
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/shadow", func_800790E0__6ShadowP4Vec3iiii); }
 
-void Shadow::func_800794B8(Vec3* pos, s32 pri, s32 area, s32 size, s32 color) {
+void Shadow::func_800794B8(Vec3* pos, s32 pri, s32 area, s32 size, s32 color)
+{
     func_800790E0(pos, pri, area, size, color);
 }
 
-Shadow::~Shadow() {
+Shadow::~Shadow()
+{
 }
 
-inline void LoadVertex0(s32 xy, s32 z) {
+inline void LoadVertex0(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }
 
-inline void LoadVertex1(s32 xy, s32 z) {
+inline void LoadVertex1(s32 xy, s32 z)
+{
     gte_ldVXY1(xy);
     gte_ldVZ1(z);
 }
 
-inline void LoadVertex2(s32 xy, s32 z) {
+inline void LoadVertex2(s32 xy, s32 z)
+{
     gte_ldVXY2(xy);
     gte_ldVZ2(z);
 }

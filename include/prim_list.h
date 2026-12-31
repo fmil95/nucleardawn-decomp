@@ -4,11 +4,13 @@
 #include "viewport.h"
 
 /* Ordering table with its own buffers */
-class PrimList : public OrderTable {
+class PrimList : public OrderTable
+{
 public:
     PrimList(s32, s32, s32, s32, s32);
     ~PrimList();
-    void Add(s32 pri, void* prim) {
+    void Add(s32 pri, void* prim)
+    {
         u32* tag = GetTag(pri);
         addPrim(tag, prim);
     }

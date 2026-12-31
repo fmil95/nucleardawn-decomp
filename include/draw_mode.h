@@ -3,11 +3,13 @@
 
 #include "game.h"
 
-struct DrawMode {
+struct DrawMode
+{
     u32 tag;
     u32 code;
 
-    void Set(u32 n) {
+    void Set(u32 n)
+    {
         ((u8*)&tag)[3] = 1;
         code = n;
     }

@@ -1,9 +1,11 @@
-#include "create.h"
+#include "gl_14/create.h"
 
-Task* func_800DF318(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag) {
+Task* func_800DF318(Task* parent, s32 id, s32 kind, s32 a, s32 b, s32 flag)
+{
     Task* task = NULL;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0xFF1B0000:
         task = func_800BDB74(0, b, a, 0, flag, parent, id);
         break;

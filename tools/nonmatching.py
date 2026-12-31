@@ -38,6 +38,10 @@ def find(lines: list[str], numbers: bool = False) -> dict[str, tuple[int, int]]:
             # numbers without a label of the compiler belong to the table or vtable before
             while numbers and start < i and NUMBER.match(lines[start]):
                 start += 1
+            # and so do bytes behind the name of a table, or behind its numbers
+            if start and re.match(r"[A-Za-z_]\w*:$|\s*\.(half|word)\b", lines[start - 1]):
+                while start < i and (NUMBER.match(lines[start]) or re.match(r"\s*\.(ascii|byte|space)\b", lines[start])):
+                    start += 1
         elif m := re.match(r"\s*\.end\s+(\S+)", line):
             chunks[m[1]] = (start, i + 1)
     return chunks

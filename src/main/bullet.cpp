@@ -1,9 +1,10 @@
-#include "bullet.h"
-#include "enemy.h"
+#include "main/bullet.h"
+#include "main/enemy.h"
 #include <libgte.h>
 
 Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 newModel) :
-    Task(D_800CA2E4->unk48, 15, 2) {
+    Task(D_800CA2E4->unk48, 15, 2)
+{
     owner = newOwner;
     area = newArea;
     weapon = newWeapon;
@@ -13,10 +14,13 @@ Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 new
     range = info->unk06;
     unk20 = info->unk08;
     speed = info->speed;
-    if (D_800CA2E4->func_80067B58()) {
+    if (D_800CA2E4->func_80067B58())
+    {
         speed *= 2;
         range *= 2;
-    } else {
+    }
+    else
+    {
         speed *= 4;
         range *= 4;
     }
@@ -35,7 +39,8 @@ Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 new
     end.Copy(&matrix);
     func_80045E88(&end, 0, range, 0);
     to.Set(end.t[0], end.t[1], end.t[2]);
-    if (D_800CB61C->func_8007669C(area, &from, &to, &hit, NULL, 0) != NULL) {
+    if (D_800CB61C->func_8007669C(area, &from, &to, &hit, NULL, 0) != NULL)
+    {
         const Vec3* p = &hit.pos;
         Vec3* v = &from;
 
@@ -47,13 +52,16 @@ Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 new
         s32 dz = start.z - v->z;
         maxSteps = SquareRoot0(dx * dx + dy * dy + dz * dz);
     }
-    if (maxSteps == -1) {
+    if (maxSteps == -1)
+    {
         maxSteps = range;
     }
-    if (maxSteps == 0) {
+    if (maxSteps == 0)
+    {
         maxSteps = 1;
     }
-    if (speed == 0) {
+    if (speed == 0)
+    {
         speed = 1;
     }
     maxSteps = maxSteps / speed;
@@ -62,7 +70,8 @@ Bullet::Bullet(Matrix m, s32 newArea, s32 newWeapon, Collider* newOwner, u32 new
     Reset();
 }
 
-void Bullet::func_800C24B8() {
+void Bullet::func_800C24B8()
+{
     Vec3 pos;
 
     matrix.GetTrans(&pos);
@@ -70,24 +79,28 @@ void Bullet::func_800C24B8() {
     model.Draw(&D_800C8004->objects, D_800CA2E4->func_80059BC0(area, pri, &matrix, model.GetModel()->radius, 0, 1) + 10);
 }
 
-inline void Hit(Bullet* self, HitInfo* target, s32 weapon, const Vec3& pos) {
+inline void Hit(Bullet* self, HitInfo* target, s32 weapon, const Vec3& pos)
+{
     Vec3 p;
 
     p = Vec3(pos);
     func_800787B8(target, weapon, p, self->area, -1, 0, 0x100);
 }
 
-s16 Bullet::func_800C256C() {
+s16 Bullet::func_800C256C()
+{
     Vec3 pos;
     Cylinder cylinder;
 
     matrix.GetTrans(&pos);
     cylinder.pos.Set(&pos);
     Collider* target = D_800CB61C->func_80076704(area, &cylinder, speed, speed, owner);
-    if (target != NULL) {
+    if (target != NULL)
+    {
         s32 kind = target->kind;
 
-        switch (kind) {
+        switch (kind)
+        {
         case 0:
         case 1:
         case 2:
@@ -105,8 +118,10 @@ s16 Bullet::func_800C256C() {
         }
         return kind;
     }
-    if (maxSteps < steps) {
-        do {
+    if (maxSteps < steps)
+    {
+        do
+        {
             return 20;
         } while (0);
     }
@@ -114,32 +129,40 @@ s16 Bullet::func_800C256C() {
     return -1;
 }
 
-void Bullet::DrawTrail() {
+void Bullet::DrawTrail()
+{
 }
 
-void Bullet::Move() {
+void Bullet::Move()
+{
     func_80045E88(&matrix, 0, speed, 0);
 }
 
-s32 Bullet::Update() {
+s32 Bullet::Update()
+{
     Move();
     func_800C24B8();
-    if (alive == 0) {
+    if (alive == 0)
+    {
         return 2;
     }
     hitKind = func_800C256C();
-    if (hitKind != -1) {
+    if (hitKind != -1)
+    {
         alive = 0;
     }
     return 0;
 }
 
-void Bullet::Reset() {
+void Bullet::Reset()
+{
 }
 
-Bullet::~Bullet() {
+Bullet::~Bullet()
+{
 }
 
-ModelData* Resource::GetModel() {
+ModelData* Resource::GetModel()
+{
     return info;
 }

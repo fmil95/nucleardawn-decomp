@@ -1,20 +1,23 @@
 #pragma implementation "vector.h"
-#include "vector.h"
+#include "main/vector.h"
 #include <inline_c.h>
 
 /* The rotation of a matrix */
-struct RotCopy {
+struct RotCopy
+{
     s16 m[3][3];
     s16 unk12;
 };
 
-inline void Cross(SVec* out, const SVec* a, const SVec* b) {
+inline void Cross(SVec* out, const SVec* a, const SVec* b)
+{
     out->vx = (a->vy * b->vz - a->vz * b->vy) >> 12;
     out->vy = (a->vz * b->vx - a->vx * b->vz) >> 12;
     out->vz = (a->vx * b->vy - a->vy * b->vx) >> 12;
 }
 
-void func_8006FE68(SVec* out, const SVec* a, const SVec* b, const SVec* c) {
+void func_8006FE68(SVec* out, const SVec* a, const SVec* b, const SVec* c)
+{
     SVec u;
     SVec v;
 
@@ -28,7 +31,8 @@ void func_8006FE68(SVec* out, const SVec* a, const SVec* b, const SVec* c) {
     func_800702C4(out);
 }
 
-void func_80070040(Vec3* out, const MATRIX* m, const Vec3* pos) {
+void func_80070040(Vec3* out, const MATRIX* m, const Vec3* pos)
+{
     Vec3 v;
 
     v.x = pos->x - m->t[0];
@@ -40,10 +44,12 @@ void func_80070040(Vec3* out, const MATRIX* m, const Vec3* pos) {
     out->z = (r.m[0][2] * v.x + r.m[1][2] * v.y + r.m[2][2] * v.z) >> 12;
 }
 
-void func_800701BC(Vec3* v) {
+void func_800701BC(Vec3* v)
+{
     s32 length = SquareRoot12((v->x * v->x + v->y * v->y + v->z * v->z) >> 12);
 
-    if (length != 0) {
+    if (length != 0)
+    {
         s32 x = (v->x << 12) / length;
         s32 y = (v->y << 12) / length;
         s32 z = (v->z << 12) / length;
@@ -54,7 +60,8 @@ void func_800701BC(Vec3* v) {
     }
 }
 
-VECTOR* func_80070270(VECTOR* out, MATRIX* m, VECTOR* in) {
+VECTOR* func_80070270(VECTOR* out, MATRIX* m, VECTOR* in)
+{
     gte_SetRotMatrix(m);
     gte_ldlvl(in);
     gte_rtir();

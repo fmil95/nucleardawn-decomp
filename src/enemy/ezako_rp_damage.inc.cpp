@@ -1,11 +1,14 @@
 /* Compiled as a part of the enemy source of each overlay */
 
 /* Blood */
-s32 Ezako_RP::func_800A7EC0(s32 count) {
+s32 Ezako_RP::func_800A7EC0(s32 count)
+{
     s32 i = 0;
 
-    if (i < count) {
-        do {
+    if (i < count)
+    {
+        do
+        {
             Vec3 v;
             Vec3 p;
             i++;
@@ -21,15 +24,18 @@ s32 Ezako_RP::func_800A7EC0(s32 count) {
     }
 }
 
-s32 Ezako_RP::func_800A4F30(s32 no) {
+s32 Ezako_RP::func_800A4F30(s32 no)
+{
     HitInfo* info = &collider.unk30;
     s32 result = no;
 
-    if (info->damage != 0) {
+    if (info->damage != 0)
+    {
         unk23A = info->damage;
         unk23C = info->weapon;
         unk23E = info->angle;
-        switch (GetWeaponInfo(unk23C)->unk20) {
+        switch (GetWeaponInfo(unk23C)->unk20)
+        {
         case 9:
             unk1B4 = 0;
             break;
@@ -40,14 +46,18 @@ s32 Ezako_RP::func_800A4F30(s32 no) {
             unk200 = 0;
             break;
         }
-        if (unk23A > 0) {
+        if (unk23A > 0)
+        {
             func_800A8264(unk23C);
             unk1B4 -= unk23A;
-            if (unk1B4 <= 0) {
+            if (unk1B4 <= 0)
+            {
                 result = 0x300;
                 command.unk02 = func_800A493C(info);
                 unk200 = -1;
-            } else {
+            }
+            else
+            {
                 result = 0x100;
                 unk264 = 0;
             }

@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_SUR::Ezako_SUR(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_SUR::Ezako_SUR(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     state = eZSUR_Default;
     wait = 10;
     unk2B0 = GetWeaponRange(GetWeapon0() / 3) * 2;
@@ -16,12 +17,14 @@ Ezako_SUR::Ezako_SUR(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 
 
     const char** text = unk1E8;
     happyWords = text;
-    while (*text != NULL) {
+    while (*text != NULL)
+    {
         text++;
     }
     text++;
     surpriseWords = text;
-    while (*text != NULL) {
+    while (*text != NULL)
+    {
         text++;
     }
     text++;

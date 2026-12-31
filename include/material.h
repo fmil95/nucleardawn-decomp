@@ -4,10 +4,13 @@
 #include "common.h"
 
 /* Texture and color of polygons */
-struct Material {
-    union {
+struct Material
+{
+    union
+    {
         u32 color; /* the highest byte is added to the code of the primitive: 2: semi-transparent */
-        struct {
+        struct
+        {
             u8 r, g, b;
             s8 code;
         } part;

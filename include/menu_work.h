@@ -10,7 +10,8 @@ class Icon;
 class StatusPanel;
 
 /* A ZTable */
-class DepthTable : public OrderTable {
+class DepthTable : public OrderTable
+{
 public:
     u8 unk28[4];
     u16 min; /* depths that are used */
@@ -21,7 +22,8 @@ public:
 };
 
 /* State that the parts of the in-game menu share; and their ordering table */
-class MenuWork {
+class MenuWork
+{
 public:
     DepthTable ot;
     Task* screen;
@@ -61,7 +63,8 @@ public:
     MenuWork(Task* newScreen); /* func_8008C868 */
     void* operator new(size_t size) { return malloc3(size); }
     void operator delete(void* ptr) { free3(ptr); }
-    void NextLine() {
+    void NextLine()
+    {
         line++;
         redraw = 1;
     }

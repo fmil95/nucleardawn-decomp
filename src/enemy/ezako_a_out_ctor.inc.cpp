@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_A_Out::Ezako_A_Out(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_A_Out::Ezako_A_Out(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     state = eZAo_Default;
     unk2B8 = 0;
     wait = 10;
@@ -12,7 +13,8 @@ Ezako_A_Out::Ezako_A_Out(s32* info, EnemyWork** work, EnemyParam* param, s32 a, 
     unk2BE = 0;
     unk2B2 = unk2AC / 5;
     unk2B6 = 3;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2BA = 16;
         unk2BC = 10;

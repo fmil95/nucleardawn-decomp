@@ -1,6 +1,7 @@
-#include "screen_flash.h"
+#include "gl_29/screen_flash.h"
 
-ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2) {
+ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2)
+{
     s32 i;
 
     D_800E9AB8 = this;
@@ -10,7 +11,8 @@ ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2) {
     *(u32*)&polys[0].xy3 = 0x007800A0;
     polys[0].SetSemiTrans();
     polys[1] = polys[0];
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < 2; i++)
+    {
         setlen(&modes[i], 1);
         modes[i].code = 0xE1000228;
     }
@@ -19,10 +21,14 @@ ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2) {
     time = 0;
 }
 
-s32 ScreenFlash::Update() {
-    if (time == 0) {
+s32 ScreenFlash::Update()
+{
+    if (time == 0)
+    {
         return 0;
-    } else {
+    }
+    else
+    {
         time--;
         FlatPoly* poly = &polys[GetPrimTable()->buffer & 1];
         poly->SetRGB(color.r, color.g, color.b);

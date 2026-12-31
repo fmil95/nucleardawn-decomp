@@ -1,35 +1,50 @@
-#include "spline.h"
+#include "main/spline.h"
 
-s32 Spline::func_8008FA38() {
+s32 Spline::func_8008FA38()
+{
     s32 result = 0;
 
-    if (startWait > 0) {
+    if (startWait > 0)
+    {
         startWait--;
-    } else if (index < count - 1) {
-        if (step == 1) {
+    }
+    else if (index < count - 1)
+    {
+        if (step == 1)
+        {
             s32 n = 1;
 
             point0 = &points[index];
-            if (index + 1 < count) {
+            if (index + 1 < count)
+            {
                 point1 = point0 + 1;
                 n = 2;
-            } else {
+            }
+            else
+            {
                 point1 = point0;
             }
-            if (index + 2 < count) {
+            if (index + 2 < count)
+            {
                 point2 = point1 + 1;
                 n++;
-            } else {
+            }
+            else
+            {
                 point2 = point1;
             }
-            if (index + 3 < count) {
+            if (index + 3 < count)
+            {
                 point3 = point2 + 1;
                 n++;
-            } else {
+            }
+            else
+            {
                 point3 = point2;
             }
             steps = (((n << 16) / 4 * scale) >> 16) + 1;
-            if (steps < 2) {
+            if (steps < 2)
+            {
                 steps = 2;
             }
         }
@@ -55,30 +70,39 @@ s32 Spline::func_8008FA38() {
         frame++;
         pos.pad = offset.pad + turn;
         last.pad = pos.pad;
-        if (++step >= steps) {
+        if (++step >= steps)
+        {
             step = 1;
             index += 4;
-            if (count < index) {
+            if (count < index)
+            {
                 index = count;
             }
         }
-    } else if (endWait > 0) {
+    }
+    else if (endWait > 0)
+    {
         endWait--;
-    } else {
+    }
+    else
+    {
         result = 1;
     }
     return result;
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/spline", func_8008FA38__6Spline);
 }
 
-void Spline::func_8008FEDC(s32 newCount, SVec* newPoints, s32 newLength, s32 newStartWait, s32 newEndWait, SVec* from) {
+void Spline::func_8008FEDC(s32 newCount, SVec* newPoints, s32 newLength, s32 newStartWait, s32 newEndWait, SVec* from)
+{
     count = newCount;
     points = newPoints;
-    if (from != NULL) {
+    if (from != NULL)
+    {
         last.Copy(from);
         last.pad = 0;
         last.vx += points->vx;
@@ -87,7 +111,9 @@ void Spline::func_8008FEDC(s32 newCount, SVec* newPoints, s32 newLength, s32 new
         last.pad += points->pad;
         offset.Copy(from);
         offset.pad = 0;
-    } else {
+    }
+    else
+    {
         last.SetAngles(newPoints->vx, newPoints->vy, newPoints->vz);
         last.pad = points->pad;
         offset.Set(0, 0, 0);
@@ -98,9 +124,12 @@ void Spline::func_8008FEDC(s32 newCount, SVec* newPoints, s32 newLength, s32 new
     startWait = newStartWait;
     pos.Copy(&last);
     endWait = newEndWait;
-    if (newCount >= 2) {
+    if (newCount >= 2)
+    {
         scale = newLength * 3 / (newCount - 1);
-    } else {
+    }
+    else
+    {
         scale = 1;
     }
     step = 1;

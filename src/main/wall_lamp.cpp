@@ -1,13 +1,14 @@
 #pragma implementation
-#include "wall_lamp.h"
-#include "main_program.h"
+#include "main/wall_lamp.h"
+#include "main/main_program.h"
 #include "gte_ext.h"
-#include "flag_table.h"
-#include "texture_poly.h"
+#include "main/flag_table.h"
+#include "main/texture_poly.h"
 
 #include <inline_c.h>
 
-struct WallLampKind {
+struct WallLampKind
+{
     u8 color : 2;
     u8 size : 1;
     u8 unused : 1;
@@ -15,24 +16,28 @@ struct WallLampKind {
     u8 side : 2;
 };
 
-struct WallLampPlace {
+struct WallLampPlace
+{
     s16 x, y, z;
     WallLampKind kind;
 };
 
-struct LampSize {
+struct LampSize
+{
     s16 width; /* half */
     s16 height;
 };
 
-extern u8 D_800CEDA4[][3]; /* colors */
 
 extern "C" void func_8002F5D0(s32 x, s32 y, s32 z);
+
+u8 D_800CEDA4[4][3] = { { 128, 0, 0 }, { 0, 128, 0 }, { 128, 50, 0 }, { 128, 128, 128 } }; /* colors */
 
 inline void LoadVertex(SVec* v) { gte_ldv2(v); }
 inline void LoadVertices(SVec* a, SVec* b, SVec* c) { gte_ldv3(a, b, c); }
 
-WallLamp* func_800AAE00(Task* parent, u32 id, u16 no, u32 flag) {
+WallLamp* func_800AAE00(Task* parent, u32 id, u16 no, u32 flag)
+{
     WallLampPlace places[] = {
         { 1100, -1216, -3547, { 0, 1, 0, 0, 1 } },
         { 256, -1108, -2560, { 3, 1, 0, 2, 0 } },
@@ -105,7 +110,8 @@ WallLamp* func_800AAE00(Task* parent, u32 id, u16 no, u32 flag) {
                         flickers);
 }
 
-void WallLamp::DrawGlow(s32) {
+void WallLamp::DrawGlow(s32)
+{
     DVECTOR xy[4];
     Matrix m;
     long otz;
@@ -114,15 +120,21 @@ void WallLamp::DrawGlow(s32) {
 
     isTurned = 0;
     isOff = 0;
-    if (flag != 0 && (D_800C5640->func_8001CD64(flag) & 1)) {
-        if (flickers) {
-            if (rand() > 0x1000) {
+    if (flag != 0 && (D_800C5640->func_8001CD64(flag) & 1))
+    {
+        if (flickers)
+        {
+            if (rand() > 0x1000)
+            {
                 isOff = 0;
-            } else {
+            }
+            else
+            {
                 isOff = 1;
             }
         }
-        switch (mode) {
+        switch (mode)
+        {
         case BY_FLAG:
             shown = 1;
             break;
@@ -134,8 +146,11 @@ void WallLamp::DrawGlow(s32) {
             isTurned = 1;
             break;
         }
-    } else {
-        switch (mode) {
+    }
+    else
+    {
+        switch (mode)
+        {
         case BY_FLAG:
             shown = 0;
             break;
@@ -145,30 +160,42 @@ void WallLamp::DrawGlow(s32) {
             break;
         }
     }
-    if (isOff) {
+    if (isOff)
+    {
         return;
     }
-    if (D_800CA2E4->unk74 != 0 || area == -1) {
+    if (D_800CA2E4->unk74 != 0 || area == -1)
+    {
         FindArea();
     }
     m.SetRot(&rot);
     m.SetTrans(&pos);
-    if (D_800CA2E4->unk74 != 0) {
-        if (D_800CA2E4->func_80067A00(0, (Vec3*)m.t)) {
+
+    s32 offset = 100;
+
+    if (D_800CA2E4->unk74 != 0)
+    {
+        if (D_800CA2E4->func_80067A00(0, (Vec3*)m.t))
+        {
             hidden = 0;
-        } else {
+        }
+        else
+        {
             hidden = -1;
         }
     }
-    if (hidden < 0) {
+    if (hidden < 0)
+    {
         return;
     }
 
-    s32 order = D_800CA2E4->func_800677C0(0, area, &m, 100, 0);
-    if (order < 0) {
+    s32 order = D_800CA2E4->func_800677C0(0, area, &m, offset, 0);
+    if (order < 0)
+    {
         return;
     }
-    if (isTurned) {
+    if (isTurned)
+    {
         func_8002F5D0(0, 0, 0);
     }
     LoadVertex(&corners[3]);
@@ -181,13 +208,15 @@ void WallLamp::DrawGlow(s32) {
     gte_stszotz(&otz);
     gte_nclip();
     gte_stopz(&facing);
-    if (facing < 0) {
+    if (facing < 0)
+    {
         return;
     }
 
     TrailPoly* poly = &polys[((OrderTable*)&D_800C8004->objects)->buffer & 1];
     poly->SetXY((s32*)xy);
-    if (changed) {
+    if (changed)
+    {
         poly->SetClut(clut);
         changed--;
     }
@@ -198,21 +227,21 @@ void WallLamp::DrawGlow(s32) {
 
     OrderTable* table = (OrderTable*)&D_800C74D4->world->objects;
     s32 n = table->func_80046ACC(otz << 2);
-    if (n >= 0) {
+    if (n >= 0)
+    {
         n += order;
-        if (n >= 0 && n < table->unk24) {
+        if (n >= 0 && n < table->unk24)
+        {
             u32* tag = table->GetTag(n);
 
             addPrim(tag, poly);
         }
     }
 }
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/wall_lamp", DrawGlow__8WallLampi); }
-
 WallLamp::WallLamp(Task* parent, u32 id, Vec3* newPos, s8 newSide, s8 newMode, s8 size, s8 newColor, u32 newFlag,
                    s8 newFlickers)
-    : Task(parent, id, eEnabled) {
+    : Task(parent, id, eEnabled)
+{
     LampSize sizes[] = { { 55, 42 }, { 40, 40 } };
     s8 pictures[] = { 1, 2 };
     s16 angles[] = { 0, 990, 1980, 2970 };
@@ -234,7 +263,8 @@ WallLamp::WallLamp(Task* parent, u32 id, Vec3* newPos, s8 newSide, s8 newMode, s
     corners[2].Set(-w, h, 0);
     corners[3].Set(w, h, 0);
     brightness = 0x80;
-    if (mode == TILTED) {
+    if (mode == TILTED)
+    {
         tilt = -495;
         mode = BY_FLAG;
     }
@@ -249,18 +279,24 @@ WallLamp::WallLamp(Task* parent, u32 id, Vec3* newPos, s8 newSide, s8 newMode, s
 
 /* Not matching yet (tools/nonmatching.py) */
 extern "C" { INCLUDE_ASM("../asm/main/nonmatchings/main/wall_lamp", Update__8WallLamp); }
-s32 WallLamp::Update() {
+s32 WallLamp::Update()
+{
     time--;
-    if (time == 0) {
+    if (time == 0)
+    {
         changed = 2;
         clut = texture.GetClut(frame);
         frame++;
-        if (frame == 2) {
+        if (frame == 2)
+        {
             time = 2;
-        } else {
+        }
+        else
+        {
             time = 1;
         }
-        if (frame >= 3) {
+        if (frame >= 3)
+        {
             frame = 0;
         }
     }

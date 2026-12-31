@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_12/talk.h"
 
 const char* const D_800E0CC8[] = { "I'm OK. Listen... The", "warheads... Hurry...", NULL };
 const char* const D_800E0CF0[] = { "... (seems to have fainted)", NULL };

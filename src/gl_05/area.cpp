@@ -1,9 +1,10 @@
-#include "area.h"
+#include "gl_05/area.h"
 
 #define MAX_TIME ((99 * 3600 + 59 * 60 + 59) * 30)
 
 /* Opens a screen over the stage; the memory of the area is used for it. Returns the result of the screen */
-s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
+s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no)
+{
     s32 result;
     s32 time;
 
@@ -12,7 +13,8 @@ s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
     func_80044978(0, 16, 0, 40, 0);
     DrawSync(0);
     scenario->func_8006A614();
-    if (D_800C8280[scenario->func_80064480()].unk01 == 0) {
+    if (D_800C8280[scenario->func_80064480()].unk01 == 0)
+    {
         D_800CA2EC->func_8007F488();
         scenario->unk15C = 0;
         scenario->unk158 = -1;
@@ -21,7 +23,8 @@ s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
     D_800C7654->Hide();
     time = VSync(-1);
     D_800CC5FC->func_8007AD4C();
-    if (D_800CA398 != NULL) {
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
@@ -33,7 +36,8 @@ s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
     time = VSync(-1) - time;
     time /= 2;
     s32 total = D_800C5640->func_8001CD04(0x20) + time;
-    if (total > limit) {
+    if (total > limit)
+    {
         total = MAX_TIME;
     }
     D_800C5640->func_8001CDC0(0x20, total);
@@ -41,11 +45,14 @@ s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
     D_800C7654->Show();
     D_800C8004->objects.Show();
     scenario->func_8005AA1C(3, 0);
-    if (D_800C8280[scenario->func_80064480()].unk01 == 0) {
-        do {
+    if (D_800C8280[scenario->func_80064480()].unk01 == 0)
+    {
+        do
+        {
             scenario->func_8005E5F0();
         } while (0);
-        while (!D_800CA2E8.data->func_8007F414()) {
+        while (!D_800CA2E8.data->func_8007F414())
+        {
             VSync(0);
         }
         D_800CA2E8.data->func_8007F174();
@@ -57,7 +64,8 @@ s32 func_800D8BCC(Scenario* scenario, s32 type, s32 no) {
     }
     scenario->func_8006A650();
     scenario->func_8005FAD0(3, 1);
-    if (scenario->unk260 != NULL) {
+    if (scenario->unk260 != NULL)
+    {
         scenario->unk260->unk248 = 0;
     }
     D_800CA40C->func_8006958C();

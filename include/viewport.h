@@ -4,15 +4,17 @@
 #pragma interface
 
 #include "prim.h"
-#include "draw_node.h"
+#include "main/draw_node.h"
 
 /* Color behind everything */
-struct BackColor {
+struct BackColor
+{
     u8 r;
     u8 g;
     u8 b;
 
-    void Set(s32 nr, s32 ng, s32 nb) {
+    void Set(s32 nr, s32 ng, s32 nb)
+    {
         r = nr;
         g = ng;
         b = nb;
@@ -23,7 +25,8 @@ struct BackColor {
 
 /* Part of the screen that the next lists are drawn to; "changed" counts the buffers that still have to
  * take over the settings */
-class Viewport : public DrawNode {
+class Viewport : public DrawNode
+{
 public:
     enum { eDither = 4, eDrawOnScreen = 8, eClear = 0x10 };
 
@@ -41,7 +44,8 @@ public:
     virtual u32* GetOrderTable();
     void func_8002E7F4(s32 no); /* set the environment of a buffer */
     s32 GetBuffer() { return flags & eBuffer; }
-    void SetMode(s32 mode) {
+    void SetMode(s32 mode)
+    {
         flags &= ~0x10;
         changed = mode;
         flags |= 4;
@@ -52,15 +56,18 @@ public:
     s32 GetOffsetY(s32 n) { return offset[n].y; }
     s32 GetWidth() { return width; }
     s32 GetHeight() { return height; }
-    s32 IsDithered() {
+    s32 IsDithered()
+    {
         s32 f = flags;
         return (f >> 2) & 1;
     }
-    s32 IsDrawnOnScreen() {
+    s32 IsDrawnOnScreen()
+    {
         s32 f = flags;
         return (f >> 3) & 1;
     }
-    s32 IsCleared() {
+    s32 IsCleared()
+    {
         s32 f = flags;
         return (f >> 4) & 1;
     }

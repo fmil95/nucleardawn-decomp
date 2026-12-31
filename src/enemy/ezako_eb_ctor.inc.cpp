@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_Eb::Ezako_Eb(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_Eb::Ezako_Eb(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     wait = 0;
     lostTime = 0;
     unk2B4 = 0;

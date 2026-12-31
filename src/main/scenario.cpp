@@ -1,28 +1,207 @@
 #pragma implementation "scene_root.h"
 
-#include "scenario.h"
-#include "scene_root.h"
+#include "main/scenario.h"
+#include "main/scene_root.h"
 #include "resource_list_code.h"
 #include <inline_c.h>
 #include "gte_ext.h"
 
+static s16 D_800D8480; /* step of loading a scene */
+static s16 D_800D8482; /* step of the loading of the program */
+static s16 D_800D8484; /* up */
+static s16 D_800D8486; /* to the side */
+static s8 D_800D8488; /* step of the looking around */
+static s16 D_800D848A; /* how fast it turns */
+static s32 D_800D848C; /* frames in the step */
+static s32 D_800D8490; /* step of opening it */
+static s16 D_800D8494; /* step of the loading */
+static s32 D_800D8498; /* weapon */
+static s32 D_800D849C; /* person, -1: none */
+static s32 D_800D84A0; /* clothes */
+static s32 D_800D84A4; /* hand */
+static s16 D_800D84A8; /* frames until the fade */
+static s32 D_800D84AC;
+static CameraPlace* D_800D84B0;
+static CameraPlace* D_800D84B4;
+static CameraScreens D_800D84C0;
+static s16 D_800D84D0; /* files in the list */
+static s16 D_800D84D2; /* step of the loading */
+static s32 D_800D84D8[2];
+static s32 D_800D84E0;
+static s32 D_800D84E4;
+static s16 D_800D84E8;
+static s16 D_800D84EA;
+static s16 D_800D84EC;
+static s16 D_800D84EE;
+
+FileIndex* D_800C9F1C = NULL;
+
+s16 D_800C9F20[54] = {
+    960, 0, -152, 80, 960, 256, 20, 0, 960, 24, 88, 80, 960, 256, 4, 0, 972, 24, -152, 93, 960,
+    256, 16, 0, 960, 48, 40, 93, 960, 256, 8, 0, -160, 78, 320, 28, 16448, 64, 0, 31, 992,
+    1023, 31744, 31775, 32736, 32767, -32768, -32737, -31776, -31745, -1024, -993, -32, -1,
+};
+
+s32 D_800C9F8C = 0;
+s32 D_800C9F90 = 0;
+s32 D_800C9F94 = 0;
+s16 D_800C9F98 = 192;
+s16 D_800C9F9A = 384;
+s16 D_800C9F9C = 4096;
+s16 D_800C9F9E = 3840;
+s16 D_800C9FA0 = 512;
+
+CameraMode D_800C9FA4[37] = {
+    { 0, { 0, -640, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, -200, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, -640, 0 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, -640, 0 }, { 0, 0, -256 }, 192 },
+    { 0, { 0, -640, 0 }, { 0, 0, -256 }, 192 },
+    { 0, { 0, -400, 2048 }, { 600, -600, 1024 }, 192 },
+    { 0, { 0, -400, 2048 }, { 600, -600, 1024 }, 192 },
+    { 0, { 0, -200, -2400 }, { 0, -1200, -1600 }, 192 },
+    { 0, { 0, -200, -2400 }, { 0, -1200, -1600 }, 192 },
+    { 0, { 0, 0, 1024 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 1024 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 1024 }, { 0, 0, 0 }, 192 },
+    { 0, { 0, 0, 1024 }, { 0, 0, 0 }, 192 },
+    { 4, { 0, -200, 0 }, { 0, 0, 4500 }, 192 },
+    { 4, { 0, -200, 0 }, { 0, 0, 4500 }, 192 },
+    { 0, { 0, -400, 4000 }, { 3000, 0, 3000 }, 192 },
+    { 0, { 0, -400, 4000 }, { 3000, 0, 3000 }, 192 },
+    { 0, { 0, -400, 512 }, { 0, -500, -1120 }, 192 },
+    { 0, { 0, -260, 512 }, { 0, -280, -720 }, 192 },
+    { 0, { 0, -400, 1024 }, { 0, -384, -1024 }, 384 },
+    { 0, { 0, -400, -1024 }, { 0, -384, 1024 }, 384 },
+    { 0, { 0, -512, 1024 }, { 128, -128, -256 }, 192 },
+    { 0, { 0, -512, -1024 }, { 128, -128, 384 }, 192 },
+    { 1, { 0, -320, 0 }, { 3200, -1200, 0 }, 192 },
+    { 1, { 0, -320, 0 }, { 8192, -2400, 0 }, 192 },
+    { 1, { 0, -1024, 1024 }, { 0, -3000, -2400 }, 192 },
+    { 1, { 0, -1024, -1024 }, { 0, -3000, 2400 }, 192 },
+    { 0, { -128, 0, 0 }, { 800, -1000, -768 }, 192 },
+    { 0, { 0, 0, 1024 }, { 0, 0, 0 }, 1024 },
+    { 2, { 0, -512, 1024 }, { 128, -128, -256 }, 192 },
+    { 2, { 0, -512, 1024 }, { 0, -600, 1024 }, 512 },
+    { 0, { 0, 0, 9 }, { 0, 0, 4096 }, 4096 },
+    { 0, { -128, 0, 0 }, { 800, -1000, -768 }, 192 },
+    { 0, { -128, 0, 0 }, { 256, -800, -256 }, 192 },
+};
+
+Offset D_800CA1F4[4] = { { 0, 0, 768 }, { 256, 0, 256 }, { -256, 0, 256 }, { 0, 0, 1536 } };
+unsigned char D_800CA20C[8] = { 12, 4, 4, 4, 4, 4, 255, 0 };
+unsigned char D_800CA214[8] = { 12, 7, 7, 7, 4, 255, 0, 0 };
+unsigned char D_800CA21C[8] = { 12, 7, 7, 4, 4, 255, 0, 0 };
+unsigned char D_800CA224[8] = { 12, 0, 1, 2, 3, 4, 255, 0 };
+unsigned char D_800CA22C[8] = { 12, 1, 1, 1, 1, 1, 255, 0 };
+unsigned char D_800CA234[8] = { 12, 7, 7, 2, 3, 255, 0, 0 };
+unsigned char D_800CA23C[12] = { 12, 11, 10, 11, 10, 0, 1, 0, 1, 255, 0, 0 };
+unsigned char D_800CA248[12] = { 12, 11, 10, 11, 10, 0, 1, 2, 3, 255, 0, 0 };
+unsigned char D_800CA254[8] = { 2, 0, 1, 2, 3, 255, 0, 0 };
+
+u8* D_800CA25C[10] = {
+    D_800CA20C,
+    D_800CA214,
+    D_800CA21C,
+    D_800CA224,
+    D_800CA22C,
+    D_800CA234,
+    D_800CA23C,
+    D_800CA248,
+    D_800CA254,
+    NULL,
+};
+
+RECT D_800CA284 = { 512, 0, 128, 256 };
+RECT D_800CA28C = { 768, 16, 80, 240 };
+RECT D_800CA294 = { 896, 16, 80, 240 };
+RECT D_800CA29C = { 768, 255, 256, 1 };
+RECT D_800CA2A4 = { 576, 416, 64, 36 };
+RECT D_800CA2AC = { 576, 256, 64, 192 };
+RECT D_800CA2B4 = { 320, 0, 128, 512 };
+RECT D_800CA2BC = { 448, 0, 32, 256 };
+RECT D_800CA2C4 = { 512, 0, 32, 256 };
+RECT D_800CA2CC = { 448, 256, 32, 256 };
+RECT D_800CA2D4 = { 544, 0, 32, 256 };
+s8 D_800CA2DC = -1;
+s8 D_800CA2DD = 0;
+s8 D_800CA2DE = 0;
+s8 D_800CA2DF = 0;
+s8 D_800CA2E0 = 0;
+s8 D_800CA2E1 = 0;
+s8 D_800CA2E2 = 0;
+Scenario* D_800CA2E4 = NULL;
+SceneFiles D_800CA2E8 = { NULL, NULL, NULL };
+
+AreaInfo* D_800CA2F4[32] = {
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+    NULL,
+};
+
+Task* D_800CA374 = NULL;
+s32 D_800CA378[4] = { 0, 0, 0, 0 };
+s8 D_800CA388 = 0;
+Vec3 D_800CA38C = { 0, 0, 0 };
+void* D_800CA398 = NULL;
+MusicTask* D_800CA39C = NULL;
+Vec3 D_800CA3A0 = { 0, 0, 0 };
+Vec3 D_800CA3AC = { 0, 0, 0 };
+s32 D_800CA3B8 = 0;
+
 /* Another mode, it starts at the first frame */
-inline void SetMode(Scenario* scenario, s32 mode, s32 n) {
-    if (scenario->unk34 != mode) {
+inline void SetMode(Scenario* scenario, s32 mode, s32 n)
+{
+    if (scenario->unk34 != mode)
+    {
         scenario->frame = 0;
     }
     scenario->unk34 = mode;
     scenario->unk40 = 0;
     scenario->unk3C = 0;
     scenario->unk38 = n;
-    switch (scenario->unk34) {
+    switch (scenario->unk34)
+    {
     case 0:
     case 1:
     case 2:
     case 3:
         break;
     case 4:
-        if (scenario->GetPlayer() != NULL) {
+        if (scenario->GetPlayer() != NULL)
+        {
             scenario->GetPlayer()->unk248 = 0;
             scenario->func_80063B0C(-1, 0x60, 3);
         }
@@ -32,7 +211,8 @@ inline void SetMode(Scenario* scenario, s32 mode, s32 n) {
 
 inline ScreenFade* GetFade2() { return (ScreenFade*)&D_800C8004->fade2; }
 
-inline void SetShape(ScreenFade* fade, s32 kind, s32 x, s32 top, s32 bottom) {
+inline void SetShape(ScreenFade* fade, s32 kind, s32 x, s32 top, s32 bottom)
+{
     fade->isVisible = kind;
     fade->x = x;
     fade->top = top;
@@ -40,8 +220,10 @@ inline void SetShape(ScreenFade* fade, s32 kind, s32 x, s32 top, s32 bottom) {
 }
 
 /* What the camera looks at in the mode 4 */
-inline void Scenario::SetLook(s32 x, s32 y, s32 z, s16 kind, s32 time) {
-    if (D_800CC5FC != NULL) {
+inline void Scenario::SetLook(s32 x, s32 y, s32 z, s16 kind, s32 time)
+{
+    if (D_800CC5FC != NULL)
+    {
         unk3A8.x = x;
         unk3A8.y = y;
         unk3A8.z = z;
@@ -52,40 +234,50 @@ inline void Scenario::SetLook(s32 x, s32 y, s32 z, s16 kind, s32 time) {
 }
 
 /* The text and the voice are over */
-inline s32 IsTalkEnd() {
+inline s32 IsTalkEnd()
+{
     s32 result = 0;
 
-    if ((D_800C74CC == D_800C74D0 || D_800C74C8 != 0) && ~GetFade2()->state == 0) {
+    if ((D_800C74CC == D_800C74D0 || D_800C74C8 != 0) && ~GetFade2()->state == 0)
+    {
         result = 1;
     }
     return result;
 }
 
-inline s32 IsEnemy(ColliderBase* collider) {
+inline s32 IsEnemy(ColliderBase* collider)
+{
     s32 result = 0;
 
-    if (collider->kind == 2) {
+    if (collider->kind == 2)
+    {
         result = 1;
-    } else if (collider->kind == 3) {
+    }
+    else if (collider->kind == 3)
+    {
         result = 1;
     }
     return result;
 }
 
 /* The screen comes back */
-inline void EndFade(Scenario* scenario) {
+inline void EndFade(Scenario* scenario)
+{
     scenario->func_80069D04();
     GetFade2()->func_8004EB64(0xFF, 0, D_800D84EC, 0, GetScreenTable(), 8, 2);
 }
 
-inline void LoadRef(HitModelRef* ref, HitModelFile* list, u32 id) {
-    if (ref->info == NULL || ref->Release(list) != NULL) {
+inline void LoadRef(HitModelRef* ref, HitModelFile* list, u32 id)
+{
+    if (ref->info == NULL || ref->Release(list) != NULL)
+    {
         ref->Set(list, id);
     }
 }
 
 /* Fade of the whole screen */
-inline void StartFade(s32 from, s32 to, s32 time, s32 wait, s32 priority, s32 blending) {
+inline void StartFade(s32 from, s32 to, s32 time, s32 wait, s32 priority, s32 blending)
+{
     World* world = D_800C8004;
 
     ((ScreenFade*)&world->fade)->func_8004EBD0(from, to, time, wait, (OrderTable*)func_80037130(world), priority, blending);
@@ -93,7 +285,8 @@ inline void StartFade(s32 from, s32 to, s32 time, s32 wait, s32 priority, s32 bl
 /* 1: the area stays loaded */
 inline s32 IsLoaded(Scenario* scenario) { return D_800C8280[scenario->func_80064480()].unk01; }
 
-inline void SetView(MATRIX* view) {
+inline void SetView(MATRIX* view)
+{
     MATRIX* m = view;
 
     gte_SetRotMatrix(m);
@@ -101,7 +294,8 @@ inline void SetView(MATRIX* view) {
 }
 
 /* Turn a matrix like the view and move it there */
-inline void Place(MATRIX* view, MATRIX* m) {
+inline void Place(MATRIX* view, MATRIX* m)
+{
     const Vec3* pos = (Vec3*)m->t;
 
     func_8004DF6C(view, *pos);
@@ -109,7 +303,8 @@ inline void Place(MATRIX* view, MATRIX* m) {
 }
 
 /* Put a point that is relative to a thing in the middle of the view */
-inline void MoveCenter(SVECTOR* center) {
+inline void MoveCenter(SVECTOR* center)
+{
     gte_ldv0(center);
     gte_rtv0tr();
     gte_MoveToTrans();
@@ -118,11 +313,14 @@ inline void MoveCenter(SVECTOR* center) {
 inline MATRIX* GetPart(CollisionManager* manager, s32 area) { return &manager->models[area]->local; }
 
 /* The thing is in the part of the area where the camera is */
-inline s32 IsInRoom(Scenario* scenario, const Vec3* pos) {
-    if (IsLoaded(scenario) == 1) {
+inline s32 IsInRoom(Scenario* scenario, const Vec3* pos)
+{
+    if (IsLoaded(scenario) == 1)
+    {
         return 1;
     }
-    if (scenario->unk160 != NULL) {
+    if (scenario->unk160 != NULL)
+    {
         Touch touch;
         Vec3 point;
 
@@ -133,33 +331,41 @@ inline s32 IsInRoom(Scenario* scenario, const Vec3* pos) {
     return 0;
 }
 
-inline s32 GetBase(s32 kind) {
-    if (kind == 0) {
+inline s32 GetBase(s32 kind)
+{
+    if (kind == 0)
+    {
         return D_800C9F90;
     }
     return D_800C9F8C;
 }
 
-inline s32 GetPriority(Scenario* scenario, s32 kind) {
+inline s32 GetPriority(Scenario* scenario, s32 kind)
+{
     s32 isBack = kind < 0;
 
-    if (isBack) {
-        if (IsLoaded(scenario) == 0) {
-            if (kind == 0) {
+    if (isBack)
+    {
+        if (IsLoaded(scenario) == 0)
+        {
+            if (kind == 0)
+            {
                 return D_800C9F90 + D_800C9F94;
             }
             return D_800C9F8C + D_800C9F94;
         }
         return 0;
     }
-    if (IsLoaded(scenario) == 0) {
+    if (IsLoaded(scenario) == 0)
+    {
         return GetBase(kind);
     }
     return 0;
 }
 
 /* Search in the fast memory */
-inline s32 FindNearest(s32 area) {
+inline s32 FindNearest(s32 area)
+{
     SetScratchStack(SCRATCH_END);
     D_800CA2F4[area]->finder->func_8007C068();
     ResetScratchStack();
@@ -169,33 +375,41 @@ inline s32 FindNearest(s32 area) {
 /* Direction of a place */
 inline s16 GetYaw(const Vec3* from, Vec3 to) { return ratan2(to.x - from->x, to.z - from->z); }
 
-inline Vec3 GetCopy(const Vec3* v) {
+inline Vec3 GetCopy(const Vec3* v)
+{
     Vec3 copy = *v;
 
     return copy;
 }
 
 /* Another lens for the camera, in degrees */
-inline void SetZoom(Scenario* scenario, s32 zoom) {
+inline void SetZoom(Scenario* scenario, s32 zoom)
+{
     scenario->unk50 = zoom;
     D_800CC5FC->func_8007AF44(zoom * 0x1000 / 360);
 }
 
 /* Sounds are heard: the camera shows the place */
-inline s32 CanHear(s32 isLoaded) {
+inline s32 CanHear(s32 isLoaded)
+{
     s32 result = 0;
 
-    if (isLoaded == 0) {
-        if (D_800CC5FC != NULL && D_800CC5FC->panorama != NULL && D_800CC5FC->panorama->loaded) {
+    if (isLoaded == 0)
+    {
+        if (D_800CC5FC != NULL && D_800CC5FC->panorama != NULL && D_800CC5FC->panorama->loaded)
+        {
             result = 1;
         }
-    } else {
+    }
+    else
+    {
         result = 1;
     }
     return result;
 }
 
-inline s32 GetDistance(const Vec3* from, const Vec3* to) {
+inline s32 GetDistance(const Vec3* from, const Vec3* to)
+{
     s32 x = to->x - from->x;
     s32 y = to->y - from->y;
     s32 z = to->z - from->z;
@@ -204,12 +418,15 @@ inline s32 GetDistance(const Vec3* from, const Vec3* to) {
 }
 
 /* 0x1000: closer than far, 0: behind near */
-inline s32 GetNear(s32 distance, s32 far, s16 near) {
+inline s32 GetNear(s32 distance, s32 far, s16 near)
+{
     s32 result = 0;
 
-    if (distance < far) {
+    if (distance < far)
+    {
         result = 0x1000;
-        if (distance >= near) {
+        if (distance >= near)
+        {
             result = ((far - distance) << 12) / (far - near);
         }
     }
@@ -222,19 +439,22 @@ inline ColliderBase* GetBody(Player* player) { return &player->collider; }
 
 inline s32 GetRoom(Scenario* scenario) { return scenario->unk260->collider.unk1A; }
 
-inline s32 GetScreenDistance() {
+inline s32 GetScreenDistance()
+{
     s32 h;
 
     __asm__("cfc2 %0, $26" : "=r"(h));
     return h;
 }
 
-inline void SetFrom(EdgeCollider* floor, s32 a, s32 b) {
+inline void SetFrom(EdgeCollider* floor, s32 a, s32 b)
+{
     floor->unk5B = a;
     floor->unk5D = b;
 }
 
-inline void SetTo(EdgeCollider* floor, s32 a, s32 b) {
+inline void SetTo(EdgeCollider* floor, s32 a, s32 b)
+{
     floor->unk5C = a;
     floor->unk5E = b;
 }
@@ -246,14 +466,16 @@ inline s32 GetUnk5D(EdgeCollider* floor) { return floor->unk5D; }
 inline s32 GetUnk5E(EdgeCollider* floor) { return floor->unk5E; }
 
 /* A picture of the camera */
-struct CameraInfo {
+struct CameraInfo
+{
     u8 unk00[0xE];
     u16 wall;
     u8 unk10[8];
 };
 
 /* Switches of the secret codes, in the settings */
-struct CodeFlags {
+struct CodeFlags
+{
     u8 values[3];
     u8 unk3_0 : 4;
     u8 code0 : 1;
@@ -264,12 +486,14 @@ struct CodeFlags {
 inline void PlaySound(s32 no) { D_800C8000->func_80035C20(no); }
 
 /* The time of the captions stands still */
-inline void CountCaptions() {
+inline void CountCaptions()
+{
     D_800C74CC++;
     D_800C74D0++;
 }
 
-inline void ChangeFlags(void* list, s32 on, s32 off) {
+inline void ChangeFlags(void* list, s32 on, s32 off)
+{
     ((DrawNode*)list)->flags = (((DrawNode*)list)->flags | on) & ~off;
 }
 
@@ -277,14 +501,16 @@ inline void AddFlags(void* list, s32 on) { ((DrawNode*)list)->flags |= on; }
 
 inline void ClearFlags(void* list, s32 off) { ((DrawNode*)list)->flags &= ~off; }
 
-inline void HidePlaces(World* world) {
+inline void HidePlaces(World* world)
+{
     AddFlags(&world->objects, 8);
     ClearFlags(&world->front, 2);
     ClearFlags(&world->table, 2);
     AddFlags(&world->back, 8);
 }
 
-inline void ShowPlaces(World* world) {
+inline void ShowPlaces(World* world)
+{
     ClearFlags(&world->objects, 8);
     AddFlags(&world->front, 2);
     AddFlags(&world->table, 2);
@@ -294,23 +520,27 @@ inline void ShowPlaces(World* world) {
 inline Pad* GetPad(PadManager* pads, s32 no) { return &pads->pads[no]; }
 
 /* What unk164 points to */
-struct UsedThing {
+struct UsedThing
+{
     u8 unk00[0x54];
     u16 flags; /* 1: it was used */
 };
 
 /* The player can open a menu */
-inline s32 Scenario::IsPlayerReady() {
+inline s32 Scenario::IsPlayerReady()
+{
     s32 result = 0;
 
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         result = GetPlayer()->func_800877FC() != 0;
     }
     return result;
 }
 
 /* What the person in the settings holds */
-inline void Scenario::GetHands() {
+inline void Scenario::GetHands()
+{
     D_800D8498 = D_800C5640->func_8001CD64(0x34);
     D_800D849C = D_800C5640->func_8001CD64(0x35);
     D_800D84A0 = IsLoaded(this);
@@ -318,7 +548,8 @@ inline void Scenario::GetHands() {
 }
 
 /* Show the name of the town */
-inline void Scenario::StartTown() {
+inline void Scenario::StartTown()
+{
     s32 stage = D_800C5640->func_8001CD64(0x6A1);
 
     unk2A4->func_8008A7EC(((s8*)D_800C5640->func_8001CE44(0x5C0))[stage - 1], 0);
@@ -331,35 +562,42 @@ inline void SetNextScene(Scenario* scenario, s32 scene) { scenario->unk24 = scen
 inline StartPlace* GetStart(AreaPlaces* places, s32 no) { return (StartPlace*)(no * 4 + (s32)places->places); }
 
 /* A door or a line of an area */
-struct DoorPlace {
+struct DoorPlace
+{
     s16 sector;
     s16 unk02;
     s16 radius;
     s16 angle;
 };
 
-inline DoorPlace* GetDoor(s32 area, s32 no, s32 kind) {
+inline DoorPlace* GetDoor(s32 area, s32 no, s32 kind)
+{
     return &((DoorPlace*)((AreaData*)D_800CA2F4[area])->shapes->lists[kind])[no];
 }
 
 /* The player is using something */
-inline s32 Scenario::IsPlayerBusy() {
+inline s32 Scenario::IsPlayerBusy()
+{
     s32 result = 0;
 
-    if (unk260 != NULL) {
+    if (unk260 != NULL)
+    {
         result = unk260->unk1D0 == 3;
     }
     return result;
 }
 
-inline void Scenario::SetUsed(s32 n) {
-    if (n != 0 && IsPlayerBusy()) {
+inline void Scenario::SetUsed(s32 n)
+{
+    if (n != 0 && IsPlayerBusy())
+    {
         unk390 = n;
     }
 }
 
 /* Go to the scene that was asked for */
-inline void Scenario::StartScene() {
+inline void Scenario::StartScene()
+{
     s32 b = D_800CA2DD;
     s32 c = D_800CA2DE;
     s32 d = D_800CA2E0;
@@ -374,7 +612,8 @@ inline void Scenario::StartScene() {
 }
 
 /* Start a path of the camera */
-inline void Scenario::StartPath(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, Vec3* pos) {
+inline void Scenario::StartPath(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, Vec3* pos)
+{
     s32 count = path[0];
     s32 targetCount = path[1];
     SVec* points = (SVec*)&path[2];
@@ -390,17 +629,23 @@ inline void Scenario::StartPath(const s16* path, s32 length, s32 wait, s32 endWa
 }
 
 /* 1: the place is out of view */
-inline s32 Scenario::IsAway(s32 area, Vec3* pos) {
+inline s32 Scenario::IsAway(s32 area, Vec3* pos)
+{
     Touch touch;
     Vec3 place;
 
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         return 1;
     }
-    if (unk160 != NULL) {
-        if (area != 0) {
+    if (unk160 != NULL)
+    {
+        if (area != 0)
+        {
             func_800644F0(pos, area, &place, 0);
-        } else {
+        }
+        else
+        {
             place.Set(pos->x, pos->y, pos->z);
         }
         return unk160->IsInside(&place, &touch);
@@ -408,24 +653,29 @@ inline s32 Scenario::IsAway(s32 area, Vec3* pos) {
     return 0;
 }
 
-inline s32 PutPickup(s32 kind, s32 count, Vec3* pos, SVec* rot, s32 area, s32 flag, s32 state) {
+inline s32 PutPickup(s32 kind, s32 count, Vec3* pos, SVec* rot, s32 area, s32 flag, s32 state)
+{
     return new Pickup(area, pos, rot, kind, count, flag, state) != NULL;
 }
 
-inline void SetFirst(EdgeCollider* floor, s32 a, s32 b) {
+inline void SetFirst(EdgeCollider* floor, s32 a, s32 b)
+{
     floor->unk5B = a;
     floor->unk5D = b;
 }
 
-inline void SetSecond(EdgeCollider* floor, s32 a, s32 b) {
+inline void SetSecond(EdgeCollider* floor, s32 a, s32 b)
+{
     floor->unk5C = a;
     floor->unk5E = b;
 }
 
-inline void AddCount(s32 n) {
+inline void AddCount(s32 n)
+{
     s16 count = D_800C5640->func_8001CD34(0x24);
 
-    if (count <= 0x7FFF - n) {
+    if (count <= 0x7FFF - n)
+    {
         count += n;
     }
     D_800C5640->func_8001CDEC(0x24, count);
@@ -433,19 +683,25 @@ inline void AddCount(s32 n) {
 
 /* Four bits of a half of the flags */
 inline s32 GetNibble(u32 id, s32 shift) { return (D_800C5640->func_8001CCD4(id) >> shift) & 0xF; }
-inline void SetHigh(u32 id, s32 n) {
+inline void SetHigh(u32 id, s32 n)
+{
     D_800C5640->func_8001CD94(id, (D_800C5640->func_8001CCD4(id) & ~0xF0) | ((n & 0xF) << 4));
 }
-inline void SetThird(u32 id, s32 n) {
+inline void SetThird(u32 id, s32 n)
+{
     D_800C5640->func_8001CD94(id, (D_800C5640->func_8001CCD4(id) & ~0xF00) | ((n & 0xF) << 8));
 }
 
-Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
+Scenario::Scenario(Task* parent, s32 id, s32 isDemo)
+{
     D_800CA398 = NULL;
     D_800C7654->SetBack(0, 0, 0);
-    if (!isDemo) {
+    if (!isDemo)
+    {
         unk30 = 0;
-    } else {
+    }
+    else
+    {
         unk30 = 6;
     }
     D_800CB61C = NULL;
@@ -481,7 +737,8 @@ Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
 
     s8 music = D_800C5640->func_8001CD64(0x859);
 
-    if (music != -1) {
+    if (music != -1)
+    {
         func_8006A108(music, 1);
     }
     D_800CA398 = NULL;
@@ -489,7 +746,8 @@ Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
     func_8006B1B4();
     D_800CA2E8.info = new SceneInfo();
     D_800CA2E8.info->func_8007DAB8(24, 1);
-    while (!D_800CA2E8.info->func_8007DAB8(24, 0)) {
+    while (!D_800CA2E8.info->func_8007DAB8(24, 0))
+    {
     }
     D_800C74DC = D_800CA2E8.info->loader;
     unk2A4 = new TravelText(unk04, 0);
@@ -503,7 +761,8 @@ Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
     unk15C = NULL;
     unk158 = -1;
     unk160 = NULL;
-    for (s32 i = 31; i >= 0; i--) {
+    for (s32 i = 31; i >= 0; i--)
+    {
         D_800CA2F4[i] = NULL;
     }
     enemies[0] = 0;
@@ -523,7 +782,8 @@ Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
     D_800CA3A0.Set(0, 0, 0);
     D_800CA3AC.Set(0, 0, 0);
     unk4C = -1;
-    if (D_800C5640->func_8001CB9C(0x698, 11)) {
+    if (D_800C5640->func_8001CB9C(0x698, 11))
+    {
         D_800C74E4.unk03 |= 0x20;
     }
     D_800C8004->camera->local.Identity();
@@ -536,14 +796,18 @@ Scenario::Scenario(Task* parent, s32 id, s32 isDemo) {
     (*(Ref<Model>*)unk3A4)->func_8004F2E0(D_800C8004->camera);
     unk3C8 = 0;
     unk74 = 0;
-    if (D_800C5638 == 0) {
+    if (D_800C5638 == 0)
+    {
         D_800C7628->func_8002D908(120, -1);
-    } else {
+    }
+    else
+    {
         D_800C7628->func_8002D908(120, 3600);
     }
 }
 
-Scenario::~Scenario() {
+Scenario::~Scenario()
+{
     func_8005F6E4(-1, -1, -1);
     func_80066694();
     D_800C8000->func_80036E6C(17);
@@ -551,11 +815,13 @@ Scenario::~Scenario() {
     func_8006A6B0();
     func_8006AAC8(0);
     func_8006A814();
-    if (D_800CA2E8.extra != NULL) {
+    if (D_800CA2E8.extra != NULL)
+    {
         D_800CA2E8.extra->func_8007ECDC();
         delete D_800CA2E8.extra;
     }
-    if (D_800CA2E8.info != NULL) {
+    if (D_800CA2E8.info != NULL)
+    {
         D_800CA2E8.info->func_8007ECDC();
         delete D_800CA2E8.info;
     }
@@ -564,17 +830,20 @@ Scenario::~Scenario() {
 
     RefPtr<RefObj>* model = unk3A4;
 
-    if (model != NULL) {
+    if (model != NULL)
+    {
         func_80067CDC(model);
         free3(model);
     }
     D_800C7654->SetBack(0, 0, 0);
-    if (D_800C74D8 != NULL) {
+    if (D_800C74D8 != NULL)
+    {
         D_800C74D8->func_8003BAD4();
         delete D_800C74D8;
         D_800C74D8 = NULL;
     }
-    if (D_800CA398 != NULL) {
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
@@ -582,12 +851,14 @@ Scenario::~Scenario() {
 }
 
 /* Show the places of the player and the camera (debug version) */
-inline void PrintPlaces(const Vec3* model, const Vec3* camera) {
+inline void PrintPlaces(const Vec3* model, const Vec3* camera)
+{
     func_80067D50(1, "MODEL = (%d,%d,%d)\nCAM = (%d,%d,%d)\n\n", model->x, model->y, model->z, camera->x, camera->y, camera->z);
 }
 
 /* Find a way in the fast memory */
-inline void FindWay(s32 area, s32 from, s32 to, WalkPath* path) {
+inline void FindWay(s32 area, s32 from, s32 to, WalkPath* path)
+{
     D_800CA2F4[area]->finder->func_8007C254(from, to, path);
     SetScratchStack(SCRATCH_END);
     D_800CA2F4[area]->finder->func_8007BBB8();
@@ -595,45 +866,62 @@ inline void FindWay(s32 area, s32 from, s32 to, WalkPath* path) {
 }
 
 /* Find the way from a place to another one, both in the same area or the second in the next one */
-void Scenario::func_8005973C(s32 area, s32 from, s32 toArea, s32 to, WalkPath* path) {
+void Scenario::func_8005973C(s32 area, s32 from, s32 toArea, s32 to, WalkPath* path)
+{
     s32 start = from;
     s32 end = to;
 
-    if (area == toArea) {
-        if (start < 0) {
+    if (area == toArea)
+    {
+        if (start < 0)
+        {
             start = 0;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
-        } else if (start >= D_800CA2F4[area]->finder->count) {
+        }
+        else if (start >= D_800CA2F4[area]->finder->count)
+        {
             start = D_800CA2F4[area]->finder->count - 1;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
         }
-        if (end >= D_800CA2F4[area]->finder->count) {
+        if (end >= D_800CA2F4[area]->finder->count)
+        {
             end = D_800CA2F4[area]->finder->count - 1;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
-        } else if (end < 0) {
+        }
+        else if (end < 0)
+        {
             end = 0;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
         }
         FindWay(area, start, end, path);
-    } else {
+    }
+    else
+    {
         s32 next = area;
 
-        if (next < toArea) {
+        if (next < toArea)
+        {
             next++;
-        } else {
+        }
+        else
+        {
             next--;
         }
-        if (start < 0) {
+        if (start < 0)
+        {
             start = 0;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
-        } else if (start >= D_800CA2F4[area]->finder->count) {
+        }
+        else if (start >= D_800CA2F4[area]->finder->count)
+        {
             start = D_800CA2F4[area]->finder->count - 1;
             func_80067D50(0x8000, "Scenario::NaveFind Error %d-%d\n", from, to);
         }
 
         s32 door = D_800CA2F4[area]->finder->func_8007C208(next);
 
-        if (door == -1) {
+        if (door == -1)
+        {
             door = start;
         }
         FindWay(area, start, door, path);
@@ -641,20 +929,25 @@ void Scenario::func_8005973C(s32 area, s32 from, s32 toArea, s32 to, WalkPath* p
 }
 
 /* The part of the area where something is */
-s32 Scenario::func_8005997C(ColliderBase* collider, s32 kind) {
+s32 Scenario::func_8005997C(ColliderBase* collider, s32 kind)
+{
     ColliderBase* other = NULL;
     s32 found = -1;
     s32 distance = 0x7FFFFFFF;
     s32 area = collider->GetOwner();
 
-    if (area < 0) {
+    if (area < 0)
+    {
         return found;
     }
-    if (IsLoaded(this) == 0) {
-        for (s32 i = 0; i < 2; i++) {
+    if (IsLoaded(this) == 0)
+    {
+        for (s32 i = 0; i < 2; i++)
+        {
             Touch touch;
 
-            if (func_800718E8(D_800CB61C, collider, 11, &touch, other)) {
+            if (func_800718E8(D_800CB61C, collider, 11, &touch, other))
+            {
                 Touch* t = &touch;
                 s32 sector = ((EdgeCollider*)t->collider)->unk58;
                 RouteFinder* finder = D_800CA2F4[area]->finder;
@@ -663,20 +956,23 @@ s32 Scenario::func_8005997C(ColliderBase* collider, s32 kind) {
 
                 s32 no = FindNearest(area);
 
-                if (no >= 0) {
+                if (no >= 0)
+                {
                     found = no;
                     other = t->collider;
                 }
             }
         }
     }
-    if (found == -1) {
+    if (found == -1)
+    {
         s32 any = 0x7FFFFFFF;
         RouteFinder* finder = D_800CA2F4[area]->finder;
 
         finder->func_8007C1F0(&collider->GetPos(), -1, &any, kind);
         found = FindNearest(area);
-        if (found == -1) {
+        if (found == -1)
+        {
             found = 0;
         }
     }
@@ -684,13 +980,15 @@ s32 Scenario::func_8005997C(ColliderBase* collider, s32 kind) {
 }
 
 /* Prepare the GTE to draw something; radius and center: of the thing; result: priority, <0: it is not visible */
-s32 Scenario::func_80059BC0(s32 area, s32 kind, MATRIX* m, s16 radius, s32 center, s32 flag) {
+s32 Scenario::func_80059BC0(s32 area, s32 kind, MATRIX* m, s16 radius, s32 center, s32 flag)
+{
     SVec unused;
     MATRIX moved;
     MATRIX* place;
     s32 isVisible;
 
-    if (IsLoaded(this) != 0 || area != 0) {
+    if (IsLoaded(this) != 0 || area != 0)
+    {
         MATRIX* base = GetPart(D_800CB61C, area);
 
         gte_SetRotMatrix(base);
@@ -699,21 +997,29 @@ s32 Scenario::func_80059BC0(s32 area, s32 kind, MATRIX* m, s16 radius, s32 cente
         func_8002FBF8(m);
         gte_ReadRotMatrix(&moved);
         place = &moved;
-    } else {
+    }
+    else
+    {
         place = m;
     }
-    if (flag != -1) {
+    if (flag != -1)
+    {
         MATRIX* view = &D_800C8004->view;
 
         SetView(view);
-        if (center != 0) {
+        if (center != 0)
+        {
             Place(view, place);
             MoveCenter((SVECTOR*)center);
-        } else {
+        }
+        else
+        {
             func_8004DF6C(view, *(Vec3*)place->t);
         }
         isVisible = func_8004E19C(&D_800C8004->view, radius);
-    } else {
+    }
+    else
+    {
         isVisible = 1;
     }
     SetView(&D_800C8004->view);
@@ -722,11 +1028,16 @@ s32 Scenario::func_80059BC0(s32 area, s32 kind, MATRIX* m, s16 radius, s32 cente
 
     func_8004DF6C(&D_800C8004->view, *pos);
     func_8002FBF8(place);
-    if (isVisible) {
-        if (IsLoaded(this) == 0) {
-            if (kind >= 0) {
-                if (flag == 1) {
-                    if (IsInRoom(this, pos)) {
+    if (isVisible)
+    {
+        if (IsLoaded(this) == 0)
+        {
+            if (kind >= 0)
+            {
+                if (flag == 1)
+                {
+                    if (IsInRoom(this, pos))
+                    {
                         return GetPriority(this, kind);
                     }
                     return -2;
@@ -740,29 +1051,37 @@ s32 Scenario::func_80059BC0(s32 area, s32 kind, MATRIX* m, s16 radius, s32 cente
     return -1;
 }
 
-s32 Scenario::func_80059FD8(s32 isStart) {
-    if (isStart) {
+s32 Scenario::func_80059FD8(s32 isStart)
+{
+    if (isStart)
+    {
         D_800D8480 = 20;
         return 0;
     }
     s32 result = 0;
 
-    if (D_800C8014 != NULL) {
+    if (D_800C8014 != NULL)
+    {
         D_800C8014->func_80038DF4(0x8000, "Load SW = %d\n", D_800D8480);
     }
-    switch (D_800D8480) {
+    switch (D_800D8480)
+    {
     case 20:
         unk1C = D_800C8280[func_80064480()].unk00;
-        if (unk1C != 0) {
+        if (unk1C != 0)
+        {
             D_800CA2E8.data = new SceneInfo(D_800C8280[func_80064480()].unk01);
             D_800CA2E8.data->func_8007DAB8(unk1C, 1);
             D_800D8480 = 21;
-        } else {
+        }
+        else
+        {
             D_800D8480 = 22;
         }
         break;
     case 21:
-        if (D_800CA2E8.data->func_8007DAB8(unk1C, 0)) {
+        if (D_800CA2E8.data->func_8007DAB8(unk1C, 0))
+        {
             D_800D8480 = 22;
         }
         break;
@@ -778,26 +1097,31 @@ s32 Scenario::func_80059FD8(s32 isStart) {
 }
 
 /* Load one of the programs, 1: done */
-inline s32 LoadProgram(FileLoader* loader, s32 slot, const char* name, u32 addr, s32 isStart) {
+inline s32 LoadProgram(FileLoader* loader, s32 slot, const char* name, u32 addr, s32 isStart)
+{
     return D_800C74D4->func_8002B110(loader, slot, name, addr, isStart);
 }
 
 /* Load the program of the area, 1: done */
-s32 Scenario::func_8005A148(s32 isStart) {
-    if (isStart) {
+s32 Scenario::func_8005A148(s32 isStart)
+{
+    if (isStart)
+    {
         D_800D8482 = 0;
         return 0;
     }
 
     s32 result = 0;
 
-    if (D_800D8482 == 0 && IsLoaded(this) == 1) {
+    if (D_800D8482 == 0 && IsLoaded(this) == 1)
+    {
         D_800D8482 = 10;
     }
 
     s32 isFirst = 0;
 
-    switch (D_800D8482) {
+    switch (D_800D8482)
+    {
     case 0:
     case 2:
         isFirst = 1;
@@ -807,7 +1131,8 @@ s32 Scenario::func_8005A148(s32 isStart) {
             FileLoader* loader = D_800CA2E8.info->loader;
             s32 slot = D_800C8280[func_80064480()].program;
 
-            if (D_800C74D4->func_8002B110(loader, slot, D_800C8280[func_80064480()].name, D_80012FCC, isFirst)) {
+            if (D_800C74D4->func_8002B110(loader, slot, D_800C8280[func_80064480()].name, D_80012FCC, isFirst))
+            {
                 D_800D8482 = 20;
             }
         }
@@ -816,7 +1141,8 @@ s32 Scenario::func_8005A148(s32 isStart) {
         isFirst = 1;
         D_800D8482 = 11;
     case 11:
-        if (LoadProgram(D_800CA2E8.info->loader, 21, "MC", D_80012FD0, isFirst)) {
+        if (LoadProgram(D_800CA2E8.info->loader, 21, "MC", D_80012FD0, isFirst))
+        {
             D_800D8482 = 12;
         }
         break;
@@ -828,7 +1154,8 @@ s32 Scenario::func_8005A148(s32 isStart) {
             FileLoader* loader = D_800CA2E8.info->loader;
             s32 slot = D_800C8280[func_80064480()].program;
 
-            if (D_800C74D4->func_8002B110(loader, slot, D_800C8280[func_80064480()].name, D_80012FD4, isFirst)) {
+            if (D_800C74D4->func_8002B110(loader, slot, D_800C8280[func_80064480()].name, D_80012FD4, isFirst))
+            {
                 D_800D8482 = 20;
             }
         }
@@ -841,18 +1168,23 @@ s32 Scenario::func_8005A148(s32 isStart) {
 }
 
 /* How loud something is on both sides; distances: of the change (without and with the area loaded), and the levels */
-void Scenario::func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* right, s32 options, s32 levels) {
+void Scenario::func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* right, s32 options, s32 levels)
+{
     const SoundLevels* table;
 
-    if (levels == 0) {
+    if (levels == 0)
+    {
         table = (const SoundLevels*)D_80016074;
-    } else {
+    }
+    else
+    {
         table = (const SoundLevels*)levels;
     }
 
     s32 kind = IsLoaded(this);
 
-    if (!CanHear(kind)) {
+    if (!CanHear(kind))
+    {
         *right = 0;
         *left = 0;
         return;
@@ -860,9 +1192,12 @@ void Scenario::func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* ri
 
     Vec3 place;
 
-    if (unk192 != area) {
+    if (unk192 != area)
+    {
         func_800644F0(pos, area, &place, unk192);
-    } else {
+    }
+    else
+    {
         place = *pos;
     }
 
@@ -872,7 +1207,8 @@ void Scenario::func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* ri
     *left = 0x1000 - side;
     *right = *right * (s16)volume >> 12;
     *left = *left * (s16)volume >> 12;
-    if (!(options & 1)) {
+    if (!(options & 1))
+    {
         s16 near = GetNear(GetDistance(&unk184, &place), table->far[kind], table->near[kind]);
         s16 level = near * (table->high[kind] - table->low[kind]) >> 12;
 
@@ -884,37 +1220,48 @@ void Scenario::func_8005A364(s32 area, Vec3* pos, s32 volume, s16* left, s16* ri
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_8005A364__8ScenarioiP4Vec3iPsT4ii);
 }
 
 /* Put a mark on a way of points, turned like the way */
-PlacedCollider* Scenario::func_8005A6C4(s16 sector, s16 no, const s16* way, s32 area) {
+PlacedCollider* Scenario::func_8005A6C4(s16 sector, s16 no, const s16* way, s32 area)
+{
     PlacedCollider* mark = NULL;
 
-    if (area >= 32) {
+    if (area >= 32)
+    {
         return mark;
     }
 
     s32 from = -1;
     s32 to = from;
 
-    for (s32 i = 0; way[i] != -1; i++) {
-        if (way[i] == no) {
-            if (i == 0) {
+    for (s32 i = 0; way[i] != -1; i++)
+    {
+        if (way[i] == no)
+        {
+            if (i == 0)
+            {
                 from = 0;
                 to = 1;
-            } else if (way[i + 1] == -1) {
+            }
+            else if (way[i + 1] == -1)
+            {
                 from = i - 1;
                 to = i;
-            } else {
+            }
+            else
+            {
                 from = i;
                 to = from + 1;
             }
             break;
         }
     }
-    if (from != -1 && to != -1) {
+    if (from != -1 && to != -1)
+    {
         ShortPos* pos = func_800646FC(area, sector);
         s32 radius = 200 >> IsLoaded(this);
         ShortPos* first = func_800646FC(area, way[from]);
@@ -931,11 +1278,14 @@ PlacedCollider* Scenario::func_8005A6C4(s16 sector, s16 no, const s16* way, s32 
 }
 
 /* Another mode of the camera */
-inline void Scenario::SetCameraMode(s32 newMode, s16 n) {
-    if (D_800CC5FC != NULL) {
+inline void Scenario::SetCameraMode(s32 newMode, s16 n)
+{
+    if (D_800CC5FC != NULL)
+    {
         unk4C = newMode;
         D_800D84AC = 0;
-        switch (newMode) {
+        switch (newMode)
+        {
         case 0:
         case 1:
         case 2:
@@ -968,21 +1318,25 @@ inline void Scenario::SetCameraMode(s32 newMode, s16 n) {
             func_80067D50(1, "CameraModeError1\n");
             break;
         }
-        if (n != -1) {
+        if (n != -1)
+        {
             unk7E = n;
         }
     }
 }
 
 /* The last one is kept */
-inline void Scenario::ChangeCameraMode(s32 newMode, s16 n) {
-    if (newMode != unk4C) {
+inline void Scenario::ChangeCameraMode(s32 newMode, s16 n)
+{
+    if (newMode != unk4C)
+    {
         D_800CA3B8 = unk4C;
     }
     SetCameraMode(newMode, n);
 }
 
-void Scenario::func_8005A920(s32 area, s32 sector, s32 height, s16 kind, s32 time) {
+void Scenario::func_8005A920(s32 area, s32 sector, s32 height, s16 kind, s32 time)
+{
     SVec pos;
 
     pos.Copy((SVec*)func_800646FC(area, sector));
@@ -994,8 +1348,10 @@ void Scenario::func_8005A920(s32 area, s32 sector, s32 height, s16 kind, s32 tim
 }
 
 /* Start or stop something of the camera; kind 0: everything */
-void Scenario::func_8005AA1C(s32 kind, s32 n) {
-    switch (kind) {
+void Scenario::func_8005AA1C(s32 kind, s32 n)
+{
+    switch (kind)
+    {
     case 0:
     case 1:
         unk78 = 0;
@@ -1014,13 +1370,17 @@ void Scenario::func_8005AA1C(s32 kind, s32 n) {
         unk2B4 = NULL;
         unk2B0 = -1;
         func_80076510(&found);
-        for (s32 i = 0; i < 2; i++) {
+        for (s32 i = 0; i < 2; i++)
+        {
             spots[i].sector = -1;
             spots[i].zoom = -1;
         }
-        if (IsLoaded(this) == 0) {
+        if (IsLoaded(this) == 0)
+        {
             SetZoom(this, 90);
-        } else {
+        }
+        else
+        {
             SetZoom(this, 60);
         }
         D_800CA3B8 = -1;
@@ -1031,17 +1391,22 @@ void Scenario::func_8005AA1C(s32 kind, s32 n) {
     case 3:
         break;
     case 4:
-        if (n == 0) {
-            if (D_800CC5FC->turnTime > 0) {
+        if (n == 0)
+        {
+            if (D_800CC5FC->turnTime > 0)
+            {
                 D_800CC5FC->turnTime = 0;
                 D_800CC5FC->func_8007AF44(D_800CC5FC->oldZoom);
             }
         }
         break;
     case 5:
-        if (n == 0) {
+        if (n == 0)
+        {
             SetZoom(this, 60);
-        } else {
+        }
+        else
+        {
             SetZoom(this, 90);
         }
         break;
@@ -1055,24 +1420,29 @@ inline void TurnY(MATRIX* m, s32 angle) { func_80045DBC(m, Sin(angle), Cos(angle
 
 inline s32 GetCount(FoundList* list) { return list->count; }
 
-inline s32 Scenario::HasTargets(FoundList* list) {
+inline s32 Scenario::HasTargets(FoundList* list)
+{
     s32 result = 0;
 
-    if (func_80069BC4()) {
+    if (func_80069BC4())
+    {
         result = list->count > 0;
     }
     return result;
 }
 
-inline void CopyPlace(Vec3* to, const Vec3* from) {
+inline void CopyPlace(Vec3* to, const Vec3* from)
+{
     to->x = from->x;
     to->y = from->y;
     to->z = from->z;
 }
 
 /* The camera follows the player and turns to the closest thing in front of them */
-void Scenario::func_8005ABE4(s32 isStart) {
-    if (isStart) {
+void Scenario::func_8005ABE4(s32 isStart)
+{
+    if (isStart)
+    {
         SVec rot;
         Vec3 pos;
 
@@ -1085,27 +1455,33 @@ void Scenario::func_8005ABE4(s32 isStart) {
         func_80045F84(&camera, rot.vx, rot.vy, rot.vz);
         camera.SetTrans(&pos);
         func_80045E88(&camera, 0, 0, 0);
-        if (IsLoaded(this) == 0) {
+        if (IsLoaded(this) == 0)
+        {
             CopyPlace(&unk80, (Vec3*)camera.t);
         }
         D_800CC604.Set(0, 0, 0);
-        if (IsLoaded(this) == 0) {
+        if (IsLoaded(this) == 0)
+        {
             unk50 = 90;
-        } else {
+        }
+        else
+        {
             unk50 = 60;
         }
         D_800CC5FC->func_8007AF44(unk50 * 0x1000 / 360);
         D_800D8486 = 0;
         D_800D8484 = 0;
     }
-    if (unk260 == NULL) {
+    if (unk260 == NULL)
+    {
         return;
     }
 
     s32 area = unk260->collider.unk1A;
     Matrix m = func_80067C40(&unk260->unk44->list, 0)->model->local;
 
-    if (IsLoaded(this) == 0) {
+    if (IsLoaded(this) == 0)
+    {
         Vec3 own = unk260->pos;
 
         own.y -= 400;
@@ -1113,7 +1489,8 @@ void Scenario::func_8005ABE4(s32 isStart) {
         s16 ownPitch = unk260->rot.vx;
         s16 ownYaw = unk260->rot.vy;
 
-        if (area != 0) {
+        if (area != 0)
+        {
             func_80064524(&m, area, &m, 0);
             func_800644F0(&own, area, &own, 0);
             area = 0;
@@ -1121,20 +1498,25 @@ void Scenario::func_8005ABE4(s32 isStart) {
 
         ColliderBase* target = NULL;
 
-        if (unk2B0 != -1) {
+        if (unk2B0 != -1)
+        {
             target = func_800764B4(&found, unk2B0);
-            if (target != unk2B4) {
+            if (target != unk2B4)
+            {
                 target = NULL;
             }
         }
-        if (target == NULL) {
+        if (target == NULL)
+        {
             unk2B0 = -1;
             unk2B4 = NULL;
-            if ((frame & 3) == 1) {
+            if ((frame & 3) == 1)
+            {
                 FoundList* list = &found;
                 s32 nearest = 0x7FFFFFFF;
 
-                for (s32 i = 0; i < list->count; i++) {
+                for (s32 i = 0; i < list->count; i++)
+                {
                     target = func_800764B4(list, i);
 
                     Vec3* place = &target->GetPos();
@@ -1143,13 +1525,16 @@ void Scenario::func_8005ABE4(s32 isStart) {
                     s16 direction = func_8008F974(a = own, b = *place);
                     s16 turn = abs(func_80093490(ownYaw, direction));
 
-                    if (turn < 0x200) {
+                    if (turn < 0x200)
+                    {
                         s32 distance = func_8008F9B0(&own, place);
 
-                        if (distance < nearest) {
+                        if (distance < nearest)
+                        {
                             LineHit hit;
 
-                            if (D_800CB61C->func_8007669C(GetRoom(this), &own, place, &hit, GetBody(unk260), 1) && hit.unk24 == target) {
+                            if (D_800CB61C->func_8007669C(GetRoom(this), &own, place, &hit, GetBody(unk260), 1) && hit.unk24 == target)
+                            {
                                 nearest = distance;
                                 unk2B0 = i;
                                 unk2B4 = target;
@@ -1159,7 +1544,8 @@ void Scenario::func_8005ABE4(s32 isStart) {
                 }
             }
         }
-        if (unk2B4 != NULL) {
+        if (unk2B4 != NULL)
+        {
             RECT onScreen;
             s32 depth;
             s16 height = unk2B4->GetHeight();
@@ -1167,10 +1553,12 @@ void Scenario::func_8005ABE4(s32 isStart) {
             Vec3 place = unk2B4->GetPos();
 
             place.y -= 400;
-            if (unk2B4->unk1A != 0) {
+            if (unk2B4->unk1A != 0)
+            {
                 func_800644F0(&place, unk2B4->unk1A, &place, 0);
             }
-            if (func_800632A8(&place, radius, height, &onScreen, &depth)) {
+            if (func_800632A8(&place, radius, height, &onScreen, &depth))
+            {
                 CVECTOR color;
 
                 color.r = 0x80;
@@ -1205,19 +1593,33 @@ void Scenario::func_8005ABE4(s32 isStart) {
             s16 side = sideTurn;
             s16 up = upTurn;
 
-            if (isStart) {
+            if (isStart)
+            {
                 D_800D8486 = side;
                 D_800D8484 = up;
             }
-            if (abs(toYaw) > 0x480) {
-                side = D_800D8486 * 31 >> 5;
-            } else {
+            if (abs(toYaw) > 0x480)
+            {
+                if (up != 0)
+                {
+                    side = D_800D8486 * 31 >> 5;
+                }
+                else
+                {
+                    side = D_800D8486 * 31 >> 5;
+                }
+            }
+            else
+            {
                 side = D_800D8486 + ((side - D_800D8486) >> 3);
             }
             D_800D8486 = side;
-            if (abs(toPitch) < 0x200) {
+            if (abs(toPitch) < 0x200)
+            {
                 up = D_800D8484 * 31 >> 5;
-            } else {
+            }
+            else
+            {
                 up = D_800D8484 + ((up - D_800D8484) >> 3);
             }
             D_800D8484 = up;
@@ -1225,27 +1627,36 @@ void Scenario::func_8005ABE4(s32 isStart) {
             s16 zoom = unk50 * 0x1000 / 360;
 
             zoom = (s16)(zoom - (zoom >> 3)) >> 1;
-            if (abs(up) > zoom) {
-                if (up < 0) {
+            if (abs(up) > zoom)
+            {
+                if (up < 0)
+                {
                     up = -zoom;
-                } else {
+                }
+                else
+                {
                     up = zoom;
                 }
             }
-            up = pitch + up;
-            if (abs(side) > zoom) {
-                if (side < 0) {
+            s16 tilt = pitch + up;
+            if (abs(side) > zoom)
+            {
+                if (side < 0)
+                {
                     side = -zoom;
-                } else {
+                }
+                else
+                {
                     side = zoom;
                 }
             }
 
-            s16 angle = yaw + side;
+            s16 turn = yaw;
+            s16 angle = turn + side;
 
-            m.t[0] = from->x + (Sin(angle) * Cos(up) >> 12);
-            m.t[1] = from->y - Sin(up);
-            m.t[2] = from->z + (Cos(angle) * Cos(up) >> 12);
+            m.t[0] = from->x + (Sin(angle) * Cos(tilt) >> 12);
+            m.t[1] = from->y - Sin(tilt);
+            m.t[2] = from->z + (Cos(angle) * Cos(tilt) >> 12);
         }
     }
     cameraArea = area;
@@ -1253,12 +1664,14 @@ void Scenario::func_8005ABE4(s32 isStart) {
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_8005ABE4__8Scenarioi);
 }
 
 /* The player looks around: at the things that were found, or freely. While the area is loaded the head only turns a bit */
-void Scenario::func_8005B9D0(s32 isStart) {
+void Scenario::func_8005B9D0(s32 isStart)
+{
     SVec rot;
     Matrix m;
     Vec3 pos;
@@ -1274,7 +1687,8 @@ void Scenario::func_8005B9D0(s32 isStart) {
     FoundList* list = &found;
 
     func_80067D64(1, "LOOK AT SW = %d\n", D_800D8488);
-    if (isStart) {
+    if (isStart)
+    {
         unk2B0 = -1;
         unk2B4 = NULL;
         func_80076510(list);
@@ -1289,29 +1703,38 @@ void Scenario::func_8005B9D0(s32 isStart) {
 
     s32 old = D_800D8488;
 
-    if (IsLoaded(this) == 0) {
+    if (IsLoaded(this) == 0)
+    {
         Vec3 place;
         RECT area;
         CVECTOR color;
 
-        switch (D_800D8488) {
+        switch (D_800D8488)
+        {
         case 0:
             D_800CC604.Set(0, 0, 0);
             D_800D8488 = 10;
         case 10:
             D_800D8488 = 11;
-        case 11: {
+        case 11:
+        {
 
-            if (HasTargets(list) == 1) {
-                if (D_800CA40C->func_800694C0(5)) {
+            if (HasTargets(list) == 1)
+            {
+                if (D_800CA40C->func_800694C0(5))
+                {
                     no--;
                 }
-                if (D_800CA40C->func_800694C0(6)) {
+                if (D_800CA40C->func_800694C0(6))
+                {
                     no++;
                 }
-                if (no < 0) {
+                if (no < 0)
+                {
                     no = GetCount(list) - 1;
-                } else if (no >= list->count) {
+                }
+                else if (no >= list->count)
+                {
                     no = 0;
                 }
                 target = func_800764B4(list, no);
@@ -1325,12 +1748,17 @@ void Scenario::func_8005B9D0(s32 isStart) {
                 m.t[1] += D_800C9FA4[unk4C].pos[1];
                 m.t[2] += D_800C9FA4[unk4C].pos[2];
                 zoom = 60;
-            } else {
+            }
+            else
+            {
                 no = -1;
                 room = unk260->collider.unk1A;
-                if (func_8005CC50(&look, &zoom)) {
+                if (func_8005CC50(&look, &zoom))
+                {
                     m.Copy(&func_80067C40(&unk260->unk44->list, 0)->model->local);
-                } else {
+                }
+                else
+                {
                     CopyPlace(&from, &unk260->pos);
                     from.x += D_800C9FA4[unk4C].pos[0];
                     from.y += D_800C9FA4[unk4C].pos[1];
@@ -1346,13 +1774,15 @@ void Scenario::func_8005B9D0(s32 isStart) {
             way.z = m.t[2] - pos.z;
             func_800701BC(&way);
             m.SetTrans(pos.x + way.x, pos.y + way.y, pos.z + way.z);
-            if (room != 0) {
+            if (room != 0)
+            {
                 func_80064524(&m, room, &m, 0);
                 room = 0;
             }
             cameraArea = room;
             camera.Copy(&m);
-            if (D_800CA40C->func_800694C0(0) || D_800CA40C->func_800694C0(1) || D_800CA40C->func_800694C0(2) || D_800CA40C->func_800694C0(3)) {
+            if (D_800CA40C->func_800694C0(0) || D_800CA40C->func_800694C0(1) || D_800CA40C->func_800694C0(2) || D_800CA40C->func_800694C0(3))
+            {
                 D_800D8488 = 20;
             }
             break;
@@ -1368,43 +1798,61 @@ void Scenario::func_8005B9D0(s32 isStart) {
             D_800D848A = 0x180;
             CopyPlace(&unk80, (Vec3*)camera.t);
             D_800D8488 = 21;
-        case 21: {
+        case 21:
+        {
             s32 isTurning = 0;
 
-            if (D_800CA40C->func_800694E4(0)) {
+            if (D_800CA40C->func_800694E4(0))
+            {
                 isTurning = 1;
                 D_800CC604.vx -= D_800D848A >> 4;
-            } else if (D_800CA40C->func_800694E4(1)) {
+            }
+            else if (D_800CA40C->func_800694E4(1))
+            {
                 isTurning = 1;
                 D_800CC604.vx += D_800D848A >> 4;
             }
-            if (D_800CC604.vx < D_800CC5FC->xMin + 0x1C0) {
+            if (D_800CC604.vx < D_800CC5FC->xMin + 0x1C0)
+            {
                 D_800CC604.vx = D_800CC5FC->xMin + 0x1C0;
-            } else if (D_800CC604.vx > D_800CC5FC->xMax - 0x1C0) {
+            }
+            else if (D_800CC604.vx > D_800CC5FC->xMax - 0x1C0)
+            {
                 D_800CC604.vx = D_800CC5FC->xMax - 0x1C0;
             }
-            if (D_800CA40C->func_800694E4(2)) {
+            if (D_800CA40C->func_800694E4(2))
+            {
                 isTurning = 1;
                 D_800CC604.vy -= D_800D848A >> 4;
-            } else if (D_800CA40C->func_800694E4(3)) {
+            }
+            else if (D_800CA40C->func_800694E4(3))
+            {
                 isTurning = 1;
                 D_800CC604.vy += D_800D848A >> 4;
             }
-            if (D_800CC604.vy < D_800CC5FC->yMin + 0x240) {
+            if (D_800CC604.vy < D_800CC5FC->yMin + 0x240)
+            {
                 D_800CC604.vy = D_800CC5FC->yMin + 0x240;
-            } else if (D_800CC604.vy > D_800CC5FC->yMax - 0x240) {
+            }
+            else if (D_800CC604.vy > D_800CC5FC->yMax - 0x240)
+            {
                 D_800CC604.vy = D_800CC5FC->yMax - 0x240;
             }
-            if (isTurning == 1) {
-                if (D_800D848A < 0x300) {
+            if (isTurning == 1)
+            {
+                if (D_800D848A < 0x300)
+                {
                     D_800D848A += 8;
                 }
-            } else if (D_800D848A > 0x180) {
+            }
+            else if (D_800D848A > 0x180)
+            {
                 D_800D848A -= 8;
             }
             zoom = 60;
 
-            if (D_800CA40C->func_800694C0(5) || D_800CA40C->func_800694C0(6)) {
+            if (D_800CA40C->func_800694C0(5) || D_800CA40C->func_800694C0(6))
+            {
                 camera.Identity();
                 func_80045F84(&camera, D_800CC5FC->rot.vx, D_800CC5FC->rot.vy, D_800CC5FC->rot.vz);
                 camera.SetTrans(&pos);
@@ -1419,64 +1867,87 @@ void Scenario::func_8005B9D0(s32 isStart) {
         {
             s16 step = (zoom - unk50) * (unk7E << 2) >> 12;
 
-            if (step == 0 && zoom != unk50) {
+            if (step == 0 && zoom != unk50)
+            {
                 step = unk50 < zoom ? 1 : -1;
             }
             unk50 += step;
         }
-        if (list->count > 0) {
-            if (no != -1) {
+        if (list->count > 0)
+        {
+            if (no != -1)
+            {
                 target = func_800764B4(list, no);
-            } else {
+            }
+            else
+            {
                 target = NULL;
             }
             D_800CC5FC->view.GetTrans(&from);
-            if (target == NULL) {
+            if (target == NULL)
+            {
                 no = -1;
-                for (s32 i = 0; i < list->count; i++) {
+                for (s32 i = 0; i < list->count; i++)
+                {
                     target = func_800764B4(list, i);
 
                     s16 height = target->GetHeight();
                     s16 radius = target->GetRadius();
 
                     place = target->GetPos();
-                    if (func_800632A8(&place, radius, height, &area, &depth) && area.x < 16 && area.x + area.w >= -15 && area.y >= -15 && area.y + area.h < 16) {
-                        if (D_800CB61C->func_8007669C(GetRoom(this), &from, &place, &hit, GetBody(unk260), 1)) {
+                    if (func_800632A8(&place, radius, height, &area, &depth) && area.x < 16 && area.x + area.w >= -15 && area.y >= -15 && area.y + area.h < 16)
+                    {
+                        if (D_800CB61C->func_8007669C(GetRoom(this), &from, &place, &hit, GetBody(unk260), 1))
+                        {
                             no = i;
                             break;
                         }
                     }
                 }
             }
-            if (target != NULL) {
+            if (target != NULL)
+            {
                 s16 height = target->GetHeight();
                 s16 radius = target->GetRadius();
 
                 place = target->GetPos();
-                if (CanSee(0, &from, &place, &hit, &unk260->collider)) {
-                    if (hit.unk24 == target) {
-                        if (func_800632A8(&place, radius, height, &area, &depth)) {
-                            if (area.x < 16 && area.x + area.w >= -15 && area.y >= -15 && area.y + area.h < 16) {
+                if (CanSee(0, &from, &place, &hit, &unk260->collider))
+                {
+                    if (hit.unk24 == target)
+                    {
+                        if (func_800632A8(&place, radius, height, &area, &depth))
+                        {
+                            if (area.x < 16 && area.x + area.w >= -15 && area.y >= -15 && area.y + area.h < 16)
+                            {
                                 color.r = 0x80;
                                 color.g = 0;
                                 color.b = 0;
                                 func_80063464(&D_800C8004->objects, &area, 0, color, 1);
                                 func_80067D78(1, 0xFF, "TARGET ON %X %X\n", target, depth);
-                            } else if (D_800D8488 == 21) {
+                            }
+                            else if (D_800D8488 == 21)
+                            {
                                 no = -1;
                             }
                         }
-                    } else {
+                    }
+                    else
+                    {
                         target = NULL;
                         no = -1;
                     }
-                } else {
+                }
+                else
+                {
                     no = -1;
                 }
             }
         }
-    } else {
-        switch (D_800D8488) {
+    }
+    else
+    {
+        switch (D_800D8488)
+        {
         case 0:
             D_800CC604.Set(0, 0, 0);
             D_800D8488 = 10;
@@ -1487,22 +1958,33 @@ void Scenario::func_8005B9D0(s32 isStart) {
         case 20:
             D_800D848A = 0x180;
             D_800D8488 = 21;
-        case 21: {
-            if (D_800CA40C->func_800694E4(0)) {
+        case 21:
+        {
+            if (D_800CA40C->func_800694E4(0))
+            {
                 D_800CC604.vx -= 40;
-            } else if (D_800CA40C->func_800694E4(1)) {
+            }
+            else if (D_800CA40C->func_800694E4(1))
+            {
                 D_800CC604.vx += 40;
             }
-            if (D_800CC604.vx >= 0) {
-                if (D_800CC604.vx > 0x40) {
+            if (D_800CC604.vx >= 0)
+            {
+                if (D_800CC604.vx > 0x40)
+                {
                     D_800CC604.vx = 0x40;
                 }
-            } else if (D_800CC604.vx < -0x40) {
+            }
+            else if (D_800CC604.vx < -0x40)
+            {
                 D_800CC604.vx = -0x40;
             }
-            if (D_800CA40C->func_800694E4(2)) {
+            if (D_800CA40C->func_800694E4(2))
+            {
                 D_800CC604.vy -= 40;
-            } else if (D_800CA40C->func_800694E4(3)) {
+            }
+            else if (D_800CA40C->func_800694E4(3))
+            {
                 D_800CC604.vy += 40;
             }
             func_80067D78(1, 0xFF0000, "ROT = %X %X\n", D_800CC604.vx, D_800CC604.vy);
@@ -1525,11 +2007,14 @@ void Scenario::func_8005B9D0(s32 isStart) {
     CVECTOR color;
     RECT middle;
 
-    if (no != -1) {
+    if (no != -1)
+    {
         color.r = 0xC0;
         color.g = 0;
         color.b = 0;
-    } else {
+    }
+    else
+    {
         color.r = 0;
         color.g = 0xC0;
         color.b = 0;
@@ -1542,13 +2027,15 @@ void Scenario::func_8005B9D0(s32 isStart) {
     unk2B0 = no;
     unk2B4 = target;
     D_800D848C++;
-    if (old != D_800D8488) {
+    if (old != D_800D8488)
+    {
         D_800D848C = 0;
     }
 }
 
 /* The closest place for the camera in front of the player, 0: none */
-s32 Scenario::func_8005CC50(Vec3* pos, s16* zoom) {
+s32 Scenario::func_8005CC50(Vec3* pos, s16* zoom)
+{
     s32 result = 0;
     Vec3 own;
 
@@ -1561,23 +2048,27 @@ s32 Scenario::func_8005CC50(Vec3* pos, s16* zoom) {
     s32 best = -1;
     s16 angle = unk260->rot.vy;
 
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         s32 sector = spots[i].sector;
 
-        if (sector != -1) {
+        if (sector != -1)
+        {
             Vec3 place;
 
             place.Set(func_800646FC(area, sector));
 
             s16 turn = abs(func_80093490(angle, GetYaw(&own, GetCopy(&place))));
 
-            if (turn < smallest) {
+            if (turn < smallest)
+            {
                 smallest = turn;
                 best = i;
             }
         }
     }
-    if (best != -1) {
+    if (best != -1)
+    {
         pos->Set(func_800646FC(area, spots[best].sector));
         pos->y -= 600;
         result = 1;
@@ -1586,10 +2077,12 @@ s32 Scenario::func_8005CC50(Vec3* pos, s16* zoom) {
     return result;
 }
 
-inline s32 Scenario::IsAiming() {
+inline s32 Scenario::IsAiming()
+{
     s32 result = 0;
 
-    if (unk260 != NULL) {
+    if (unk260 != NULL)
+    {
         result = unk260->unk1D0 == 3;
     }
     return result;
@@ -1604,27 +2097,35 @@ inline s32 GetNext(s32 n, s32 old, s16 speed) { return old + ((n - old) * speed 
 inline void SetPlace(Vec3* out, const Matrix* m, s32 x, s32 y) { out->Set(m->t[0] + x, m->t[1] + y, m->t[2]); }
 
 /* A place on the way; the numbers are bigger while the area is not loaded */
-inline void GetPlace(Vec3* out, const SVec* place, s32 shift) {
+inline void GetPlace(Vec3* out, const SVec* place, s32 shift)
+{
     out->x = place->vx >> shift;
     out->y = place->vy >> shift;
     out->z = place->vz >> shift;
 }
 
-inline void Scenario::FollowZoom(s16 zoom, s16 speed) {
+inline void Scenario::FollowZoom(s16 zoom, s16 speed)
+{
     s16 step = (zoom - unk50) * (speed << 2) >> 12;
 
-    if (step == 0 && zoom != unk50) {
+    if (step == 0 && zoom != unk50)
+    {
         step = unk50 < zoom ? 1 : -1;
     }
     unk50 += step;
 }
 
 /* Move the camera to the place and the target of the mode */
-void Scenario::func_8005CE44() {
-    if (D_800CC5FC == NULL) {
+void Scenario::func_8005CE44()
+{
+    s32 moveZ;
+
+    if (D_800CC5FC == NULL)
+    {
         return;
     }
-    if (IsLoaded(this) == 0 && (u32)unk4C >= 6) {
+    if (IsLoaded(this) == 0 && (u32)unk4C >= 6)
+    {
         func_80067D50(1, "Camera Mode Error %d\n", unk4C);
         SetCameraMode(0, -1);
     }
@@ -1633,13 +2134,17 @@ void Scenario::func_8005CE44() {
     s32 amount = IsLoaded(this); /* later the zoom */
     s32 isLooking;
 
-    if (unk260 != NULL) {
+    if (unk260 != NULL)
+    {
         isLooking = (unk260->unk1D0 == 5 || unk260->unk1D0 == 7) ? 1 : 0;
-    } else {
+    }
+    else
+    {
         isLooking = 0;
     }
 
-    if (unk260 != NULL) {
+    if (unk260 != NULL)
+    {
         ColliderBase* body = &unk260->collider;
 
         func_80076228(D_800CB61C, body->unk1A, &unk260->pos, unk260->rot.vy, 12000, 0x1000, body, &found, 16, 4, 1);
@@ -1647,9 +2152,12 @@ void Scenario::func_8005CE44() {
 
     s32 isNew = isLooking != unk7B;
 
-    if (isLooking == 1) {
+    if (isLooking == 1)
+    {
         func_8005B9D0(isNew);
-    } else {
+    }
+    else
+    {
         func_8005ABE4(isNew);
     }
     unk7B = isLooking;
@@ -1671,12 +2179,15 @@ void Scenario::func_8005CE44() {
     SVec rot;
     s32 mode = unk4C;
 
-    if (IsAiming()) {
-        if (D_800CA40C->func_800694E4(7)) {
+    if (IsAiming())
+    {
+        if (D_800CA40C->func_800694E4(7))
+        {
             mode++;
         }
     }
-    switch (mode) {
+    switch (mode)
+    {
     case 6:
     case 8:
     case 10:
@@ -1684,7 +2195,8 @@ void Scenario::func_8005CE44() {
     case 16:
     case 18:
     case 20:
-        if (unk78 != 0) {
+        if (unk78 != 0)
+        {
             mode = unk78 + 18;
         }
         break;
@@ -1703,39 +2215,48 @@ void Scenario::func_8005CE44() {
 
     s16 speed = D_800C9FA0;
 
-    switch (unk4C) {
+    switch (unk4C)
+    {
     case 0:
     case 1:
     case 2:
     case 3:
-    case 4: {
-        if (unk79 == -1) {
+    case 4:
+    {
+        if (unk79 == -1)
+        {
             unk79 = area;
             m.Copy(&camera);
-            if (isLooking == 0) {
+            if (isLooking == 0)
+            {
                 func_80045E88(&m, offset.vx + D_800CA3A0.x, offset.vy + D_800CA3A0.y, offset.vz + D_800CA3A0.z);
             }
             unk80.Set(m.t[0], m.t[1], m.t[2]);
-            if (area != 0) {
+            if (area != 0)
+            {
                 func_800644F0(&unk80, area, &unk80, 0);
             }
         }
 
         s32 isSmooth = 0;
 
-        switch (unk4C) {
+        switch (unk4C)
+        {
         case 0:
         case 1:
             m.Copy(&camera);
-            if (area != 0) {
+            if (area != 0)
+            {
                 func_80064524(&m, area, &m, 0);
             }
             area = 0;
             unk79 = 0;
-            if (isLooking == 0) {
+            if (isLooking == 0)
+            {
                 func_80045E88(&m, offset.vx + D_800CA3A0.x, offset.vy + D_800CA3A0.y, offset.vz + D_800CA3A0.z);
             }
-            if (IsDown(unk260)) {
+            if (IsDown(unk260))
+            {
                 func_80045E88(&m, 0, 1600, 0);
             }
             zoom = 90;
@@ -1746,20 +2267,24 @@ void Scenario::func_8005CE44() {
             area = D_800CA388;
             pos = D_800CA38C;
             zoom = unk3B8;
-            if (unk3B4 != 0) {
-                if (--unk3B4 == 0) {
+            if (unk3B4 != 0)
+            {
+                if (--unk3B4 == 0)
+                {
                     SetCameraMode(D_800CA3B8, -1);
                 }
             }
             isSmooth = 1;
             break;
-        case 3: {
+        case 3:
+        {
             GetPlace(&pos, &((Spline*)unkFC)->last, amount);
 
             Spline* way = (Spline*)unkFC;
 
             zoom = way->last.pad;
-            if (way->func_8008FA38()) {
+            if (way->func_8008FA38())
+            {
                 SetCameraMode(0, -1);
             }
             break;
@@ -1770,8 +2295,10 @@ void Scenario::func_8005CE44() {
             pos.z = unk3A8.z;
             zoom = unk3B8;
             speed = unk3BA;
-            if (unk3B4 != 0) {
-                if (--unk3B4 == 0) {
+            if (unk3B4 != 0)
+            {
+                if (--unk3B4 == 0)
+                {
                     SetCameraMode(D_800CA3B8, -1);
                 }
             }
@@ -1782,12 +2309,15 @@ void Scenario::func_8005CE44() {
             func_80067D50(1, "Scenario.cpp::CameraError [%d]\n", unk4C);
             break;
         }
-        if (isSmooth) {
+        if (isSmooth)
+        {
             pos.x = GetNext(pos.x, unk80.x, speed);
             pos.y = GetNext(pos.y, unk80.y, speed);
             pos.z = GetNext(pos.z, unk80.z, speed);
             FollowZoom(zoom, speed);
-        } else {
+        }
+        else
+        {
             unk50 = zoom;
         }
         target.x = D_800CC5FC->pos.x;
@@ -1806,7 +2336,8 @@ void Scenario::func_8005CE44() {
     case 18:
         pos.Set(offset.vx, offset.vy, offset.vz);
         target.Set(targetOffset.vx, targetOffset.vy, targetOffset.vz);
-        if (options & 4) {
+        if (options & 4)
+        {
             pos.x = unk260->pos.x * 3;
             target.x = unk260->pos.x * 2;
         }
@@ -1817,7 +2348,8 @@ void Scenario::func_8005CE44() {
         target.y = GetNext(target.y, unk8C.y, unk7E);
         target.z = GetNext(target.z, unk8C.z, unk7E);
         break;
-    case 35: {
+    case 35:
+    {
         s32 isSeen = 0;
 
         CopyPlace(&from, &unk260->pos);
@@ -1826,7 +2358,8 @@ void Scenario::func_8005CE44() {
         from.y -= 600;
         to = from;
         to.y += 1200;
-        if (D_800CB61C->func_8007669C(GetRoom(this), &from, &to, &hit, GetBody(unk260), 4)) {
+        if (D_800CB61C->func_8007669C(GetRoom(this), &from, &to, &hit, GetBody(unk260), 4))
+        {
             targetOffset.vx = D_800C9FA4[mode + 1].target[0];
             targetOffset.vy = D_800C9FA4[mode + 1].target[1];
             targetOffset.vz = D_800C9FA4[mode + 1].target[2];
@@ -1835,11 +2368,14 @@ void Scenario::func_8005CE44() {
 
         s16 x = targetOffset.vx;
 
-        if (unk260->pos.x < 0) {
+        if (unk260->pos.x < 0)
+        {
             x = -x;
         }
-        if (D_800D84AC < 90) {
-            if (D_800D84AC == 0) {
+        if (D_800D84AC < 90)
+        {
+            if (D_800D84AC == 0)
+            {
                 unk7E = D_800C9F9C;
             }
 
@@ -1847,12 +2383,14 @@ void Scenario::func_8005CE44() {
             const s16* start = &D_80016084[isSeen * 3];
             s32 moveX = (x - start[0]) * time;
             s32 moveY = (targetOffset.vy - start[1]) * time;
-            s32 moveZ = (targetOffset.vz - start[2]) * time;
+            moveZ = (targetOffset.vz - start[2]) * time;
 
             targetOffset.vx = start[0] + (moveX >> 12);
             targetOffset.vy = start[1] + (moveY >> 12);
             targetOffset.vz = start[2] + (moveZ >> 12);
-        } else {
+        }
+        else
+        {
             targetOffset.vx = x;
         }
     }
@@ -1864,27 +2402,35 @@ void Scenario::func_8005CE44() {
     case 31:
     case 32:
     case 33:
-        if (unk79 == -1) {
+        if (unk79 == -1)
+        {
             unk79 = area;
             SetPlace(&unk80, &camera, offset.vx, offset.vy);
         }
-        if (unk7A == -1) {
+        if (unk7A == -1)
+        {
             unk7A = targetArea;
             SetPlace(&unk8C, &camera, targetOffset.vx, targetOffset.vy);
         }
-        if (area != unk79) {
+        if (area != unk79)
+        {
             func_800644F0(&unk80, unk79, &unk80, area);
             unk79 = area;
         }
-        if (targetArea != unk7A) {
+        if (targetArea != unk7A)
+        {
             func_800644F0(&unk8C, unk7A, &unk8C, targetArea);
             unk7A = targetArea;
         }
-        if (!(options & 1)) {
-            if (options & 2) {
+        if (!(options & 1))
+        {
+            if (options & 2)
+            {
                 area = D_800CA388;
                 pos.Set(D_800CA38C.x, D_800CA38C.y, D_800CA38C.z);
-            } else {
+            }
+            else
+            {
                 m.Copy(&camera);
                 func_80045E88(&m, offset.vx, offset.vy, offset.vz);
                 pos.Set(m.t[0], m.t[1], m.t[2]);
@@ -1892,11 +2438,14 @@ void Scenario::func_8005CE44() {
             m.Copy(&camera);
             func_80045E88(&m, targetOffset.vx, targetOffset.vy, targetOffset.vz);
             target.Set(m.t[0], m.t[1], m.t[2]);
-        } else {
+        }
+        else
+        {
             m.Copy(&camera);
             pos.Set(m.t[0] + offset.vx, m.t[1] + offset.vy, m.t[2]);
             target.Set(m.t[0] + targetOffset.vx, m.t[1] + targetOffset.vy, m.t[2]);
-            if (unk7C * m.m[2][2] <= 0) {
+            if (unk7C * m.m[2][2] <= 0)
+            {
                 func_80045E88(&m, targetOffset.vx, targetOffset.vy, targetOffset.vz);
                 unk98.Set(m.t[0], m.t[1], m.t[2]);
                 unk98.x -= target.x;
@@ -1904,10 +2453,13 @@ void Scenario::func_8005CE44() {
                 unk98.z -= target.z;
                 unk7E = D_800C9F9A;
             }
-            if (m.m[2][2] >= 0) {
+            if (m.m[2][2] >= 0)
+            {
                 pos.z += offset.vz;
                 target.z += targetOffset.vz;
-            } else {
+            }
+            else
+            {
                 pos.z -= offset.vz;
                 target.z -= targetOffset.vz;
             }
@@ -1926,21 +2478,26 @@ void Scenario::func_8005CE44() {
             unk98.y = unk98.y * rest >> 12;
             unk98.z = unk98.z * rest >> 12;
         }
-        if (abs(unk98.x) < 2) {
+        if (abs(unk98.x) < 2)
+        {
             unk98.x = 0;
         }
-        if (abs(unk98.y) < 2) {
+        if (abs(unk98.y) < 2)
+        {
             unk98.y = 0;
         }
-        if (abs(unk98.z) < 2) {
+        if (abs(unk98.z) < 2)
+        {
             unk98.z = 0;
         }
         target.x = GetNext(target.x, unk8C.x, unk7E);
         target.y = GetNext(target.y, unk8C.y, unk7E);
         target.z = GetNext(target.z, unk8C.z, unk7E);
         amount = 60;
-        if (unk4C < 34) {
-            if (unk4C >= 32) {
+        if (unk4C < 34)
+        {
+            if (unk4C >= 32)
+            {
                 amount = unk3B8;
             }
         }
@@ -1948,28 +2505,38 @@ void Scenario::func_8005CE44() {
         {
             s16 last = D_800C9FA4[mode].speed;
 
-            if (unk7E != last) {
-                if (unk7E > last) {
+            if (unk7E != last)
+            {
+                if (unk7E > last)
+                {
                     unk7E -= 0x40;
-                } else {
+                }
+                else
+                {
                     unk7E += 0x40;
                 }
-                if (abs(unk7E - last) < 0x41) {
+                if (abs(unk7E - last) < 0x41)
+                {
                     unk7E = last;
                 }
             }
         }
-        if (unk4C < 34) {
-            if (unk4C >= 32) {
-                if (unk3B4 != 0) {
-                    if (--unk3B4 == 0) {
+        if (unk4C < 34)
+        {
+            if (unk4C >= 32)
+            {
+                if (unk3B4 != 0)
+                {
+                    if (--unk3B4 == 0)
+                    {
                         SetCameraMode(D_800CA3B8, -1);
                     }
                 }
             }
         }
         break;
-    case 34: {
+    case 34:
+    {
         const SVec* place = &((Spline*)unkA8)->last;
         Spline* way = (Spline*)unkFC;
 
@@ -1985,7 +2552,8 @@ void Scenario::func_8005CE44() {
         s32 ended = ((Spline*)unkA8)->func_8008FA38() == 1;
 
         ended += way->func_8008FA38() == 1;
-        if (ended == 2) {
+        if (ended == 2)
+        {
             unk7A = unk156;
             unk79 = unk156;
             SetCameraMode(D_800CA3B8, -1);
@@ -2023,32 +2591,34 @@ void Scenario::func_8005CE44() {
     unk190 = rot.vy;
 }
 
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_8005CE44__8Scenario);
-}
-
 /* Which picture of the camera is shown */
-void Scenario::func_8005E4D8() {
-    if (IsLoaded(this) == 0 && (u32)unk4C >= 6) {
+void Scenario::func_8005E4D8()
+{
+    if (IsLoaded(this) == 0 && (u32)unk4C >= 6)
+    {
         func_80067D50(1, "CameraModeError4 %d\n", unk4C);
-        if (D_800CC5FC != NULL) {
+        if (D_800CC5FC != NULL)
+        {
             unk4C = 0;
             D_800D84AC = 0;
             D_800CC5FC->func_8007AF8C(2);
         }
     }
-    switch (unk4C) {
+    switch (unk4C)
+    {
     case 0:
     case 1:
     case 2:
     case 3:
     case 4:
         func_8005E5F0();
-        if (unk76 != unk75) {
+        if (unk76 != unk75)
+        {
             func_80066580();
             unk74 = 1;
-        } else {
+        }
+        else
+        {
             unk74 = 0;
         }
         break;
@@ -2081,8 +2651,10 @@ void Scenario::func_8005E4D8() {
 inline s32 IsOpen(EdgeCollider* floor, s16 no) { return ((s32*)floor->edges)[1] & (1 << no); }
 
 /* Find the floor where the player is, and the next one */
-void Scenario::func_8005E5F0() {
-    if (unk260 == NULL || (unk00 & 1)) {
+void Scenario::func_8005E5F0()
+{
+    if (unk260 == NULL || (unk00 & 1))
+    {
         return;
     }
 
@@ -2090,20 +2662,29 @@ void Scenario::func_8005E5F0() {
     s32 old = unk158;
     Touch touch;
 
-    if (unk15C == NULL) {
-        if (func_800718E8(D_800CB61C, body, 11, &touch, NULL)) {
+    if (unk15C == NULL)
+    {
+        if (func_800718E8(D_800CB61C, body, 11, &touch, NULL))
+        {
             unk15C = (EdgeCollider*)touch.collider;
             unk158 = unk15C->unk58;
-        } else {
+        }
+        else
+        {
             unk15C = NULL;
             unk158 = -1;
             old = -1;
         }
-    } else if (!unk15C->IsInside(&body->GetPos(), &touch)) {
-        if (func_800718E8(D_800CB61C, body, 11, &touch, NULL)) {
+    }
+    else if (!unk15C->IsInside(&body->GetPos(), &touch))
+    {
+        if (func_800718E8(D_800CB61C, body, 11, &touch, NULL))
+        {
             unk15C = (EdgeCollider*)touch.collider;
             unk158 = unk15C->unk58;
-        } else {
+        }
+        else
+        {
             unk15C = NULL;
             unk158 = -1;
             func_80067D50(1, "Scenario.cpp::CameraSelect() Not Found New Area\n");
@@ -2111,20 +2692,26 @@ void Scenario::func_8005E5F0() {
             old = -1;
         }
     }
-    if (unk158 != old) {
+    if (unk158 != old)
+    {
         func_8005F998(unk15C->GetOwner(), unk158);
         return;
     }
-    if (frame & 3) {
+    if (frame & 3)
+    {
         return;
     }
 
     EdgeCollider* next = NULL;
 
-    if (func_800718E8(D_800CB61C, body, 11, &touch, unk15C)) {
+    if (func_800718E8(D_800CB61C, body, 11, &touch, unk15C))
+    {
         next = (EdgeCollider*)touch.collider;
-    } else {
-        for (s32 i = 0; i < 4; i++) {
+    }
+    else
+    {
+        for (s32 i = 0; i < 4; i++)
+        {
             Vec3 pos;
 
             pos.x = (D_800CA1F4[i].x * Cos(unk260->rot.vy) + D_800CA1F4[i].z * Sin(unk260->rot.vy)) >> 12;
@@ -2133,28 +2720,35 @@ void Scenario::func_8005E5F0() {
             pos.x += unk260->pos.x;
             pos.y += unk260->pos.y;
             pos.z += unk260->pos.z;
-            if (unk15C != NULL && unk15C->IsInside(&pos, &touch)) {
+            if (unk15C != NULL && unk15C->IsInside(&pos, &touch))
+            {
                 continue;
             }
 
             CameraBody around(&pos);
 
-            if (func_800718E8(D_800CB61C, &around, 11, &touch, unk15C)) {
-                if (unk15C != NULL) {
+            if (func_800718E8(D_800CB61C, &around, 11, &touch, unk15C))
+            {
+                if (unk15C != NULL)
+                {
                     Touch* found = &touch;
 
-                    if (IsOpen(unk15C, found->no)) {
+                    if (IsOpen(unk15C, found->no))
+                    {
                         next = (EdgeCollider*)found->collider;
                         break;
                     }
-                } else {
+                }
+                else
+                {
                     next = (EdgeCollider*)touch.collider;
                     break;
                 }
             }
         }
     }
-    if (next != NULL) {
+    if (next != NULL)
+    {
         func_80066634(next->GetOwner(), next->unk58);
     }
 }
@@ -2162,7 +2756,8 @@ void Scenario::func_8005E5F0() {
 inline EdgeCollider** GetFloor(AreaInfo* area, s32 no) { return (EdgeCollider**)(no * 4 + (s32)area->floors); }
 
 /* Give a picture of the camera to a floor */
-inline void Scenario::SetFloor(CameraPlace* change, s32 a, s16 b, s32 c, s16 d) {
+inline void Scenario::SetFloor(CameraPlace* change, s32 a, s16 b, s32 c, s16 d)
+{
     s32 area = change->area;
     s32 picture = change->unk00;
     s32 no = change->no;
@@ -2184,20 +2779,24 @@ inline void Scenario::SetFloor(CameraPlace* change, s32 a, s16 b, s32 c, s16 d) 
 }
 
 /* Turn off the floor with a picture */
-inline void DisableFloor(AreaInfo* area, const CameraPlace* place) {
+inline void DisableFloor(AreaInfo* area, const CameraPlace* place)
+{
     s32 picture = place->unk00;
     EdgeCollider** floors = area->floors;
     s32 count = area->floorCount->count;
 
-    for (s32 i = 0; i < count; i++) {
-        if (floors[i]->unk59 == picture) {
+    for (s32 i = 0; i < count; i++)
+    {
+        if (floors[i]->unk59 == picture)
+        {
             floors[i]->Disable();
             break;
         }
     }
 }
 /* Turn the camera of a floor to another picture */
-void Scenario::func_8005EB9C(const void* from, const void* to, s32 kind) {
+void Scenario::func_8005EB9C(const void* from, const void* to, s32 kind)
+{
     D_800D84B0 = (CameraPlace*)from;
     D_800D84B4 = (CameraPlace*)to;
     D_800D84C0.unk00 = spots[0].sector;
@@ -2223,7 +2822,8 @@ void Scenario::func_8005EB9C(const void* from, const void* to, s32 kind) {
     func_8005AA1C(5, 0);
 }
 
-void Scenario::func_8005EDE8() {
+void Scenario::func_8005EDE8()
+{
     s32 floor = D_800D84B0->unk00;
 
     DisableFloor(D_800CA2F4[0], D_800D84B4);
@@ -2246,10 +2846,14 @@ void Scenario::func_8005EDE8() {
 }
 
 /* Make the player */
-void Scenario::func_8005F018(s32 person) {
-    if (person == 0) {
+void Scenario::func_8005F018(s32 person)
+{
+    if (person == 0)
+    {
         D_800C5640->func_8001CE18(0x35, 0);
-    } else {
+    }
+    else
+    {
         D_800C5640->func_8001CE18(0x35, 1);
     }
 
@@ -2280,26 +2884,35 @@ void Scenario::func_8005F018(s32 person) {
     p->unk06[0] = func_80064A50();
     p->unk0A = clothes;
     unk260 = (Player*)new MainPlayer(&param, unk48, 8);
-    if (D_800C5640->func_8001CB9C(0x698, 10)) {
+    if (D_800C5640->func_8001CB9C(0x698, 10))
+    {
         unk260->unk1D4 |= 0x800;
     }
     func_8005F1D8(0);
 }
 
-void Scenario::func_8005F1D8(s32 command) {
-    if (command == 0) {
-        for (s32 i = 0; i < 4; i++) {
+void Scenario::func_8005F1D8(s32 command)
+{
+    if (command == 0)
+    {
+        for (s32 i = 0; i < 4; i++)
+        {
             unk1DD[i] = -1;
         }
         unk1DC = 0;
         unk1E1 = -1;
-    } else if (command == 1) {
-        if (unk260 != NULL) {
-            if (unk1E1 != GetPlayer()->collider.GetOwner()) {
+    }
+    else if (command == 1)
+    {
+        if (unk260 != NULL)
+        {
+            if (unk1E1 != GetPlayer()->collider.GetOwner())
+            {
                 func_8005F1D8(0);
                 unk1E1 = GetPlayer()->collider.GetOwner();
             }
-            if (unk1DD[unk1DC] != GetPlayer()->unk260) {
+            if (unk1DD[unk1DC] != GetPlayer()->unk260)
+            {
                 unk1DC = (unk1DC + 1) & 3;
                 s32 no = GetPlayer()->unk260;
 
@@ -2309,8 +2922,10 @@ void Scenario::func_8005F1D8(s32 command) {
     }
 }
 
-void Scenario::func_8005F2AC(s32 weapon) {
-    if (weapon == -1) {
+void Scenario::func_8005F2AC(s32 weapon)
+{
+    if (weapon == -1)
+    {
         weapon = 0x2B;
     }
     D_800C5640->func_8001CE18(0x34, weapon);
@@ -2323,7 +2938,8 @@ void Scenario::func_8005F2AC(s32 weapon) {
     func_8005F6E4(person, hand, clothes);
     func_8005F3F8(person, hand, clothes, 1);
     D_800C7FFC = 1;
-    while (!func_8005F3F8(person, hand, clothes, 0)) {
+    while (!func_8005F3F8(person, hand, clothes, 0))
+    {
         VSync(0);
         D_800C8000->func_80036E44();
     }
@@ -2331,41 +2947,53 @@ void Scenario::func_8005F2AC(s32 weapon) {
 }
 
 /* Load the files of the hands and make their models; isStart: 1: only start; result: 1: done */
-s32 Scenario::func_8005F3F8(s32 person, s32 hand, s32 clothes, s32 isStart) {
+s32 Scenario::func_8005F3F8(s32 person, s32 hand, s32 clothes, s32 isStart)
+{
     s32 result = 0;
     HandFiles* files = &D_800CC698[person][clothes][hand];
 
-    if (isStart == 1) {
+    if (isStart == 1)
+    {
         D_800D84D2 = 0;
         D_800D84D0 = 0;
         return result;
     }
-    switch (D_800D84D2) {
+    switch (D_800D84D2)
+    {
     case 0:
-        for (s32 i = 0; i < 2; i++) {
-            if (unk264[i] == -1 && files->files[i] != 0xFF) {
+        for (s32 i = 0; i < 2; i++)
+        {
+            if (unk264[i] == -1 && files->files[i] != 0xFF)
+            {
                 D_800D84D8[D_800D84D0++] = files->files[i];
                 unk264[i] = files->files[i];
-            } else {
+            }
+            else
+            {
                 D_800D84D8[D_800D84D0++] = 0;
             }
         }
-        if (D_800D84D0 > 0) {
+        if (D_800D84D0 > 0)
+        {
             D_800CA2E8.info->func_8007DDF4(D_800D84D0, D_800D84D8, 1, (u32*)unk284);
         }
         D_800D84D2++;
         break;
     case 1:
-        if (D_800D84D0 > 0) {
-            if (!D_800CA2E8.info->func_8007DDF4(D_800D84D0, D_800D84D8, 0, (u32*)unk284)) {
+        if (D_800D84D0 > 0)
+        {
+            if (!D_800CA2E8.info->func_8007DDF4(D_800D84D0, D_800D84D8, 0, (u32*)unk284))
+            {
                 break;
             }
         }
         D_800D84D2++;
         break;
     case 2:
-        if (D_800D84E0 == -1) {
-            if (files->scene != 0xFF) {
+        if (D_800D84E0 == -1)
+        {
+            if (files->scene != 0xFF)
+            {
                 D_800D84E0 = files->scene;
                 func_800640F8(D_800D84E0);
                 D_800D84D2++;
@@ -2375,28 +3003,36 @@ s32 Scenario::func_8005F3F8(s32 person, s32 hand, s32 clothes, s32 isStart) {
         D_800D84D2 = 4;
         break;
     case 3:
-        if (D_800D84E0 != -1) {
-            if (!func_800640BC()) {
+        if (D_800D84E0 != -1)
+        {
+            if (!func_800640BC())
+            {
                 break;
             }
         }
         D_800D84D2++;
         break;
-    case 4: {
+    case 4:
+    {
         s32 id = files->models;
         ModelFile* file = D_800C7664->func_80031CF8(id);
 
-        if (file != NULL) {
+        if (file != NULL)
+        {
             D_800D84E4 = id;
-            if (file->items != NULL) {
+            if (file->items != NULL)
+            {
                 ModelData* model = file->items + file->itemCount;
 
-                while (model > file->items) {
+                while (model > file->items)
+                {
                     model--;
                     model->func_80031EDC();
                 }
             }
-        } else {
+        }
+        else
+        {
             D_800D84E4 = -1;
         }
         D_800D84D0 = 0;
@@ -2408,57 +3044,76 @@ s32 Scenario::func_8005F3F8(s32 person, s32 hand, s32 clothes, s32 isStart) {
 }
 
 /* Free what the person had in the hands; hand: the new one, -1: none */
-void Scenario::func_8005F6E4(s32 person, s32 hand, s32 clothes) {
+void Scenario::func_8005F6E4(s32 person, s32 hand, s32 clothes)
+{
     HandFiles* files = &D_800CC698[person][clothes][hand];
 
-    if (D_800D84E4 != -1) {
+    if (D_800D84E4 != -1)
+    {
         ModelFile* file = D_800C7664->func_80031CF8(D_800D84E4);
 
-        if (file != NULL && file->items != NULL) {
+        if (file != NULL && file->items != NULL)
+        {
             ModelData* model = file->items + file->itemCount;
 
-            while (model > file->items) {
+            while (model > file->items)
+            {
                 model--;
                 model->func_80031E68();
             }
         }
         D_800D84E4 = -1;
     }
-    if (hand == -1) {
+    if (hand == -1)
+    {
         D_800D84D0 = 0;
-        for (s32 i = 0; i < 2; i++) {
-            if (unk264[i] != -1) {
+        for (s32 i = 0; i < 2; i++)
+        {
+            if (unk264[i] != -1)
+            {
                 D_800D84D8[D_800D84D0++] = unk264[i];
                 unk264[i] = -1;
-            } else {
+            }
+            else
+            {
                 D_800D84D8[D_800D84D0++] = 0;
             }
         }
-        if (D_800D84E0 != -1) {
-            func_80064078(D_800D84E0);
-            D_800D84E0 = -1;
-        }
-    } else {
-        D_800D84D0 = 0;
-        for (s32 i = 0; i < 2; i++) {
-            if (unk264[i] != -1 && files->files[i] != unk264[i]) {
-                D_800D84D8[D_800D84D0++] = unk264[i];
-                unk264[i] = -1;
-            } else {
-                D_800D84D8[D_800D84D0++] = 0;
-            }
-        }
-        if (D_800D84E0 != -1 && D_800D84E0 != files->scene) {
+        if (D_800D84E0 != -1)
+        {
             func_80064078(D_800D84E0);
             D_800D84E0 = -1;
         }
     }
-    if (D_800D84D0 > 0) {
+    else
+    {
+        D_800D84D0 = 0;
+        for (s32 i = 0; i < 2; i++)
+        {
+            if (unk264[i] != -1 && files->files[i] != unk264[i])
+            {
+                D_800D84D8[D_800D84D0++] = unk264[i];
+                unk264[i] = -1;
+            }
+            else
+            {
+                D_800D84D8[D_800D84D0++] = 0;
+            }
+        }
+        if (D_800D84E0 != -1 && D_800D84E0 != files->scene)
+        {
+            func_80064078(D_800D84E0);
+            D_800D84E0 = -1;
+        }
+    }
+    if (D_800D84D0 > 0)
+    {
         D_800CA2E8.info->func_8007EE5C(D_800D84D0, D_800D84D8, (s32)unk284);
     }
 }
 
-void Scenario::func_8005F998(s32 area, s32 no) {
+void Scenario::func_8005F998(s32 area, s32 no)
+{
     EdgeCollider** floor = GetFloor(D_800CA2F4[area], no);
     s32 a = (*floor)->unk5B;
     s32 picture = (*floor)->unk59;
@@ -2473,7 +3128,8 @@ void Scenario::func_8005F998(s32 area, s32 no) {
 
     CameraInfo* info = &((CameraInfo*)D_800CA2F4[area]->floorCount->places)[picture];
 
-    if (unk160 != NULL) {
+    if (unk160 != NULL)
+    {
         unk160->Disable();
     }
     unk160 = D_800CA2F4[area]->walls[info->wall];
@@ -2481,13 +3137,15 @@ void Scenario::func_8005F998(s32 area, s32 no) {
     unk160->Enable();
 }
 
-void Scenario::func_8005FAD0(s32 kind, s32 time) {
+void Scenario::func_8005FAD0(s32 kind, s32 time)
+{
     s32 shape;
     s32 x;
     s32 top;
     s32 bottom;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0:
         D_800D84EC = 10;
         x = 160;
@@ -2521,15 +3179,20 @@ void Scenario::func_8005FAD0(s32 kind, s32 time) {
 
     s32 old = D_800D84EA;
 
-    if (time >= 0) {
+    if (time >= 0)
+    {
         D_800D84EA = time - D_800D84EC;
-        if (D_800D84EA <= 0) {
+        if (D_800D84EA <= 0)
+        {
             D_800D84EA = 1;
         }
-    } else {
+    }
+    else
+    {
         D_800D84EA = time;
     }
-    if (old == 0 || shape != GetFade2()->isVisible) {
+    if (old == 0 || shape != GetFade2()->isVisible)
+    {
         SetShape(GetFade2(), shape, x, top, bottom);
         GetFade2()->func_8004EAC4(0, 0xFF, D_800D84EC, -1, GetScreenTable(), 8, 2);
     }
@@ -2537,16 +3200,22 @@ void Scenario::func_8005FAD0(s32 kind, s32 time) {
 }
 
 /* Open the scene; isStart: 1: only start; result: 1: done */
-s32 Scenario::func_8005FC4C(s32 isStart) {
+s32 Scenario::func_8005FC4C(s32 isStart)
+{
     s32 result = 0;
 
-    if (isStart == 1) {
+    if (isStart == 1)
+    {
         D_800D8490 = 0;
-    } else {
-        if (D_800C8014 != NULL) {
+    }
+    else
+    {
+        if (D_800C8014 != NULL)
+        {
             D_800C8014->func_80038DF4(1, "OpenScene SW = %d\n", D_800D8490);
         }
-        switch (D_800D8490) {
+        switch (D_800D8490)
+        {
         case 2:
             func_80059FD8(1);
         case 0:
@@ -2554,7 +3223,8 @@ s32 Scenario::func_8005FC4C(s32 isStart) {
             D_800D8490++;
             break;
         case 3:
-            if (!func_80059FD8(0)) {
+            if (!func_80059FD8(0))
+            {
                 break;
             }
             D_800D8490++;
@@ -2576,19 +3246,25 @@ s32 Scenario::func_8005FC4C(s32 isStart) {
 }
 
 /* Load the scene */
-void Scenario::func_8005FDD4() {
-    if (unk42 == 1) {
+void Scenario::func_8005FDD4()
+{
+    if (unk42 == 1)
+    {
         unk42 = 0;
         D_800D8494 = 0;
     }
-    if (D_800C8014 != NULL) {
+    if (D_800C8014 != NULL)
+    {
         D_800C8014->func_80038DF4(0x8000, "Loading SW = %d, Scene = %d\n", D_800D8494, func_80064480());
     }
-    switch (D_800D8494) {
+    switch (D_800D8494)
+    {
     case 0:
-        if (unk1A == 1) {
+        if (unk1A == 1)
+        {
             func_8006B880();
-            if (D_800CB61C != NULL) {
+            if (D_800CB61C != NULL)
+            {
                 delete D_800CB61C;
                 D_800CB61C = NULL;
             }
@@ -2602,7 +3278,8 @@ void Scenario::func_8005FDD4() {
         D_800CA2E8.Free();
         func_800644B4(unk24);
         SetNextScene(this, -1);
-        if (func_80067C2C(this) != -1) {
+        if (func_80067C2C(this) != -1)
+        {
             func_80064450(func_80067C2C(this));
             func_80067C38(this, -1);
         }
@@ -2611,7 +3288,8 @@ void Scenario::func_8005FDD4() {
     case 6:
         D_800C74D4->delay = 0;
         func_8006A77C(0x7C, 4);
-        if (unk394 == -1) {
+        if (unk394 == -1)
+        {
             StartFade(0xFF, 0, 15, 0, 8, 2);
             StartTown();
         }
@@ -2620,7 +3298,8 @@ void Scenario::func_8005FDD4() {
         D_800D8494++;
         break;
     case 7:
-        if (!func_8005A148(0)) {
+        if (!func_8005A148(0))
+        {
             break;
         }
         event = 100;
@@ -2629,9 +3308,11 @@ void Scenario::func_8005FDD4() {
         D_800D8494++;
     case 8:
         GetHands();
-        if (D_800D849C != -1) {
+        if (D_800D849C != -1)
+        {
             func_8005F6E4(D_800D849C, D_800D84A4, D_800D84A0);
-            if (D_800CA398 != NULL) {
+            if (D_800CA398 != NULL)
+            {
                 free3(D_800CA398);
             }
             D_800CA398 = NULL;
@@ -2641,7 +3322,8 @@ void Scenario::func_8005FDD4() {
         D_800D8494++;
         break;
     case 11:
-        if (unk394 != -1) {
+        if (unk394 != -1)
+        {
             func_80065334(unk394, 0x4E3);
             unk394 = -1;
             StartFade(0xFF, 0, 15, 0, 8, 2);
@@ -2653,24 +3335,29 @@ void Scenario::func_8005FDD4() {
         func_8006A22C(1);
         D_800D8494++;
     case 13:
-        if (func_8006A22C(0)) {
+        if (func_8006A22C(0))
+        {
             D_800D8494++;
         }
         break;
     case 14:
         D_800D8494++;
     case 15:
-        if (!(unk00 & 2)) {
+        if (!(unk00 & 2))
+        {
             unk00 |= 2;
             D_800C74D8 = new FileLoader;
             D_800C74D8->func_8003BC08(0x16);
             D_800D8494++;
-        } else {
+        }
+        else
+        {
             D_800D8494 = 21;
         }
         break;
     case 16:
-        if (!D_800C74D8->func_8003BB94()) {
+        if (!D_800C74D8->func_8003BB94())
+        {
             D_800D8494++;
         }
         break;
@@ -2678,7 +3365,8 @@ void Scenario::func_8005FDD4() {
         func_8006A9D8(0, 1);
         D_800D8494++;
     case 18:
-        if (func_8006A9D8(0, 0)) {
+        if (func_8006A9D8(0, 0))
+        {
             func_8006A934(0);
             D_800D8494++;
         }
@@ -2687,7 +3375,8 @@ void Scenario::func_8005FDD4() {
         D_800C8000->func_80036E7C(17, 0, 0);
         D_800D8494++;
     case 20:
-        if (D_800C8000->func_80036E74()) {
+        if (D_800C8000->func_80036E74())
+        {
             D_800D8494++;
             unk2A4->unk1C |= TravelText::eText;
         }
@@ -2696,16 +3385,20 @@ void Scenario::func_8005FDD4() {
         func_80067B8C();
         D_800CA398 = malloc3(0x8000);
         GetHands();
-        if (D_800D849C == -1) {
+        if (D_800D849C == -1)
+        {
             D_800D8494 = 23;
-        } else {
+        }
+        else
+        {
             func_8005F3F8(D_800D849C, D_800D84A4, D_800D84A0, 1);
             D_800D8494++;
         }
         break;
     case 22:
         GetHands();
-        if (func_8005F3F8(D_800D849C, D_800D84A4, D_800D84A0, 0)) {
+        if (func_8005F3F8(D_800D849C, D_800D84A4, D_800D84A0, 0))
+        {
             D_800D8494++;
         }
         break;
@@ -2714,7 +3407,8 @@ void Scenario::func_8005FDD4() {
         D_800D8494++;
         break;
     case 24:
-        if (func_8005FC4C(0)) {
+        if (func_8005FC4C(0))
+        {
             D_800D8494++;
         }
         break;
@@ -2723,7 +3417,8 @@ void Scenario::func_8005FDD4() {
         D_800D8494++;
         break;
     case 26:
-        if (func_8006B284(0)) {
+        if (func_8006B284(0))
+        {
             StartFade(0x40, 0xFF, 4, 0, 8, 2);
             unk2A4->func_8008A7E0();
             D_800D8496 = 0;
@@ -2732,7 +3427,8 @@ void Scenario::func_8005FDD4() {
         }
         break;
     case 27:
-        if (D_800D8496++ >= 5) {
+        if (D_800D8496++ >= 5)
+        {
             func_8006A7A4(0x7C, 0);
             D_800D8494++;
         }
@@ -2764,7 +3460,8 @@ void Scenario::func_8005FDD4() {
         D_800C74CC = 0;
         D_800C74D0 = 0;
         SetMode(this, 1, 0);
-        if (unk1F4 != NULL) {
+        if (unk1F4 != NULL)
+        {
             new Caption(0, -0x58, 2, 14, (const char**)unk1F4, 60, 0x30, &D_800C8004->table, unk04, 0);
             unk1F4 = NULL;
         }
@@ -2775,10 +3472,14 @@ void Scenario::func_8005FDD4() {
 }
 
 /* A frame of the game */
-void Scenario::func_800607A4() {
-    if (func_80044960()) {
-        if (unk168 != 0) {
-            if (func_800653E8(unk16C, unk170, 0) && unk164 != NULL) {
+void Scenario::func_800607A4()
+{
+    if (func_80044960())
+    {
+        if (unk168 != 0)
+        {
+            if (func_800653E8(unk16C, unk170, 0) && unk164 != NULL)
+            {
                 ((UsedThing*)unk164)->flags |= 1;
             }
             func_80064C04();
@@ -2790,9 +3491,11 @@ void Scenario::func_800607A4() {
         s16 z;
         s16 angle;
 
-        if (unk260 != NULL) {
+        if (unk260 != NULL)
+        {
             area = unk260->collider.GetOwner();
-            if (IsLoaded(this) == 0 && area != 0) {
+            if (IsLoaded(this) == 0 && area != 0)
+            {
                 Vec3 pos = unk260->pos;
 
                 func_800644F0(&pos, area, &pos, 0);
@@ -2800,7 +3503,9 @@ void Scenario::func_800607A4() {
                 x = pos.x;
                 y = pos.y;
                 z = pos.z;
-            } else {
+            }
+            else
+            {
                 Vec3* pos = &unk260->pos;
 
                 x = pos->x;
@@ -2808,7 +3513,9 @@ void Scenario::func_800607A4() {
                 z = pos->z;
             }
             angle = unk260->rot.vy;
-        } else {
+        }
+        else
+        {
             area = 0;
             z = 0;
             y = 0;
@@ -2824,22 +3531,28 @@ void Scenario::func_800607A4() {
         func_80064AB4();
         func_80064A88();
         unk3C8 = 0;
-        if (IsPlayerReady() && unk74 == 0) {
-            if (D_800CA40C->func_800694C0(13)) {
+        if (IsPlayerReady() && unk74 == 0)
+        {
+            if (D_800CA40C->func_800694C0(13))
+            {
                 func_80065550();
-            } else if (D_800CA40C->func_800694C0(14)) {
+            }
+            else if (D_800CA40C->func_800694C0(14))
+            {
                 func_8006138C();
                 unk3C8 = 1;
             }
         }
         func_8008C848(-1, -1, -1, -1);
         func_80060C50();
-        if (frame == 0) {
+        if (frame == 0)
+        {
             D_800CA40C->func_8006958C();
             D_800C7634->func_8002E2C4();
         }
         func_80065760();
-        if (frame == 0) {
+        if (frame == 0)
+        {
             D_800CA40C->func_8006958C();
             D_800C7634->func_8002E2C4();
         }
@@ -2848,21 +3561,25 @@ void Scenario::func_800607A4() {
 }
 
 /* The alarm */
-void Scenario::func_80060AB4() {
+void Scenario::func_80060AB4()
+{
     s32 old = unk40;
 
-    switch (old) {
+    switch (old)
+    {
     case 0:
         new AlertMark(unk48, 0x11);
         unk40++;
         break;
     case 1:
-        if (unk3C > 60) {
+        if (unk3C > 60)
+        {
             unk40++;
         }
         break;
     case 2:
-        if (!func_80044960()) {
+        if (!func_80044960())
+        {
             return;
         }
         D_800C7634->func_8002E2C4();
@@ -2875,109 +3592,139 @@ void Scenario::func_80060AB4() {
         func_80063B0C(0, 0, 3);
         break;
     }
-    if (unk40 != old) {
+    if (unk40 != old)
+    {
         unk3C = 0;
-    } else {
+    }
+    else
+    {
         unk3C++;
     }
 }
 
 /* Secret codes of the second pad */
-void Scenario::func_80060C50() {
+void Scenario::func_80060C50()
+{
     PadManager* pads = D_800C7634;
     s32 key = -1;
 
-    if (GetPad(pads, 1)->IsTriggered(0x1000)) {
+    if (GetPad(pads, 1)->IsTriggered(0x1000))
+    {
         key = 0;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x4000)) {
+    if (GetPad(pads, 1)->IsTriggered(0x4000))
+    {
         key = 1;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x8000)) {
+    if (GetPad(pads, 1)->IsTriggered(0x8000))
+    {
         key = 2;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x2000)) {
+    if (GetPad(pads, 1)->IsTriggered(0x2000))
+    {
         key = 3;
     }
-    if (GetPad(pads, 1)->IsTriggered(4)) {
+    if (GetPad(pads, 1)->IsTriggered(4))
+    {
         key = 4;
     }
-    if (GetPad(pads, 1)->IsTriggered(8)) {
+    if (GetPad(pads, 1)->IsTriggered(8))
+    {
         key = 7;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x40)) {
+    if (GetPad(pads, 1)->IsTriggered(0x40))
+    {
         key = 8;
     }
-    if (GetPad(pads, 1)->IsTriggered(1)) {
+    if (GetPad(pads, 1)->IsTriggered(1))
+    {
         key = 9;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x20)) {
+    if (GetPad(pads, 1)->IsTriggered(0x20))
+    {
         key = 10;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x80)) {
+    if (GetPad(pads, 1)->IsTriggered(0x80))
+    {
         key = 11;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x10)) {
+    if (GetPad(pads, 1)->IsTriggered(0x10))
+    {
         key = 12;
     }
-    if (GetPad(pads, 1)->IsTriggered(0x100)) {
+    if (GetPad(pads, 1)->IsTriggered(0x100))
+    {
         key = 14;
     }
-    if (key == -1) {
+    if (key == -1)
+    {
         return;
     }
-    if (key == 8) {
+    if (key == 8)
+    {
         unk1E2 = 0;
         return;
     }
-    if (unk1E2 < 0) {
+    if (unk1E2 < 0)
+    {
         return;
     }
-    if (unk1E2 < 16) {
+    if (unk1E2 < 16)
+    {
         unk1E3[unk1E2++] = key;
     }
 
     s32 code = -1;
 
-    for (s32 i = 0;; i++) {
+    for (s32 i = 0;; i++)
+    {
         const u8* keys = D_800CA25C[i];
 
-        if (keys == NULL) {
+        if (keys == NULL)
+        {
             break;
         }
         s32 n = 0;
 
-        while (n <= unk1E2) {
-            if (keys[n] == 0xFF) {
+        while (n <= unk1E2)
+        {
+            if (keys[n] == 0xFF)
+            {
                 code = i;
                 goto found;
             }
-            if ((u8)unk1E3[n] != keys[n]) {
+            if ((u8)unk1E3[n] != keys[n])
+            {
                 break;
             }
             n++;
         }
     }
 found:
-    if (code == -1) {
+    if (code == -1)
+    {
         return;
     }
-    switch (code) {
+    switch (code)
+    {
     case 0:
         ((CodeFlags*)&D_800C74E4)->code0 ^= 1;
         break;
     case 1:
-        if (unk260 != NULL) {
+        if (unk260 != NULL)
+        {
             GetPlayer()->gun->func_8007D794(GetPlayer()->gun->kind);
         }
         break;
     case 2:
-        if (GetPlayer() != NULL) {
+        if (GetPlayer() != NULL)
+        {
             GetPlayer()->func_80087834(0x1000);
         }
         break;
     case 5:
-        if (!D_800C5640->func_8001CB9C(0x698, 11)) {
+        if (!D_800C5640->func_8001CB9C(0x698, 11))
+        {
             ((CodeFlags*)&D_800C74E4)->code5 ^= 1;
         }
         break;
@@ -2997,37 +3744,44 @@ found:
         code = -1;
         break;
     }
-    if (code != -1) {
+    if (code != -1)
+    {
         PlaySound(10);
     }
     unk1E2 = -1;
 }
 
 /* Load the program of the menu, 1: done */
-inline s32 LoadMenu(FileLoader* loader, s32 isStart) {
+inline s32 LoadMenu(FileLoader* loader, s32 isStart)
+{
     return D_800C74D4->func_8002B110(loader, 1, "MENU", D_80012FD8, isStart);
 }
 
 /* The menu of the items */
-s32 Scenario::func_80060F14() {
+s32 Scenario::func_80060F14()
+{
     CountCaptions();
     func_80044978(0, 16, 0, 40, 0);
     DrawSync(0);
-    if (IsLoaded(this) == 0) {
+    if (IsLoaded(this) == 0)
+    {
         D_800CA2EC->func_8007F488();
     }
     func_8006AAC8(0);
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_8006AAC8(2);
     }
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061600(0);
     }
     func_80065688();
 
     s32 old = func_80064B0C();
 
-    if (D_800C5640->func_8001CB9C(0x698, 10)) {
+    if (D_800C5640->func_8001CB9C(0x698, 10))
+    {
         func_80064B38(2);
         old = 2;
     }
@@ -3038,8 +3792,10 @@ s32 Scenario::func_80060F14() {
     s32 isLoaded = 0;
     s32 isStart = 1;
 
-    while (1) {
-        if (isLoaded) {
+    while (1)
+    {
+        if (isLoaded)
+        {
             break;
         }
         isLoaded = LoadMenu(D_800CA2E8.info->loader, isStart);
@@ -3049,7 +3805,8 @@ s32 Scenario::func_80060F14() {
     s32 time = func_800649F8();
     s32 frames = VSync(-1);
 
-    if (D_800CA398 != NULL) {
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
@@ -3072,35 +3829,45 @@ s32 Scenario::func_80060F14() {
 
     s32 weapon = func_80064B0C();
 
-    if (weapon != old) {
-        if (weapon == 2) {
+    if (weapon != old)
+    {
+        if (weapon == 2)
+        {
             weapon = 0x2B;
             unk260->unk1D4 |= 0x800;
             D_800C5640->func_8001CC54(0x698, 10);
-        } else {
+        }
+        else
+        {
             unk260->unk1D4 &= ~0x800;
             D_800C5640->func_8001CADC(0x698, 10);
         }
         func_8005F2AC(weapon);
     }
-    if (func_80064AE0() == 3) {
+    if (func_80064AE0() == 3)
+    {
         func_8008C564();
         func_80064AB4();
         func_80063BA0();
     }
     func_80065618();
     func_8006A9D8(0, 1);
-    while (!func_8006A9D8(0, 0)) {
+    while (!func_8006A9D8(0, 0))
+    {
     }
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_8006A9D8(2, 1);
-        while (!func_8006A9D8(2, 0)) {
+        while (!func_8006A9D8(2, 0))
+        {
         }
     }
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061690(0);
     }
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
@@ -3110,14 +3877,17 @@ s32 Scenario::func_80060F14() {
 }
 
 /* The options */
-s32 Scenario::func_8006138C() {
+s32 Scenario::func_8006138C()
+{
     PlaySound(9);
     CountCaptions();
     DrawSync(0);
-    if (IsLoaded(this) == 0) {
+    if (IsLoaded(this) == 0)
+    {
         D_800CA2EC->func_8007F488();
     }
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061600(0);
     }
     func_800655E4();
@@ -3133,35 +3903,42 @@ s32 Scenario::func_8006138C() {
     func_8006A740();
     ShowPlaces(D_800C8004);
     func_800655B0();
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061690(0);
     }
     D_800CA40C->func_800695F8((s32)D_800C74E4.keyType);
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
     return 0;
 }
 
-void Scenario::func_80061600(s32 command) {
+void Scenario::func_80061600(s32 command)
+{
     s32 kind = func_8006AD3C();
 
-    switch (command) {
+    switch (command)
+    {
     case 0:
-        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2) {
+        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2)
+        {
             func_800DACB0(unk2A8->unk58);
         }
         func_8006AC88(kind, 1);
         break;
     case 1:
-        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2) {
+        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2)
+        {
             func_800DACB0(unk2A8->unk58);
         }
         func_8006AC88(kind, 1);
         break;
     default:
-        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2) {
+        if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2)
+        {
             func_800DACB0(unk2A8->unk58);
         }
         func_8006AC88(kind, 1);
@@ -3169,29 +3946,40 @@ void Scenario::func_80061600(s32 command) {
     }
 }
 
-void Scenario::func_80061690(s32 command) {
+void Scenario::func_80061690(s32 command)
+{
     s32 kind = func_8006AD3C();
 
-    if (command == 0) {
+    if (command == 0)
+    {
         func_8006AB3C(kind, 1, 1);
-        while (!func_8006AB3C(kind, 1, 0)) {
-        }
-    } else if (command == 1) {
-        func_8006AB3C(kind, 1, 1);
-        while (!func_8006AB3C(kind, 1, 0)) {
-        }
-    } else {
-        func_8006AB3C(kind, 1, 1);
-        while (!func_8006AB3C(kind, 1, 0)) {
+        while (!func_8006AB3C(kind, 1, 0))
+        {
         }
     }
-    if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2) {
+    else if (command == 1)
+    {
+        func_8006AB3C(kind, 1, 1);
+        while (!func_8006AB3C(kind, 1, 0))
+        {
+        }
+    }
+    else
+    {
+        func_8006AB3C(kind, 1, 1);
+        while (!func_8006AB3C(kind, 1, 0))
+        {
+        }
+    }
+    if (unk2A8 != NULL && D_800C5640->func_8001CD64(0x6A0) != 2)
+    {
         func_800DAD20(unk2A8->unk58, kind);
     }
 }
 
 /* Show a message, the result is the answer */
-s32 Scenario::func_800617B8(const char* const* text, s32 kind) {
+s32 Scenario::func_800617B8(const char* const* text, s32 kind)
+{
     DrawSync(0);
     AddFlags(&D_800C8004->objects, 8);
     ClearFlags(&D_800C8004->front, 2);
@@ -3210,7 +3998,8 @@ s32 Scenario::func_800617B8(const char* const* text, s32 kind) {
     AddFlags(&D_800C8004->front, 2);
     ClearFlags(&D_800C8004->table, 8);
     ClearFlags(&D_800C8004->back, 8);
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
@@ -3218,23 +4007,31 @@ s32 Scenario::func_800617B8(const char* const* text, s32 kind) {
 }
 
 /* Play a movie; scene: the sounds after it, -2: none; options 1: the picture stays white, 4: keep the picture before it, 8: the one after it */
-void Scenario::func_80061954(s32 no, s32 scene, s32 options) {
+void Scenario::func_80061954(s32 no, s32 scene, s32 options)
+{
     CountCaptions();
-    if (!(options & 0x100)) {
+    if (!(options & 0x100))
+    {
         D_800C8000->func_80036B7C();
     }
-    if (!(options & 0x200)) {
+    if (!(options & 0x200))
+    {
         D_800C8000->func_80036AEC();
     }
     func_80044978(0, 26, 0, 20, 0);
-    if (!(options & 0x20)) {
-        if (IsLoaded(this) == 0) {
+    if (!(options & 0x20))
+    {
+        if (IsLoaded(this) == 0)
+        {
             D_800CA2EC->func_8007F488();
         }
     }
-    if (!(options & 4)) {
-        if (!(options & 0x80)) {
-            if (IsLoaded(this) == 1) {
+    if (!(options & 4))
+    {
+        if (!(options & 0x80))
+        {
+            if (IsLoaded(this) == 1)
+            {
                 func_80061600(1);
             }
         }
@@ -3263,13 +4060,15 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options) {
     area.w = 320;
     area.h = 240;
     func_8002DB28(&area, 0, 0, 0);
-    if (unk398 >= 2) {
+    if (unk398 >= 2)
+    {
         VSync(unk398);
     }
 
     s32 frames = VSync(-1);
 
-    if (D_800CA398 != NULL) {
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
@@ -3280,41 +4079,52 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options) {
     delete movie;
     func_80067B8C();
     D_800CA398 = malloc3(0x8000);
-    if (unk39C >= 2) {
+    if (unk39C >= 2)
+    {
         VSync(unk39C);
     }
     frames = VSync(-1) - frames;
     func_8006495C(frames / 2);
-    if (!(options & 8)) {
+    if (!(options & 8))
+    {
         s32 isLoud = ((u32)options >> 10) & 1;
 
         LoadImage(&D_800CA2B4, (u_long*)0x8011B000);
         MoveImage(&D_800CA2C4, D_800CA2BC.x, D_800CA2BC.y);
         MoveImage(&D_800CA2D4, D_800CA2CC.x, D_800CA2CC.y);
         func_8006A9D8(0, 1);
-        while (!func_8006A9D8(0, 0)) {
+        while (!func_8006A9D8(0, 0))
+        {
         }
-        if (isLoud == 1) {
+        if (isLoud == 1)
+        {
             func_8006A934(0);
         }
         DrawSync(0);
     }
-    if (scene != -2) {
+    if (scene != -2)
+    {
         func_8006A168(scene, 1);
     }
-    if (D_800C5640->func_8001CD64(0x85B) == 0) {
-        if (unk306 != -1) {
+    if (D_800C5640->func_8001CD64(0x85B) == 0)
+    {
+        if (unk306 != -1)
+        {
             D_800C8000->func_8003631C(unk306, 0);
         }
     }
-    if (!(options & 0x300)) {
+    if (!(options & 0x300))
+    {
         D_800C8000->func_80036998(60, 0x7F);
     }
-    if (!(options & 0x200)) {
+    if (!(options & 0x200))
+    {
         D_800C8000->func_800369C4();
     }
-    if (!(options & 0x48)) {
-        if (IsLoaded(this) == 1) {
+    if (!(options & 0x48))
+    {
+        if (IsLoaded(this) == 1)
+        {
             func_80061690(1);
         }
     }
@@ -3324,15 +4134,19 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options) {
     ChangeFlags(&D_800C8004->objects, 2, 8);
     D_800C7654->SetBackColor(color);
     D_800C7654->Show();
-    if (!(options & 1)) {
+    if (!(options & 1))
+    {
         StartFade(0xFF, 0, 30, 0, 0, 2);
-    } else {
+    }
+    else
+    {
         D_800D84EA = 0;
         StartFade(0xFF, 0xFF, 1, 1, 0, 2);
     }
     unk398 = 0;
     unk39C = 0;
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
@@ -3340,20 +4154,25 @@ void Scenario::func_80061954(s32 no, s32 scene, s32 options) {
 }
 
 /* Another screen, such as the lock of a door; options 1: without the sound, 2: the music goes on */
-s32 Scenario::func_80061F14(s32 type, s32 no, s32 options) {
-    if (!(options & 1)) {
+s32 Scenario::func_80061F14(s32 type, s32 no, s32 options)
+{
+    if (!(options & 1))
+    {
         PlaySound(9);
     }
     CountCaptions();
     func_80044978(0, 16, 0, 40, 0);
     DrawSync(0);
-    if (!(options & 2)) {
+    if (!(options & 2))
+    {
         func_8006A614();
     }
-    if (IsLoaded(this) == 0) {
+    if (IsLoaded(this) == 0)
+    {
         D_800CA2EC->func_8007F488();
     }
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061600(2);
     }
     ChangeFlags(&D_800C8004->objects, 8, 2);
@@ -3364,7 +4183,8 @@ s32 Scenario::func_80061F14(s32 type, s32 no, s32 options) {
     s32 frames = VSync(-1);
 
     D_800CC5FC->func_8007AD4C();
-    if (D_800CA398 != NULL) {
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
@@ -3381,12 +4201,14 @@ s32 Scenario::func_80061F14(s32 type, s32 no, s32 options) {
     ChangeFlags(&D_800C8004->back, 2, 8);
     ChangeFlags(&D_800C8004->table, 2, 8);
     ChangeFlags(&D_800C8004->objects, 2, 8);
-    if (IsLoaded(this) == 1) {
+    if (IsLoaded(this) == 1)
+    {
         func_80061690(2);
     }
     func_8006A650();
     func_8005FAD0(3, 1);
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
@@ -3394,11 +4216,14 @@ s32 Scenario::func_80061F14(s32 type, s32 no, s32 options) {
     return result;
 }
 
-s32 Scenario::func_80062204() {
+s32 Scenario::func_80062204()
+{
     s32 result = 0;
 
-    if (IsTalkEnd()) {
-        if (unk260 != NULL && GetPlayer()->unk248 != 0) {
+    if (IsTalkEnd())
+    {
+        if (unk260 != NULL && GetPlayer()->unk248 != 0)
+        {
             GetPlayer()->unk248 = 0;
             result = 1;
         }
@@ -3406,28 +4231,35 @@ s32 Scenario::func_80062204() {
     return result;
 }
 
-s32 Scenario::func_80062298(ColliderBase* collider, s32 door, s32 area, s32 used) {
+s32 Scenario::func_80062298(ColliderBase* collider, s32 door, s32 area, s32 used)
+{
     s32 result = 0;
     DoorPlace* place = GetDoor(area, door, 0);
     s16 angle = place->angle;
     s32 sector = place->sector;
     s16 radius = place->radius;
 
-    if (abs(func_80093490(angle, collider->GetAngle())) < 0x200) {
+    if (abs(func_80093490(angle, collider->GetAngle())) < 0x200)
+    {
         ShortPos* p = func_800646FC(area, sector);
         Vec3 pos;
 
         pos.Set(p->x, p->y, p->z);
-        if (area != collider->GetOwner()) {
+        if (area != collider->GetOwner())
+        {
             func_800644F0(&pos, area, &pos, collider->GetOwner());
         }
-        if (collider->GetSquaredDepth(&pos, radius) != -1) {
+        if (collider->GetSquaredDepth(&pos, radius) != -1)
+        {
             SetUsed(used);
             unk1D0 = door;
             unk1CC = area;
-            if (door != unk1B0 || area != unk1AC) {
+            if (door != unk1B0 || area != unk1AC)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -3435,7 +4267,8 @@ s32 Scenario::func_80062298(ColliderBase* collider, s32 door, s32 area, s32 used
     return result;
 }
 
-s32 Scenario::func_80062458(ColliderBase* collider, s32 door, s32 area, s32 used) {
+s32 Scenario::func_80062458(ColliderBase* collider, s32 door, s32 area, s32 used)
+{
     s32 result = 0;
     DoorPlace* place = GetDoor(area, door, 0);
     s32 sector = place->sector;
@@ -3444,7 +4277,8 @@ s32 Scenario::func_80062458(ColliderBase* collider, s32 door, s32 area, s32 used
     Vec3 pos;
 
     pos.Set(p->x, p->y, p->z);
-    if (area != collider->GetOwner()) {
+    if (area != collider->GetOwner())
+    {
         func_800644F0(&pos, area, &pos, collider->GetOwner());
     }
 
@@ -3453,14 +4287,19 @@ s32 Scenario::func_80062458(ColliderBase* collider, s32 door, s32 area, s32 used
     Vec3 to;
     s16 angle = func_8008F974(own = (own2 = collider->GetPos()), to = pos);
 
-    if (abs(func_80093490(angle, collider->GetAngle())) < 0x200) {
-        if (collider->GetSquaredDepth(&pos, radius) != -1) {
+    if (abs(func_80093490(angle, collider->GetAngle())) < 0x200)
+    {
+        if (collider->GetSquaredDepth(&pos, radius) != -1)
+        {
             SetUsed(used);
             unk1D0 = door;
             unk1CC = area;
-            if (door != unk1B0 || area != unk1AC) {
+            if (door != unk1B0 || area != unk1AC)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -3468,10 +4307,12 @@ s32 Scenario::func_80062458(ColliderBase* collider, s32 door, s32 area, s32 used
     return result;
 }
 
-s32 Scenario::func_800626A0(ColliderBase* collider, s32 door, s32 area, s32 used) {
+s32 Scenario::func_800626A0(ColliderBase* collider, s32 door, s32 area, s32 used)
+{
     s32 result = 0;
 
-    if (area == collider->GetOwner()) {
+    if (area == collider->GetOwner())
+    {
         DoorPlace* place = GetDoor(area, door, 0);
         s32 sector = place->sector;
         s16 radius = place->radius;
@@ -3479,16 +4320,21 @@ s32 Scenario::func_800626A0(ColliderBase* collider, s32 door, s32 area, s32 used
         Vec3 pos;
 
         pos.Set(p->x, p->y, p->z);
-        if (area != collider->GetOwner()) {
+        if (area != collider->GetOwner())
+        {
             func_800644F0(&pos, area, &pos, collider->GetOwner());
         }
-        if (collider->GetSquaredDepth(&pos, radius) != -1) {
+        if (collider->GetSquaredDepth(&pos, radius) != -1)
+        {
             SetUsed(used);
             unk1C8 = door;
             unk1C4 = area;
-            if (door != unk1A8 || area != unk1A4) {
+            if (door != unk1A8 || area != unk1A4)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -3496,10 +4342,12 @@ s32 Scenario::func_800626A0(ColliderBase* collider, s32 door, s32 area, s32 used
     return result;
 }
 
-s32 Scenario::func_8006281C(ColliderBase* collider, s32 door, s32 area, s32 isFacing, s32 used) {
+s32 Scenario::func_8006281C(ColliderBase* collider, s32 door, s32 area, s32 isFacing, s32 used)
+{
     s32 result = 0;
 
-    if (area == collider->GetOwner()) {
+    if (area == collider->GetOwner())
+    {
         DoorPlace* place = GetDoor(area, door, 2);
         s32 sector = place->sector;
         s16 angle = place->angle;
@@ -3508,20 +4356,26 @@ s32 Scenario::func_8006281C(ColliderBase* collider, s32 door, s32 area, s32 isFa
         Vec3 pos;
 
         pos.Set(p->x, p->y, p->z);
-        if (collider->func_80070698(&pos, angle, radius) != -1) {
+        if (collider->func_80070698(&pos, angle, radius) != -1)
+        {
             s32 isRight = 1;
 
-            if (isFacing == 1) {
+            if (isFacing == 1)
+            {
                 isRight = (u16)func_80093490(collider->GetAngle(), angle) < 0x800;
             }
-            if (isRight) {
+            if (isRight)
+            {
                 func_80067D78(1, 0xFF, "ON LINE SW\n");
                 SetUsed(used);
                 unk1D8 = door;
                 unk1D4 = area;
-                if (door != unk1B8 || area != unk1B4) {
+                if (door != unk1B8 || area != unk1B4)
+                {
                     result = 1;
-                } else {
+                }
+                else
+                {
                     result = 2;
                 }
             }
@@ -3530,15 +4384,19 @@ s32 Scenario::func_8006281C(ColliderBase* collider, s32 door, s32 area, s32 isFa
     return result;
 }
 
-void Scenario::func_800629E0() {
-    if (D_800CA2DC == -1) {
+void Scenario::func_800629E0()
+{
+    if (D_800CA2DC == -1)
+    {
         return;
     }
     s32 step;
 
-    switch (step = unk44) {
+    switch (step = unk44)
+    {
     case 0:
-        if (D_800CA2E2 != -1) {
+        if (D_800CA2E2 != -1)
+        {
             DoorPlace* place = &((DoorPlace*)((AreaData*)D_800CA2F4[D_800CA2E1])->shapes->lists[0])[D_800CA2E2];
             s16 angle = place->angle;
             SVec point;
@@ -3555,7 +4413,8 @@ void Scenario::func_800629E0() {
             D_800D84AA = 30;
             unk260->nextPos = pos;
             unk260->nextAngle = angle;
-            switch (D_800CA2DF) {
+            switch (D_800CA2DF)
+            {
             case 0:
                 GetPlayer()->func_80087794(0x15);
                 break;
@@ -3587,7 +4446,9 @@ void Scenario::func_800629E0() {
                 break;
             }
             unk44 = 1;
-        } else {
+        }
+        else
+        {
             StartScene();
             D_800D84A8 = 0;
             D_800D84AA = 0;
@@ -3599,14 +4460,16 @@ void Scenario::func_800629E0() {
     case 1:
         break;
     case 2:
-        if (D_800D84A8-- <= 0) {
+        if (D_800D84A8-- <= 0)
+        {
             func_8006A7A4(0x7C, D_800D84AA);
             StartFade(0, 0xFF, 30, 0x40, 2, 2);
             unk44 = 3;
         }
         break;
     case 3:
-        if (D_800D84AA-- <= 0) {
+        if (D_800D84AA-- <= 0)
+        {
             StartScene();
             SetMode(this, 0, 0);
         }
@@ -3614,8 +4477,10 @@ void Scenario::func_800629E0() {
     }
 }
 
-void Scenario::func_80062E08(s32 area, s32 sector, s32 angle) {
-    if (unk260 != NULL) {
+void Scenario::func_80062E08(s32 area, s32 sector, s32 angle)
+{
+    if (unk260 != NULL)
+    {
         SVec place;
         Vec3 pos;
 
@@ -3632,7 +4497,8 @@ void Scenario::func_80062E08(s32 area, s32 sector, s32 angle) {
 }
 
 /* Make an enemy, or count it if there was no memory */
-void Scenario::func_80062EF8(s32 no, s32 weapon, s32 flag) {
+void Scenario::func_80062EF8(s32 no, s32 weapon, s32 flag)
+{
     EnemyParam param;
     EnemyParam* p = &param;
 
@@ -3649,25 +4515,30 @@ void Scenario::func_80062EF8(s32 no, s32 weapon, s32 flag) {
     p->unk06[0] = D_800C74E4.unk0_4;
     p->unk0A = IsLoaded(this);
     p->no = no;
-    if (func_80058C2C(p, unk48, 14) == 0) {
+    if (func_80058C2C(p, unk48, 14) == 0)
+    {
         s16 count = D_800C5640->func_8001CD34(0x26);
         s16 most = 0x7FFE;
 
-        if (count <= most) {
+        if (count <= most)
+        {
             count++;
         }
         D_800C5640->func_8001CDEC(0x26, count);
     }
 }
 
-const s16* Scenario::func_80063054() {
+const s16* Scenario::func_80063054()
+{
     s32 no = -1;
 
-    if (D_800C8000->banks[5] != NULL) {
+    if (D_800C8000->banks[5] != NULL)
+    {
         s32 file = D_800C8000->banks[5]->no;
         s16 place = file - 23;
 
-        switch (place) {
+        switch (place)
+        {
         case 51:
             no = 0;
             break;
@@ -3706,44 +4577,57 @@ const s16* Scenario::func_80063054() {
 
     const s16* sounds;
 
-    if (no == -1) {
+    if (no == -1)
+    {
         no = IsLoaded(this) != 0;
         sounds = D_80015FB4[no];
-    } else {
+    }
+    else
+    {
         sounds = D_80015FD4[no];
     }
     return sounds;
 }
 
-inline s32 IsEnemy2(ColliderBase* c) {
+inline s32 IsEnemy2(ColliderBase* c)
+{
     s32 kind = c->kind;
     s32 result = 0;
 
-    if (kind == 2) {
+    if (kind == 2)
+    {
         result = 1;
-    } else if (kind == 3) {
+    }
+    else if (kind == 3)
+    {
         result = 1;
     }
     return result;
 }
 
-void Scenario::func_80063160() {
+void Scenario::func_80063160()
+{
     ColliderBase* first = (ColliderBase*) D_800CB61C->colliders->GetFirst();
     ColliderBase* node = first;
     s32 count = 0;
     s32 flag;
 
-    if (node != NULL) {
-        do {
-            if (IsEnemy2(node)) {
+    if (node != NULL)
+    {
+        do
+        {
+            if (IsEnemy2(node))
+            {
                 flag = node->unk14;
 
-                if (flag != 0) {
+                if (flag != 0)
+                {
                     enemies[count] = flag;
                     enemyStates[count] = (D_800C5640->func_8001CCD4(flag) >> 8) & 0xF;
                     count++;
                 }
-                if (count >= 15) {
+                if (count >= 15)
+                {
                     func_80067D50(1, "Scenario::ENEMY ACTIVE ERROR\n");
                     break;
                 }
@@ -3755,9 +4639,11 @@ void Scenario::func_80063160() {
 
     s32 i = 0;
 
-    while (1) {
+    while (1)
+    {
         flag = enemies[i];
-        if (flag == 0) {
+        if (flag == 0)
+        {
             break;
         }
         D_800C5640->func_8001CD94(flag, D_800C5640->func_8001CCD4(flag) & ~0xF00);
@@ -3765,10 +4651,12 @@ void Scenario::func_80063160() {
     }
 }
 
-extern "C" {
+extern "C"
+{
 
 /* Where a thing of a size is on the screen; result: 1: it is in front of the camera */
-s32 func_800632A8(Vec3* pos, s16 width, s16 height, RECT* out, s32* depth) {
+s32 func_800632A8(Vec3* pos, s16 width, s16 height, RECT* out, s32* depth)
+{
     s32 result = 0;
     s16 screen;
     DVECTOR xy;
@@ -3788,7 +4676,8 @@ s32 func_800632A8(Vec3* pos, s16 width, s16 height, RECT* out, s32* depth) {
     gte_wait();
     gte_stsz(depth);
     gte_stflg(&flag);
-    if (flag >= 0 && *depth > 16) {
+    if (flag >= 0 && *depth > 16)
+    {
         s32 scale = (screen << 16) / *depth;
         s32 half = (scale * width) >> 16;
 
@@ -3805,8 +4694,10 @@ void func_80063464(ObjList* list, RECT* area, s32 kind, CVECTOR color, s32 isFil
 
 }
 
-void Scenario::func_8006346C() {
-    for (s32 i = 0; enemies[i] != 0; i++) {
+void Scenario::func_8006346C()
+{
+    for (s32 i = 0; enemies[i] != 0; i++)
+    {
         s32 flag = enemies[i];
         s32 state = enemyStates[i];
 
@@ -3814,11 +4705,14 @@ void Scenario::func_8006346C() {
     }
 }
 
-void Scenario::func_80063500(s32 id) {
-    if (id != 0) {
+void Scenario::func_80063500(s32 id)
+{
+    if (id != 0)
+    {
         s32 n = GetNibble(id, 4) + 1;
 
-        if (n > 15) {
+        if (n > 15)
+        {
             n = 15;
         }
         SetHigh(id, n);
@@ -3827,34 +4721,42 @@ void Scenario::func_80063500(s32 id) {
     AddCount(1);
 }
 
-void Scenario::func_800635D0(s32 id) {
-    if (id != 0) {
+void Scenario::func_800635D0(s32 id)
+{
+    if (id != 0)
+    {
         s32 n = GetNibble(id, 4) + 1;
 
-        if (n > 15) {
+        if (n > 15)
+        {
             n = 15;
         }
         SetHigh(id, n);
     }
 }
 
-void Scenario::func_80063664(s32 id) {
-    if (id != 0) {
+void Scenario::func_80063664(s32 id)
+{
+    if (id != 0)
+    {
         s32 n = GetNibble(id, 8);
 
         SetThird(id, n - 1);
     }
 }
 
-void Scenario::func_800636E8(s32 id) {
-    if (id != 0) {
+void Scenario::func_800636E8(s32 id)
+{
+    if (id != 0)
+    {
         s32 n = GetNibble(id, 8);
 
         SetThird(id, n + 1);
     }
 }
 
-s32 Scenario::func_8006376C(s32 no) {
+s32 Scenario::func_8006376C(s32 no)
+{
     s32 id = D_800CA2E4->unk17C + no * 2;
 
     return GetNibble(id, 8);
@@ -3862,23 +4764,28 @@ s32 Scenario::func_8006376C(s32 no) {
 
 s32 Scenario::func_800637A8(s32 id) { return GetNibble(id, 8); }
 
-void Scenario::func_800637D4(s32 no, s32 n) {
+void Scenario::func_800637D4(s32 no, s32 n)
+{
     s32 id = D_800CA2E4->unk17C + no * 2;
 
-    if (n > 15) {
+    if (n > 15)
+    {
         n = 15;
     }
     SetHigh(id, n);
 }
 
-void Scenario::func_8006385C(s32 id, s32 n) {
-    if (n > 15) {
+void Scenario::func_8006385C(s32 id, s32 n)
+{
+    if (n > 15)
+    {
         n = 15;
     }
     SetHigh(id, n);
 }
 
-s32 Scenario::func_800638D4(s32 no) {
+s32 Scenario::func_800638D4(s32 no)
+{
     s32 id = D_800CA2E4->unk17C + no * 2;
 
     return GetNibble(id, 4);
@@ -3886,17 +4793,20 @@ s32 Scenario::func_800638D4(s32 no) {
 
 s32 Scenario::func_80063910(s32 id) { return GetNibble(id, 4); }
 
-s32 Scenario::func_8006393C(s32 no, s32 a, s32 b) {
+s32 Scenario::func_8006393C(s32 no, s32 a, s32 b)
+{
     s32 result = 0;
     s32 id = D_800CA2E4->unk17C + no * 2;
 
-    if (func_80063910(id) < a) {
+    if (func_80063910(id) < a)
+    {
         result = func_800637A8(id) < b;
     }
     return result;
 }
 
-void Scenario::func_800639C0(s32 no) {
+void Scenario::func_800639C0(s32 no)
+{
     s32 id = D_800CA2E4->unk17C + no * 2;
 
     s32 old = D_800C5640->func_8001CCD4(id);
@@ -3909,28 +4819,35 @@ void Scenario::func_80063A48(s32 no, s32 b) { func_80062EF8(no, b, D_800CA2E4->u
 
 s32 Scenario::func_80063A78(s32 n) { return unk1E1 == n; }
 
-s32 Scenario::func_80063A8C() {
+s32 Scenario::func_80063A8C()
+{
     s32 kind = -1;
 
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         ColliderBase* body = GetPlayer()->func_800847B0();
 
-        if (body != NULL) {
+        if (body != NULL)
+        {
             kind = body->kind;
         }
     }
     return kind;
 }
 
-void Scenario::func_80063AD4(s32 n) {
-    if (GetPlayer() != NULL) {
+void Scenario::func_80063AD4(s32 n)
+{
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk200 = n;
         GetPlayer()->func_80087794(2);
     }
 }
 
-void Scenario::func_80063B0C(s32 time, s32 motion, s32 mode) {
-    if (GetPlayer() != NULL) {
+void Scenario::func_80063B0C(s32 time, s32 motion, s32 mode)
+{
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->lockTime = time;
         GetPlayer()->unk200 = motion;
         GetPlayer()->lockedMode = mode;
@@ -3938,16 +4855,20 @@ void Scenario::func_80063B0C(s32 time, s32 motion, s32 mode) {
     }
 }
 
-void Scenario::func_80063B5C(s32 a, s32 b) {
-    if (GetPlayer() != NULL) {
+void Scenario::func_80063B5C(s32 a, s32 b)
+{
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk204 = a;
         GetPlayer()->unk206 = b;
         GetPlayer()->func_80087794(0);
     }
 }
 
-void Scenario::func_80063BA0() {
-    if (GetPlayer() != NULL) {
+void Scenario::func_80063BA0()
+{
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->func_80087794(24);
     }
 }
@@ -3966,40 +4887,51 @@ void Scenario::func_80063CB4(s32 n) { D_800C5640->func_8001CDEC(0x852, n); }
 
 void Scenario::func_80063CE4(s32 n) { D_800C5640->func_8001CDEC(0x18, n); }
 
-s32 Scenario::func_80063D14() {
+s32 Scenario::func_80063D14()
+{
     s32 isEnded;
 
-    if (D_800CA39C != NULL) {
+    if (D_800CA39C != NULL)
+    {
         isEnded = D_800CA39C->func_8003AE74();
-    } else {
+    }
+    else
+    {
         isEnded = 1;
     }
     return isEnded;
 }
 
-void Scenario::func_80063D4C(s32 n) {
-    if (D_800CA39C != NULL) {
+void Scenario::func_80063D4C(s32 n)
+{
+    if (D_800CA39C != NULL)
+    {
         D_800CA39C->func_8003AE88();
         D_800CA39C = NULL;
     }
 }
 
-void Scenario::func_80063D84(s32 no, s32 n) {
-    if (D_800CA39C != NULL) {
+void Scenario::func_80063D84(s32 no, s32 n)
+{
+    if (D_800CA39C != NULL)
+    {
         D_800CA39C->func_8003AE10(0);
     }
     D_800CA39C = new MusicTask(no, n, unk04, 0);
     D_800CA39C->func_8003AE58(n);
 }
 
-void Scenario::func_80063E08(Voice* voice) {
-    if (voice->no != -1) {
+void Scenario::func_80063E08(Voice* voice)
+{
+    if (voice->no != -1)
+    {
         func_8003A098(voice->no);
     }
     voice->no = -1;
 }
 
-void Scenario::func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* const pos, s32 flags) {
+void Scenario::func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* const pos, s32 flags)
+{
     s16 left;
     s16 right;
 
@@ -4007,7 +4939,8 @@ void Scenario::func_80063E4C(s32 sound, Voice* voice, s32 area, Vec3* const pos,
     D_800C8000->func_80035F74(sound, voice, left, right);
 }
 
-void Scenario::func_80063ECC(s32 sound, s32 area, Vec3* pos, s32 n) {
+void Scenario::func_80063ECC(s32 sound, s32 area, Vec3* pos, s32 n)
+{
     s16 left;
     s16 right;
 
@@ -4015,7 +4948,8 @@ void Scenario::func_80063ECC(s32 sound, s32 area, Vec3* pos, s32 n) {
     D_800C8000->func_80035E40(sound, left, right);
 }
 
-void Scenario::func_80063F30(s32 sound, s32 area, Vec3* pos) {
+void Scenario::func_80063F30(s32 sound, s32 area, Vec3* pos)
+{
     s16 left;
     s16 right;
 
@@ -4023,7 +4957,8 @@ void Scenario::func_80063F30(s32 sound, s32 area, Vec3* pos) {
     D_800C8000->func_80035E40(sound, left, right);
 }
 
-void Scenario::func_80063F90(s32 sound, s16 volume, s32 area, Vec3* const pos) {
+void Scenario::func_80063F90(s32 sound, s16 volume, s32 area, Vec3* const pos)
+{
     s16 left;
     s16 right;
 
@@ -4047,61 +4982,77 @@ void Scenario::func_8006413C(s32 n) { D_800C8000->func_800365F0(n); }
 
 void Scenario::func_80064168(s32 no, s32 time, s32 volume) { D_800C8000->func_800362C8(no, time, volume); }
 
-void Scenario::func_8006419C(s32 no, s32 time) {
-    if (no != -1) {
+void Scenario::func_8006419C(s32 no, s32 time)
+{
+    if (no != -1)
+    {
         D_800C8000->func_8003631C(no, time);
     }
 }
 
-void Scenario::func_800641D0(s32 no, s32 time, s32 volume) {
-    if (no != -1) {
+void Scenario::func_800641D0(s32 no, s32 time, s32 volume)
+{
+    if (no != -1)
+    {
         D_800C8000->func_8003636C(no, time, volume);
     }
 }
 
-s32 Scenario::func_8006420C(s32 no) {
+s32 Scenario::func_8006420C(s32 no)
+{
     s32 result = 0;
 
-    if (no != -1) {
+    if (no != -1)
+    {
         result = D_800C8000->func_800364F4(no);
     }
     return result;
 }
 
-s32 Scenario::func_80064244(s32 no, s32 second) {
-    if (no != -1) {
+s32 Scenario::func_80064244(s32 no, s32 second)
+{
+    if (no != -1)
+    {
         return D_800C8000->func_80036550(no, second);
     }
 }
 
-s32 Scenario::func_80064274(s32 no) {
+s32 Scenario::func_80064274(s32 no)
+{
     s32 result = 0;
 
-    if (no != -1) {
+    if (no != -1)
+    {
         result = D_800C8000->func_80036598(no);
     }
     return result;
 }
 
-s32 Scenario::func_800642AC(s32 no) {
+s32 Scenario::func_800642AC(s32 no)
+{
     s32 result = 0;
 
-    if (no != -1) {
+    if (no != -1)
+    {
         result = D_800C8000->func_800365B0(no);
     }
     return result;
 }
 
-void Scenario::func_800642E4(s32 no) {
-    if (no != -1) {
+void Scenario::func_800642E4(s32 no)
+{
+    if (no != -1)
+    {
         D_800C8000->func_80036E54(no);
     }
 }
 
 s32 Scenario::func_80064334() { return D_800C8000->func_80036E5C(); }
 
-void Scenario::func_80064370(s32 no) {
-    if (no != -1) {
+void Scenario::func_80064370(s32 no)
+{
+    if (no != -1)
+    {
         D_800C8000->func_80036E64(no, 0);
     }
 }
@@ -4122,11 +5073,13 @@ void Scenario::func_800644B4(s32 n) { D_800C5640->func_8001CDEC(unk08, n); }
 
 void Scenario::func_800644E8(s32 n) { unk08 = n; }
 
-void Scenario::func_800644F0(Vec3* pos, s32 area, Vec3* out, s32 newArea) {
+void Scenario::func_800644F0(Vec3* pos, s32 area, Vec3* out, s32 newArea)
+{
     D_800CB61C->func_80075BD4(pos, area, out, newArea);
 }
 
-void Scenario::func_80064524(Matrix* m, s32 area, Matrix* out, s32 newArea) {
+void Scenario::func_80064524(Matrix* m, s32 area, Matrix* out, s32 newArea)
+{
     D_800CB61C->func_800758C4(m, area, out, newArea);
 }
 
@@ -4149,7 +5102,8 @@ s32 Scenario::func_800646B4(s32 area, s32 sector) { return ((RoutePlace*)D_800CA
 ShortPos* Scenario::func_800646FC(s32 area, s32 sector) { return D_800CA2F4[area]->finder->list->points[sector]; }
 
 inline void Link(RouteNode* node, s32 a, s32 b) { node->kind = a; node->unk0A = b; node->unk08 |= 1; }
-void Scenario::func_8006473C(s32 area, s32 sector, s32 toArea, s32 to) {
+void Scenario::func_8006473C(s32 area, s32 sector, s32 toArea, s32 to)
+{
 Link(&D_800CA2F4[area]->finder->nodes[sector], toArea, to);
 Link(&D_800CA2F4[toArea]->finder->nodes[to], area, sector);
 }
@@ -4162,42 +5116,50 @@ s32 Scenario::func_800647CC(s32 n) { return D_800CA2E4->unk180 + n; }
 
 s32 Scenario::func_800647E4(s32 n) { return D_800CA2E4->unk17C + n * 2; }
 
-s32 Scenario::func_80064800(s32 n) {
+s32 Scenario::func_80064800(s32 n)
+{
     s16 count = D_800C5640->func_8001CD34(0x24);
 
-    if (count <= 0x7FFF - n) {
+    if (count <= 0x7FFF - n)
+    {
         count += n;
     }
     D_800C5640->func_8001CDEC(0x24, count);
     return count;
 }
 
-s32 Scenario::func_8006487C(s32 n) {
+s32 Scenario::func_8006487C(s32 n)
+{
     s32 count = D_800C5640->func_8001CD04(0x2C);
 
-    if (0x7FFFFFFF - n >= count) {
+    if (0x7FFFFFFF - n >= count)
+    {
         count += n;
     }
     D_800C5640->func_8001CDC0(0x2C, count);
     return count;
 }
 
-s32 Scenario::func_800648EC(s32 n) {
+s32 Scenario::func_800648EC(s32 n)
+{
     s32 count = D_800C5640->func_8001CD04(0x28);
 
-    if (0x7FFFFFFF - n >= count) {
+    if (0x7FFFFFFF - n >= count)
+    {
         count += n;
     }
     D_800C5640->func_8001CDC0(0x28, count);
     return count;
 }
 
-s32 Scenario::func_8006495C(s32 n) {
+s32 Scenario::func_8006495C(s32 n)
+{
     s32 max = 0xA4CB62;
 
     s32 count = D_800C5640->func_8001CD04(0x20) + n;
 
-    if (count > max) {
+    if (count > max)
+    {
         count = 0xA4CB62;
     }
     D_800C5640->func_8001CDC0(0x20, count);
@@ -4228,21 +5190,24 @@ s32 Scenario::func_80064B68() { return D_800C5640->func_8001CD64(0x35); }
 
 void Scenario::func_80064B94(s32 n) { D_800C5640->func_8001CE18(0x35, n); }
 
-void Scenario::func_80064BC4(s32 n) {
+void Scenario::func_80064BC4(s32 n)
+{
     unk198 = 1;
     unk194 = n;
 }
 
 void Scenario::func_80064BD4() { unk194 = unk198 = 0; }
 
-void Scenario::func_80064BE0(ColliderBase* item) {
+void Scenario::func_80064BE0(ColliderBase* item)
+{
     unk168 = 1;
     unk164 = item;
     unk16C = ((BoxCollider*)item)->unk56;
     unk170 = ((BoxCollider*)item)->unk58;
 }
 
-void Scenario::func_80064C04() {
+void Scenario::func_80064C04()
+{
     unk168 = 0;
     unk164 = NULL;
     unk16C = -1;
@@ -4250,7 +5215,8 @@ void Scenario::func_80064C04() {
 }
 
 /* Another mode of the scenario */
-void Scenario::func_80064C1C(s32 a, s32 b, s32 c) {
+void Scenario::func_80064C1C(s32 a, s32 b, s32 c)
+{
     D_800CA2E2 = -1;
     D_800CA2E1 = 0;
     D_800CA2DC = a;
@@ -4261,7 +5227,8 @@ void Scenario::func_80064C1C(s32 a, s32 b, s32 c) {
     SetMode(this, 3, 0);
 }
 
-void Scenario::func_80064CD0(const s32 a, const s32 b, const s32 c, const s32 d, const s32 e, const s32 f, const s32 g) {
+void Scenario::func_80064CD0(const s32 a, const s32 b, const s32 c, const s32 d, const s32 e, const s32 f, const s32 g)
+{
     D_800CA2DC = a;
     D_800CA2DD = b;
     D_800CA2DE = c;
@@ -4274,7 +5241,8 @@ void Scenario::func_80064CD0(const s32 a, const s32 b, const s32 c, const s32 d,
 
 void Scenario::func_80064D8C(const void* data) { unk1F4 = data; }
 
-s32 Scenario::func_80064D94(s32 door, s32 area, s32 n) {
+s32 Scenario::func_80064D94(s32 door, s32 area, s32 n)
+{
     return func_8006281C(&GetPlayer()->collider, door, area, 0, n);
 }
 
@@ -4282,7 +5250,8 @@ s32 Scenario::func_80064DD0(s32 door, s32 area) { return func_8006281C(&GetPlaye
 
 s32 Scenario::func_80064E08(s32 door, s32 area) { return func_8006281C(&GetPlayer()->collider, door, area, 1, 0); }
 
-void Scenario::func_80064E44() {
+void Scenario::func_80064E44()
+{
     unk1B8 = unk1D8;
     unk1B4 = unk1D4;
     unk1D8 = -1;
@@ -4291,7 +5260,8 @@ void Scenario::func_80064E44() {
 
 s32 Scenario::func_80064E64(s32 a, s32 b) { return func_800626A0(&GetPlayer()->collider, a, b, 0); }
 
-void Scenario::func_80064E98() {
+void Scenario::func_80064E98()
+{
     unk1A8 = unk1C8;
     unk1A4 = unk1C4;
     unk1C8 = -1;
@@ -4304,24 +5274,31 @@ s32 Scenario::func_80064EF0(s32 door, s32 area, s32 c) { return func_80062298(&G
 
 s32 Scenario::func_80064F28(s32 door, s32 area) { return func_80062298(&GetPlayer()->collider, door, area, 0); }
 
-void Scenario::func_80064F5C() {
+void Scenario::func_80064F5C()
+{
     unk1B0 = unk1D0;
     unk1AC = unk1CC;
     unk1D0 = -1;
     unk1CC = -1;
 }
 
-s32 Scenario::func_80064F7C(s32 a, s32 b, s32 c) {
+s32 Scenario::func_80064F7C(s32 a, s32 b, s32 c)
+{
     s32 result = 0;
 
-    if (func_80062458(&GetPlayer()->collider, a, b, c)) {
-        if (func_80062204()) {
+    if (func_80062458(&GetPlayer()->collider, a, b, c))
+    {
+        if (func_80062204())
+        {
             unk390 = 0;
             unk1C0 = a;
             unk1BC = b;
-            if (a != unk1A0 || b != unk19C) {
+            if (a != unk1A0 || b != unk19C)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -4329,17 +5306,23 @@ s32 Scenario::func_80064F7C(s32 a, s32 b, s32 c) {
     return result;
 }
 
-s32 Scenario::func_8006501C(s32 a, s32 b) {
+s32 Scenario::func_8006501C(s32 a, s32 b)
+{
     s32 result = 0;
 
-    if (func_80062458(&GetPlayer()->collider, a, b, 0)) {
-        if (func_80062204()) {
+    if (func_80062458(&GetPlayer()->collider, a, b, 0))
+    {
+        if (func_80062204())
+        {
             unk390 = 0;
             unk1C0 = a;
             unk1BC = b;
-            if (a != unk1A0 || b != unk19C) {
+            if (a != unk1A0 || b != unk19C)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -4347,17 +5330,23 @@ s32 Scenario::func_8006501C(s32 a, s32 b) {
     return result;
 }
 
-s32 Scenario::func_800650BC(s32 a, s32 b, s32 c) {
+s32 Scenario::func_800650BC(s32 a, s32 b, s32 c)
+{
     s32 result = 0;
 
-    if (func_80062298(&GetPlayer()->collider, a, b, c)) {
-        if (func_80062204()) {
+    if (func_80062298(&GetPlayer()->collider, a, b, c))
+    {
+        if (func_80062204())
+        {
             unk390 = 0;
             unk1C0 = a;
             unk1BC = b;
-            if (a != unk1A0 || b != unk19C) {
+            if (a != unk1A0 || b != unk19C)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -4365,17 +5354,23 @@ s32 Scenario::func_800650BC(s32 a, s32 b, s32 c) {
     return result;
 }
 
-s32 Scenario::func_8006515C(s32 a, s32 b) {
+s32 Scenario::func_8006515C(s32 a, s32 b)
+{
     s32 result = 0;
 
-    if (func_80062298(&GetPlayer()->collider, a, b, 0)) {
-        if (func_80062204()) {
+    if (func_80062298(&GetPlayer()->collider, a, b, 0))
+    {
+        if (func_80062204())
+        {
             unk390 = 0;
             unk1C0 = a;
             unk1BC = b;
-            if (a != unk1A0 || b != unk19C) {
+            if (a != unk1A0 || b != unk19C)
+            {
                 result = 1;
-            } else {
+            }
+            else
+            {
                 result = 2;
             }
         }
@@ -4383,20 +5378,24 @@ s32 Scenario::func_8006515C(s32 a, s32 b) {
     return result;
 }
 
-void Scenario::func_800651FC() {
+void Scenario::func_800651FC()
+{
     unk1A0 = unk1C0;
     unk19C = unk1BC;
     unk1C0 = -1;
     unk1BC = -1;
 }
 
-void Scenario::func_8006521C() {
-    if (GetPlayer() != NULL) {
+void Scenario::func_8006521C()
+{
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
 }
 
-void Scenario::func_80065238() {
+void Scenario::func_80065238()
+{
     unk19C = -1;
     unk1A0 = -1;
     unk1A4 = -1;
@@ -4415,7 +5414,8 @@ void Scenario::func_80065238() {
     unk1D8 = -1;
 }
 
-s32 Scenario::func_80065280(s32 n) {
+s32 Scenario::func_80065280(s32 n)
+{
     D_800C8000->func_80035C20(9);
     D_800C5640->func_8001CE18(0x39, 5);
     D_800C5640->func_8001CDEC(0x8A, -0x100);
@@ -4423,7 +5423,8 @@ s32 Scenario::func_80065280(s32 n) {
     func_80063160();
     func_80060F14();
     func_8006346C();
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         GetPlayer()->unk248 = 0;
     }
     D_800CA40C->func_8006958C();
@@ -4432,18 +5433,23 @@ s32 Scenario::func_80065280(s32 n) {
 
 void Scenario::func_80065334(s32 a, s32 b) { func_80061954(a, -2, b); }
 
-void Scenario::func_80065358(s32 a, s32 b) {
+void Scenario::func_80065358(s32 a, s32 b)
+{
     unk398 = a;
     unk39C = b;
 }
 
-s32 Scenario::func_80065364(s32 n) {
+s32 Scenario::func_80065364(s32 n)
+{
     s32 no;
 
     D_800C5640->func_8001CE18(0x39, 3);
-    if (n == -1) {
+    if (n == -1)
+    {
         no = func_800643C8();
-    } else {
+    }
+    else
+    {
         no = n;
     }
     D_800C5640->func_8001CDEC(0x8A, no);
@@ -4451,17 +5457,21 @@ s32 Scenario::func_80065364(s32 n) {
     return 1;
 }
 
-s32 Scenario::func_800653E8(s32 item, s32 a, s32 b) {
+s32 Scenario::func_800653E8(s32 item, s32 a, s32 b)
+{
     s32 result;
 
     D_800C8000->func_80035C20(0x19);
-    if (item < 0x44) {
+    if (item < 0x44)
+    {
         D_800C5640->func_8001CE18(0x39, 1);
         D_800C5640->func_8001CE18(0x85A, b);
         D_800C5640->func_8001CDEC(0x8A, ((item & 0xFF) << 8) | (a & 0xFF));
         func_80060F14();
         result = D_800C5640->func_8001CD34(0x8A) >> 8 == -1;
-    } else {
+    }
+    else
+    {
         D_800C5640->func_8001CE18(0x39, 4);
         D_800C5640->func_8001CDEC(0x8A, item);
         func_80060F14();
@@ -4470,29 +5480,34 @@ s32 Scenario::func_800653E8(s32 item, s32 a, s32 b) {
     return result;
 }
 
-void Scenario::func_800654F0() {
+void Scenario::func_800654F0()
+{
     D_800C5640->func_8001CE18(0x39, 6);
     D_800C5640->func_8001CDEC(0x8A, func_800643C8());
     func_80060F14();
 }
 
-void Scenario::func_80065550() {
+void Scenario::func_80065550()
+{
     D_800C5640->func_8001CE18(0x39, 0);
     D_800C5640->func_8001CDEC(0x8A, func_800643C8());
     func_80060F14();
 }
 
-void Scenario::func_800655B0() {
+void Scenario::func_800655B0()
+{
     LoadImage(&D_800CA2AC, (u_long*)0x8012B000);
     DrawSync(0);
 }
 
-void Scenario::func_800655E4() {
+void Scenario::func_800655E4()
+{
     StoreImage(&D_800CA2AC, (u_long*)0x8012B000);
     DrawSync(0);
 }
 
-void Scenario::func_80065618() {
+void Scenario::func_80065618()
+{
     LoadImage(&D_800CA28C, (u_long*)0x80127000);
     LoadImage(&D_800CA294, (u_long*)0x80130600);
     LoadImage(&D_800CA29C, (u_long*)0x80139C00);
@@ -4500,7 +5515,8 @@ void Scenario::func_80065618() {
     DrawSync(0);
 }
 
-void Scenario::func_80065688() {
+void Scenario::func_80065688()
+{
     StoreImage(&D_800CA28C, (u_long*)0x80127000);
     StoreImage(&D_800CA294, (u_long*)0x80130600);
     StoreImage(&D_800CA29C, (u_long*)0x80139C00);
@@ -4508,18 +5524,22 @@ void Scenario::func_80065688() {
     DrawSync(0);
 }
 
-void Scenario::func_800656F8() {
+void Scenario::func_800656F8()
+{
     LoadImage(&D_800CA284, (u_long*)0x80117000);
     DrawSync(0);
 }
 
-void Scenario::func_8006572C() {
+void Scenario::func_8006572C()
+{
     StoreImage(&D_800CA284, (u_long*)0x80117000);
     DrawSync(0);
 }
 
-void Scenario::func_80065760() {
-    if (unk1A == 1) {
+void Scenario::func_80065760()
+{
+    if (unk1A == 1)
+    {
         func_8006C354();
         func_8006B750();
     }
@@ -4527,18 +5547,23 @@ void Scenario::func_80065760() {
 
 void Scenario::func_800657A0() { unk1E2 = -1; }
 
-void Scenario::func_800657AC() {
-    if (unk1A == 1) {
+void Scenario::func_800657AC()
+{
+    if (unk1A == 1)
+    {
         func_8006B880();
-        if (D_800CB61C != NULL) {
+        if (D_800CB61C != NULL)
+        {
             delete D_800CB61C;
             D_800CB61C = NULL;
         }
     }
 }
 
-s32 Scenario::func_800657FC() {
-    switch (unk34) {
+s32 Scenario::func_800657FC()
+{
+    switch (unk34)
+    {
     case 0:
         func_8005FDD4();
         break;
@@ -4559,43 +5584,52 @@ s32 Scenario::func_800657FC() {
 
 s32 Scenario::func_800658A8() { return ((s32*)&D_800C8004->fade2)[0x9F] == -1; }
 
-void Scenario::func_800658C8() {
-    if (D_800D84EA > 0) {
+void Scenario::func_800658C8()
+{
+    if (D_800D84EA > 0)
+    {
         D_800D84EA--;
-        if (D_800D84EA == 0) {
+        if (D_800D84EA == 0)
+        {
             EndFade(this);
             D_800D84EA = -D_800D84EC;
         }
     }
 }
 
-void Scenario::func_80065960() {
+void Scenario::func_80065960()
+{
     func_80069D04();
     GetFade2()->func_8004EB64(0xFF, 0, D_800D84EC, 0, GetScreenTable(), 8, 2);
 }
 
-void Scenario::func_800659BC() {
+void Scenario::func_800659BC()
+{
     D_800D84EC = 0;
     D_800D84EA = 0;
     D_800D84EE = 0;
 }
 
-void Scenario::func_800659D8() {
+void Scenario::func_800659D8()
+{
     unk174 = 0;
     unk17A = 0;
     unk176 = 0;
     unk178 = 0;
 }
 
-void Scenario::func_800659EC(const char** lines, s32 duration) {
+void Scenario::func_800659EC(const char** lines, s32 duration)
+{
     new StageCaption(NULL, 0, lines, duration, unk48, 3);
 }
 
-void Scenario::func_80065A54(void* text, s8* result) {
+void Scenario::func_80065A54(void* text, s8* result)
+{
     new MessageTask(1, 0, (const char**)text, &D_800C8004->table, 4, unk48, 3, (u8*)result);
 }
 
-void Scenario::func_80065AD4(const char* const* text, s32 wait) {
+void Scenario::func_80065AD4(const char* const* text, s32 wait)
+{
     new MessageTask(2, 0, (const char**)text, wait, &D_800C8004->table, 4, unk48, 3, NULL);
 }
 
@@ -4603,29 +5637,35 @@ s32 Scenario::func_80065B58() { return D_800C74CC != D_800C74D0; }
 
 s32 Scenario::func_80065B78() { return D_800C74C8; }
 
-void Scenario::func_80065B88() {
+void Scenario::func_80065B88()
+{
     D_800C74CC = 0;
     D_800C74D0 = 0;
 }
 
-s32 Scenario::func_80065B9C(s32 n) {
+s32 Scenario::func_80065B9C(s32 n)
+{
     s32 result = 0;
 
-    if (n == 0) {
+    if (n == 0)
+    {
         result = (s32) new Ending;
     }
     return result;
 }
 
-void Scenario::func_80065BCC(s32 kind, s32 area, Vec3* pos, s32 pri, s32 no, s32 unused) {
+void Scenario::func_80065BCC(s32 kind, s32 area, Vec3* pos, s32 pri, s32 no, s32 unused)
+{
     new Effect(GetObjects(), kind, pri, 0x11, area, no, *pos);
 }
 
-void Scenario::func_80065C70(s32 a, s32 b, s32 c) {
+void Scenario::func_80065C70(s32 a, s32 b, s32 c)
+{
     func_8007C2CC(unk48, 0x11, a, func_80064480(), b, c);
 }
 
-void Scenario::func_80065CD4(s32 no, s32 b, s32 c) {
+void Scenario::func_80065CD4(s32 no, s32 b, s32 c)
+{
     func_80090F8C(unk48, 0x11, no, D_800C8280[func_80064480()].unk01 == 0 ? func_80064480() : func_8006AD3C(), b, c);
 }
 
@@ -4633,12 +5673,16 @@ void Scenario::func_80065D78(s32 flag) { D_800C5640->func_8001CE18(flag, D_800C5
 
 void Scenario::func_80065DC8(s32 flag) { D_800C5640->func_8001CE18(flag, D_800C5640->func_8001CD64(flag) | 0x10); }
 
-s32 Scenario::func_80065E14(s32 flag) {
+s32 Scenario::func_80065E14(s32 flag)
+{
     s32 result;
 
-    if (D_800C5640->func_8001CD64(0x69C) != 1) {
+    if (D_800C5640->func_8001CD64(0x69C) != 1)
+    {
         result = !(D_800C5640->func_8001CD64(flag) & 1);
-    } else {
+    }
+    else
+    {
         result = 0;
     }
     return result;
@@ -4648,11 +5692,13 @@ void Scenario::func_80065E7C(s32 flag) { D_800C5640->func_8001CE18(flag, D_800C5
 
 void Scenario::func_80065ECC(s32 flag) { D_800C5640->func_8001CE18(flag, D_800C5640->func_8001CD64(flag) | 1); }
 
-void Scenario::func_80065F18(s32 kind, s32 value, s32 flag) {
+void Scenario::func_80065F18(s32 kind, s32 value, s32 flag)
+{
     func_800932FC(unk48, 0xC, kind, func_80064480(), value, flag);
 }
 
-s32 Scenario::func_80065F7C(s32 kind, s32 count, s32 sector, const s32 area, s32 flag, const s32 state) {
+s32 Scenario::func_80065F7C(s32 kind, s32 count, s32 sector, const s32 area, s32 flag, const s32 state)
+{
     SVec rot;
     Vec3 pos;
     ShortPos* p;
@@ -4663,14 +5709,16 @@ s32 Scenario::func_80065F7C(s32 kind, s32 count, s32 sector, const s32 area, s32
     return PutPickup(kind, count, &pos, &rot, area, flag, state);
 }
 
-s32 Scenario::func_80066038(s32 kind, s32 count, Vec3* pos, const s32 area, s32 flag, const s32 state) {
+s32 Scenario::func_80066038(s32 kind, s32 count, Vec3* pos, const s32 area, s32 flag, const s32 state)
+{
     SVec rot;
 
     rot.Set(0, 0, 0);
     return PutPickup(kind, count, pos, &rot, area, flag, state);
 }
 
-s32 Scenario::func_800660DC(s32 kind, s32 count, Vec3* pos, SVec* rot, s32 area, s32 flag, s32 state) {
+s32 Scenario::func_800660DC(s32 kind, s32 count, Vec3* pos, SVec* rot, s32 area, s32 flag, s32 state)
+{
     return PutPickup(kind, count, pos, rot, area, flag, state);
 }
 
@@ -4680,20 +5728,24 @@ s32 Scenario::func_80066194(s32 no) { return ScriptEnemy::func_8008C350(no); }
 
 void Scenario::func_800661B4(s32 no, const char* const* text) { ScriptEnemy::func_8008C368(no, (ScriptEnemy*)text); }
 
-void Scenario::func_800661D8(s32 file) {
-    if (file != 0) {
+void Scenario::func_800661D8(s32 file)
+{
+    if (file != 0)
+    {
         s32 old = D_800C5640->func_8001CCD4(file);
 
         D_800C5640->func_8001CD94(file, old | 4);
     }
 }
 
-void Scenario::func_8006622C(s32 no, const char* const* text, s32 kind, s32 file, s32 pos) {
+void Scenario::func_8006622C(s32 no, const char* const* text, s32 kind, s32 file, s32 pos)
+{
     EnemyParam param;
     EnemyParam* p = &param;
 
     p->Clear();
-    if (file != 0) {
+    if (file != 0)
+    {
         s32 old = D_800C5640->func_8001CCD4(file);
 
         old &= ~4;
@@ -4709,32 +5761,44 @@ void Scenario::func_8006622C(s32 no, const char* const* text, s32 kind, s32 file
     func_800661B4(no, text);
 }
 
-void Scenario::func_8006635C(s32 isShown) {
+void Scenario::func_8006635C(s32 isShown)
+{
     s32 isOutside = 0;
 
-    if (D_800C8280[func_80064480()].unk01 == 1) {
+    if (D_800C8280[func_80064480()].unk01 == 1)
+    {
         isOutside = func_80064480() != 33;
     }
-    if (isOutside && D_800D84E8 != 0 && unk2A8 != NULL) {
-        if (isShown == 1) {
+    if (isOutside && D_800D84E8 != 0 && unk2A8 != NULL)
+    {
+        if (isShown == 1)
+        {
             unk2A8->unk58->flags |= 8;
-        } else {
+        }
+        else
+        {
             unk2A8->unk58->flags &= ~8;
         }
     }
 }
 
-void Scenario::func_80066434(s32 a, s32 b) {
-    if (unk2A8 != NULL) {
-        if (a == 0) {
+void Scenario::func_80066434(s32 a, s32 b)
+{
+    if (unk2A8 != NULL)
+    {
+        if (a == 0)
+        {
             func_800DBD10(unk2A8);
-        } else {
+        }
+        else
+        {
             func_800DBC9C(unk2A8);
         }
     }
 }
 
-void Scenario::func_8006647C(s32 kind) {
+void Scenario::func_8006647C(s32 kind)
+{
     unk2A8 = (OutsideView*)new Outside(unk48, kind);
     D_800D84E8 = (unk2A8->unk58->flags >> 3) & 1;
 }
@@ -4742,18 +5806,22 @@ void Scenario::func_8006647C(s32 kind) {
 inline s32 GetWalls() { return (s32)D_800CA2EC->unk18; }
 void Scenario::func_800664DC(s32 shape) { new StageWalls(shape, GetWalls(), unk48, 4); }
 
-void Scenario::func_80066534(s32 isReset) {
+void Scenario::func_80066534(s32 isReset)
+{
     D_800CA2EC->func_8007F488();
-    if (isReset == 1) {
+    if (isReset == 1)
+    {
         unk15C = NULL;
         unk158 = -1;
     }
 }
 
-void Scenario::func_80066580() {
+void Scenario::func_80066580()
+{
     SceneFiles* files = &D_800CA2E8;
 
-    while (!files->data->func_8007F414()) {
+    while (!files->data->func_8007F414())
+    {
         VSync(0);
     }
     files->data->func_8007F174();
@@ -4764,7 +5832,8 @@ void Scenario::func_80066580() {
     func_8005AA1C(2, 0);
 }
 
-void Scenario::func_80066634(s32 area, s32 sector) {
+void Scenario::func_80066634(s32 area, s32 sector)
+{
     s32 picture = D_800CA2F4[area]->floors[sector]->unk59;
     s32 file = D_800CA2F4[area]->floors[sector]->unk5F;
 
@@ -4772,14 +5841,18 @@ void Scenario::func_80066634(s32 area, s32 sector) {
     D_800CA2EC->func_8007F60C(file);
 }
 
-void Scenario::func_80066694() {
+void Scenario::func_80066694()
+{
     s32 i = 0;
 
-    while (1) {
-        if (i >= 2) {
+    while (1)
+    {
+        if (i >= 2)
+        {
             break;
         }
-        if (unk284[i] != NULL) {
+        if (unk284[i] != NULL)
+        {
             free3(unk284[i]);
         }
         unk264[i] = -1;
@@ -4788,20 +5861,25 @@ void Scenario::func_80066694() {
     }
 }
 
-void Scenario::func_80066704() {
+void Scenario::func_80066704()
+{
     D_800D84E0 = D_800D84E4 = -1;
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         unk264[i] = -1;
     }
     unk284[0] = malloc3(0x972C);
     unk284[1] = malloc3(0x86C4);
 }
 
-s32 Scenario::func_8006676C(s32 a, s32 b, s32 c, s32 d) {
+s32 Scenario::func_8006676C(s32 a, s32 b, s32 c, s32 d)
+{
     s32 start = unk1DC - 3;
 
-    if (a != -1) {
-        while (d == -1) {
+    if (a != -1)
+    {
+        while (d == -1)
+        {
             d = c;
             c = b;
             b = a;
@@ -4809,7 +5887,8 @@ s32 Scenario::func_8006676C(s32 a, s32 b, s32 c, s32 d) {
         }
     }
     if ((unk1DD[start & 3] == a || a == -1) && (unk1DD[(start + 1) & 3] == b || b == -1) &&
-        (unk1DD[(start + 2) & 3] == c || c == -1) && (unk1DD[(start + 3) & 3] == d || d == -1)) {
+        (unk1DD[(start + 2) & 3] == c || c == -1) && (unk1DD[(start + 3) & 3] == d || d == -1))
+    {
         return 1;
     }
     return 0;
@@ -4817,11 +5896,13 @@ s32 Scenario::func_8006676C(s32 a, s32 b, s32 c, s32 d) {
 
 s32 Scenario::func_80066840() { return GetPlayer()->unk260; }
 
-void Scenario::func_80066854() {
+void Scenario::func_80066854()
+{
     s32 old = D_800C5640->func_8001CCD4(0x5E4);
 
     D_800C5640->func_8001CD94(0x5E4, old | 4);
-    if (GetPlayer() != NULL) {
+    if (GetPlayer() != NULL)
+    {
         delete GetPlayer();
         unk260 = NULL;
     }
@@ -4831,10 +5912,12 @@ void Scenario::func_800668D4(s32 n) { D_800CC5FC->darkParts = n; }
 
 void Scenario::func_800668E4(s32 no, s32 n) { D_800CC5FC->unk108[no] = n; }
 
-void Scenario::func_800668FC(s32 r, s32 g, s32 b) {
+void Scenario::func_800668FC(s32 r, s32 g, s32 b)
+{
     Panorama* panorama = D_800CC5FC->panorama;
 
-    if (panorama != NULL) {
+    if (panorama != NULL)
+    {
         panorama->r = r;
         panorama->g = g;
         panorama->b = b;
@@ -4845,20 +5928,23 @@ s32 Scenario::func_8006692C() { return D_800CC5FC->func_8007AE8C(); }
 
 void Scenario::func_80066954(s32 isSlow) { D_800CC5FC->func_8007AE98(isSlow); }
 
-void Scenario::func_8006697C(s32 kind, s16 time, s16 level, s16 step) {
+void Scenario::func_8006697C(s32 kind, s16 time, s16 level, s16 step)
+{
     D_800CC5FC->func_8007AED4(kind, time, level, step);
 }
 
 void Scenario::func_800669B8(s32 n) { unk3BA = n; }
 
-void Scenario::func_800669C0(s32 area, s32 sector, s32 unused, s16 time, s32 n) {
+void Scenario::func_800669C0(s32 area, s32 sector, s32 unused, s16 time, s32 n)
+{
     ShortPos* p = func_800646FC(area, sector);
 ShortPos* q = p;
     s32 x;
     s32 y;
     s32 z;
 
-    if (area != unk7A) {
+    if (area != unk7A)
+    {
         Vec3 place;
         Vec3 from;
 
@@ -4867,12 +5953,15 @@ ShortPos* q = p;
         x = place.x;
         y = place.y;
         z = place.z;
-    } else {
+    }
+    else
+    {
         x = q->x;
         y = q->y;
         z = q->z;
     }
-    if (D_800CC5FC != NULL) {
+    if (D_800CC5FC != NULL)
+    {
         unk3A8.x = x;
         unk3A8.y = y;
         unk3A8.z = z;
@@ -4882,8 +5971,10 @@ ShortPos* q = p;
     }
 }
 
-void Scenario::func_80066A9C(s32 x, s32 y, s32 z, s32 unused, s16 time, s32 n) {
-    if (D_800CC5FC != NULL) {
+void Scenario::func_80066A9C(s32 x, s32 y, s32 z, s32 unused, s16 time, s32 n)
+{
+    if (D_800CC5FC != NULL)
+    {
         unk3A8.x = x;
         unk3A8.y = y;
         unk3A8.z = z;
@@ -4893,48 +5984,58 @@ void Scenario::func_80066A9C(s32 x, s32 y, s32 z, s32 unused, s16 time, s32 n) {
     }
 }
 
-void Scenario::func_80066ADC(s32 time, s32 n) {
+void Scenario::func_80066ADC(s32 time, s32 n)
+{
     unk3B8 = time;
     unk3B4 = n;
 }
 
-s32 Scenario::func_80066AE8(s32 n) {
+s32 Scenario::func_80066AE8(s32 n)
+{
     SetCameraMode(D_800CA3B8, n);
     return D_800CA3B8;
 }
 
-void Scenario::func_80066BD0(s32 newMode, s32 n) {
+void Scenario::func_80066BD0(s32 newMode, s32 n)
+{
     ChangeCameraMode(newMode, n);
 }
 
-void Scenario::func_80066CC4(s32 newMode, s32 n) {
+void Scenario::func_80066CC4(s32 newMode, s32 n)
+{
     SetCameraMode(newMode, n);
 }
 
-void Scenario::func_80066DA0(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, s32 unused) {
+void Scenario::func_80066DA0(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, s32 unused)
+{
     Vec3 pos;
 
     pos.Set(0, 0, 0);
     StartPath(path, length, wait, endWait, angle, &pos);
 }
 
-void Scenario::func_80066E94(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, Vec3* pos, s32 unused) {
+void Scenario::func_80066E94(const s16* path, s32 length, s32 wait, s32 endWait, s32 angle, Vec3* pos, s32 unused)
+{
     StartPath(path, length, wait, endWait, angle, pos);
 }
 
-void Scenario::func_80066F7C(s32 no, s32 area) {
+void Scenario::func_80066F7C(s32 no, s32 area)
+{
     EdgeCollider** floors = D_800CA2F4[area]->floors;
     s32 count = D_800CA2F4[area]->floorCount->count;
 
-    for (s32 i = 0; i < count; i++) {
-        if (floors[i]->unk59 == no) {
+    for (s32 i = 0; i < count; i++)
+    {
+        if (floors[i]->unk59 == no)
+        {
             floors[i]->Disable();
             break;
         }
     }
 }
 
-void Scenario::func_80066FFC(const void* data, s32 a, s32 b, const s32 c, const s32 d) {
+void Scenario::func_80066FFC(const void* data, s32 a, s32 b, const s32 c, const s32 d)
+{
     const CameraPlace* place = (const CameraPlace*)data;
     s32 area = place->area;
     s32 picture = place->unk00;
@@ -4957,21 +6058,26 @@ void Scenario::func_80066FFC(const void* data, s32 a, s32 b, const s32 c, const 
     spots[1].zoom = d;
 }
 
-void Scenario::func_800670AC() {
-    if (D_800CC5FC != NULL) {
+void Scenario::func_800670AC()
+{
+    if (D_800CC5FC != NULL)
+    {
         D_800CC5FC = NULL;
     }
 }
 
-void Scenario::func_800670CC(s32 mode) {
+void Scenario::func_800670CC(s32 mode)
+{
     D_800CC5FC = new PlayCamera(unk48, 10, 0x100);
-    if (D_800CC5FC != NULL) {
+    if (D_800CC5FC != NULL)
+    {
         func_80066CC4(mode, -1);
         func_8005AA1C(0, 0);
     }
 }
 
-void Scenario::func_80067140(s32 area, s32 door, s32 c, s32 d) {
+void Scenario::func_80067140(s32 area, s32 door, s32 c, s32 d)
+{
     unk24 = area;
     func_80063CE4(c);
     func_80063CB4(door);
@@ -4979,14 +6085,18 @@ void Scenario::func_80067140(s32 area, s32 door, s32 c, s32 d) {
     unk42 = 1;
 }
 
-void Scenario::func_800671A4() {
+void Scenario::func_800671A4()
+{
     s32 i = 0;
 
-    while (1) {
-        if (i >= 32) {
+    while (1)
+    {
+        if (i >= 32)
+        {
             break;
         }
-        if (D_800CA2F4[i] != NULL) {
+        if (D_800CA2F4[i] != NULL)
+        {
             delete (Area*)D_800CA2F4[i];
             D_800CA2F4[i] = NULL;
         }
@@ -4994,14 +6104,17 @@ void Scenario::func_800671A4() {
     }
 }
 
-s32 Scenario::func_80067208(s32 model, s32 area) {
-    if (area >= 32) {
+s32 Scenario::func_80067208(s32 model, s32 area)
+{
+    if (area >= 32)
+    {
         return 0;
     }
 
     AreaFile* file = NULL;
 
-    if (model != -1) {
+    if (model != -1)
+    {
         HitModelRef ref;
 
         LoadRef(&ref, D_800CA5B4, model);
@@ -5012,30 +6125,36 @@ s32 Scenario::func_80067208(s32 model, s32 area) {
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_80067208__8Scenarioii);
 }
 
-s32 Scenario::func_800672E8(s32 no, s32 b, s32 flag) {
+s32 Scenario::func_800672E8(s32 no, s32 b, s32 flag)
+{
     new AmbientSound(GetObjects(), 0x11, func_80064480(), no, b, flag);
     return 1;
 }
 
-void Scenario::func_80067370(s32 n, Vec3* pos, SVec* rot) {
+void Scenario::func_80067370(s32 n, Vec3* pos, SVec* rot)
+{
     unk192 = n;
     unk184.Set(pos);
     unk190 = rot->vy;
 }
 
-void Scenario::func_800673A4() {
-    if (unk48 != NULL) {
+void Scenario::func_800673A4()
+{
+    if (unk48 != NULL)
+    {
         ((WaitPage*)unk48)->Close(2);
         unk48 = NULL;
         unk260 = NULL;
     }
 }
 
-void Scenario::func_800673E8(s32 n) {
+void Scenario::func_800673E8(s32 n)
+{
     SetMode(this, 4, n);
 }
 
@@ -5045,12 +6164,16 @@ s8 Scenario::func_8006746C() { return D_800C5640->func_8001CD64(0x872); }
 
 void Scenario::func_80067498(s32 n) { D_800C5640->func_8001CE18(0x872, n); }
 
-s16 Scenario::func_800674C8(s16 n) {
+s16 Scenario::func_800674C8(s16 n)
+{
     s16 energy = D_800C5640->func_8001CD34(0x32) + n;
 
-    if (energy < 0) {
+    if (energy < 0)
+    {
         energy = 0;
-    } else if (energy > 0x1000) {
+    }
+    else if (energy > 0x1000)
+    {
         energy = 0x1000;
     }
     D_800C5640->func_8001CDEC(0x32, energy);
@@ -5061,13 +6184,15 @@ s16 Scenario::func_80067544() { return D_800C5640->func_8001CD34(0x32); }
 
 void Scenario::func_80067570(s32 n) { D_800C5640->func_8001CDEC(0x32, n); }
 
-s32 Scenario::func_800675A0() {
+s32 Scenario::func_800675A0()
+{
     s32 count = D_800C5640->func_8001CD64(0x6A1);
 
     return ((s8*)D_800C5640->func_8001CE44(0x5C0))[count - 1];
 }
 
-void Scenario::func_800675E8(s32 n) {
+void Scenario::func_800675E8(s32 n)
+{
     s32 count = D_800C5640->func_8001CD64(0x6A1);
 
     ((s8*)D_800C5640->func_8001CE44(0x5C0))[count] = n;
@@ -5079,13 +6204,15 @@ void Scenario::func_8006765C() { func_8008C848(-1, -1, -1, -1); }
 
 void Scenario::func_80067688(s32 a, s32 b, s32 c, s32 d) { func_8008C848(a, b, c, d); }
 
-void Scenario::func_800676B8() {
+void Scenario::func_800676B8()
+{
     func_8006B57C();
     unk1A = 0;
     D_800CA2E8.Free();
 }
 
-s32 Scenario::func_8006771C(s32 area, s32 pri, MATRIX* m, Resource* model) {
+s32 Scenario::func_8006771C(s32 area, s32 pri, MATRIX* m, Resource* model)
+{
     s16 radius = func_80067C98(model)->radius;
     SVec center;
 
@@ -5093,11 +6220,13 @@ s32 Scenario::func_8006771C(s32 area, s32 pri, MATRIX* m, Resource* model) {
     return func_80059BC0(area, pri, m, radius, (s32)&center, 0);
 }
 
-s32 Scenario::func_800677C0(s32 area, s32 pri, MATRIX* m, s32 radius, s32 center) {
+s32 Scenario::func_800677C0(s32 area, s32 pri, MATRIX* m, s32 radius, s32 center)
+{
     return func_80059BC0(area, pri, m, (s16)radius, center, 0);
 }
 
-s32 Scenario::func_800677F0(s32 area, s32 pri, MATRIX* m, Resource* model, s32 flag) {
+s32 Scenario::func_800677F0(s32 area, s32 pri, MATRIX* m, Resource* model, s32 flag)
+{
     s16 radius = func_80067C98(model)->radius;
     SVec center;
 
@@ -5105,7 +6234,8 @@ s32 Scenario::func_800677F0(s32 area, s32 pri, MATRIX* m, Resource* model, s32 f
     return func_80059BC0(area, pri, m, radius, (s32)&center, flag);
 }
 
-s32 Scenario::func_800678A0(s32 area, s32 pri, Vec3* pos, const s16 radius, s32 center, const s32 flag) {
+s32 Scenario::func_800678A0(s32 area, s32 pri, Vec3* pos, const s16 radius, s32 center, const s32 flag)
+{
     Matrix m;
 
     m.Identity();
@@ -5117,14 +6247,17 @@ s16 Scenario::func_80067920(s32 area, MATRIX* m) { return IsAway(area, (Vec3*)m-
 
 s32 Scenario::func_80067A00(s32 area, Vec3* pos) { return IsAway(area, pos); }
 
-s32 Scenario::func_80067AD4(s32 unused, s32 no) {
+s32 Scenario::func_80067AD4(s32 unused, s32 no)
+{
     Panorama* panorama = D_800CC5FC->panorama;
     s32 result = 0;
 
-    if (panorama != NULL && panorama->loaded && no < panorama->data->partCount) {
+    if (panorama != NULL && panorama->loaded && no < panorama->data->partCount)
+    {
         PanoramaPart* part = panorama->func_80089C70(no);
 
-        if (part != NULL) {
+        if (part != NULL)
+        {
             result = part->depth;
             result |= 0x80000000;
         }
@@ -5134,14 +6267,17 @@ s32 Scenario::func_80067AD4(s32 unused, s32 no) {
 
 s32 Scenario::func_80067B58() { return D_800C8280[func_80064480()].unk01; }
 
-void func_80067B8C(void) {
-    if (D_800CA398 != NULL) {
+void func_80067B8C(void)
+{
+    if (D_800CA398 != NULL)
+    {
         free3(D_800CA398);
     }
     D_800CA398 = NULL;
 }
 
-extern "C" {
+extern "C"
+{
 
 s32 func_80067C2C(Scenario* scenario) { return scenario->unk10; }
 
@@ -5150,7 +6286,8 @@ void func_80067C38(Scenario* scenario, s16 n) { scenario->unk10 = n; }
 Bone* func_80067C40(BoneList* list, s32 no) { return &list->bones[no]; }
 
 /* Vertex of the GTE */
-void func_80067C88(u32 xy, u32 z) {
+void func_80067C88(u32 xy, u32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }
@@ -5158,7 +6295,8 @@ void func_80067C88(u32 xy, u32 z) {
 ModelData* func_80067C98(Resource* model) { return model->info; }
 
 /* Move the matrix of the GTE */
-void func_80067CA4(const Vec3* v) {
+void func_80067CA4(const Vec3* v)
+{
     gte_ldlvl(v);
     gte_rtirtr();
     gte_SetGteTrans();

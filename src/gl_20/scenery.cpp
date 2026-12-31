@@ -1,18 +1,20 @@
-#include "scenery.h"
-#include "outside.h"
+#include "gl_20/scenery.h"
+#include "gl_20/outside.h"
 #include "gte_ext.h"
 #include <inline_c.h>
 #include <libetc.h>
 
 inline u32 ToColor(u32 c) { return (c & 0x1F) << 3 | (c << 6 & 0xF800) | (c >> 10 & 0x1F) << 19; }
 
-void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s32 range, s32 speed) {
+void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s32 range, s32 speed)
+{
     texture.func_8002F074(D_800C765C, id);
     unk0C = range;
     unk0E = -speed;
     parts = 0;
     s32 size = unk0C;
-    while (size >= 0x80) {
+    while (size >= 0x80)
+    {
         size >>= 1;
         parts++;
     }
@@ -25,7 +27,8 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
     count = last + 1;
     s32 radius = (fogRange << 11) / sin;
     data = (SceneryPoint*)malloc3(count * sizeof(SceneryPoint));
-    for (; last >= 0; last--) {
+    for (; last >= 0; last--)
+    {
         s32 a = (last << 12) / (count - 1);
         s32 x = Sin(-a) * radius / 4096;
         s32 z = Cos(-a) * radius / 4096;
@@ -50,10 +53,13 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
     rect.y = lastY + texture.GetHeight();
     rect.Store(&ends[1]);
     DrawSync(0);
-    if (texture.info->mode == 0) {
+    if (texture.info->mode == 0)
+    {
         ends[0] = palette[ends[0] & 0xF];
         ends[1] = palette[ends[1] & 0xF];
-    } else {
+    }
+    else
+    {
         ends[0] = palette[ends[0] & 0xFF];
         ends[1] = palette[ends[1] & 0xFF];
     }
@@ -68,13 +74,15 @@ void SceneryTexture::Load(u32 id, u32 angle, s32 height, s32 width, s32 depth, s
 #define SLICES ((ScenerySlice*)0x1F800000)
 #define SLICE_MATRIX ((Matrix33*)0x1F8003DC)
 
-inline void Rotate(s32 x, s32 y, s32 z, SVec* out) {
+inline void Rotate(s32 x, s32 y, s32 z, SVec* out)
+{
     gte_ldIR(x, y, z);
     gte_rtir();
     gte_stsv(out);
 }
 
-void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
+void SceneryTexture::Draw(OrderTable* table, SceneryView* view)
+{
     Matrix33 m;
     Vec3 middle;
     s32 h;
@@ -88,12 +96,14 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
     s32 x = middle.x * h;
     gte_getH(h);
     s32 y = middle.y * h;
-    if (middle.z != 0) {
+    if (middle.z != 0)
+    {
         x /= middle.z;
         y /= middle.z;
     }
     s32 length = (m.m[2][0] * m.m[2][0] + m.m[2][2] * m.m[2][2]) >> 12;
-    if (length == 0) {
+    if (length == 0)
+    {
         return;
     }
     gte_getH(h);
@@ -105,7 +115,8 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
 
     ScenerySlice* slice = SLICES;
     s32 n = count;
-    while (n != 0) {
+    while (n != 0)
+    {
         n--;
         Rotate(data[n].x, unk1A, data[n].z, &slice->corners[0]);
         Rotate(data[n].x, 0, data[n].z, &slice->corners[1]);
@@ -131,13 +142,15 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
     s32 last = texture.info->h - 1;
     s32 bottom = v + last;
     ScenerySlice* first = SLICES;
-    while (slice > first) {
+    while (slice > first)
+    {
         s32 right = left;
 
         slice--;
         left = u + width * part / parts;
         if (slice[0].corners[0].vz > 0 && slice[0].corners[3].vz > 0 && slice[1].corners[0].vz > 0 &&
-            slice[1].corners[3].vz > 0) {
+            slice[1].corners[3].vz > 0)
+        {
             u32 back = *(u32*)&D_800C7654->back;
             s32 r;
             s32 g;
@@ -185,29 +198,37 @@ void SceneryTexture::Draw(OrderTable* table, SceneryView* view) {
             quad->SetUV3(right - 1, v);
             quad->SetUV2(right - 1, bottom);
         }
-        if (part > 0) {
+        if (part > 0)
+        {
             part--;
-        } else {
+        }
+        else
+        {
             left = u + width;
             part = parts - 1;
         }
     }
 }
 
-void SceneryTexture::Free() {
-    if (count) {
-        if (data != NULL) {
+void SceneryTexture::Free()
+{
+    if (count)
+    {
+        if (data != NULL)
+        {
             free3(data);
         }
         count = 0;
     }
 }
 
-SceneryTexture::~SceneryTexture() {
+SceneryTexture::~SceneryTexture()
+{
     Free();
 }
 
-SceneryTexture::SceneryTexture() {
+SceneryTexture::SceneryTexture()
+{
     unk18 = 32;
     unk1A = 32;
     unk1C = -1024;

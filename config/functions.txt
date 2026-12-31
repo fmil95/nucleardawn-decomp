@@ -923,7 +923,7 @@ main/enemy_create
     0x28 func_80058C04
     0xd8 func_80058C2C
     0x24 func_80058D04
-    0x8 func_80058D28
+    0x8 func_80058D28__Fv
     0x14 func_80058D30
 
 main/line_player
@@ -1360,7 +1360,7 @@ main/collider
     0x40c func_80070698__12ColliderBaseP4Vec3ss
     0x45c GetDepth__8ColliderP4Vec3iss
     0x1b8 IsInside__12EdgeColliderP4Vec3P5Touch
-    0x458 func_800710B8
+    0x458 __16CollisionManager
     0x298 _._16CollisionManager
     0x140 func_800717A8
     0x668 func_800718E8
@@ -1699,7 +1699,7 @@ main/message_task
 main/panorama
     0x288 func_80088350__8Panorama
     0x34c func_800885D8__8Panorama
-    0xef4 func_80088924
+    0xef4 func_80088924__8PanoramaP4SVec
     0x444 func_80089818__8PanoramaP4SVec
     0x14 func_80089C5C__8PanoramaPvT1
     0x1c func_80089C70__8Panoramai

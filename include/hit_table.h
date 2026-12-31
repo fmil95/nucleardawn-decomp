@@ -4,7 +4,8 @@
 #include "game.h"
 
 /* Shapes that things can be tested against; the tables are in a ring */
-struct HitTable {
+struct HitTable
+{
     HitTable* next;
     HitTable* prev;
     u32 bank; /* upper half of the ids */
@@ -14,11 +15,14 @@ struct HitTable {
 };
 
 /* Finds a table by its bank, or by one of its shapes */
-inline HitTable* GetBankTable(HitTable* first, u32 bank) {
+inline HitTable* GetBankTable(HitTable* first, u32 bank)
+{
     HitTable* table = first;
 
-    do {
-        if (table->bank == bank) {
+    do
+    {
+        if (table->bank == bank)
+        {
             return table;
         }
         table = table->next;
@@ -26,11 +30,14 @@ inline HitTable* GetBankTable(HitTable* first, u32 bank) {
     return NULL;
 }
 
-inline HitTable* GetShapeTable(HitTable* first, void** shape) {
+inline HitTable* GetShapeTable(HitTable* first, void** shape)
+{
     HitTable* table = first;
 
-    do {
-        if (shape >= table->shapes && shape < table->shapes + table->count) {
+    do
+    {
+        if (shape >= table->shapes && shape < table->shapes + table->count)
+        {
             return table;
         }
         table = table->next;
@@ -38,7 +45,8 @@ inline HitTable* GetShapeTable(HitTable* first, void** shape) {
     return NULL;
 }
 
-class HitShape {
+class HitShape
+{
 public:
     void** ptr;
 
@@ -47,14 +55,17 @@ public:
 
     HitTable* Find(HitTable* first, u32 id);
     HitTable* Free(HitTable* first);
-    void Load(HitTable* first, u32 id) {
-        if (ptr == NULL || Free(first) != NULL) {
+    void Load(HitTable* first, u32 id)
+    {
+        if (ptr == NULL || Free(first) != NULL)
+        {
             Find(first, id);
         }
     }
 };
 
-struct AreaInfo {
+struct AreaInfo
+{
     u8 unk00[0xC];
     struct AreaPlaces* floorCount;
     u8 unk10[4];
@@ -65,7 +76,8 @@ struct AreaInfo {
     EdgeCollider** walls;
 };
 
-extern "C" {
+extern "C"
+{
 extern AreaInfo* D_800CA2F4[];
 extern HitTable* D_800CA5B8;
 }

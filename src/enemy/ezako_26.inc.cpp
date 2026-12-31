@@ -1,27 +1,37 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-s32 Ezako_26::func_800A7314(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Ezako_26::func_800A7314(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         unk26C = 0;
         cmd->state = 0;
         D_800CA2E4->func_80063500(param->unk00);
     }
-    switch (unk26C) {
+    switch (unk26C)
+    {
     case 0:
         func_800566C4(0x1A3, 0);
         unk3C = 0;
-        if (param->unk0A != 0) {
-            if (pos.x < 0) {
+        if (param->unk0A != 0)
+        {
+            if (pos.x < 0)
+            {
                 rot.vy = 0x555;
-            } else {
+            }
+            else
+            {
                 rot.vy = 0xAAA;
             }
             cmd->unk02 = 0x57;
-        } else {
+        }
+        else
+        {
             cmd->unk02 = 0x56;
         }
         func_8005423C(cmd->unk02, -1);
-        if (unk1E8 != NULL) {
+        if (unk1E8 != NULL)
+        {
             D_800CA2E4->func_80065AD4(unk1E8, 120);
         }
         unk26C++;
@@ -29,11 +39,15 @@ s32 Ezako_26::func_800A7314(s32 no, Command* cmd) {
         break;
     case 1:
         func_800A7EC0(1);
-        if (IsDamageEnd()) {
-            if (cmd->unk02 == 0x57) {
+        if (IsDamageEnd())
+        {
+            if (cmd->unk02 == 0x57)
+            {
                 collider.Disable();
                 unk26C = -1;
-            } else {
+            }
+            else
+            {
                 unk26C++;
             }
         }
@@ -46,19 +60,26 @@ s32 Ezako_26::func_800A7314(s32 no, Command* cmd) {
         unk26C++;
         break;
     case 3:
-        if (unk250 > 0) {
+        if (unk250 > 0)
+        {
             unk254--;
-            if (unk254 == 0) {
+            if (unk254 == 0)
+            {
                 unk254 = unk258;
                 unk258 -= unk258 >= 2;
                 unk250--;
-                if (unk250 & 1) {
+                if (unk250 & 1)
+                {
                     func_80056FA8(unk184, 1);
-                } else {
+                }
+                else
+                {
                     func_80056FA8(unk184, 0);
                 }
             }
-        } else {
+        }
+        else
+        {
             unk26C = 4;
         }
         break;
@@ -70,36 +91,50 @@ s32 Ezako_26::func_800A7314(s32 no, Command* cmd) {
     }
     return no;
 }
-s32 Ezako_26::Think(s32 no, Command* cmd) {
+s32 Ezako_26::Think(s32 no, Command* cmd)
+{
     s32 result = no;
 
     wait = CountDown(wait);
-    if (!(unk2AE & 8)) {
+    if (!(unk2AE & 8))
+    {
         state = 0;
-    } else if (result == 0x100 || result == 1) {
+    }
+    else if (result == 0x100 || result == 1)
+    {
         wait = 0;
         state = 2;
-    } else if (result == 5 && unk246 == 3 && unk2A4 < unk230) {
-        wait = 0;
-    } else if (result == 9 && unk246 == 3 && unk2A4 < unk230) {
+    }
+    else if (result == 5 && unk246 == 3 && unk2A4 < unk230)
+    {
         wait = 0;
     }
-    if (wait < 0 || (cmd->state == 0 && wait != 0)) {
+    else if (result == 9 && unk246 == 3 && unk2A4 < unk230)
+    {
+        wait = 0;
+    }
+    if (wait < 0 || (cmd->state == 0 && wait != 0))
+    {
         return result;
     }
 
     s32 action = 0;
     s32 next = state;
-    switch (next) {
+    switch (next)
+    {
     case 0:
         wait = 900;
-        if (!(unk2AE & 4)) {
+        if (!(unk2AE & 4))
+        {
             action = 3;
             unk274 = 0;
             unk2AE |= 4;
-        } else {
+        }
+        else
+        {
             action = 0;
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 next = 1;
                 unk2AE |= 8;
                 action = 2;
@@ -108,22 +143,30 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         break;
     case 1:
         wait = 900;
-        switch (GetAwareness()) {
+        switch (GetAwareness())
+        {
         case 0:
         case 1:
         case 2:
             action = 2;
             break;
         case 3:
-            if (abs(unk234) >= 35) {
+            if (abs(unk234) >= 35)
+            {
                 action = 2;
-            } else if (unk232 < unk2A0) {
+            }
+            else if (unk232 < unk2A0)
+            {
                 next = 3;
                 action = 5;
-            } else if (unk232 < unk2A4) {
+            }
+            else if (unk232 < unk2A4)
+            {
                 next = 3;
                 action = 6;
-            } else if (unk232 < unk2A8) {
+            }
+            else if (unk232 < unk2A8)
+            {
                 next = 3;
                 action = 7;
             }
@@ -138,9 +181,12 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         unk2AE |= 2;
         break;
     case 3:
-        if (unk2AE & 1) {
+        if (unk2AE & 1)
+        {
             func_8005423C(0x32, -1);
-        } else {
+        }
+        else
+        {
             func_8005423C(0x30, -1);
         }
         next = 1;
@@ -154,7 +200,8 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         break;
     }
 
-    switch (action) {
+    switch (action)
+    {
     case 0:
         break;
     case 1:
@@ -169,9 +216,12 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         break;
     case 3:
         result = 5;
-        if (event != NULL) {
+        if (event != NULL)
+        {
             SetCommand(1, 6, 0, event);
-        } else {
+        }
+        else
+        {
             result = 0;
         }
         break;
@@ -181,17 +231,22 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         unk2AE &= ~2;
         break;
     case 5:
-        if (unk2AE & 2) {
+        if (unk2AE & 2)
+        {
             SetCommand(0xB041, 8, 1, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(0xB041, 16, 1, NULL);
         }
         result = 13;
         unk2AE &= ~2;
         break;
-    case 6: {
+    case 6:
+    {
         s32 count = 20;
-        if (unk2AE & 2) {
+        if (unk2AE & 2)
+        {
             count = 10;
         }
         result = 13;
@@ -199,9 +254,11 @@ s32 Ezako_26::Think(s32 no, Command* cmd) {
         unk2AE &= ~2;
         break;
     }
-    case 7: {
+    case 7:
+    {
         s32 count = 48;
-        if (unk2AE & 2) {
+        if (unk2AE & 2)
+        {
             count = 24;
         }
         result = 13;

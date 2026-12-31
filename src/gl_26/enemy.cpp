@@ -1,4 +1,4 @@
-#include "enemies.h"
+#include "gl_26/enemy.h"
 
 s16 D_800E9718[] = { 0x7FFF, 0x7FFF };
 s16 D_800E971C[] = { 0x7FFF, 0x7FFF };
@@ -70,9 +70,11 @@ EnemyInfo D_800E9778[] = {
     },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800E1804(EnemyParam* param, s32 a, s32 b) {
+s32 func_800E1804(EnemyParam* param, s32 a, s32 b)
+{
     EnemyInfo* info = &D_800E9778[param->no];
     EnemyHead head;
     EnemyWork** work;
@@ -81,7 +83,8 @@ s32 func_800E1804(EnemyParam* param, s32 a, s32 b) {
     param->stat = head.stat;
     work = func_80058D04(param);
     (*work)->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 2:
         new Ezako_E14(&info->unk10, work, param, a, b);
         break;

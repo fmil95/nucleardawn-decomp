@@ -1,5 +1,5 @@
-#include "sound.h"
-#include "option.h"
+#include "gl_01/sound.h"
+#include "gl_01/option.h"
 
 const SpriteDef D_80136DF0[] = {
     { 0x2044002E, -4, -26, 1, 0 },
@@ -77,11 +77,15 @@ const GaugeDef D_80136F9C = { 0x463200, 0xFFE6DC, 0, -1, 1, 8, 8, 16 };
 const SpriteDef* D_801375B8[] = { D_80136E20, D_80136E68, D_80136E80, D_80136E98, NULL };
 const SpriteDef* D_801375CC[] = { D_80136EF8, D_80136F40, D_80136F58, D_80136F70, NULL };
 
-void SoundMenu::Load() {
-    if (D_800C74E4.stereo) {
+void SoundMenu::Load()
+{
+    if (D_800C74E4.stereo)
+    {
         list.GetItem(0)->SetFrame(1);
         frameSprite.SetFrame(1);
-    } else {
+    }
+    else
+    {
         list.GetItem(0)->SetFrame(0);
         frameSprite.SetFrame(0);
     }
@@ -89,13 +93,18 @@ void SoundMenu::Load() {
     gauge1.func_800A12CC(D_800C74E4.volume1 >> 5);
 }
 
-s32 SoundMenu::OnLeft() {
-    switch (list.GetSelected()) {
+s32 SoundMenu::OnLeft()
+{
+    switch (list.GetSelected())
+    {
     case 0:
         blink = 8;
-        if (list.GetItem(0)->frame == 0) {
+        if (list.GetItem(0)->frame == 0)
+        {
             D_800C8000->func_80036908(0);
-        } else {
+        }
+        else
+        {
             D_800C8000->func_80036908(1);
         }
         frameSprite.Prev();
@@ -112,13 +121,18 @@ s32 SoundMenu::OnLeft() {
     return 0;
 }
 
-s32 SoundMenu::OnRight() {
-    switch (list.GetSelected()) {
+s32 SoundMenu::OnRight()
+{
+    switch (list.GetSelected())
+    {
     case 0:
         blink = 8;
-        if (list.GetItem(0)->frame == 0) {
+        if (list.GetItem(0)->frame == 0)
+        {
             D_800C8000->func_80036908(0);
-        } else {
+        }
+        else
+        {
             D_800C8000->func_80036908(1);
         }
         frameSprite.Next();
@@ -135,11 +149,16 @@ s32 SoundMenu::OnRight() {
     return 0;
 }
 
-s32 SoundMenu::OnDecide() {
-    if (list.GetSelected() == 3) {
-        if (list.GetItem(0)->frame != 0) {
+s32 SoundMenu::OnDecide()
+{
+    if (list.GetSelected() == 3)
+    {
+        if (list.GetItem(0)->frame != 0)
+        {
             D_800C74E4.stereo = 1;
-        } else {
+        }
+        else
+        {
             D_800C74E4.stereo = 0;
         }
         D_800C74E4.volume0 = gauge0.GetValue() * 36;
@@ -150,10 +169,14 @@ s32 SoundMenu::OnDecide() {
     return 0;
 }
 
-s32 SoundMenu::OnCancel() {
-    if (!D_800C74E4.stereo) {
+s32 SoundMenu::OnCancel()
+{
+    if (!D_800C74E4.stereo)
+    {
         D_800C8000->func_80036908(0);
-    } else {
+    }
+    else
+    {
         D_800C8000->func_80036908(1);
     }
     SET_VOLUME0(D_800C74E4.volume0 >> 1);
@@ -162,14 +185,19 @@ s32 SoundMenu::OnCancel() {
     return 1;
 }
 
-void SoundMenu::DrawParts(OrderTable* ot) {
-    if (list.GetSelected() == 0) {
+void SoundMenu::DrawParts(OrderTable* ot)
+{
+    if (list.GetSelected() == 0)
+    {
         s32 level = 0x1000 - Cos(blink << 7);
         frameSprite.GetPoly()->SetRGB(0, 0xB1 * level / 0x1000 + 0x4E, 0xB9 * level / 0x1000 + 0x46);
-        if (blink != 0) {
+        if (blink != 0)
+        {
             blink--;
         }
-    } else {
+    }
+    else
+    {
         frameSprite.GetPoly()->SetRGB(0, 0x4E, 0x46);
     }
     frameSprite.func_800A0C54(ot);
@@ -181,7 +209,8 @@ SoundMenu::SoundMenu(Task* parent, s32 id, MenuPage* title, OrderTable* ot)
     : MenuPage(parent, id, title == NULL ? D_80136EB0 : D_80136DF0, title == NULL ? D_801375CC : D_801375B8, title, ot),
       frameSprite(title == NULL ? D_80136F1C : D_80136E44, 0),
       gauge0(&D_80136F88, 0),
-      gauge1(&D_80136F9C, 0) {
+      gauge1(&D_80136F9C, 0)
+{
     blink = 0;
     Load();
     gauge0.poly.color0.SetSemiTrans();

@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-s32 Ezako_SS::CheckBox() {
+s32 Ezako_SS::CheckBox()
+{
     s32 result = 0;
     Cylinder area;
     s32 mask;
@@ -13,18 +14,22 @@ s32 Ezako_SS::CheckBox() {
     mask = 0;
     height = -1;
     range = 10;
-    if (D_800CB61C->func_80076704(mask, &area, height, range, &collider)->kind == 9) {
+    if (D_800CB61C->func_80076704(mask, &area, height, range, &collider)->kind == 9)
+    {
         result = 1;
     }
     checkBoxTime = 0;
     return result;
 }
 
-s32 Ezako_SS::Think(s32 no, Command* cmd) {
-    if (no == 1 && cmd->state == 1) {
+s32 Ezako_SS::Think(s32 no, Command* cmd)
+{
+    if (no == 1 && cmd->state == 1)
+    {
         wait = 1;
         unk2C8 = 1;
-        if (state != eZSS_Rolling) {
+        if (state != eZSS_Rolling)
+        {
             state = eZSS_Search;
         }
         no = 0;
@@ -33,8 +38,10 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         unk200 = 0;
     }
 
-    if (GetFastParam() != NULL) {
-        switch (GetFastParam()->dir) {
+    if (GetFastParam() != NULL)
+    {
+        switch (GetFastParam()->dir)
+        {
         case eEsdSit:
             DebugPrintColor(0x40, 0xFFFF, "eEsdSit %d \n", GetFastParam()->dir);
             break;
@@ -45,10 +52,13 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             DebugPrintColor(0x40, 0xFFFF, "eEsdRight %d \n", GetFastParam()->dir);
             break;
         }
-    } else {
+    }
+    else
+    {
         DebugPrint(0x40, "Ezako_SS FastParam_Error\n");
     }
-    switch (state) {
+    switch (state)
+    {
     case eZSS_Start:
         DebugPrintColor(0x40, 0xFFFF, "eZSS_Start ");
         break;
@@ -74,35 +84,47 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
 
     DebugPrintColor(0x40, 0xFF, "mWaitWork %d \n", wait);
     DebugPrintColor(0x40, 0xFF, "mWaitWork %d \n", wait);
-    if (dir == eEsdLeft) {
+    if (dir == eEsdLeft)
+    {
         DebugPrintColor(0x40, 0xFF, "eEsdLeft ");
-    } else {
+    }
+    else
+    {
         DebugPrintColor(0x40, 0xFF, "eEsdRight ");
     }
     DebugPrintColor(0x40, 0xFF, " %d \n", dir);
     DebugPrintColor(0x40, 0xFF, "mPlSDist %d %d[%d]\n", unk232, unk1DC, GetAwareness());
     DebugPrintColor(0x40, 0xFF, "mCheckBoxTime %d %d \n", checkBox, checkBoxTime);
 
-    if (checkBox == 1) {
-        if (checkBoxTime > 1000) {
+    if (checkBox == 1)
+    {
+        if (checkBoxTime > 1000)
+        {
             checkBoxTime = 0;
-            if (CheckBox() == 1) {
+            if (CheckBox() == 1)
+            {
                 checkBox = 2;
                 state = eZSS_Box;
                 wait = 40;
             }
-        } else {
+        }
+        else
+        {
             checkBoxTime++;
         }
     }
-    if (state != eZSS_Default) {
+    if (state != eZSS_Default)
+    {
         D_800CA2E4->func_80069BB4();
     }
 
-    switch (state) {
+    switch (state)
+    {
     case eZSS_Default:
-        if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2) {
-            if (CheckBox() == 1) {
+        if (unk232 != -1 && unk232 < unk1DC && unk246 >= 2)
+        {
+            if (CheckBox() == 1)
+            {
                 checkBox = 1;
             }
             unk244 = 0x300;
@@ -112,20 +134,28 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             cmd->state = 0;
             state = eZSS_Search;
             wait = (rand() & 0x1F) + 10;
-        } else {
-            switch (no) {
+        }
+        else
+        {
+            switch (no)
+            {
             case 5:
-                if (cmd->state == 1) {
+                if (cmd->state == 1)
+                {
                     wait = 5;
                     no = 0;
                     cmd->state = 0;
                 }
                 break;
             case 7:
-                if (wait < 0) {
-                    if (GetFastParam() != NULL) {
+                if (wait < 0)
+                {
+                    if (GetFastParam() != NULL)
+                    {
                         wait = 200;
-                    } else {
+                    }
+                    else
+                    {
                         wait = GetFastParam()->time;
                     }
                     no = 0;
@@ -133,25 +163,32 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
                 }
                 break;
             case 0:
-                if (wait < 0) {
+                if (wait < 0)
+                {
                     unk244 = 0x100;
-                    if (rand() & 1) {
+                    if (rand() & 1)
+                    {
                         no = 7;
                         cmd->no = 0;
                         cmd->state = 0;
-                    } else {
+                    }
+                    else
+                    {
                         no = 5;
                         cmd->no = 0;
                         cmd->unk02 = 3;
                         cmd->unk04 = 1;
                         cmd->state = 0;
                     }
-                } else {
+                }
+                else
+                {
                     wait--;
                 }
                 break;
             case 12:
-                if (cmd->state == 1) {
+                if (cmd->state == 1)
+                {
                     no = 0;
                     wait = 20;
                     cmd->state = 0;
@@ -161,20 +198,28 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         }
         break;
     case eZSS_Search:
-        if (no == 0) {
+        if (no == 0)
+        {
             DebugPrintColor(0x40, 0xFF, "mWaitWork %d \n", wait);
             DebugPrintColor(0x40, 0xFF, "PlayerCheck %d %d[%d]\n", unk232, unk1DC, GetAwareness());
-            if (abs(unk234) > unk1DE + 5) {
-                if (unk234 > 0) {
+            if (abs(unk234) > unk1DE + 5)
+            {
+                if (unk234 > 0)
+                {
                     rot.AddY(unk1DE);
-                } else {
+                }
+                else
+                {
                     rot.SubY(unk1DE);
                 }
                 rot.WrapY();
             }
-            if (wait > 1) {
+            if (wait > 1)
+            {
                 wait--;
-            } else {
+            }
+            else
+            {
                 no = 0;
                 wait = 1;
                 cmd->state = 0;
@@ -183,52 +228,70 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         }
         break;
     case eZSS_Shoot:
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 8;
-                if (GetFastParam() != NULL) {
+                if (GetFastParam() != NULL)
+                {
                     wait = GetFastParam()->time;
-                } else {
+                }
+                else
+                {
                     wait = 300;
                 }
                 cmd->unk04 = 0x44;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 8:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 func_8005423C(0x30, -1);
                 no = 12;
                 cmd->no = 2;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 12:
-            if (cmd->state == 1) {
-                if (func_800A510C(1) == 3) {
+            if (cmd->state == 1)
+            {
+                if (func_800A510C(1) == 3)
+                {
                     cmd->no = 0xB041;
                     cmd->unk02 = 5;
                     cmd->unk04 = 1;
                     cmd->state = 0;
-                    if (unk2C8 == 1) {
+                    if (unk2C8 == 1)
+                    {
                         cmd->unk02 = unk2CC;
                     }
                     no = 13;
-                } else if (func_800A510C(0) == 3) {
+                }
+                else if (func_800A510C(0) == 3)
+                {
                     cmd->no = 0xB040;
                     cmd->unk02 = unk2BC;
                     cmd->unk04 = unk2BE;
                     cmd->state = 0;
-                    if (unk2C8 == 1) {
+                    if (unk2C8 == 1)
+                    {
                         cmd->unk02 = unk2CA;
                     }
                     no = 13;
-                } else {
+                }
+                else
+                {
                     no = 0;
                     wait = (rand() & 0xF) + 10;
                     cmd->state = 0;
@@ -236,7 +299,8 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             }
             break;
         case 13:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 wait = (rand() & 0xF) + 10;
                 cmd->state = 0;
@@ -248,7 +312,8 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         break;
     case eZSS_3:
     case eZSS_Rolling:
-        switch (step) {
+        switch (step)
+        {
         case 0:
             DebugPrintColor(0x40, 0xFF00, "STEP_START  \n");
             break;
@@ -277,7 +342,8 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             DebugPrintColor(0x40, 0xFF00, "STEP_OUTLOOK \n");
             break;
         }
-        if (unk230 < 600 && unk2C2 == 0) {
+        if (unk230 < 600 && unk2C2 == 0)
+        {
             func_8005423C(0, -1);
             no = 12;
             cmd->no = 2;
@@ -288,85 +354,113 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             unk2C2 = 1;
             break;
         }
-        switch (step) {
+        switch (step)
+        {
         case 0:
             cmd->state = 0;
             no = 0;
             unk2C0 = unk234;
             rot.AddY(unk234);
             wait = 1;
-            if (rand() & 1) {
+            if (rand() & 1)
+            {
                 step = 1;
-            } else {
+            }
+            else
+            {
                 step = 2;
             }
             break;
         case 2:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 func_8005423C(3, -1);
                 step = 1;
                 wait = (rand() & 0x3F) + 40;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 1:
-            if (wait < 0) {
-                if (func_800A510C(1) >= 2) {
+            if (wait < 0)
+            {
+                if (func_800A510C(1) >= 2)
+                {
                     cmd->no = 0xB040;
                     cmd->unk02 = unk2BC;
                     cmd->unk04 = unk2BE;
                     cmd->state = 0;
-                    if (unk2C8 == 1) {
+                    if (unk2C8 == 1)
+                    {
                         cmd->unk02 = unk2CA;
                     }
                     no = 13;
                     step = 3;
-                } else {
+                }
+                else
+                {
                     unk200 = 0;
                     func_8005423C(0x30, -1);
                     step = 2;
                     wait = (rand() & 0x1E) + 50;
                 }
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 3:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 step = 4;
                 wait = (rand() & 3) + 5;
             }
             break;
         case 4:
-            if (wait < 0) {
-                if (D_800CA2E4->func_80063BD0(&collider) != 1) {
+            if (wait < 0)
+            {
+                if (D_800CA2E4->func_80063BD0(&collider) != 1)
+                {
                     step = 0;
-                } else {
+                }
+                else
+                {
                     rot.SubY(unk234);
                     no = 0;
-                    if (dir == eEsdLeft) {
+                    if (dir == eEsdLeft)
+                    {
                         func_8005423C(10, -1);
-                    } else {
+                    }
+                    else
+                    {
                         func_8005423C(11, -1);
                     }
                     cmd->state = 0;
                     unk200 = -1;
                     step = 5;
                 }
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 5:
-            if (IsMotionEnd()) {
+            if (IsMotionEnd())
+            {
                 s32 time;
 
                 func_8005423C(3, -1);
                 step = 6;
-                if (GetFastParam() != NULL) {
+                if (GetFastParam() != NULL)
+                {
                     time = GetFastParam()->time;
-                } else {
+                }
+                else
+                {
                     time = 100;
                 }
                 wait = rand() % time + time;
@@ -374,25 +468,32 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             }
             break;
         case 6:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 func_8005423C(3, -1);
                 step = 7;
                 wait = 30;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 7:
-            if (dir == eEsdLeft) {
+            if (dir == eEsdLeft)
+            {
                 func_8005423C(11, -1);
-            } else {
+            }
+            else
+            {
                 func_8005423C(10, -1);
             }
             unk200 = -1;
             step = 8;
             break;
         case 8:
-            if (IsMotionEnd()) {
+            if (IsMotionEnd())
+            {
                 unk200 = 0;
                 func_8005423C(0x40, -1);
                 step = 0;
@@ -401,39 +502,51 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             break;
         case 10:
             DebugPrintColor(0x40, 0xFF00, "eEmTurn Debug1 %d\n", unk234);
-            switch (no) {
+            switch (no)
+            {
             case 0:
-                if (wait < 0) {
+                if (wait < 0)
+                {
                     ResetMotion(0x30);
                     no = 12;
                     cmd->no = 2;
                     cmd->state = 0;
-                } else {
+                }
+                else
+                {
                     wait--;
                 }
                 break;
             case 12:
                 DebugPrintColor(0x40, 0xFF00, "eEmTurn Debug2 %d\n", unk234);
-                if (cmd->state == 1) {
-                    if (func_800A510C(1) == 3) {
+                if (cmd->state == 1)
+                {
+                    if (func_800A510C(1) == 3)
+                    {
                         cmd->no = 0xB041;
                         cmd->unk02 = 5;
                         cmd->unk04 = 1;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CC;
                         }
                         no = 13;
-                    } else if (func_800A510C(0) == 3) {
+                    }
+                    else if (func_800A510C(0) == 3)
+                    {
                         cmd->no = 0xB040;
                         cmd->unk02 = unk2BC;
                         cmd->unk04 = unk2BE;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CA;
                         }
                         no = 13;
-                    } else {
+                    }
+                    else
+                    {
                         no = 0;
                         wait = 10;
                         cmd->state = 0;
@@ -441,7 +554,8 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
                 }
                 break;
             case 13:
-                if (cmd->state == 1) {
+                if (cmd->state == 1)
+                {
                     no = 0;
                     wait = 10;
                     cmd->state = 0;
@@ -452,45 +566,59 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         }
         break;
     case eZSS_Attack:
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 ResetMotion(0);
                 wait = 10;
                 cmd->state = 0;
                 state = eZSS_Search;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 12:
-            if (cmd->state == 1) {
-                if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2) {
+            if (cmd->state == 1)
+            {
+                if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2)
+                {
                     no = 13;
-                    if (func_800A510C(1) == 3) {
+                    if (func_800A510C(1) == 3)
+                    {
                         cmd->no = 0xB041;
                         cmd->unk02 = 5;
                         cmd->unk04 = 1;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CC;
                         }
-                    } else if (func_800A510C(0) == 3) {
+                    }
+                    else if (func_800A510C(0) == 3)
+                    {
                         cmd->no = 0xB040;
                         cmd->unk02 = unk2BC;
                         cmd->unk04 = unk2BE;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CA;
                         }
-                    } else {
+                    }
+                    else
+                    {
                         wait = 1;
                     }
                 }
             }
             break;
         case 13:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 wait = 15;
                 cmd->state = 0;
@@ -499,19 +627,24 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         }
         break;
     case eZSS_Box:
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 9;
                 cmd->no = 10;
                 cmd->unk02 = unk1DC;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 9:
-            if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2) {
+            if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2)
+            {
                 ResetMotion(0x30);
                 no = 12;
                 cmd->no = 2;
@@ -519,26 +652,35 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             }
             break;
         case 12:
-            if (cmd->state == 1) {
-                if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2) {
+            if (cmd->state == 1)
+            {
+                if (unk232 < unk2AC && unk232 != -1 && unk246 >= 2)
+                {
                     no = 13;
-                    if (func_800A510C(1) == 3) {
+                    if (func_800A510C(1) == 3)
+                    {
                         cmd->no = 0xB041;
                         cmd->unk02 = 5;
                         cmd->unk04 = 1;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CC;
                         }
-                    } else if (func_800A510C(0) == 3) {
+                    }
+                    else if (func_800A510C(0) == 3)
+                    {
                         cmd->no = 0xB040;
                         cmd->unk02 = unk2BC;
                         cmd->unk04 = unk2BE;
                         cmd->state = 0;
-                        if (unk2C8 == 1) {
+                        if (unk2C8 == 1)
+                        {
                             cmd->unk02 = unk2CA;
                         }
-                    } else {
+                    }
+                    else
+                    {
                         no = 0;
                         wait = 20;
                         cmd->state = 0;
@@ -547,7 +689,8 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
             }
             break;
         case 13:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 wait = 15;
                 cmd->state = 0;
@@ -556,23 +699,29 @@ s32 Ezako_SS::Think(s32 no, Command* cmd) {
         }
         break;
     case eZSS_Dead:
-        switch (no) {
+        switch (no)
+        {
         case 3:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 4;
             }
             break;
         case 4:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 6;
             }
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 3;
                 cmd->no = 1;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;

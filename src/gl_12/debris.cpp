@@ -1,7 +1,9 @@
-#include "debris.h"
+#include "gl_12/debris.h"
 
-s32 Debris::Rise() {
-    switch (step) {
+s32 Debris::Rise()
+{
+    switch (step)
+    {
     case 0:
         scale = 6000;
         speedY = -20;
@@ -15,24 +17,28 @@ s32 Debris::Rise() {
         pos.x += speed.x;
         pos.z += speed.z;
         speedY += gravity;
-        if (speedY > maxSpeedY) {
+        if (speedY > maxSpeedY)
+        {
             speedY = maxSpeedY;
         }
         pos.y += speedY;
         scale += 600;
-        if (pos.x < -1000) {
+        if (pos.x < -1000)
+        {
             step++;
         }
         break;
     case 2:
         pos.z += speed.z;
         speedY += gravity;
-        if (speedY > maxSpeedY) {
+        if (speedY > maxSpeedY)
+        {
             speedY = maxSpeedY;
         }
         pos.y += speedY;
         scale += 200;
-        if (scale > 7000) {
+        if (scale > 7000)
+        {
             scale = 7000;
         }
         break;
@@ -40,8 +46,10 @@ s32 Debris::Rise() {
     return 0;
 }
 
-s32 Debris::Fall() {
-    switch (step) {
+s32 Debris::Fall()
+{
+    switch (step)
+    {
     case 0:
         scale = 0x400;
         speedY = 30;
@@ -53,18 +61,21 @@ s32 Debris::Fall() {
         break;
     case 1:
         scale += 500;
-        if (scale > 12000) {
+        if (scale > 12000)
+        {
             scale = 12000;
         }
         color -= 2;
-        if (color < 30) {
+        if (color < 30)
+        {
             color = 30;
         }
         pos.x += speed.x;
         pos.z += speed.z;
         speedY += gravity;
         pos.y += speedY;
-        if (pos.y > 0) {
+        if (pos.y > 0)
+        {
             s32 n = rand() % 30 - 15;
             pos.y = 0;
             time = 15;
@@ -78,7 +89,8 @@ s32 Debris::Fall() {
         pos.x += speed.x;
         pos.z += speed.z;
         pos.y += Cos(angle) * 5 >> 12;
-        if (--time == 0) {
+        if (--time == 0)
+        {
             return 1;
         }
         break;

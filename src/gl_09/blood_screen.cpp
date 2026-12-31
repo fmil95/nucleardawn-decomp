@@ -1,4 +1,4 @@
-#include "blood_screen.h"
+#include "gl_09/blood_screen.h"
 
 PrimXY D_800E8D18[BloodScreen::COVERS][4] = {
     { { -133, -76 }, { -69, -76 }, { -133, -65 }, { -69, -65 } },
@@ -29,7 +29,8 @@ PrimXY D_800E8E08[BloodScreen::BUTTONS][4] = {
     { { 7, 3 }, { 13, 3 }, { 7, 11 }, { 13, 11 } },
 };
 
-BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     Texture texture;
     PrimXY xy[4];
 
@@ -69,12 +70,14 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     s32 v0 = v;
     s32 w = texture.info->GetWidth() * 4 - 1;
     s32 u1 = u + w;
-    if (u1 >= 256) {
+    if (u1 >= 256)
+    {
         u1--;
     }
     s32 h = texture.info->GetHeight() - 1;
     s32 v1 = v + h;
-    if (v1 >= 256) {
+    if (v1 >= 256)
+    {
         v1--;
     }
     sign->ClearSemiTrans();
@@ -88,11 +91,14 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
 
     s32 i;
     s32 j;
-    for (i = 0; i < COVERS; i++) {
-        for (j = 0; j < 4; j++) {
+    for (i = 0; i < COVERS; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
             xy[j].Set(D_800E8D18[i][j].x, D_800E8D18[i][j].y);
         }
-        for (j = 0; j < 2; j++) {
+        for (j = 0; j < 2; j++)
+        {
             covers[i][j].SetRGB(128, 128, 128);
             covers[i][j].SetXY(xy[0], xy[1], xy[2], xy[3]);
             covers[i][j].SetSemiTrans();
@@ -102,14 +108,20 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     }
     isCovered[0] = 0;
     isCovered[4] = 0;
-    for (i = 0; i < BUTTONS; i++) {
-        for (j = 0; j < 4; j++) {
+    for (i = 0; i < BUTTONS; i++)
+    {
+        for (j = 0; j < 4; j++)
+        {
             xy[j].Set(D_800E8E08[i][j].x, D_800E8E08[i][j].y);
         }
-        for (j = 0; j < 2; j++) {
-            if (i < 6) {
+        for (j = 0; j < 2; j++)
+        {
+            if (i < 6)
+            {
                 buttons[i][j].SetRGB(0, 180, 180);
-            } else {
+            }
+            else
+            {
                 buttons[i][j].SetRGB(180, 40, 60);
             }
             buttons[i][j].SetXY(xy[0], xy[1], xy[2], xy[3]);
@@ -121,7 +133,8 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     xy[1].Set(-40, 62);
     xy[2].Set(-41, 70);
     xy[3].Set(-40, 70);
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < 2; j++)
+    {
         bar[j].SetRGB(100, 150, 0);
         bar[j].SetXY(xy[0], xy[1], xy[2], xy[3]);
         bar[j].color.ClearSemiTrans();
@@ -130,25 +143,30 @@ BloodScreen::BloodScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
 
 inline s32 IsPressed(PadManager* pad, s32 key) { return pad->pads[0].trigger & key; }
 
-void BloodScreen::Step() {
+void BloodScreen::Step()
+{
     s32 oldState = state;
     s32 i;
     s32 chosen;
     PadManager* pad = D_800C7634;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(33);
         picture->func_800BE764(pictureAddr);
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             MessageBox* box = messageBox;
             text = D_800E7934;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -157,144 +175,224 @@ void BloodScreen::Step() {
         break;
     }
     case 10:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             result = 0;
             state = 100;
         }
         break;
-    case 100: {
-        for (i = 0; i < COVERS; i++) {
+    case 100:
+    {
+        for (i = 0; i < COVERS; i++)
+        {
             isCovered[i] = 1;
         }
-        switch (column) {
+        switch (column)
+        {
         case 0:
-            if (IsPressed(pad, 0x2000)) {
-                for (i = 0, chosen = 0; i < TYPES; i++) {
-                    if (isOn[i] != 0) {
+            if (IsPressed(pad, 0x2000))
+            {
+                for (i = 0, chosen = 0; i < TYPES; i++)
+                {
+                    if (isOn[i] != 0)
+                    {
                         chosen++;
                     }
                 }
-                if (chosen != 0) {
+                if (chosen != 0)
+                {
                     column++;
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x1000)) {
-                if (--typeRow < 0) {
+            }
+            else if (IsPressed(pad, 0x1000))
+            {
+                if (--typeRow < 0)
+                {
                     typeRow = 0;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x4000)) {
-                if (++typeRow > 3) {
+            }
+            else if (IsPressed(pad, 0x4000))
+            {
+                if (++typeRow > 3)
+                {
                     typeRow = 3;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x40)) {
-                for (i = 0; i < TYPES; i++) {
+            }
+            else if (IsPressed(pad, 0x40))
+            {
+                for (i = 0; i < TYPES; i++)
+                {
                     isOn[i] = 0;
                 }
                 isOn[typeRow] = 1;
                 column++;
                 D_800C8000->func_80035C20(292);
-            } else if (IsPressed(pad, 0x20)) {
+            }
+            else if (IsPressed(pad, 0x20))
+            {
                 column = 4;
             }
             isCovered[4 + typeRow] = 0;
             break;
         case 1:
-            if (IsPressed(pad, 0x2000)) {
-                for (i = 4, chosen = 0; i < 6; i++) {
-                    if (isOn[i] != 0) {
+            if (IsPressed(pad, 0x2000))
+            {
+                for (i = 4, chosen = 0; i < 6; i++)
+                {
+                    if (isOn[i] != 0)
+                    {
                         chosen++;
                     }
                 }
-                if (chosen != 0) {
+                if (chosen != 0)
+                {
                     column++;
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x8000)) {
+            }
+            else if (IsPressed(pad, 0x8000))
+            {
                 column--;
                 D_800C8000->func_80035C20(291);
-            } else if (IsPressed(pad, 0x1000)) {
-                if (--factorRow < 0) {
+            }
+            else if (IsPressed(pad, 0x1000))
+            {
+                if (--factorRow < 0)
+                {
                     factorRow = 0;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x4000)) {
-                if (++factorRow > 1) {
+            }
+            else if (IsPressed(pad, 0x4000))
+            {
+                if (++factorRow > 1)
+                {
                     factorRow = 1;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x40)) {
-                for (i = 4; i < 6; i++) {
+            }
+            else if (IsPressed(pad, 0x40))
+            {
+                for (i = 4; i < 6; i++)
+                {
                     isOn[i] = 0;
                 }
                 isOn[4 + factorRow] = 1;
                 column++;
                 D_800C8000->func_80035C20(292);
-            } else if (IsPressed(pad, 0x20)) {
+            }
+            else if (IsPressed(pad, 0x20))
+            {
                 column = 4;
             }
             isCovered[8 + factorRow] = 0;
             break;
         case 2:
-            if (IsPressed(pad, 0x2000)) {
+            if (IsPressed(pad, 0x2000))
+            {
                 D_800C8000->func_80035C20(291);
                 column++;
-            } else if (IsPressed(pad, 0x8000)) {
+            }
+            else if (IsPressed(pad, 0x8000))
+            {
                 D_800C8000->func_80035C20(291);
                 column--;
-            } else if (IsPressed(pad, 0x1000)) {
-                if (--medicineRow < 0) {
+            }
+            else if (IsPressed(pad, 0x1000))
+            {
+                if (--medicineRow < 0)
+                {
                     medicineRow = 0;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x4000)) {
-                if (++medicineRow > 2) {
+            }
+            else if (IsPressed(pad, 0x4000))
+            {
+                if (++medicineRow > 2)
+                {
                     medicineRow = 2;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x40)) {
-                if (isOn[6 + medicineRow] == 0) {
+            }
+            else if (IsPressed(pad, 0x40))
+            {
+                if (isOn[6 + medicineRow] == 0)
+                {
                     isOn[6 + medicineRow] = 1;
-                } else {
+                }
+                else
+                {
                     isOn[6 + medicineRow] = 0;
                 }
                 D_800C8000->func_80035C20(292);
-            } else if (IsPressed(pad, 0x20)) {
+            }
+            else if (IsPressed(pad, 0x20))
+            {
                 column = 4;
             }
             isCovered[10 + medicineRow] = 0;
             break;
         case 3:
-            if (IsPressed(pad, 0x8000)) {
+            if (IsPressed(pad, 0x8000))
+            {
                 column--;
                 D_800C8000->func_80035C20(291);
-            } else if (IsPressed(pad, 0x1000)) {
-                if (--choiceRow < 0) {
+            }
+            else if (IsPressed(pad, 0x1000))
+            {
+                if (--choiceRow < 0)
+                {
                     choiceRow = 0;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x4000)) {
-                if (++choiceRow > 1) {
+            }
+            else if (IsPressed(pad, 0x4000))
+            {
+                if (++choiceRow > 1)
+                {
                     choiceRow = 1;
-                } else {
+                }
+                else
+                {
                     D_800C8000->func_80035C20(291);
                 }
-            } else if (IsPressed(pad, 0x40)) {
+            }
+            else if (IsPressed(pad, 0x40))
+            {
                 D_800C8000->func_80035C20(292);
-                if (choiceRow == 0) {
-                    for (i = 0; i < COVERS; i++) {
+                if (choiceRow == 0)
+                {
+                    for (i = 0; i < COVERS; i++)
+                    {
                         isCovered[i] = 1;
                     }
-                    for (i = 0; i < BUTTONS; i++) {
+                    for (i = 0; i < BUTTONS; i++)
+                    {
                         isOn[i] = 0;
                     }
                     column = 0;
@@ -302,10 +400,15 @@ void BloodScreen::Step() {
                     factorRow = 0;
                     medicineRow = 0;
                     choiceRow = 0;
-                } else {
-                    if (isOn[1] != 0 && isOn[4] != 0 && isOn[6] == 0 && isOn[7] != 0 && isOn[8] != 0) {
+                }
+                else
+                {
+                    if (isOn[1] != 0 && isOn[4] != 0 && isOn[6] == 0 && isOn[7] != 0 && isOn[8] != 0)
+                    {
                         result = 1;
-                    } else {
+                    }
+                    else
+                    {
                         result = 2;
                     }
                     messageBox->func_800BF9D4();
@@ -313,7 +416,9 @@ void BloodScreen::Step() {
                     barState = 1;
                     D_800C8000->func_80035C20(290);
                 }
-            } else if (IsPressed(pad, 0x20)) {
+            }
+            else if (IsPressed(pad, 0x20))
+            {
                 column = 4;
             }
             isCovered[13 + choiceRow] = 0;
@@ -322,29 +427,47 @@ void BloodScreen::Step() {
             state = 110;
             break;
         }
-        if (oldColumn != column) {
+        if (oldColumn != column)
+        {
             messageBox->func_800BF9D4();
-            if (column == 0) {
+            if (column == 0)
+            {
                 text = D_800E7934;
-            } else if (column == 1) {
+            }
+            else if (column == 1)
+            {
                 text = D_800E7960;
-            } else if (column == 2) {
+            }
+            else if (column == 2)
+            {
                 text = D_800E7988;
-            } else if (column == 3) {
-                if (choiceRow == 0) {
+            }
+            else if (column == 3)
+            {
+                if (choiceRow == 0)
+                {
                     text = D_800E79B8;
-                } else {
+                }
+                else
+                {
                     text = D_800E79DC;
                 }
-            } else if (column == 4) {
+            }
+            else if (column == 4)
+            {
                 text = D_800E7A38;
             }
             MessageBox* box = messageBox;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
-        } else if (oldChoiceRow != choiceRow && state != 120) {
-            if (choiceRow == 0) {
+        }
+        else if (oldChoiceRow != choiceRow && state != 120)
+        {
+            if (choiceRow == 0)
+            {
                 text = D_800E79B8;
-            } else {
+            }
+            else
+            {
                 text = D_800E79DC;
             }
             MessageBox* box = messageBox;
@@ -356,44 +479,55 @@ void BloodScreen::Step() {
         break;
     }
     case 110:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
-            if (messageBox->answer == 0) {
+            if (messageBox->answer == 0)
+            {
                 state = 200;
                 MessageBox* box = messageBox;
                 text = D_800E7A5C;
                 box->func_800BEC2C(-128, 64, 2, 14, text, 0);
-            } else {
+            }
+            else
+            {
                 state = 100;
                 column = 0;
             }
         }
         break;
     case 120:
-        if (progress > 450) {
+        if (progress > 450)
+        {
             state = 200;
             barState = 2;
             D_800C8000->func_80035C20(293);
             MessageBox* box = messageBox;
             text = D_800E7A10;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
-        } else {
+        }
+        else
+        {
             progress++;
         }
         break;
     case 200:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 999;
         }
         break;
-    case 999: {
+    case 999:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -405,42 +539,52 @@ void BloodScreen::Step() {
     DrawButtons();
     DrawBar();
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void BloodScreen::DrawButtons() {
+void BloodScreen::DrawButtons()
+{
     s32 buffer = func_800BE5F8()->buffer & 1;
 
-    for (s32 i = 0; i < BUTTONS; i++) {
-        if (isOn[i] != 0) {
+    for (s32 i = 0; i < BUTTONS; i++)
+    {
+        if (isOn[i] != 0)
+        {
             buttons[i][buffer].Add(ot->GetTag(5));
         }
     }
 }
 
-void BloodScreen::DrawCovers() {
+void BloodScreen::DrawCovers()
+{
     s32 buffer = func_800BE5F8()->buffer & 1;
 
-    for (s32 i = 0; i < COVERS; i++) {
-        if (isCovered[i] != 0) {
+    for (s32 i = 0; i < COVERS; i++)
+    {
+        if (isCovered[i] != 0)
+        {
             covers[i][buffer].Add(ot->GetTag(5));
             coverModes[i][buffer].Add(ot->GetTag(5));
         }
     }
 }
 
-inline void DrawText(OrderTable* ot, s32 pri, s32 x, s32 y, s32 color, const char* text) {
+inline void DrawText(OrderTable* ot, s32 pri, s32 x, s32 y, s32 color, const char* text)
+{
     func_8003EC38(D_800C81CC, ot, pri, x, y, color, text);
 }
 
-void BloodScreen::DrawBar() {
+void BloodScreen::DrawBar()
+{
     char* number; /* never set */
     s32 buffer = func_800BE5F8()->buffer & 1;
     s32 max = 300;
 
-    if (barState == 1) {
+    if (barState == 1)
+    {
         PrimXY xy[4];
 
         xy[0].Set(-41, 62);
@@ -455,7 +599,9 @@ void BloodScreen::DrawBar() {
         bar[1].xy1.Copy(&xy[1]);
         bar[1].xy2.Copy(&xy[2]);
         bar[1].xy3.Copy(&xy[3]);
-    } else if (barState == 2) {
+    }
+    else if (barState == 2)
+    {
         doneSign[buffer].Add(ot->GetTag(0));
     }
     bar[buffer].Add(ot->GetTag(5));
@@ -464,7 +610,8 @@ void BloodScreen::DrawBar() {
     DrawText(ot, 10, 88, 62, 0x649600, number);
 }
 
-BloodScreen::~BloodScreen() {
+BloodScreen::~BloodScreen()
+{
 }
 
 inline s32 TextureInfo::GetWidth() { return w; }
@@ -472,6 +619,7 @@ inline s32 TextureInfo::GetWidth() { return w; }
 inline s32 TextureInfo::GetHeight() { return h; }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/gl_09/nonmatchings/gl_09/blood_screen", __11BloodScreeniPi);
 }

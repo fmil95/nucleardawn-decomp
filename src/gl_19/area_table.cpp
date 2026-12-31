@@ -1,4 +1,4 @@
-#include "area_table.h"
+#include "gl_19/area_table.h"
 
 const DoorPlace D_800E4618[13] = {
     { { 8, 0, 40, 16 }, -1376, -80, 11800, 0, { 8, 1, 1, 0 }, { 409, 0 } },

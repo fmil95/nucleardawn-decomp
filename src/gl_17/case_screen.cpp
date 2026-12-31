@@ -1,4 +1,4 @@
-#include "case_screen.h"
+#include "gl_17/case_screen.h"
 
 SVECTOR D_800DE0E0 = { -104, 8, 900, 0 };
 SVECTOR D_800DE0E8 = { -0x392, 0x800, 0, 0 };
@@ -9,7 +9,8 @@ s32 D_800DE100 = 0; /* the disc is in the case */
 s32 D_800DE104 = 0; /* the card is in the case */
 s8 D_800DE108 = 0;  /* the lamp is on */
 
-CaseScreen::CaseScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+CaseScreen::CaseScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     PrimXY xy[4];
 
     this->type = type;
@@ -28,12 +29,14 @@ CaseScreen::CaseScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     v0 = texture.info->v;
     s32 w = func_800DBE14(texture.info) * 4 - 1;
     s16 u = u0 + w;
-    if (u >= 256) {
+    if (u >= 256)
+    {
         u--;
     }
     s32 h = func_800DBE08(texture.info) - 1;
     s16 v = v0 + h;
-    if (v >= 256) {
+    if (v >= 256)
+    {
         v--;
     }
     u1 = u;
@@ -47,7 +50,8 @@ CaseScreen::CaseScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     xy[2].y = 14;
     xy[3].x = 60;
     xy[3].y = 14;
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         polys[i].ClearSemiTrans();
         polys[i].SetXY(xy[0], xy[1], xy[2], xy[3]);
     }
@@ -57,57 +61,76 @@ CaseScreen::CaseScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) 
     freeSlots = 0;
 }
 
-void CaseScreen::Step() {
+void CaseScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
-    case 0: {
+    switch (state)
+    {
+    case 0:
+    {
         func_800BE364(12);
         picture->func_800BE764(pictureAddr);
-        if (type == 0) {
+        if (type == 0)
+        {
             D_800DE100 = 1;
             D_800DE104 = 1;
-        } else {
+        }
+        else
+        {
             D_800DE100 = 0;
             D_800DE104 = 1;
         }
         s16* items;
-        if ((s8)D_800C5640->func_8001CD64(0x35) == 0) {
+        if ((s8)D_800C5640->func_8001CD64(0x35) == 0)
+        {
             items = (s16*)D_800C5640->func_8001CE44(0x8C);
-        } else {
+        }
+        else
+        {
             items = (s16*)D_800C5640->func_8001CE44(0x2A4);
         }
-        for (s32 i = 0; i < 8; i++) {
-            if ((items[i] & 0xFF00) == 0xFF00) {
+        for (s32 i = 0; i < 8; i++)
+        {
+            if ((items[i] & 0xFF00) == 0xFF00)
+            {
                 freeSlots++;
             }
         }
         state++;
     }
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
-            if (freeSlots != 0) {
+        if (count >= 16)
+        {
+            if (freeSlots != 0)
+            {
                 state = 100;
-            } else {
+            }
+            else
+            {
                 state = 110;
             }
         }
         break;
     }
-    case 100: {
+    case 100:
+    {
         MessageBox* box = messageBox;
         text = D_800DDE44;
         box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
         state = 200;
         break;
     }
-    case 110: {
+    case 110:
+    {
         MessageBox* box = messageBox;
         text = D_800DDE70;
         box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
@@ -116,28 +139,35 @@ void CaseScreen::Step() {
         break;
     }
     case 111:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             result = 0;
             state = 500;
             messageBox->func_800BF9D4();
         }
         break;
     case 200:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             state = 201;
             messageBox->func_800BF9D4();
-        } else if (messageBox->answer == 1) {
+        }
+        else if (messageBox->answer == 1)
+        {
             result = 0;
             state = 500;
             messageBox->func_800BF9D4();
         }
         break;
     case 201:
-        if (D_800DE100 != 0) {
+        if (D_800DE100 != 0)
+        {
             result = 1;
             D_800DE100 = 0;
             state = 500;
-        } else {
+        }
+        else
+        {
             D_800DE104 = 0;
             result = 2;
             D_800DE108 = 1;
@@ -145,18 +175,22 @@ void CaseScreen::Step() {
         }
         break;
     case 300:
-        if (count >= 30) {
+        if (count >= 30)
+        {
             D_800C8000->func_80035D24(0x180, (Voice*)D_800C8000->func_80036E4C(0));
             state = 500;
         }
         break;
-    case 500: {
+    case 500:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -169,13 +203,16 @@ void CaseScreen::Step() {
     DrawCard(&cardPos, D_800DE104);
     DrawLamp(D_800DE108);
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void CaseScreen::DrawDisc(Vec3* pos, s8 visible) {
-    if (visible) {
+void CaseScreen::DrawDisc(Vec3* pos, s8 visible)
+{
+    if (visible)
+    {
         Resource model;
         Matrix base;
         base.Identity();
@@ -194,8 +231,10 @@ void CaseScreen::DrawDisc(Vec3* pos, s8 visible) {
     }
 }
 
-void CaseScreen::DrawCard(Vec3* pos, s8 visible) {
-    if (visible) {
+void CaseScreen::DrawCard(Vec3* pos, s8 visible)
+{
+    if (visible)
+    {
         Resource model;
         Matrix base;
         base.Identity();
@@ -214,16 +253,23 @@ void CaseScreen::DrawCard(Vec3* pos, s8 visible) {
     }
 }
 
-void CaseScreen::DrawLamp(s8 visible) {
-    if (visible) {
-        if (--lampWait == 0) {
+void CaseScreen::DrawLamp(s8 visible)
+{
+    if (visible)
+    {
+        if (--lampWait == 0)
+        {
 TextureInfo* info = texture.info; s32 offset = lampFrame * 64; clut = info->clut + offset; lampFrame++;
-            if (lampFrame == 2) {
+            if (lampFrame == 2)
+            {
                 lampWait = 2;
-            } else {
+            }
+            else
+            {
                 lampWait = 1;
             }
-            if (lampFrame >= 3) {
+            if (lampFrame >= 3)
+            {
                 lampFrame = 0;
             }
         }
@@ -239,16 +285,20 @@ TextureInfo* info = texture.info; s32 offset = lampFrame * 64; clut = info->clut
     }
 }
 
-CaseScreen::~CaseScreen() {
+CaseScreen::~CaseScreen()
+{
 }
 
-extern "C" {
+extern "C"
+{
 
-inline s32 func_800DBE14(TextureInfo* info) {
+inline s32 func_800DBE14(TextureInfo* info)
+{
     return info->w;
 }
 
-inline s32 func_800DBE08(TextureInfo* info) {
+inline s32 func_800DBE08(TextureInfo* info)
+{
     return info->h;
 }
 

@@ -1,5 +1,5 @@
-#include "flash.h"
-#include "event_screen.h"
+#include "gl_20/flash.h"
+#include "main/event_screen.h"
 #include "gte_ext.h"
 
 extern "C" void func_8002F5D0(s32 r, s32 g, s32 b);
@@ -10,7 +10,8 @@ inline void LoadVertex2(s32 xy, s32 z);
 
 inline s32 Pack(s32 x, s32 y) { return (x & 0xFFFF) | y << 16; }
 
-Flash::Flash(Task* parent, s32 id, Vec3* newPos, s32 newArea) : AnimSprite(parent, id) {
+Flash::Flash(Task* parent, s32 id, Vec3* newPos, s32 newArea) : AnimSprite(parent, id)
+{
     polys[0].SetSemiTrans();
     polys[0].SetRGB(0x7F, 0x7F, 0x7F);
     polys[1] = polys[0];
@@ -21,7 +22,8 @@ Flash::Flash(Task* parent, s32 id, Vec3* newPos, s32 newArea) : AnimSprite(paren
     func_800BFD90(0x16);
 }
 
-void Flash::Draw3D() {
+void Flash::Draw3D()
+{
     PrimXY xy[4];
     Matrix m;
     Matrix view;
@@ -47,12 +49,17 @@ void Flash::Draw3D() {
     OrderTable* table = GetPrimTable();
     QuadPoly* poly = &polys[table->buffer & 1];
     poly->SetXY(xy);
-    if (changed != 0) {
-        if (changed != 2) {
-            if (buffer == (table->buffer & 1)) {
+    if (changed != 0)
+    {
+        if (changed != 2)
+        {
+            if (buffer == (table->buffer & 1))
+            {
                 goto add;
             }
-        } else {
+        }
+        else
+        {
             buffer = GetPrimTable()->buffer % 2;
         }
         poly->SetUV0(u0, v0);
@@ -67,27 +74,34 @@ add:
     AddQuad((OrderTable*)&D_800C74D4->world->objects, poly, z * 4, 0);
 }
 
-s32 Flash::Update() {
-    if (time-- < 0) {
+s32 Flash::Update()
+{
+    if (time-- < 0)
+    {
         return 2;
-    } else {
+    }
+    else
+    {
         func_800BFB04();
         Draw3D();
         return 0;
     }
 }
 
-inline void LoadVertex2(s32 xy, s32 z) {
+inline void LoadVertex2(s32 xy, s32 z)
+{
     gte_ldVXY2(xy);
     gte_ldVZ2(z);
 }
 
-inline void LoadVertex1(s32 xy, s32 z) {
+inline void LoadVertex1(s32 xy, s32 z)
+{
     gte_ldVXY1(xy);
     gte_ldVZ1(z);
 }
 
-inline void LoadVertex0(s32 xy, s32 z) {
+inline void LoadVertex0(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }

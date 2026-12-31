@@ -1,8 +1,9 @@
-#include "timer_screen.h"
+#include "gl_12/timer_screen.h"
 
 s8 D_800E16C0 = 0; /* the lamp is on */
 
-TimerScreen::TimerScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+TimerScreen::TimerScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     PrimXY xy[4];
 
     this->type = type;
@@ -14,12 +15,14 @@ TimerScreen::TimerScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     v0 = texture.info->v;
     s32 w = texture.info->GetWidth() * 4 - 1;
     s16 u = u0 + w;
-    if (u >= 256) {
+    if (u >= 256)
+    {
         u--;
     }
     s32 h = texture.info->GetHeight() - 1;
     s16 v = v0 + h;
-    if (v >= 256) {
+    if (v >= 256)
+    {
         v--;
     }
     u1 = u;
@@ -33,7 +36,8 @@ TimerScreen::TimerScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     xy[2].y = -40;
     xy[3].x = -14;
     xy[3].y = -40;
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         polys[i].SetXY(xy[0], xy[1], xy[2], xy[3]);
         polys[i].ClearSemiTrans();
     }
@@ -42,10 +46,12 @@ TimerScreen::TimerScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr
     result = 0;
 }
 
-void TimerScreen::Step() {
+void TimerScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE164(255);
         func_800BE364(0x15);
@@ -54,86 +60,105 @@ void TimerScreen::Step() {
         state++;
         /* fallthrough */
     case 1:
-        if (type == 0) {
+        if (type == 0)
+        {
             state++;
-        } else {
+        }
+        else
+        {
             state = 10;
         }
         break;
     case 2:
         func_800BE164(255);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             D_800C8000->func_80035C20(0x13C);
             state++;
         }
         break;
     case 3:
         func_800BE164(255);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             D_800C8000->func_80035C20(0x13C);
             state++;
         }
         break;
     case 4:
         func_800BE164(255);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             D_800C8000->func_80035C20(0x13D);
             state = 10;
         }
         break;
-    case 10: {
+    case 10:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state = 100;
         }
         break;
     }
-    case 100: {
+    case 100:
+    {
         MessageBox* box = messageBox;
         box->func_800BEC2C(-0x80, 0x40, 2, 14, text, 0);
         state++;
         break;
     }
     case 101:
-        if (messageBox->answer == 0) {
+        if (messageBox->answer == 0)
+        {
             messageBox->func_800BF9D4();
             D_800C8000->func_80035C20(0x13E);
             D_800E16C0 = 1;
             result = 1;
             state = 200;
-        } else if (messageBox->answer == 1) {
+        }
+        else if (messageBox->answer == 1)
+        {
             messageBox->func_800BF9D4();
             result = 0;
             state = 500;
         }
         break;
     case 200:
-        if (count >= 16) {
+        if (count >= 16)
+        {
             D_800C8000->func_80035D24(0x13F, (Voice*)D_800C8000->func_80036E4C(0));
             state++;
         }
         break;
     case 201:
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     case 202:
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state = 500;
         }
         break;
-    case 500: {
+    case 500:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -144,24 +169,32 @@ void TimerScreen::Step() {
     }
     DrawLamp(D_800E16C0);
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void TimerScreen::DrawLamp(s8 visible) {
-    if (visible) {
-        if (--lampWait == 0) {
+void TimerScreen::DrawLamp(s8 visible)
+{
+    if (visible)
+    {
+        if (--lampWait == 0)
+        {
             TextureInfo* info = texture.info;
             s32 offset = lampFrame * 64;
             clut = info->clut + offset;
             lampFrame++;
-            if (lampFrame == 2) {
+            if (lampFrame == 2)
+            {
                 lampWait = 2;
-            } else {
+            }
+            else
+            {
                 lampWait = 1;
             }
-            if (lampFrame >= 3) {
+            if (lampFrame >= 3)
+            {
                 lampFrame = 0;
             }
         }
@@ -177,7 +210,8 @@ void TimerScreen::DrawLamp(s8 visible) {
     }
 }
 
-TimerScreen::~TimerScreen() {
+TimerScreen::~TimerScreen()
+{
 }
 
 inline s32 TextureInfo::GetWidth() { return w; }

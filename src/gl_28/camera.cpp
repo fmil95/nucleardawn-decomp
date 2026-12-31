@@ -1,4 +1,4 @@
-#include "camera.h"
+#include "gl_28/camera.h"
 
 static const s16 D_800E4344[] = {
     4, 4,

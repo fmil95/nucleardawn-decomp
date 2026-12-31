@@ -81,10 +81,13 @@ The end of the executable (`boot`) is start-up code that the overlays later over
 ## Layout
 
 - `config/<target>.yaml`: splat config; `symbol_addrs.<target>.txt`: names. Overlays also use the names of `main`.
-- `src/<target>/`: C++ sources, one header per source file. `asm/`, `linker/` and `build/` are generated.
-- `src/enemy/`: enemy classes that several overlays share. The `enemy.cpp` of an overlay includes the ones it uses;
-  their declarations are in `include/ezako_*.h`.
-- `include/`: types of the main program (`game.h`), of the stages (`stage.h`) and of the enemies (`enemy.h`).
+- `src/<target>/`: C++ sources. `asm/`, `linker/` and `build/` are generated.
+- `src/enemy/`: enemy classes that several overlays share. The `enemy.cpp` of an overlay includes the ones it uses.
+- `include/` mirrors `src/`: the header of `src/main/human.cpp` is `include/main/human.h`, the one of
+  `src/gl_05/boss.cpp` is `include/gl_05/boss.h`, and the parts of an enemy (`src/enemy/ezako_a*.inc.cpp`) share
+  `include/enemy/ezako_a.h`. Every source has one. Includes always name the folder: `#include "main/human.h"`.
+- The headers directly in `include/` are shared and have no source of their own, such as `common.h` (types), `prim.h`
+  (drawing primitives) and `game.h`, which collects what the overlays use of the main program.
 - `include/psyq/`: headers of the PsyQ SDK, not part of this repository. Copy the `INCLUDE` folder of PsyQ 4.5 there.
 - `config/cxx_syms.txt`: mangled names of the C++ methods of `main` that the overlays call.
 - `configure.py`: compiler, flags and per-file exceptions (`Target`), such as `-fwritable-strings` for text tables.
@@ -93,6 +96,11 @@ The files in `src/main/` are not the original source files. They are the stretch
 identified PsyQ library objects (`psyq/*` in `main.yaml`), and some still contain unidentified library code.
 Split them in `main.yaml` as real file boundaries become clear, then rerun `configure.py main`.
 splat only creates missing source files; it never overwrites existing ones.
+
+## Style
+
+Braces are Allman style: `{`, `}` and `else` stand on lines of their own. One-line function bodies and lists of values
+stay on one line. Indentation is 4 spaces.
 
 ## Workflow
 

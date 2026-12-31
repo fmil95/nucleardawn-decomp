@@ -1,12 +1,13 @@
-#include "tracer.h"
-#include "event_screen.h"
+#include "gl_29/tracer.h"
+#include "main/event_screen.h"
 #include "gte_ext.h"
 
 inline void LoadVertex(s32 xy, s32 z);
 
 inline void Apply(Rotation* m, Vec3* v) { func_80070270((VECTOR*)v, (MATRIX*)m, (VECTOR*)v); }
 
-Tracer::Tracer(Task* parent, s32 id, Rotation view, s32 side) : Task(parent, id, 2) {
+Tracer::Tracer(Task* parent, s32 id, Rotation view, s32 side) : Task(parent, id, 2)
+{
     Texture texture;
     Vec3 v;
 
@@ -18,7 +19,8 @@ Tracer::Tracer(Task* parent, s32 id, Rotation view, s32 side) : Task(parent, id,
     shape[3].Set(8, 0);
     rot.Copy(view);
     func_8004607C((MATRIX*)&rot, 0x42B);
-    do {
+    do
+    {
     v.Set(side == 0 ? 0x3A3 : -0x3A3, 0x4D, 0x11B8);
     } while (0);
     Apply(&view, &v);
@@ -26,9 +28,12 @@ Tracer::Tracer(Task* parent, s32 id, Rotation view, s32 side) : Task(parent, id,
     pos.y = (v.y * 400 >> 12) - 960;
     pos.z = (v.z * 400 >> 12) - 2800;
     step.Set(0, 0, 0x1000);
-    if (side != 0) {
+    if (side != 0)
+    {
         func_8004602C((MATRIX*)&view, 0x4D);
-    } else {
+    }
+    else
+    {
         func_8004602C((MATRIX*)&view, -0x4D);
     }
     func_8004607C((MATRIX*)&view, 0x37);
@@ -39,7 +44,8 @@ Tracer::Tracer(Task* parent, s32 id, Rotation view, s32 side) : Task(parent, id,
     time = 0;
 }
 
-void Tracer::Draw3D() {
+void Tracer::Draw3D()
+{
     PrimXY xy[4];
     Matrix m;
     Matrix view;
@@ -50,7 +56,8 @@ void Tracer::Draw3D() {
     SetView((MATRIX*)&D_800C8004->unkC4[8]);
     func_8004DF6C((MATRIX*)&D_800C8004->unkC4[8], *(Vec3*)view.t);
     func_8002FBF8(&view);
-    for (s32 i = 0; i < 4; i++) {
+    for (s32 i = 0; i < 4; i++)
+    {
         s32 vertex = (u16)shape[i].x | shape[i].y << 16;
         LoadVertex(vertex, 0);
         gte_rtpt();
@@ -62,10 +69,14 @@ void Tracer::Draw3D() {
     AddQuad((OrderTable*)&D_800C74D4->world->objects, poly, 150, 0);
 }
 
-s32 Tracer::Update() {
-    if (time >= 6) {
+s32 Tracer::Update()
+{
+    if (time >= 6)
+    {
         return 2;
-    } else {
+    }
+    else
+    {
         time++;
         pos.x += step.x;
         pos.y += step.y;
@@ -75,7 +86,8 @@ s32 Tracer::Update() {
     }
 }
 
-inline void LoadVertex(s32 xy, s32 z) {
+inline void LoadVertex(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }

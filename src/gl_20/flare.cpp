@@ -1,5 +1,5 @@
-#include "flare.h"
-#include "event_screen.h"
+#include "gl_20/flare.h"
+#include "main/event_screen.h"
 #include <libgte.h>
 #include <stdlib.h>
 
@@ -16,19 +16,22 @@ inline void ReadView(MATRIX* m) { gte_ReadRotMatrix(m); }
 
 inline void Turn(Vec3* v, Matrix33* m) { func_80070270((VECTOR*)v, (MATRIX*)m, (VECTOR*)v); }
 
-inline s32 GetAngleDiff(s32 a, s32 b) {
+inline s32 GetAngleDiff(s32 a, s32 b)
+{
     s32 diff = abs(a - b);
 
     return diff > 0x800 ? 0x1000 - diff : diff;
 }
 
 LensFlare::LensFlare(Task* parent, s32 id, Vec3* newPos, u8 newIsSun, u8 newArea, s16* newOut)
-    : Task(parent, id, 2) {
+    : Task(parent, id, 2)
+{
     pos = *newPos;
     isSun = newIsSun;
     area = newArea;
     out = newOut;
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         Texture texture;
 
         texture.func_8002F074(D_800C765C, 0x0C020039);
@@ -38,12 +41,16 @@ LensFlare::LensFlare(Task* parent, s32 id, Vec3* newPos, u8 newIsSun, u8 newArea
         g[i] = D_800E0DF8[n].g;
         b[i] = D_800E0DF8[n].b;
     }
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         s32 size;
 
-        if (isSun) {
+        if (isSun)
+        {
             size = rand() % 60 + 8;
-        } else {
+        }
+        else
+        {
             size = rand() % (31 - i * 6) + 4;
         }
         corners[i][0].Set(-size, -size, 0);
@@ -51,14 +58,19 @@ LensFlare::LensFlare(Task* parent, s32 id, Vec3* newPos, u8 newIsSun, u8 newArea
         corners[i][2].Set(-size, size, 0);
         corners[i][3].Set(size, size, 0);
     }
-    for (s32 i = 0; i < COUNT; i++) {
-        if (isSun) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
+        if (isSun)
+        {
             distances[i] = rand() % 160 + 380;
-        } else {
+        }
+        else
+        {
             distances[i] = (500 - i * 90) * (i + 1) + rand() % 60;
         }
     }
-    if (isSun == 1) {
+    if (isSun == 1)
+    {
         Vec3 view;
         Vec3 light;
         Vec3 d;
@@ -91,7 +103,8 @@ LensFlare::LensFlare(Task* parent, s32 id, Vec3* newPos, u8 newIsSun, u8 newArea
     }
 }
 
-void LensFlare::Step() {
+void LensFlare::Step()
+{
     Vec3 d;
     Vec3 view;
     SVec viewAngles;
@@ -104,7 +117,8 @@ void LensFlare::Step() {
     Vec3 light;
     s32 length;
 
-    if (isSun == 0) {
+    if (isSun == 0)
+    {
         Matrix m;
         Matrix world;
 
@@ -118,11 +132,14 @@ void LensFlare::Step() {
     }
     GetCameraPos(&view);
     eye = view;
-    if (isSun == 1) {
+    if (isSun == 1)
+    {
         points[0].x = view.x + pos.x;
         points[0].y = view.y + pos.y;
         points[0].z = view.z + pos.z;
-    } else {
+    }
+    else
+    {
         points[0].x = light.x;
         points[0].y = light.y;
         points[0].z = light.z;
@@ -143,11 +160,13 @@ void LensFlare::Step() {
     rot.SetRot(&angles);
     d.Set(0, 0, 0x1000);
     Turn(&d, &rot);
-    if (isSun == 0) {
+    if (isSun == 0)
+    {
         *out = (u16)d.x * 2;
     }
     light = points[0];
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         points[i].x = light.x + (-d.x * distances[i] >> 12);
         points[i].y = light.y + (-d.y * distances[i] >> 12);
         points[i].z = light.z + (-d.z * distances[i] >> 12);
@@ -163,35 +182,45 @@ void LensFlare::Step() {
     length = SquareRoot0(dir.x * dir.x + dir.z * dir.z);
     b.vy = ratan2(dir.x, dir.z);
     b.vx = -ratan2(dir.y, length);
-    if (a.vx < 0) {
+    if (a.vx < 0)
+    {
         a.vx += 0x1000;
     }
-    if (a.vy < 0) {
+    if (a.vy < 0)
+    {
         a.vy += 0x1000;
     }
-    if (b.vx < 0) {
+    if (b.vx < 0)
+    {
         b.vx += 0x1000;
     }
-    if (b.vy < 0) {
+    if (b.vy < 0)
+    {
         b.vy += 0x1000;
     }
     a.vx = GetAngleDiff(a.vx, b.vx);
     a.vy = GetAngleDiff(a.vy, b.vy);
-    if (a.vx < a.vy) {
+    if (a.vx < a.vy)
+    {
         a.vx = a.vy;
     }
-    if (isSun) {
+    if (isSun)
+    {
         a.vx <<= 2;
-    } else {
+    }
+    else
+    {
         a.vx <<= 4;
     }
-    if (a.vx > 0x400) {
+    if (a.vx > 0x400)
+    {
         a.vx = 0x400;
     }
     brightness = Cos(a.vx) >> 6;
 }
 
-void LensFlare::DrawPart(Vec3* point, SVec* corners, QuadPoly*& poly, s32 no) {
+void LensFlare::DrawPart(Vec3* point, SVec* corners, QuadPoly*& poly, s32 no)
+{
     PrimXY xy[4];
     Matrix m;
     long z;
@@ -215,9 +244,11 @@ void LensFlare::DrawPart(Vec3* point, SVec* corners, QuadPoly*& poly, s32 no) {
     AddQuad((OrderTable*)&D_800C74D4->world->objects, poly, z * 4, 0);
 }
 
-s32 LensFlare::Update() {
+s32 LensFlare::Update()
+{
     Step();
-    for (s32 i = 0; i < COUNT; i++) {
+    for (s32 i = 0; i < COUNT; i++)
+    {
         QuadPoly* poly = &polys[i][GetPrimTable()->buffer & 1];
 
         DrawPart(&points[i], corners[i], poly, i);
@@ -225,7 +256,8 @@ s32 LensFlare::Update() {
     return 0;
 }
 
-inline void MoveView(Vec3* pos) {
+inline void MoveView(Vec3* pos)
+{
     gte_ldlvl(pos);
     gte_rtirtr();
     gte_mvlvtr();

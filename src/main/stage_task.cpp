@@ -3,15 +3,17 @@
 #include "game.h"
 #include "game_state.h"
 #include "menu.h"
-#include "../gl_02/staff_roll.h"
-#include "../gl_02/rank.h"
-#include "../gl_02/retry.h"
-#include "../gl_03/gl_03.h"
-#include "main_program.h"
-#include "stage_task.h"
+#include "gl_02/staff_roll.h"
+#include "gl_02/rank.h"
+#include "gl_02/retry.h"
+#include "gl_03/gl_03.h"
+#include "main/main_program.h"
+#include "main/stage_task.h"
+#include "main/new_game.h"
 
 /* Reads the pad for the player, or the buttons of a demo */
-class Lock {
+class Lock
+{
 public:
     u8 unk00[0xE0];
     s32 isDemo;
@@ -26,49 +28,25 @@ public:
     void func_800695F8(s32 keyType);
 };
 
-/* Where a stage starts */
-struct StageStart {
-    s8 area;
-    s8 door;
-    s8 unk02;
-    s8 unk03;
-    const char* name;
-};
-
-struct DemoInfo {
-    u32 area : 6;
-    u32 chapter : 3;
-    u32 mission : 7;
-    u32 second : 1;
-    u32 unk0_17 : 4;
-    u32 door : 4;
-    u32 unk0_25 : 6;
-    u32 unk0_31 : 1;
-    u32 unk4_0 : 5;
-    u32 file : 8;
-    u32 length : 8; /* in seconds */
-    u32 weapon : 8;
-    u32 unk4_29 : 3;
-};
-
 extern Lock* D_800CA40C;
-extern StageStart D_800C8864[];
-extern DemoInfo D_800C8824[];
-extern s32 D_800C81C8;
-extern s32 D_800D8274; /* step of the open screen */
-extern s32 D_800D8278; /* disc that is missing */
-extern RankScreen* D_800D827C;
-extern PicturePage* D_800D8280;
-extern RouteMap* D_800D8284;
-extern Window* D_800D8288;
-extern StaffRoll* D_800D828C;
-extern s32 D_800D8290;
-extern s32 D_800D8294; /* second game to start */
-extern s32 D_800D8298; /* page of the result */
 extern const char D_800168B0[];
 extern const char D_800168F4[];
 
-extern "C" {
+static s32 D_800D8274; /* step of the open screen */
+static s32 D_800D8278; /* disc that is missing */
+static RankScreen* D_800D827C;
+static PicturePage* D_800D8280;
+static RouteMap* D_800D8284;
+static Window* D_800D8288;
+static StaffRoll* D_800D828C;
+static s32 D_800D8290;
+static s32 D_800D8294; /* second game to start */
+static s32 D_800D8298; /* page of the result */
+
+s32 D_800C81C8 = 0;
+
+extern "C"
+{
 s32 func_8003AD88();
 s32 func_8003A94C(s32, s32); /* show a movie */
 void func_8003EE20(s32 mission, s32 level);
@@ -80,13 +58,15 @@ inline void func_8003E918(s32 mask, s32 color, const char* format, ...) {}
 inline void func_8003E904(s32 level, const char* format, ...) {}
 
 inline void HideTable(void* table) { ((DrawNode*)table)->flags |= 8; }
-inline void ShowTable(void* table) {
+inline void ShowTable(void* table)
+{
     s32 flags = ((DrawNode*)table)->flags;
     ((DrawNode*)table)->flags = flags & ~8;
 }
 
 /* The game waits below this screen */
-class PauseScreen : public Screen {
+class PauseScreen : public Screen
+{
 public:
     s32 step;
     s32 frames;
@@ -96,7 +76,8 @@ public:
     virtual ~PauseScreen();
 };
 
-inline PauseScreen::PauseScreen() : Screen(1) {
+inline PauseScreen::PauseScreen() : Screen(1)
+{
     step = 0;
     frames = 0;
     World* world = D_800C8004;
@@ -106,7 +87,8 @@ inline PauseScreen::PauseScreen() : Screen(1) {
     HideTable(&world->back);
 }
 
-inline PauseScreen::~PauseScreen() {
+inline PauseScreen::~PauseScreen()
+{
     World* world = D_800C8004;
     ShowTable(&world->objects);
     ShowTable(&world->front);
@@ -114,23 +96,30 @@ inline PauseScreen::~PauseScreen() {
     ShowTable(&world->back);
 }
 
-inline s32 PauseScreen::Update() {
+inline s32 PauseScreen::Update()
+{
     s32 result = 0;
     PadManager* manager = D_800C7634;
 
-    switch (step) {
+    switch (step)
+    {
     case 0:
-        if (frames > 8) {
+        if (frames > 8)
+        {
             u16 trigger = manager->pads[1].trigger;
-            if (trigger & 0x100) {
+            if (trigger & 0x100)
+            {
                 step = 1;
-            } else if (trigger & 0x2000) {
+            }
+            else if (trigger & 0x2000)
+            {
                 result = 1;
             }
         }
         break;
     case 1:
-        if (!(manager->pads[1].held & 0x100)) {
+        if (!(manager->pads[1].held & 0x100))
+        {
             result = 1;
         }
         break;
@@ -139,74 +128,87 @@ inline s32 PauseScreen::Update() {
     return result;
 }
 
-inline void DarkenScreen() {
+inline void DarkenScreen()
+{
     World* world = D_800C8004;
     func_8004EBD0(&world->fade, 0, 255, 60, -1, func_80037130(world), 0, 2);
 }
 
-inline void CloseMenuFile() {
-    if (D_800C74D8 != NULL) {
+inline void CloseMenuFile()
+{
+    if (D_800C74D8 != NULL)
+    {
         D_800C74D8->func_8003BAD4();
         delete D_800C74D8;
         D_800C74D8 = NULL;
     }
 }
 
-inline void DeleteScenario() {
+inline void DeleteScenario()
+{
     D_800CA2E4->func_800676B8();
     delete D_800CA2E4;
     D_800CA2E4 = NULL;
 }
 
-inline void DeleteLock() {
+inline void DeleteLock()
+{
     D_800C7634->callback = NULL;
     delete D_800CA40C;
     D_800CA40C = NULL;
 }
 
 /* Shows a message with a question; the answer is in D_800CA410 */
-inline void Ask() {
+inline void Ask()
+{
     WindowBody* body = D_800D8288;
     body->flags |= 1;
     D_800D8288->func_8001FD9C();
     delete D_800D8288;
 }
 
-inline s32 IsDecided(PadManager* manager) {
+inline s32 IsDecided(PadManager* manager)
+{
     return manager->pads->IsTriggered(0x40) || manager->pads->IsTriggered(0x800);
 }
 
 inline s32 IsSecondDisc() { return D_800C5640->func_8001CD34(0x16) > 36; }
 
-inline StageStart* GetStart(s32 no) {
+inline StageStart* GetStart(s32 no)
+{
     StageStart* start = D_800C8864;
     return start + no;
 }
 
-s32 StageTask::Update() {
+s32 StageTask::Update()
+{
     PadManager* manager = D_800C7634;
     s32 result = 0;
     s32 area, door, unk02, unk03;
 
-    if ((D_800C74D4->flags48 & 2) && (manager->pads[1].held & 0x100)) {
+    if ((D_800C74D4->flags48 & 2) && (manager->pads[1].held & 0x100))
+    {
         PauseScreen* screen = new PauseScreen;
         screen->func_8001FD9C();
         delete screen;
     }
 
     s32 oldState = state;
-    if (D_800C8014 != NULL) {
+    if (D_800C8014 != NULL)
+    {
         D_800C8014->func_80038DF4(0x8000, "GAME = %d %d\n", state, frames);
     }
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         state++;
     case 1:
         state++;
     case 2:
         D_800C74D4->func_8002B064();
-        switch (kind) {
+        switch (kind)
+        {
         case eNew:
         case eLoad:
         case eRetry:
@@ -220,7 +222,8 @@ s32 StageTask::Update() {
             break;
         }
         break;
-    case 3: {
+    case 3:
+    {
         StageStart* start = GetStart(D_800C5640->func_8001CD34(0x1C));
         area = start->area;
         door = start->door;
@@ -232,13 +235,16 @@ s32 StageTask::Update() {
         D_800C5640->func_8001CDEC(0x36, unk03);
         state++;
     }
-    case 4: {
+    case 4:
+    {
         DslFILE file;
         s32 disc = 0;
-        if (D_800C5640->func_8001CD34(0x16) > 36) {
+        if (D_800C5640->func_8001CD34(0x16) > 36)
+        {
             disc = 1;
         }
-        if (DsSearchFile(&file, D_800C562C[disc]) == 0) {
+        if (DsSearchFile(&file, D_800C562C[disc]) == 0)
+        {
             D_800D8278 = disc;
             state = 208;
             break;
@@ -248,16 +254,21 @@ s32 StageTask::Update() {
         state++;
     }
     case 5:
-        if (D_800C5640->func_8001CD34(0x16) == 0) {
-            if (frames > 60) {
+        if (D_800C5640->func_8001CD34(0x16) == 0)
+        {
+            if (frames > 60)
+            {
                 state++;
             }
-        } else {
+        }
+        else
+        {
             state++;
         }
         break;
     case 6:
-        if (D_800C5640->func_8001CD34(0x16) == 0) {
+        if (D_800C5640->func_8001CD34(0x16) == 0)
+        {
             func_8003A94C(17, 1);
         }
         func_8003E918(0x8000, 0xFF, "CREATING\n");
@@ -265,10 +276,13 @@ s32 StageTask::Update() {
         break;
     case 7:
         D_800CA40C = new Lock;
-        if (kind != eDemo) {
+        if (kind != eDemo)
+        {
             D_800CA40C->isDemo = 0;
             D_800CA40C->func_800695F8(D_800C74E4.keyType);
-        } else {
+        }
+        else
+        {
             u8* data = demoData;
             D_800CA40C->isDemo = 1;
             D_800CA40C->demoFrame = 0;
@@ -283,23 +297,34 @@ s32 StageTask::Update() {
         D_800CA2E4 = new Scenario(this, 26, kind == eDemo);
         D_800CA2E4->func_80067140(area, door, unk02, unk03);
         state++;
-    case 8: {
+    case 8:
+    {
         s32 end = D_800CA2E4->func_800657FC();
-        if (kind == eDemo) {
-            if (D_800CA40C->demoFrame >= demoLength) {
+        if (kind == eDemo)
+        {
+            if (D_800CA40C->demoFrame >= demoLength)
+            {
                 state = 80;
-            } else if (D_800CA2E4->unk34 == 1) {
-                if ((frames & 31) < 24) {
-                    if (D_800C8014 != NULL) {
+            }
+            else if (D_800CA2E4->unk34 == 1)
+            {
+                if ((frames & 31) < 24)
+                {
+                    if (D_800C8014 != NULL)
+                    {
                         D_800C8014->func_8003899C(0, -16, 96, 0xFFFFFF, "DEMO");
                     }
                 }
-                if (manager->pads->trigger != 0) {
+                if (manager->pads->trigger != 0)
+                {
                     state = 80;
                 }
             }
-        } else {
-            switch (end) {
+        }
+        else
+        {
+            switch (end)
+            {
             case 1:
                 state = 10;
                 break;
@@ -317,7 +342,8 @@ s32 StageTask::Update() {
                 break;
             }
         }
-        if (state != 8) {
+        if (state != 8)
+        {
             D_800CA40C->func_8006958C();
         }
         break;
@@ -329,14 +355,18 @@ s32 StageTask::Update() {
         state++;
         break;
     case 11:
-        if (frames == 30) {
+        if (frames == 30)
+        {
             state++;
         }
         break;
     case 12:
-        if (frames == 0) {
+        if (frames == 0)
+        {
             D_800CA2E4->func_800657AC();
-        } else if (frames == 3) {
+        }
+        else if (frames == 3)
+        {
             DeleteScenario();
             state++;
         }
@@ -351,10 +381,14 @@ s32 StageTask::Update() {
         break;
     case 15:
         D_800C74D8 = new FileLoader;
-        if (D_800C74D8->func_8003BC08(22)) {
+        if (D_800C74D8->func_8003BC08(22))
+        {
             func_8003E904(1, "Menu File Open fault\n");
-        } else {
-            while (D_800C74D8->func_8003BB94()) {
+        }
+        else
+        {
+            while (D_800C74D8->func_8003BB94())
+            {
             }
         }
         D_800D8274 = 0;
@@ -364,18 +398,23 @@ s32 StageTask::Update() {
     case 17:
         state++;
     case 18:
-        if (D_800D8274 > 1 && func_8003AD88() == 0) {
+        if (D_800D8274 > 1 && func_8003AD88() == 0)
+        {
             func_8004EAB4((s32*)((u8*)D_800C8004 + 0x3EC));
             func_8004EAB4(&D_800C8004->fade);
             state++;
         }
         break;
     case 19:
-        if (frames > 4) {
+        if (frames > 4)
+        {
             CloseMenuFile();
-            if (D_800D8274 == 2) {
+            if (D_800D8274 == 2)
+            {
                 state = 500;
-            } else {
+            }
+            else
+            {
                 D_800C74D4->func_8002AFB8();
                 kind = eRetry;
                 state = 2;
@@ -402,10 +441,14 @@ s32 StageTask::Update() {
         func_8004EAB4(&D_800C8004->fade);
         D_800C74D4->func_8002AD34();
         D_800C74D8 = new FileLoader;
-        if (D_800C74D8->func_8003BC08(22)) {
+        if (D_800C74D8->func_8003BC08(22))
+        {
             func_8003E904(1, "Menu File Open fault\n");
-        } else {
-            while (D_800C74D8->func_8003BB94()) {
+        }
+        else
+        {
+            while (D_800C74D8->func_8003BB94())
+            {
             }
         }
         state++;
@@ -421,7 +464,8 @@ s32 StageTask::Update() {
     case 28:
         state++;
     case 29:
-        if (D_800D8274 > 1) {
+        if (D_800D8274 > 1)
+        {
             state++;
         }
         break;
@@ -429,7 +473,8 @@ s32 StageTask::Update() {
         D_800D827C = new RankScreen(this);
         state++;
     case 31:
-        if (IsDecided(manager)) {
+        if (IsDecided(manager))
+        {
             delete D_800D827C;
             state++;
         }
@@ -450,7 +495,8 @@ s32 StageTask::Update() {
     case 37:
         state++;
     case 38:
-        if (D_800D8274 > 1) {
+        if (D_800D8274 > 1)
+        {
             state++;
         }
         break;
@@ -458,24 +504,36 @@ s32 StageTask::Update() {
         state++;
     case 40:
         D_800D8274 = 0;
-        if (D_800C5640->func_8001CD64(0x69D) == 0) {
-            if (D_800C74E4.unk0_4 != 0) {
-                if (D_800C5640->func_8001CD04(0x698) & 0x200) {
+        if (D_800C5640->func_8001CD64(0x69D) == 0)
+        {
+            if (D_800C74E4.unk0_4 != 0)
+            {
+                if (D_800C5640->func_8001CD04(0x698) & 0x200)
+                {
                     D_800D8298 = 1;
-                } else if (D_800C5640->func_8001CD04(0x698) & 0x800) {
+                }
+                else if (D_800C5640->func_8001CD04(0x698) & 0x800)
+                {
                     D_800D8298 = 3;
-                } else {
+                }
+                else
+                {
                     D_800D8298 = 2;
                 }
-            } else {
-                if (D_800C5640->func_8001CD04(0x698) & 0x800) {
+            }
+            else
+            {
+                if (D_800C5640->func_8001CD04(0x698) & 0x800)
+                {
                     D_800D8274 = 1;
                     state = 53;
                     break;
                 }
                 D_800D8298 = 1;
             }
-        } else {
+        }
+        else
+        {
             D_800D8298 = 0;
         }
         D_800D8280 = new PicturePage(this, 0, D_800D8298, &D_800D8274);
@@ -485,7 +543,8 @@ s32 StageTask::Update() {
     case 25:
     case 35:
     case 41:
-        if (frames == 30) {
+        if (frames == 30)
+        {
             D_800D8274 = 1;
             state++;
         }
@@ -495,8 +554,10 @@ s32 StageTask::Update() {
     case 43:
         state++;
     case 44:
-        if (D_800D8274 > 1) {
-            switch (D_800D8298) {
+        if (D_800D8274 > 1)
+        {
+            switch (D_800D8298)
+            {
             case 2:
                 D_800D8294 = 1;
                 state++;
@@ -520,18 +581,25 @@ s32 StageTask::Update() {
     case 46:
         state++;
         break;
-    case 47: {
+    case 47:
+    {
         const char* text;
-        if (D_800D8298 == 2) {
+        if (D_800D8298 == 2)
+        {
             text = D_800168B0;
-        } else {
+        }
+        else
+        {
             text = D_800168F4;
         }
         D_800D8288 = new Window(text, -1, 3);
         Ask();
-        if (D_800CA410 == 0) {
+        if (D_800CA410 == 0)
+        {
             state++;
-        } else {
+        }
+        else
+        {
             state = 53;
         }
         break;
@@ -553,21 +621,29 @@ s32 StageTask::Update() {
         state++;
         break;
     case 51:
-        if (D_800D8274 != 0) {
+        if (D_800D8274 != 0)
+        {
             state++;
         }
         break;
     case 52:
-        if (frames > 4) {
-            if (D_800D8274 == -1) {
+        if (frames > 4)
+        {
+            if (D_800D8274 == -1)
+            {
                 D_800D8288 = new Window(D_80016874, -1, 3);
                 Ask();
-                if (D_800CA410 == 0) {
+                if (D_800CA410 == 0)
+                {
                     state++;
-                } else {
+                }
+                else
+                {
                     state = 50;
                 }
-            } else {
+            }
+            else
+            {
                 state++;
             }
         }
@@ -584,13 +660,15 @@ s32 StageTask::Update() {
         state++;
         break;
     case 81:
-        if (frames == 30) {
+        if (frames == 30)
+        {
             D_800CA2E4->func_800657AC();
             state++;
         }
         break;
     case 82:
-        if (frames == 3) {
+        if (frames == 3)
+        {
             DeleteScenario();
             state++;
         }
@@ -600,7 +678,8 @@ s32 StageTask::Update() {
         state++;
         break;
     case 84:
-        if (frames > 4) {
+        if (frames > 4)
+        {
             state = 500;
         }
         break;
@@ -634,7 +713,8 @@ s32 StageTask::Update() {
     case 210:
         state++;
         break;
-    case 211: {
+    case 211:
+    {
         D_800C74D4->func_8002ABE0(NULL);
         DiscChange* screen = new DiscChange(D_800D8278, 1);
         screen->func_8001FD9C();
@@ -642,7 +722,8 @@ s32 StageTask::Update() {
         D_800D8274 = 1;
     }
     case 212:
-        if (D_800D8274 > 0) {
+        if (D_800D8274 > 0)
+        {
             state++;
         }
         break;
@@ -656,15 +737,19 @@ s32 StageTask::Update() {
         break;
     }
 
-    if (state != oldState) {
+    if (state != oldState)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     return result;
 }
 
-void StageTask::func_8003E3F0(s32 no) {
+void StageTask::func_8003E3F0(s32 no)
+{
     DemoInfo* info = &D_800C8824[no];
 
     demoLength = info->length * 30;
@@ -676,9 +761,12 @@ void StageTask::func_8003E3F0(s32 no) {
     D_800C5640->func_8001CDEC(0x852, info->door);
     D_800C5640->func_8001CDEC(0x18, info->unk0_17);
     D_800C5640->func_8001CDEC(0x36, info->unk0_25);
-    if (info->second == 0) {
+    if (info->second == 0)
+    {
         D_800C5640->func_8001CC54(0x698, 9);
-    } else {
+    }
+    else
+    {
         D_800C5640->func_8001CADC(0x698, 9);
     }
     *(u8*)D_800C5640->func_8001CE44(0x5C0) = info->unk4_0;
@@ -687,34 +775,44 @@ void StageTask::func_8003E3F0(s32 no) {
     *(u16*)D_800C5640->func_8001CE44(0x8C) = info->weapon << 8 | 0xFF;
 }
 
-void StageTask::func_8003E5A4(s32 no) {
+void StageTask::func_8003E5A4(s32 no)
+{
     DemoInfo* info = &D_800C8824[no];
     FileLoader* loader = new FileLoader;
 
-    if (loader->func_8003BC08(24)) {
+    if (loader->func_8003BC08(24))
+    {
         func_8003E904(1, "PadData File Open fault\n");
-    } else {
-        while (loader->func_8003BB94()) {
+    }
+    else
+    {
+        while (loader->func_8003BB94())
+        {
         }
     }
     loader->func_8003B3C8(info->file, 1, (u32)demoData);
-    while (loader->func_8003B760(info->file) != 7) {
+    while (loader->func_8003B760(info->file) != 7)
+    {
     }
-    if (loader != NULL) {
+    if (loader != NULL)
+    {
         loader->func_8003BAD4();
         delete loader;
     }
 }
 
-StageTask::~StageTask() {
-    if (demoData != NULL) {
+StageTask::~StageTask()
+{
+    if (demoData != NULL)
+    {
         free3(demoData);
     }
     D_800C74E4.unk03 &= ~0x30;
     program->stageState = 2;
 }
 
-StageTask::StageTask(MainProgram* program, s32 id, s32 kind, s32 demo) : Task(program, id, 2) {
+StageTask::StageTask(MainProgram* program, s32 id, s32 kind, s32 demo) : Task(program, id, 2)
+{
     D_800CA2E4 = NULL;
     this->program = program;
     program->stageState = 0;
@@ -722,10 +820,13 @@ StageTask::StageTask(MainProgram* program, s32 id, s32 kind, s32 demo) : Task(pr
     D_800C81C8 = 0;
     state = 0;
     frames = 0;
-    if (this->kind == eDemo) {
+    if (this->kind == eDemo)
+    {
         this->demo = demo;
         demoData = (u8*)malloc3(7200);
-    } else {
+    }
+    else
+    {
         demoData = NULL;
     }
 }

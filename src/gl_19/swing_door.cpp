@@ -1,4 +1,4 @@
-#include "swing_door.h"
+#include "gl_19/swing_door.h"
 
 /* Angle of every direction, in degrees */
 s16 D_800E57A8[] = { 0, 90, 180, -90, -150, 0 };
@@ -23,7 +23,8 @@ s8 D_800E5894[] = {
     1, -1, -1, 1,
 };
 
-SwingDoor::SwingDoor(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) {
+SwingDoor::SwingDoor(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2)
+{
     param = *p;
     pos.Set(D_800E57B4[param.GetType()].pos.x, D_800E57B4[param.GetType()].pos.y, D_800E57B4[param.GetType()].pos.z);
     direction = D_800E57B4[param.GetType()].direction;
@@ -43,14 +44,18 @@ SwingDoor::SwingDoor(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) 
     collider->SetAngle(rot.vy);
     collider->Enable();
     D_800CB61C->func_80076C28(collider);
-    for (s32 i = 0; i < 3; i++) {
+    for (s32 i = 0; i < 3; i++)
+    {
         models[i].func_80031C04(D_800C7664, D_800E57B4[param.GetType()].models[i]);
     }
-    if (IsOpen()) {
+    if (IsOpen())
+    {
         SetFlag(8);
         state = 2;
         angle = 0x400;
-    } else {
+    }
+    else
+    {
         ClearFlag(8);
         state = 0;
         angle = 0;
@@ -58,21 +63,26 @@ SwingDoor::SwingDoor(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2) 
     ClearFlag(0x10);
 }
 
-s32 SwingDoor::Update() {
-    switch (state) {
+s32 SwingDoor::Update()
+{
+    switch (state)
+    {
     case 0:
         angle -= 37;
-        if (angle < 0) {
+        if (angle < 0)
+        {
             angle = 0;
         }
-        if (IsOpen()) {
+        if (IsOpen())
+        {
             state = 1;
             D_800CA2E4->func_80063F30(401, param.unk04, &pos);
         }
         break;
     case 1:
         angle += 37;
-        if (angle > 0x400) {
+        if (angle > 0x400)
+        {
             angle = 0x400;
             state = 2;
             SetFlag(8);
@@ -80,7 +90,8 @@ s32 SwingDoor::Update() {
         break;
     case 2:
         collider->Disable();
-        if (!IsOpen()) {
+        if (!IsOpen())
+        {
             state = 0;
             D_800CA2E4->func_80063F30(401, param.unk04, &pos);
             ClearFlag(8);
@@ -92,7 +103,8 @@ s32 SwingDoor::Update() {
     matrix.SetRot(&rot);
     matrix.SetTrans(&pos);
     s32 turn = angle;
-    if (D_800E57B4[param.GetType()].opensRight == 0) {
+    if (D_800E57B4[param.GetType()].opensRight == 0)
+    {
         turn = -turn;
     }
     func_8004602C(&matrix, turn);
@@ -103,28 +115,35 @@ s32 SwingDoor::Update() {
     collider->SetPos(&center);
     collider->SetAngle(turn);
 
-    if (D_800CA2E4->unk74 != 0 || view == -1234 || state == 1) {
+    if (D_800CA2E4->unk74 != 0 || view == -1234 || state == 1)
+    {
         Vec3 top = pos;
         top.y -= 0x80;
         func_800E2530(models);
         view = 0;
     }
-    if (view != -1 && !IsHidden()) {
+    if (view != -1 && !IsHidden())
+    {
         s32 pri = D_800CA2E4->func_800677F0(param.unk04, view, &matrix, models, 1);
-        if (pri >= 0) {
+        if (pri >= 0)
+        {
             Vec3 eye;
             GetCameraPos(&eye);
             u32 view = GetDirection(&pos, &eye) >> 10;
             s32 side = D_800E5894[(view & 3) + direction * 4];
             s16 pri1 = side << 6;
             s16 pri2;
-            if (pri1 < 0) {
+            if (pri1 < 0)
+            {
                 pri2 = -pri1;
                 pri1 >>= 4;
-            } else {
+            }
+            else
+            {
                 pri2 = -pri1 >> 4;
             }
-            if (state != 0) {
+            if (state != 0)
+            {
                 pri2 = 0;
             }
             DrawModel(GetObjects(), &models[0], pri);
@@ -135,46 +154,61 @@ s32 SwingDoor::Update() {
     return 0;
 }
 
-s32 SwingDoor::IsHidden() {
+s32 SwingDoor::IsHidden()
+{
     return param.flag != 0 && (D_800C5640->func_8001CD64(param.flag) & 0x10);
 }
 
-void SwingDoor::ClearFlag(s32 mask) {
-    if (param.flag != 0) {
+void SwingDoor::ClearFlag(s32 mask)
+{
+    if (param.flag != 0)
+    {
         D_800C5640->func_8001CE18(param.flag, D_800C5640->func_8001CD64(param.flag) & ~mask);
-    } else {
+    }
+    else
+    {
         flags &= ~mask;
     }
 }
 
-void SwingDoor::SetFlag(s32 mask) {
-    if (param.flag != 0) {
+void SwingDoor::SetFlag(s32 mask)
+{
+    if (param.flag != 0)
+    {
         D_800C5640->func_8001CE18(param.flag, D_800C5640->func_8001CD64(param.flag) | mask);
-    } else {
+    }
+    else
+    {
         flags |= mask;
     }
 }
 
-s32 SwingDoor::IsOpen() {
+s32 SwingDoor::IsOpen()
+{
     return param.flag != 0 ? D_800C5640->func_8001CD64(param.flag) & 1 : flags & 1;
 }
 
-SwingDoor::~SwingDoor() {
-    if (collider != NULL) {
+SwingDoor::~SwingDoor()
+{
+    if (collider != NULL)
+    {
         D_800CB61C->func_80076C08(collider);
         delete collider;
     }
 }
 
-extern "C" {
+extern "C"
+{
 
-SwingDoor* func_800E24B8(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id) {
+SwingDoor* func_800E24B8(s32 a0, s32 a1, s32 a2, s32 type, s32 flag, Task* parent, s32 id)
+{
     SpawnParam param(flag, a1, type, a0, a2);
 
     return new SwingDoor(&param, parent, id);
 }
 
-inline void* func_800E2530(Resource* model) {
+inline void* func_800E2530(Resource* model)
+{
     return model->info;
 }
 

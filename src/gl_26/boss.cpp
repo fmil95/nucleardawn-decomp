@@ -1,4 +1,4 @@
-#include "boss.h"
+#include "gl_26/boss.h"
 #include <rand.h>
 
 s16 D_800E99B8[16] = { 13, 14, 23, 26, 32, 26, 25, 24, 12, 13, 14, 23, 21, 30, 21, 12 };
@@ -55,7 +55,8 @@ MotionSet D_800E9A9C[36] = {
 
 s16 D_800E9BBC[14] = { 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 171, 0, 0, 0 };
 
-Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     wait = 0;
     action = NONE;
     state = DECIDE;
@@ -65,7 +66,8 @@ Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy
     nearRange = GetWeaponRange(32) * 2 / 3;
     middleRange = GetWeaponRange(31) / 2;
     farRange = GetWeaponRange(31) * 3 / 4;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         shots = 2;
         delay = 20;
@@ -97,15 +99,22 @@ Boss::Boss(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy
 inline s32 IsBetween(s32 n, s32 first, s32 end) { return first <= n && n < end; }
 
 /* Part of the hall where the player is */
-inline s32 GetPlayerPlace() {
+inline s32 GetPlayerPlace()
+{
     Player* player = D_800CA2E4->unk260;
 
-    if (player->collider.unk1A == 8) {
+    if (player->collider.unk1A == 8)
+    {
         return 0;
-    } else if (player->collider.unk1A == 9) {
-        if (IsBetween(player->sector, 0, 15)) {
+    }
+    else if (player->collider.unk1A == 9)
+    {
+        if (IsBetween(player->sector, 0, 15))
+        {
             return 1;
-        } else if (IsBetween(player->sector, 15, 30)) {
+        }
+        else if (IsBetween(player->sector, 15, 30))
+        {
             return 2;
         }
         return 3;
@@ -116,42 +125,58 @@ inline s32 GetPlayerPlace() {
 inline s32 IsFacing(Boss* boss) { return ABS(boss->unk234) < 56; }
 
 /* Angle to look along the hall */
-inline s32 GetTurn(Boss* boss) {
+inline s32 GetTurn(Boss* boss)
+{
     s32 turn = boss->func_800A8598(boss->rot.vy);
     s32 player = boss->func_800A8598(boss->playerAngle);
 
-    if (ABS(player) <= 0x400) {
+    if (ABS(player) <= 0x400)
+    {
         turn = boss->func_800A8598(-turn);
-    } else {
+    }
+    else
+    {
         turn = boss->func_800A8598(0x800 - turn);
     }
     return turn;
 }
 
-s32 Boss::Think(s32 no, Command* cmd) {
+s32 Boss::Think(s32 no, Command* cmd)
+{
     s32 result = no;
     s32 dist;
 
-    if (unk230 < nearRange) {
+    if (unk230 < nearRange)
+    {
         dist = NEAR;
-    } else if (unk230 < middleRange) {
+    }
+    else if (unk230 < middleRange)
+    {
         dist = MIDDLE;
-    } else if (unk230 < farRange) {
+    }
+    else if (unk230 < farRange)
+    {
         dist = FAR;
-    } else {
+    }
+    else
+    {
         dist = OUTSIDE;
     }
     s32 n = wait;
     wait = n <= 0 ? ((u32)n >> 31) + n : n - 1;
-    if (result == 0x100 || result == 1) {
+    if (result == 0x100 || result == 1)
+    {
         wait = 0;
         state = HIT;
-    } else if (dist != zone) {
+    }
+    else if (dist != zone)
+    {
         wait = 0;
     }
     DrawGlows();
     UpdateRocks();
-    if (wait < 0 || (cmd->state == 0 && wait != 0)) {
+    if (wait < 0 || (cmd->state == 0 && wait != 0))
+    {
         return result;
     }
 
@@ -161,42 +186,62 @@ s32 Boss::Think(s32 no, Command* cmd) {
     s32 sight = func_800A8500();
     s32 room = GetPlayerPlace();
 
-    switch (state) {
+    switch (state)
+    {
     case DECIDE:
-        switch (dist) {
+        switch (dist)
+        {
         case NEAR:
-            if (!(sight & 0x50)) {
-                if (unk230 < 201) {
+            if (!(sight & 0x50))
+            {
+                if (unk230 < 201)
+                {
                     next = REST;
                     action = STRIKE;
                     anger = 2;
-                } else {
-                    switch (room) {
+                }
+                else
+                {
+                    switch (room)
+                    {
                     case 1:
-                        if (CanShoot(9)) {
+                        if (CanShoot(9))
+                        {
                             action = STRIKE;
                             next = REST;
-                        } else if (IsFacing(this)) {
+                        }
+                        else if (IsFacing(this))
+                        {
                             action = SHOOT_NEAR;
                             next = REST;
-                        } else {
+                        }
+                        else
+                        {
                             action = TURN;
                         }
                         break;
                     case 0:
                     case 2:
                     case 3:
-                        if (D_800CA2E4->func_80063BD0(&collider)) {
-                            if (IsFacing(this)) {
+                        if (D_800CA2E4->func_80063BD0(&collider))
+                        {
+                            if (IsFacing(this))
+                            {
                                 action = SHOOT_NEAR;
                                 next = REST;
-                            } else {
+                            }
+                            else
+                            {
                                 action = TURN;
                             }
-                        } else if (IsFacing(this)) {
+                        }
+                        else if (IsFacing(this))
+                        {
                             action = SHOOT_NEAR;
                             next = REST;
-                        } else {
+                        }
+                        else
+                        {
                             action = GO_BACK;
                         }
                         break;
@@ -205,19 +250,26 @@ s32 Boss::Think(s32 no, Command* cmd) {
                         break;
                     }
                 }
-            } else {
+            }
+            else
+            {
                 action = GO_BACK;
             }
             break;
         case MIDDLE:
-            if (sector != D_800E99B8[place]) {
-                switch (room) {
+            if (sector != D_800E99B8[place])
+            {
+                switch (room)
+                {
                 case 2:
                 case 3:
-                    if (IsFacing(this)) {
+                    if (IsFacing(this))
+                    {
                         action = SHOOT_NEAR;
                         next = REST;
-                    } else {
+                    }
+                    else
+                    {
                         action = TURN;
                     }
                     break;
@@ -225,83 +277,122 @@ s32 Boss::Think(s32 no, Command* cmd) {
                     action = WALK;
                     break;
                 }
-            } else if (!(sight & 0x10) || GetLevel() >= 2) {
-                if (CanShoot(D_800E99D8[place])) {
+            }
+            else if (!(sight & 0x10) || GetLevel() >= 2)
+            {
+                if (CanShoot(D_800E99D8[place]))
+                {
                     next = REST;
                     action = D_800E99D8[place];
                     place++;
                     place %= 16;
-                } else {
+                }
+                else
+                {
                     action = LOOK;
                 }
-            } else {
+            }
+            else
+            {
                 action = LOOK;
             }
             break;
         case FAR:
-            if (sector == D_800E99B8[place]) {
-                if (!(sight & 0x10)) {
-                    if (CanShoot(D_800E99F8[place])) {
+            if (sector == D_800E99B8[place])
+            {
+                if (!(sight & 0x10))
+                {
+                    if (CanShoot(D_800E99F8[place]))
+                    {
                         next = REST;
                         action = D_800E99F8[place];
                         place++;
                         place %= 16;
-                    } else {
+                    }
+                    else
+                    {
                         action = LOOK;
                     }
-                } else {
+                }
+                else
+                {
                     action = LOOK;
                 }
-            } else {
+            }
+            else
+            {
                 action = WALK;
             }
             break;
         case OUTSIDE:
-            if (sector != D_800E99B8[place]) {
+            if (sector != D_800E99B8[place])
+            {
                 action = WALK;
-            } else if (CanShoot(SHOOT_UP)) {
+            }
+            else if (CanShoot(SHOOT_UP))
+            {
                 next = REST;
                 action = SHOOT_UP;
                 place++;
                 place %= 16;
-            } else {
+            }
+            else
+            {
                 action = LOOK;
             }
             break;
         }
         break;
     case ANGRY:
-        switch (dist) {
+        switch (dist)
+        {
         case NEAR:
-            if (sight & 0x50) {
+            if (sight & 0x50)
+            {
                 action = GO_BACK;
-            } else if (unk230 < 201) {
+            }
+            else if (unk230 < 201)
+            {
                 action = STRIKE;
                 next = REST;
-            } else if (room == 1) {
-                if (CanShoot(9)) {
+            }
+            else if (room == 1)
+            {
+                if (CanShoot(9))
+                {
                     action = STRIKE;
                     next = REST;
-                } else if (IsFacing(this)) {
+                }
+                else if (IsFacing(this))
+                {
                     action = SHOOT_NEAR2;
                     next = REST;
-                } else {
+                }
+                else
+                {
                     action = TURN;
                 }
-            } else if (IsFacing(this)) {
+            }
+            else if (IsFacing(this))
+            {
                 action = SHOOT_NEAR2;
                 next = REST;
-            } else {
+            }
+            else
+            {
                 action = TURN;
             }
             break;
         case MIDDLE:
         case FAR:
         case OUTSIDE:
-            if (CanShoot(SHOOT_UP)) {
+            if (CanShoot(SHOOT_UP))
+            {
                 action = SHOOT_UP;
                 next = REST;
-            } else {
+            }
+            else
+            {
                 action = LOOK;
             }
             break;
@@ -327,31 +418,40 @@ s32 Boss::Think(s32 no, Command* cmd) {
         break;
     }
 
-    switch (action) {
+    switch (action)
+    {
     case NONE:
         break;
     case WALK:
-        if (no != 9) {
+        if (no != 9)
+        {
             result = 9;
             goal.time = D_800E99B8[place];
             goal.dir = 0x7FFF;
             SetCommand(1, 0, 0, &goal);
-        } else if (cmd->state == 1) {
+        }
+        else if (cmd->state == 1)
+        {
             func_8005423C(0x30, -1);
             result = 0;
         }
         break;
     case GO_BACK:
-        if (sector == 10) {
+        if (sector == 10)
+        {
             func_8005423C(0x30, -1);
             result = 12;
             SetCommand(0, 0, 0, NULL);
-        } else if (no != 9) {
+        }
+        else if (no != 9)
+        {
             result = 9;
             goal.time = 10;
             goal.dir = 0x7FFF;
             SetCommand(1, 0, 0, &goal);
-        } else if (cmd->state == 1) {
+        }
+        else if (cmd->state == 1)
+        {
             func_8005423C(0x30, -1);
             result = 0;
         }
@@ -361,7 +461,8 @@ s32 Boss::Think(s32 no, Command* cmd) {
         result = 12;
         SetCommand(0, 0, 0, NULL);
         break;
-    case LOOK: {
+    case LOOK:
+    {
         func_8005423C(0x30, -1);
         s32 turn = GetTurn(this);
         result = 12;
@@ -385,17 +486,23 @@ s32 Boss::Think(s32 no, Command* cmd) {
         SetCommand(8, 15, shots, NULL);
         break;
     case SHOOT_NEAR:
-        if (GetLevel() < 2) {
+        if (GetLevel() < 2)
+        {
             SetCommand(8, 15, 1, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(8, 15, 2, NULL);
         }
         result = 13;
         break;
     case SHOOT_NEAR2:
-        if (GetLevel() < 2) {
+        if (GetLevel() < 2)
+        {
             SetCommand(8, 15, 2, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(8, 15, 3, NULL);
         }
         result = 13;
@@ -414,31 +521,39 @@ s32 Boss::Think(s32 no, Command* cmd) {
     return result;
 }
 
-s32 Boss::func_800A4F30(s32 no) {
+s32 Boss::func_800A4F30(s32 no)
+{
     HitInfo* info = &collider.unk30;
     s32 result = no;
     s32 kind;
 
-    if (unk200 == 0) {
+    if (unk200 == 0)
+    {
         unk23A = info->damage;
         unk23C = info->weapon;
         unk23E = info->angle;
-    } else {
+    }
+    else
+    {
         unk23A = 0;
     }
     unk200 -= unk200 > 0;
-    if (unk1B4 >= unk1B0->energy) {
+    if (unk1B4 >= unk1B0->energy)
+    {
         unk1B4 = unk1B0->energy;
         unk1FE = 0;
     }
     kind = func_800547B8();
-    if (kind == -2) {
-        switch (GetWeaponInfo(unk23C)->unk20) {
+    if (kind == -2)
+    {
+        switch (GetWeaponInfo(unk23C)->unk20)
+        {
         case 9:
             unk1B4 = 0;
             break;
         case 7:
-            switch (GetLevel()) {
+            switch (GetLevel())
+            {
             case 0:
                 unk200 = 0;
             case 1:
@@ -447,27 +562,36 @@ s32 Boss::func_800A4F30(s32 no) {
                 unk200 = 10;
                 break;
             }
-            if (unk23A > 0) {
+            if (unk23A > 0)
+            {
                 func_800A7EC0(5);
             }
             break;
         }
     }
-    if (result == 13 || result == 0xD00) {
-        if (unk23E - rot.vy < 0x400) {
+    if (result == 13 || result == 0xD00)
+    {
+        if (unk23E - rot.vy < 0x400)
+        {
             unk200 = -1;
         }
-    } else if (unk200 < 0) {
+    }
+    else if (unk200 < 0)
+    {
         unk200 = 0;
     }
-    if (unk23A > 0) {
+    if (unk23A > 0)
+    {
         func_800A8264(unk23C);
         unk1B4 -= unk23A;
-        if (unk1B4 < 0) {
+        if (unk1B4 < 0)
+        {
             result = 0x300;
             command.unk02 = func_800A493C(info);
             unk200 = -1;
-        } else if (kind > 0) {
+        }
+        else if (kind > 0)
+        {
             result = 0x100;
             command.unk02 = kind;
         }
@@ -476,33 +600,42 @@ s32 Boss::func_800A4F30(s32 no) {
     return result;
 }
 
-s32 Boss::func_800A6B14(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Boss::func_800A6B14(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         unk264 = 0;
     }
-    switch (unk264) {
+    switch (unk264)
+    {
     case 0:
         unk3C = 0;
-        if (cmd->unk02 > 0) {
+        if (cmd->unk02 > 0)
+        {
             func_8005423C(cmd->unk02, -1);
             cmd->state = 0;
             unk200 = -1;
             cmd->unk04 = 1;
-        } else {
+        }
+        else
+        {
             cmd->state = 1;
             no = 1;
-            if (GetLevel() != 0) {
+            if (GetLevel() != 0)
+            {
                 unk200 = unk202;
             }
         }
         unk264++;
         break;
     case 1:
-        if (cmd->unk04 > 0) {
+        if (cmd->unk04 > 0)
+        {
             func_800A7EC0(5);
             cmd->unk04--;
         }
-        if (IsDamageEnd()) {
+        if (IsDamageEnd())
+        {
             cmd->state = 1;
             no = 1;
             unk200 = unk202;
@@ -516,29 +649,35 @@ s32 Boss::func_800A6B14(s32 no, Command* cmd) {
     return no;
 }
 
-inline void SavePos(Vec3* pos) {
+inline void SavePos(Vec3* pos)
+{
     D_800C5640->func_8001CDEC(0x682, pos->x);
     D_800C5640->func_8001CDEC(0x684, pos->y);
     D_800C5640->func_8001CDEC(0x686, pos->z);
 }
 
-s32 Boss::func_800A7314(s32 no, Command* cmd) {
+s32 Boss::func_800A7314(s32 no, Command* cmd)
+{
     DrawGlows();
     UpdateRocks();
-    if (no != unk1EC) {
+    if (no != unk1EC)
+    {
         collider.Disable();
         unk26C = 0;
         D_800CA2E4->func_80063500(param->unk00);
         SavePos(&pos);
         D_800C5640->func_8001CDEC(0x688, collider.GetOwner());
     }
-    switch (unk26C) {
-    case 0: {
+    switch (unk26C)
+    {
+    case 0:
+    {
         func_800566C4(0x1D9, 0);
         func_8005423C(0x50, -1);
         rot.vy = 0x800;
         unk3C = 0;
-        if (unk1E8 != NULL) {
+        if (unk1E8 != NULL)
+        {
             D_800CA2E4->func_80065AD4(unk1E8, 120);
         }
         unk26C = 1;
@@ -549,14 +688,17 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
     }
     case 1:
         func_800A7EC0(1);
-        if (IsDamageEnd()) {
+        if (IsDamageEnd())
+        {
             unk26C = 0xFF;
         }
-        if (D_800E9A90[unk254] - 15 == unk250) {
+        if (D_800E9A90[unk254] - 15 == unk250)
+        {
             glowTime[0] = 1;
             glowTime[1] = 1;
         }
-        if (D_800E9A90[unk254] == unk250) {
+        if (D_800E9A90[unk254] == unk250)
+        {
             unk254++;
             hands[0].Copy((Matrix*)&func_80054530(0, 31, 0));
             new Shot(&hands[0], collider.GetOwner(), &collider, 2, NULL, -1);
@@ -578,11 +720,15 @@ s32 Boss::func_800A7314(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::func_800A770C(s32 no, Command* cmd) {
-    if (no != unk1EC || unk270 == 0) {
-        if (item != -1) {
+s32 Boss::func_800A770C(s32 no, Command* cmd)
+{
+    if (no != unk1EC || unk270 == 0)
+    {
+        if (item != -1)
+        {
             s32 level = 0;
-            switch (GetLevel()) {
+            switch (GetLevel())
+            {
             case 0:
                 level = 1;
                 break;
@@ -596,21 +742,26 @@ s32 Boss::func_800A770C(s32 no, Command* cmd) {
                 level = 8;
                 break;
             }
-            if (itemLevels & level) {
+            if (itemLevels & level)
+            {
                 D_800CA2E4->func_80066038(item & 0xFF, (item >> 8) & 0x7F, &pos, collider.unk1A, 0, 0);
             }
         }
         cmd->state = 0;
         unk270 = 1;
-    } else {
+    }
+    else
+    {
         no = 0x600;
         cmd->state = 1;
     }
     return no;
 }
 
-s32 Boss::ShootUp(s32 no, Command* cmd) {
-    switch (unk294) {
+s32 Boss::ShootUp(s32 no, Command* cmd)
+{
+    switch (unk294)
+    {
     case 0:
         func_8005423C(0x32, -1);
         unk294 = 1;
@@ -618,18 +769,21 @@ s32 Boss::ShootUp(s32 no, Command* cmd) {
         func_800566C4(0x1D7, 0);
         break;
     case 1:
-        if (cmd->unk02 <= 0) {
+        if (cmd->unk02 <= 0)
+        {
             unk294 = 2;
             func_8005423C(0x4A, -1);
         }
-        if (cmd->unk02 == 15) {
+        if (cmd->unk02 == 15)
+        {
             glowTime[0] = 1;
             glowTime[1] = 1;
         }
         cmd->unk02--;
         break;
     case 2:
-        if (func_80056CAC(0) == 1) {
+        if (func_80056CAC(0) == 1)
+        {
             hands[0].Copy((Matrix*)&func_80054530(0, 31, 0));
             new Shot(&hands[0], collider.GetOwner(), &collider, 2, NULL, 25);
             hands[1].Copy((Matrix*)&func_80054530(1, 31, 0));
@@ -638,7 +792,8 @@ s32 Boss::ShootUp(s32 no, Command* cmd) {
             new Effect(GetParent(), 0x25, unk40, 0, collider.GetOwner(), &hands[0]);
             new Effect(GetParent(), 0x25, unk40, 0, collider.GetOwner(), &hands[1]);
         }
-        if (func_80056DB8(1)) {
+        if (func_80056DB8(1))
+        {
             unk294 = 0xFF;
             cmd->state = 1;
         }
@@ -653,26 +808,31 @@ s32 Boss::ShootUp(s32 no, Command* cmd) {
 inline Player* GetPlayer() { return D_800CA2E4->unk260; }
 inline s32 GetPlayerArea() { return D_800CA2E4->unk260->collider.unk1A; }
 
-s32 Boss::ShootBoth(s32 no, Command* cmd) {
+s32 Boss::ShootBoth(s32 no, Command* cmd)
+{
     Vec3 p;
 
-    switch (unk294) {
+    switch (unk294)
+    {
     case 0:
         func_8005423C(0x30, -1);
         unk294 = 1;
     case 1:
-        if (cmd->unk02 <= 0) {
+        if (cmd->unk02 <= 0)
+        {
             unk294 = 2;
             func_8005423C(0x40, -1);
         }
-        if (cmd->unk02 == 15) {
+        if (cmd->unk02 == 15)
+        {
             glowTime[0] = 1;
             glowTime[1] = 1;
         }
         cmd->unk02--;
         break;
     case 2:
-        if (func_80056CAC(0) == 1) {
+        if (func_80056CAC(0) == 1)
+        {
             p = func_80056B2C(0, 31, 0);
             p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[0].SetTrans(Vec3(p));
@@ -686,7 +846,8 @@ s32 Boss::ShootBoth(s32 no, Command* cmd) {
             new Shot(&hands[1], D_800CA2E4->unk260->collider.unk1A, &collider, 0, NULL, -1);
             new Effect(GetParent(), 0x25, unk40, 0, GetPlayerArea(), &hands[0]);
         }
-        if (func_80056DB8(1)) {
+        if (func_80056DB8(1))
+        {
             unk294 = 0xFF;
             cmd->state = 1;
         }
@@ -700,39 +861,51 @@ s32 Boss::ShootBoth(s32 no, Command* cmd) {
 
 inline void AddAngle(SVec* rot, s32 n) { rot->vy += n; }
 
-s32 Boss::ShootFan(s32 no, Command* cmd) {
+s32 Boss::ShootFan(s32 no, Command* cmd)
+{
     Vec3 p;
 
-    switch (unk294) {
+    switch (unk294)
+    {
     case 0:
-        if (pos.x >= 0) {
+        if (pos.x >= 0)
+        {
             AddAngle(&rot, -227);
             hand = 1;
-        } else {
+        }
+        else
+        {
             AddAngle(&rot, 227);
             hand = 0;
         }
         func_8005423C(0x30, -1);
         unk294 = 1;
     case 1:
-        if (cmd->unk02 <= 0) {
+        if (cmd->unk02 <= 0)
+        {
             unk294 = 2;
-            if (hand == 0) {
+            if (hand == 0)
+            {
                 func_8005423C(0x42, -1);
-            } else {
+            }
+            else
+            {
                 func_8005423C(0x43, -1);
             }
         }
-        if (cmd->unk02 == 15) {
+        if (cmd->unk02 == 15)
+        {
             glowTime[hand] = 1;
         }
-        if (cmd->unk02 == 0 && cmd->unk04 >= 2) {
+        if (cmd->unk02 == 0 && cmd->unk04 >= 2)
+        {
             glowTime[hand == 0] = 1;
         }
         cmd->unk02--;
         break;
     case 2:
-        if (func_80056CAC(0) == 1) {
+        if (func_80056CAC(0) == 1)
+        {
             p = func_80056B2C(hand, 31, 0);
             p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[hand].SetTrans(Vec3(p));
@@ -740,17 +913,24 @@ s32 Boss::ShootFan(s32 no, Command* cmd) {
             new Shot(&hands[hand], D_800CA2E4->unk260->collider.unk1A, &collider, 0, NULL, -1);
             new Effect(GetParent(), 0x25, unk40, 0, GetPlayerArea(), &hands[hand]);
             hand = hand == 0;
-            if (pos.x >= 0) {
+            if (pos.x >= 0)
+            {
                 AddAngle(&rot, 91);
-            } else {
+            }
+            else
+            {
                 AddAngle(&rot, -91);
             }
         }
-        if (func_80056DB8(1)) {
-            if (--cmd->unk04 > 0) {
+        if (func_80056DB8(1))
+        {
+            if (--cmd->unk04 > 0)
+            {
                 cmd->unk02 = 0;
                 unk294 = 1;
-            } else {
+            }
+            else
+            {
                 unk294 = 0xFF;
                 cmd->state = 1;
             }
@@ -763,50 +943,65 @@ s32 Boss::ShootFan(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Boss::ShootAt(s32 no, Command* cmd) {
+s32 Boss::ShootAt(s32 no, Command* cmd)
+{
     Vec3 p;
 
-    switch (unk294) {
+    switch (unk294)
+    {
     case 0:
         playerPos = GetPlayerPos();
         playerArea = D_800CA2E4->unk260->collider.unk1A;
-        if (pos.x >= 0) {
+        if (pos.x >= 0)
+        {
             side = 0;
             hand = 0;
-        } else {
+        }
+        else
+        {
             side = 1;
             hand = 1;
         }
         func_8005423C(0x30, -1);
         unk294 = 1;
     case 1:
-        if (cmd->unk02 <= 0) {
+        if (cmd->unk02 <= 0)
+        {
             unk294 = 2;
-            if (hand == 0) {
+            if (hand == 0)
+            {
                 func_8005423C(0x42, -1);
-            } else {
+            }
+            else
+            {
                 func_8005423C(0x43, -1);
             }
         }
-        if (cmd->unk02 == 15) {
+        if (cmd->unk02 == 15)
+        {
             glowTime[hand] = 1;
         }
-        if (cmd->unk02 == 0 && cmd->unk04 >= 2) {
+        if (cmd->unk02 == 0 && cmd->unk04 >= 2)
+        {
             glowTime[hand == 0] = 1;
         }
         cmd->unk02--;
         break;
     case 2:
-        if (func_80056CAC(0) == 1) {
+        if (func_80056CAC(0) == 1)
+        {
             p = func_80056B2C(hand, 31, 0);
             p = AimPoint(&collider.unk30, collider.GetOwner(), p, D_800CA2E4->unk260->collider.unk1A);
             hands[hand].SetTrans(Vec3(p));
             func_80045694(&hands[hand], 0x400, rot.vy, 0);
-            if (GetLevel() < 2) {
+            if (GetLevel() < 2)
+            {
                 goals[hand].x = GetPlayerPos().x + D_800E9A18[side][cmd->unk04 - 1].x;
                 goals[hand].y = GetPlayerPos().y;
                 goals[hand].z = GetPlayerPos().z + D_800E9A18[side][cmd->unk04 - 1].z;
-            } else {
+            }
+            else
+            {
                 goals[hand].x = GetPlayerPos().x;
                 goals[hand].y = GetPlayerPos().y;
                 goals[hand].z = GetPlayerPos().z;
@@ -815,11 +1010,15 @@ s32 Boss::ShootAt(s32 no, Command* cmd) {
             new Effect(GetParent(), 0x25, unk40, 0, playerArea, &hands[hand]);
             hand = hand == 0;
         }
-        if (func_80056DB8(1)) {
-            if (--cmd->unk04 > 0) {
+        if (func_80056DB8(1))
+        {
+            if (--cmd->unk04 > 0)
+            {
                 unk294 = 1;
                 cmd->unk02 = 0;
-            } else {
+            }
+            else
+            {
                 unk294 = 0xFF;
                 cmd->state = 1;
             }
@@ -829,43 +1028,57 @@ s32 Boss::ShootAt(s32 no, Command* cmd) {
     return no;
 }
 
-inline void TurnBy(SVec* rot, s32 angle, s32 speed) {
+inline void TurnBy(SVec* rot, s32 angle, s32 speed)
+{
     s32 y = rot->vy;
 
-    if (angle >= 0) {
-        if (angle > 0) {
+    if (angle >= 0)
+    {
+        if (angle > 0)
+        {
             y += speed;
         }
-    } else {
+    }
+    else
+    {
         y -= speed;
     }
     rot->vy = y;
 }
 
-s32 Boss::Strike(s32 no, Command* cmd) {
-    switch (unk294) {
+s32 Boss::Strike(s32 no, Command* cmd)
+{
+    switch (unk294)
+    {
     case 0:
         func_8005423C(0x33, -1);
         unk294 = 1;
         unk3C = 0;
     case 1:
-        if (cmd->unk02 <= 0) {
+        if (cmd->unk02 <= 0)
+        {
             unk294 = 2;
             func_8005423C(0x34, -1);
         }
-        if (unk230 < 201) {
+        if (unk230 < 201)
+        {
             unk294 = 3;
         }
         cmd->unk02--;
         break;
-    case 2: {
-        if (cmd->unk04 <= 0 || unk230 < 201) {
+    case 2:
+    {
+        if (cmd->unk04 <= 0 || unk230 < 201)
+        {
             unk294 = 3;
         }
         s32 angle = func_800A8598(unk234);
-        if (ABS(angle) < unk1DE * 2) {
+        if (ABS(angle) < unk1DE * 2)
+        {
             AddAngle(&rot, angle);
-        } else {
+        }
+        else
+        {
             TurnBy(&rot, angle, unk1DE * 2);
         }
         cmd->unk04--;
@@ -876,10 +1089,12 @@ s32 Boss::Strike(s32 no, Command* cmd) {
         func_800566C4(0x1D7, 0);
         unk294 = 4;
     case 4:
-        if (func_80056CAC(0) == 1 && unk230 < 201) {
+        if (func_80056CAC(0) == 1 && unk230 < 201)
+        {
             func_800787B8(&D_800CA2E4->unk260->collider.unk30, 32, Vec3(pos), collider.unk1A, -1, 0, 0x100);
         }
-        if (func_80056DB8(1)) {
+        if (func_80056DB8(1))
+        {
             unk294 = 0xFF;
             cmd->state = 1;
         }
@@ -891,41 +1106,52 @@ s32 Boss::Strike(s32 no, Command* cmd) {
     return no;
 }
 
-void Boss::DrawGlows() {
+void Boss::DrawGlows()
+{
     Vec3 p;
 
-    if (glowTime[0] > 0) {
+    if (glowTime[0] > 0)
+    {
         p = func_80056B2C(0, 31, 0);
         glows[0]->Draw(&p, collider.unk1A, glowTime[0] * 300);
-        if (++glowTime[0] >= 15) {
+        if (++glowTime[0] >= 15)
+        {
             glowTime[0] = 0;
         }
     }
-    if (glowTime[1] > 0) {
+    if (glowTime[1] > 0)
+    {
         p = func_80056B2C(1, 31, 0);
         glows[1]->Draw(&p, collider.unk1A, glowTime[1] * 300);
-        if (++glowTime[1] >= 15) {
+        if (++glowTime[1] >= 15)
+        {
             glowTime[1] = 0;
         }
     }
 }
 
-void Boss::UpdateRocks() {
+void Boss::UpdateRocks()
+{
     Vec3 p[9];
     s32 i;
 
-    if (rockTime > 0) {
+    if (rockTime > 0)
+    {
         rockTime++;
     }
-    switch (rockKind) {
+    switch (rockKind)
+    {
     case 0:
-        if (rockTime == 25) {
+        if (rockTime == 25)
+        {
             func_800566C4(0x1D3, 0);
         }
-        if (rockTime >= 30) {
+        if (rockTime >= 30)
+        {
             func_800566C4(0x1D2, 0);
             s32 n = rand() % 9;
-            for (i = 0; i < 4; i++, n++) {
+            for (i = 0; i < 4; i++, n++)
+            {
                 n %= 9;
                 p[i].x = GetPlayerPos().x + D_800E9A48[n + i].x + rand() * 80 / 0x4000 - 80;
                 p[i].y = GetPlayerPos().y;
@@ -934,52 +1160,67 @@ void Boss::UpdateRocks() {
                 p[i + 4].y = GetPlayerPos().y;
                 p[i + 4].z = GetPlayerPos().z + D_800E9A6C[i * 2].z + rand() * 80 / 0x4000 - 80;
             }
-            for (i = 0; i < 4; i++) {
+            for (i = 0; i < 4; i++)
+            {
                 new Rock(&p[i], GetPlayerArea(), rand() & 0xF, Rock::BIG);
                 new Rock(&p[i + 4], GetPlayerArea(), rand() & 0xF, Rock::MISSED);
             }
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 p[i].x = GetPlayerPos().x + D_800E9A6C[n + i].x + rand() * 80 / 0x4000 - 80;
                 p[i].y = GetPlayerPos().y;
                 p[i].z = GetPlayerPos().z + D_800E9A6C[i * 2].z + rand() * 80 / 0x4000 - 80;
-                if (p[i].x >= 0) {
+                if (p[i].x >= 0)
+                {
                     p[i].x += 400;
-                } else {
+                }
+                else
+                {
                     p[i].x -= 400;
                 }
             }
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 new Rock(&p[i], GetPlayer()->collider.unk1A, rand() & 0xF, Rock::LOUD);
             }
             rockTime = 0;
         }
         break;
     case 1:
-        if (rockTime == 25) {
+        if (rockTime == 25)
+        {
             func_800566C4(0x1D3, 0);
         }
-        if (rockTime >= 10) {
+        if (rockTime >= 10)
+        {
             func_800566C4(0x1D2, 0);
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 p[i].x = GetPos()->x + D_800E9A48[i].x + rand() * 20 / 0x4000 - 20;
                 p[i].y = GetPos()->y;
                 p[i].z = GetPos()->z + D_800E9A48[i].z + rand() * 20 / 0x4000 - 20;
             }
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 Vec3* q = &p[i];
                 new Rock(&p[i], collider.GetOwner(), rand() & 0x1E, Rock::SMALL);
             }
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 p[i].x = GetPos()->x + D_800E9A6C[i].x + rand() * 20 / 0x4000 - 20;
                 p[i].y = GetPos()->y;
                 p[i].z = GetPos()->z + D_800E9A6C[i].z + rand() * 20 / 0x4000 - 20;
-                if (p[i].x >= 0) {
+                if (p[i].x >= 0)
+                {
                     p[i].x += 400;
-                } else {
+                }
+                else
+                {
                     p[i].x -= 400;
                 }
             }
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < 9; i++)
+            {
                 new Rock(&p[i], GetPlayer()->collider.unk1A, rand() & 0x1E, Rock::LOUD);
             }
             rockTime = 0;
@@ -988,7 +1229,8 @@ void Boss::UpdateRocks() {
     }
 }
 
-s32 Boss::CanShoot(s32 action) {
+s32 Boss::CanShoot(s32 action)
+{
     s32 result = 0;
     s16 own = func_800A8598(rot.vy);
     s16 player = func_800A8598(playerAngle);
@@ -996,25 +1238,31 @@ s32 Boss::CanShoot(s32 action) {
     WeaponInfo* info;
     s16 turn;
 
-    switch (action) {
+    switch (action)
+    {
     case SHOOT_UP:
     case SHOOT_BOTH:
     case SHOOT_FAN:
     case SHOOT_AT:
         info = &D_800CBE30[31];
-        if (ABS(player) <= 0x400) {
+        if (ABS(player) <= 0x400)
+        {
             turn = func_800A8598(-own);
-        } else {
+        }
+        else
+        {
             turn = func_800A8598(0x800 - own);
         }
-        if (ABS(turn) < info->unk08) {
+        if (ABS(turn) < info->unk08)
+        {
             result = 1;
         }
         break;
     case SHOOT_NEAR:
         info = &D_800CBE30[32];
         turn = unk234;
-        if (ABS(turn) < info->unk08) {
+        if (ABS(turn) < info->unk08)
+        {
             result = 1;
         }
         break;
@@ -1022,23 +1270,28 @@ s32 Boss::CanShoot(s32 action) {
     return result;
 }
 
-inline Boss::~Boss() {
+inline Boss::~Boss()
+{
     delete glows[0];
     delete glows[1];
 }
 
 inline s32 Boss::func_800A455C() { return 0; }
 
-inline s32 Boss::func_800A6F30(s32 no, Command* cmd) {
+inline s32 Boss::func_800A6F30(s32 no, Command* cmd)
+{
     s32 result = no;
 
-    if (result != unk1EC) {
+    if (result != unk1EC)
+    {
         unk294 = 0;
-        if (GetLevel() >= 2) {
+        if (GetLevel() >= 2)
+        {
             unk200 = -1;
         }
     }
-    switch (cmd->no) {
+    switch (cmd->no)
+    {
     case 5:
         result = ShootUp(no, cmd);
         break;
@@ -1061,8 +1314,10 @@ inline s32 Boss::func_800A6F30(s32 no, Command* cmd) {
 inline s32 Boss::func_800A7CF0(s32) {}
 
 /* Sound of a hit */
-inline s32 Boss::func_800A8264(s32 weapon) {
-    switch (weapon) {
+inline s32 Boss::func_800A8264(s32 weapon)
+{
+    switch (weapon)
+    {
     case 0:
     case 1:
     case 2:

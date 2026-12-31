@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_07::Ezako_07(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_07::Ezako_07(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     wait = 0;
     unk2BC = 0;
     shots = 0;
@@ -14,18 +15,25 @@ Ezako_07::Ezako_07(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b)
     unk2A4 = GetWeaponRange(GetWeapon0()) * 3 / 4;
     unk2A8 = GetWeaponRange(GetWeapon0());
     FastParam* fast = func_800A8470(1, 0);
-    if (fast != NULL) {
+    if (fast != NULL)
+    {
         hideTime = fast->time;
-    } else {
+    }
+    else
+    {
         hideTime = 60;
     }
     fast = func_800A8470(1, 1);
-    if (fast != NULL) {
+    if (fast != NULL)
+    {
         flag = fast->time;
-    } else {
+    }
+    else
+    {
         flag = -1;
     }
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2AC = 24;
         unk2AE = 10;

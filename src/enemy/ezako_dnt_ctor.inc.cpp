@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_DNt::Ezako_DNt(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_DNt::Ezako_DNt(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     state = eZDNt_Default;
     wait = 10;
     range0 = GetWeaponRange(GetWeapon0() / 3) * 2;
@@ -13,7 +14,8 @@ Ezako_DNt::Ezako_DNt(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 
     lostTime = 0;
     unk2C0 = 0;
     naviIndex = 0;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2C2 = 5;
         unk2C4 = 3;
@@ -32,16 +34,23 @@ Ezako_DNt::Ezako_DNt(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 
         break;
     }
     words = unk1E8;
-    if (func_800A8470(3, 0) != NULL) {
-        if (func_800A8470(3, 0)->time == 0x7FFF) {
+    if (func_800A8470(3, 0) != NULL)
+    {
+        if (func_800A8470(3, 0)->time == 0x7FFF)
+        {
             isAlone = 1;
-        } else {
+        }
+        else
+        {
             isAlone = 0;
         }
-        if (isAlone == 0) {
+        if (isAlone == 0)
+        {
             func_80056BE8(this->param->unk00, 12, 0);
         }
-    } else {
+    }
+    else
+    {
         isAlone = 1;
     }
 }

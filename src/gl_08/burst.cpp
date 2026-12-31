@@ -1,11 +1,13 @@
-#include "burst.h"
-#include "model_effect.h"
-#include "../gl_29/explosion.h"
+#include "gl_08/burst.h"
+#include "gl_08/model_effect.h"
+#include "gl_29/explosion.h"
 
 extern "C" void func_800932FC(Task* parent, s32 id, u32 color, s32, s32, s32); /* flash */
 
-void Spark::Fade() {
-    switch (step) {
+void Spark::Fade()
+{
+    switch (step)
+    {
     case 0:
         scale = rand() % 3000 + 2000;
         start.x = pos.x + (rand() - 0x3FFF) % 150;
@@ -14,7 +16,8 @@ void Spark::Fade() {
         break;
     case 1:
         alpha -= 10;
-        if (alpha < 0) {
+        if (alpha < 0)
+        {
             alpha = 0;
         }
         pos.x = start.x + (rand() - 0x3FFF) % 20;
@@ -26,8 +29,10 @@ void Spark::Fade() {
 
 void EffectPoint::Blaze() { func_8009B7F4(parent, 8, unk28, &pos, 3, 13, 0); }
 
-void Spark::Grow() {
-    switch (step) {
+void Spark::Grow()
+{
+    switch (step)
+    {
     case 0:
         scale = 1000;
         start = pos;
@@ -42,16 +47,20 @@ void Spark::Grow() {
     }
 }
 
-s32 EffectPoint::BurnWall() {
+s32 EffectPoint::BurnWall()
+{
     Vec3 p;
 
-    if (D_800C5640->func_8001CBD8(flag, 0) == 0) {
+    if (D_800C5640->func_8001CBD8(flag, 0) == 0)
+    {
         step = 0;
         D_800CA2E4->func_80063E08(voice);
         return 0;
     }
-    switch (step) {
-    case 0: {
+    switch (step)
+    {
+    case 0:
+    {
         ShortVec3 places[4] = { { -400, 0, 5200 }, { 400, 0, 5200 }, { -400, 0, 4400 }, { 400, 0, 4400 } };
 
         pos.x = places[no].x;
@@ -64,7 +73,8 @@ s32 EffectPoint::BurnWall() {
         break;
     }
     case 1:
-        if ((D_800CA2E4->frame & 3) == 3) {
+        if ((D_800CA2E4->frame & 3) == 3)
+        {
             p.x = pos.x + (rand() - 0x3FFF) % 30;
             p.y = pos.y + (rand() - 0x3FFF) % 50;
             p.z = pos.z + (rand() - 0x3FFF) % 50;
@@ -75,13 +85,16 @@ s32 EffectPoint::BurnWall() {
     return 0;
 }
 
-s32 EffectPoint::BurnFloor() {
-    if (D_800C5640->func_8001CBD8(flag, 0) == 0) {
+s32 EffectPoint::BurnFloor()
+{
+    if (D_800C5640->func_8001CBD8(flag, 0) == 0)
+    {
         D_800CA2E4->func_80063E08(voice);
         step = 0;
         return 0;
     }
-    switch (step) {
+    switch (step)
+    {
     case 0:
         pos.x = 0;
         pos.y = -1360;
@@ -91,7 +104,8 @@ s32 EffectPoint::BurnFloor() {
         step++;
         break;
     case 1:
-        if ((D_800CA2E4->frame & 7) == 7) {
+        if ((D_800CA2E4->frame & 7) == 7)
+        {
             func_8009B7F4(parent, id, unk28, &pos, 3, 21, 0);
         }
         break;
@@ -99,18 +113,24 @@ s32 EffectPoint::BurnFloor() {
     return 0;
 }
 
-s32 EffectPoint::BurstDoor() {
+s32 EffectPoint::BurstDoor()
+{
     Vec3 p;
     Matrix m;
 
-    if (D_800C5640->func_8001CD64(flag) == 0) {
+    if (D_800C5640->func_8001CD64(flag) == 0)
+    {
         return 0;
     }
-    switch (step) {
+    switch (step)
+    {
     case 0:
-        if (D_800C5640->func_8001CBD8(flag, 0)) {
+        if (D_800C5640->func_8001CBD8(flag, 0))
+        {
             step++;
-        } else if (rand() < 0x1000) {
+        }
+        else if (rand() < 0x1000)
+        {
             p.x = (rand() - 0x3FFF) % 130 - 180;
             p.y = -600;
             p.z = 630;
@@ -119,7 +139,8 @@ s32 EffectPoint::BurstDoor() {
             new ModelEffect(parent, id, &m, 0, 0, 0);
         }
         break;
-    case 1: {
+    case 1:
+    {
 
         pos.x = -60;
         pos.y = -500;
@@ -133,8 +154,10 @@ s32 EffectPoint::BurstDoor() {
         break;
     }
     case 2:
-        for (s32 i = 0; i < 300 - (4 - time) * 6; i++) {
-            if ((u16)rand() < 0x1800) {
+        for (s32 i = 0; i < 300 - (4 - time) * 6; i++)
+        {
+            if ((u16)rand() < 0x1800)
+            {
                 p.x = pos.x + (rand() - 0x3FFF) % 100;
                 p.y = pos.y + (rand() - 0x3FFF) % 100;
                 p.z = pos.z;
@@ -149,13 +172,15 @@ s32 EffectPoint::BurstDoor() {
         p.y = pos.y + (rand() - 0x3FFF) % 100;
         p.z = pos.z;
         func_8009B7F4(parent, id, 0, &p, 3, 17, 0);
-        if (--time == 0) {
+        if (--time == 0)
+        {
             time = 100;
             step++;
         }
         break;
     case 3:
-        if (--time == 0) {
+        if (--time == 0)
+        {
             D_800C5640->func_8001CE18(flag, 2);
             step = 0;
         }

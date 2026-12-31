@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_16/message.h"
 
 const char* D_800E45C8[] = { "Standard military bunk.", "Probably an NCO's room.", NULL };
 const char* D_800E45EC[] = { "He needed a doctor...", NULL };

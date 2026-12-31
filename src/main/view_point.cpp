@@ -1,20 +1,23 @@
 #include "game.h"
-#include "draw_screen.h"
+#include "main/view_point.h"
+#include "main/draw_screen.h"
 #include "gte_ext.h"
-#include "vector.h"
+#include "main/vector.h"
 #include <inline_c.h>
-#include "gte_turn.h"
+#include "main/gte_turn.h"
 
 #define SCRATCH ((Vec3*)0x1F800000)
 
-extern "C" {
+extern "C"
+{
 void func_8004D9D4(ViewPoint* view, Matrix* camera, s32);
 void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z);
 s32 func_8004E0FC(ViewPoint* view, s32 radius);
 s32 func_8004E19C(ViewPoint* view, s32 radius);
 }
 
-inline void SetLens(u32 angle) {
+inline void SetLens(u32 angle)
+{
     angle >>= 1;
     s32 cos = Cos(angle);
     s32 width = D_800C7654->width;
@@ -22,7 +25,8 @@ inline void SetLens(u32 angle) {
     gte_SetGeomScreen((u32)(cos * width) / (sin * 2));
 }
 
-void ViewPoint::func_8004D644(u32 zoom, u32 newDistance, s32 newNear, s32 newFar) {
+void ViewPoint::func_8004D644(u32 zoom, u32 newDistance, s32 newNear, s32 newFar)
+{
     SetLens(zoom);
     distance = newDistance;
     nearZ = newNear;
@@ -51,47 +55,64 @@ void ViewPoint::func_8004D644(u32 zoom, u32 newDistance, s32 newNear, s32 newFar
 }
 
 /* Not matching yet (tools/nonmatching.py) */
-extern "C" {
+extern "C"
+{
 INCLUDE_ASM("../asm/main/nonmatchings/main/view_point", func_8004D644__9ViewPointUiUiii);
 }
 
 /* The coordinates must fit in 16 bits when they are relative to the middle */
 #define LIMIT(min, max, middle)              \
     middle = (max + min) / 2;                \
-    if (min > 0) {                           \
+    if (min > 0)                             \
+    {                                        \
         min = 0;                             \
-        if (max > 0xFFFF) {                  \
+        if (max > 0xFFFF)                    \
+        {                                    \
             max = 0xFFFF;                    \
             middle = 0x7FFF;                 \
         }                                    \
-    } else if (max < 0) {                    \
+    }                                        \
+    else if (max < 0)                        \
+    {                                        \
         max = 0;                             \
-        if (min < -0xFFFF) {                 \
+        if (min < -0xFFFF)                   \
+        {                                    \
             min = -0xFFFF;                   \
             middle = -0x7FFF;                \
         }                                    \
-    } else {                                 \
-        if (middle < -0x8000) {              \
+    }                                        \
+    else                                     \
+    {                                        \
+        if (middle < -0x8000)                \
+        {                                    \
             middle = -0x8000;                \
-        } else if (middle > 0x7FFF) {        \
+        }                                    \
+        else if (middle > 0x7FFF)            \
+        {                                    \
             middle = 0x7FFF;                 \
         }                                    \
-        if (min - middle < -0x8000) {        \
+        if (min - middle < -0x8000)          \
+        {                                    \
             min = middle - 0x8000;           \
         }                                    \
-        if (max - middle > 0x7FFF) {         \
+        if (max - middle > 0x7FFF)           \
+        {                                    \
             max = middle + 0x7FFF;           \
         }                                    \
     }
 
 #define INCLUDE_POINT(value, min, max)       \
-    if (value < min) {                       \
+    if (value < min)                         \
+    {                                        \
         min = value;                         \
-    } else if (value > max) {                \
+    }                                        \
+    else if (value > max)                    \
+    {                                        \
         max = value;                         \
     }
 
-void func_8004D9D4(ViewPoint* view, Matrix* camera, s32) {
+void func_8004D9D4(ViewPoint* view, Matrix* camera, s32)
+{
     Matrix m;
     s32 x;
     s32 y;
@@ -110,11 +131,13 @@ void func_8004D9D4(ViewPoint* view, Matrix* camera, s32) {
     SCRATCH[2].Set(view->left, view->bottom, view->farZ);
     SCRATCH[3].Set(view->right, view->bottom, view->farZ);
     Vec3* p = &SCRATCH[3];
-    do {
+    do
+    {
         func_80030C58(p->x, p->y, p->z, &p->x);
         s32 ground = -m.t[1];
         s32 height = p->y;
-        if (height > ground) {
+        if (height > ground)
+        {
             p->Set(p->x * ground / height, ground, p->z * ground / height);
         }
         INCLUDE_POINT(p->x, minX, maxX);
@@ -142,21 +165,26 @@ void func_8004D9D4(ViewPoint* view, Matrix* camera, s32) {
 }
 
 #define SPLIT(value, high, low)              \
-    if (value < 0) {                         \
+    if (value < 0)                           \
+    {                                        \
         low = -value;                        \
         high = -(low >> 15);                 \
         low = -(low & 0x7FFF);               \
-    } else {                                 \
+    }                                        \
+    else                                     \
+    {                                        \
         high = value >> 15;                  \
         low = value & 0x7FFF;                \
     }
 
 /* Moves the GTE to a place of the world */
-void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z) {
+void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z)
+{
     x -= view->middle.x;
     y -= view->middle.y;
     z -= view->middle.z;
-    if (x < -0x8000 || x > 0x7FFF || y < -0x8000 || y > 0x7FFF || z < -0x8000 || z > 0x7FFF) {
+    if (x < -0x8000 || x > 0x7FFF || y < -0x8000 || y > 0x7FFF || z < -0x8000 || z > 0x7FFF)
+    {
         s32 highX, highY, highZ;
         s32 lowX, lowY, lowZ;
         s32 n;
@@ -180,7 +208,9 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z) {
         z += n;
         gte_getTR(lowX, lowY, n);
         gte_ldtr(x + lowX, y + lowY, z + n);
-    } else {
+    }
+    else
+    {
         gte_ldIR(x, y, z);
         gte_rtirtr();
         gte_SetGteTrans();
@@ -188,23 +218,29 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z) {
 }
 
 /* Sides of the view that a ball crosses */
-s32 func_8004E0FC(ViewPoint* view, s32 radius) {
+s32 func_8004E0FC(ViewPoint* view, s32 radius)
+{
     s32 z, y, x;
     s32 sides;
     SVec* side;
 
     gte_getTRZ0(z);
-    if (z + radius < view->nearZ) {
+    if (z + radius < view->nearZ)
+    {
         sides = 1;
-    } else {
+    }
+    else
+    {
         sides = (z - radius > view->farZ) << 1;
     }
     gte_getTRXY(x, y);
     side = &view->sides[3];
     radius <<= 12;
-    do {
+    do
+    {
         sides <<= 1;
-        if (side->vx * x + side->vy * y + side->vz * z > radius) {
+        if (side->vx * x + side->vy * y + side->vz * z > radius)
+        {
             sides |= 1;
         }
         side--;
@@ -213,17 +249,21 @@ s32 func_8004E0FC(ViewPoint* view, s32 radius) {
 }
 
 /* A ball is on the screen */
-s32 func_8004E19C(ViewPoint* view, s32 radius) {
+s32 func_8004E19C(ViewPoint* view, s32 radius)
+{
     s32 z, y, x;
     SVec* side;
 
     gte_getTRZ0(z);
-    if (z + radius > view->nearZ && z - radius < view->farZ) {
+    if (z + radius > view->nearZ && z - radius < view->farZ)
+    {
         gte_getTRXY(x, y);
         radius <<= 12;
         side = &view->sides[3];
-        while (side->vx * x + side->vy * y + side->vz * z < radius) {
-            if (side <= view->sides) {
+        while (side->vx * x + side->vy * y + side->vz * z < radius)
+        {
+            if (side <= view->sides)
+            {
                 return 1;
             }
             side--;

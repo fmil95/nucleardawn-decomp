@@ -6,20 +6,24 @@
 #include "game.h"
 #include <strings.h>
 
-struct ScreenXY {
+struct ScreenXY
+{
     s16 x;
     s16 y;
 
-    void Set(s32 newX, s32 newY) {
+    void Set(s32 newX, s32 newY)
+    {
         x = newX;
         y = newY;
     }
 };
 
 /* Gouraud shaded polygon */
-class PolyG4 : public POLY_G4 {
+class PolyG4 : public POLY_G4
+{
 public:
-    void Init(u8 newCode, u32 len) {
+    void Init(u8 newCode, u32 len)
+    {
         *(u32*)&tag = (len << 24) | 0xFFFFFF;
         code = newCode;
     }
@@ -35,7 +39,8 @@ public:
     void SetXY1(s32 x, s32 y) { x1 = x; y1 = y; }
     void SetXY2(s32 x, s32 y) { x2 = x; y2 = y; }
     void SetXY3(s32 x, s32 y) { x3 = x; y3 = y; }
-    void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3) {
+    void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3)
+    {
         *(s32*)&x0 = *(s32*)&v0;
         *(s32*)&x1 = *(s32*)&v1;
         *(s32*)&x2 = *(s32*)&v2;
@@ -45,9 +50,11 @@ public:
 };
 
 /* Gouraud shaded polygon with a texture */
-class PolyGT4 : public POLY_GT4 {
+class PolyGT4 : public POLY_GT4
+{
 public:
-    void Init(u8 newCode, u32 len) {
+    void Init(u8 newCode, u32 len)
+    {
         *(u32*)&tag = (len << 24) | 0xFFFFFF;
         code = newCode;
     }
@@ -74,9 +81,11 @@ public:
 };
 
 /* Polygon of one color */
-class PolyF4 : public POLY_F4 {
+class PolyF4 : public POLY_F4
+{
 public:
-    void Init(u8 newCode, u32 len) {
+    void Init(u8 newCode, u32 len)
+    {
         *(u32*)&tag = (len << 24) | 0xFFFFFF;
         code = newCode;
     }
@@ -85,7 +94,8 @@ public:
     P_CODE* GetCode() { return (P_CODE*)&r0; }
     void SetSemiTrans() { GetCode()->code |= 2; }
     void SetColor(s32 r, s32 g, s32 b) { r0 = r; g0 = g; b0 = b; }
-    void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3) {
+    void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3)
+    {
         *(s32*)&x0 = *(s32*)&v0;
         *(s32*)&x1 = *(s32*)&v1;
         *(s32*)&x2 = *(s32*)&v2;

@@ -1,11 +1,18 @@
-#include "system.h"
+#include "main/graphics.h"
+#include "main/system.h"
 
 /* The clearing of a tall area is split in two */
 
-extern "C" void func_8002DA2C(RECT* area, u8 r, u8 g, u8 b) {
-    if (area->h < 0x200) {
+Graphics* D_800C7630 = NULL;
+
+extern "C" void func_8002DA2C(RECT* area, u8 r, u8 g, u8 b)
+{
+    if (area->h < 0x200)
+    {
         ClearImage2(area, r, g, b);
-    } else {
+    }
+    else
+    {
         RECT half = *area;
 
         half.h = area->h / 2;
@@ -15,10 +22,14 @@ extern "C" void func_8002DA2C(RECT* area, u8 r, u8 g, u8 b) {
     }
 }
 
-extern "C" void func_8002DB28(RECT* area, u8 r, u8 g, u8 b) {
-    if (area->h < 0x200) {
+extern "C" void func_8002DB28(RECT* area, u8 r, u8 g, u8 b)
+{
+    if (area->h < 0x200)
+    {
         ClearImage(area, r, g, b);
-    } else {
+    }
+    else
+    {
         RECT half = *area;
 
         half.h = area->h / 2;
@@ -28,7 +39,8 @@ extern "C" void func_8002DB28(RECT* area, u8 r, u8 g, u8 b) {
     }
 }
 
-inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h) {
+inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h)
+{
     area->x = x;
     area->y = y;
     area->w = w;
@@ -37,7 +49,8 @@ inline void SetRect(RECT* area, s32 x, s32 y, s32 w, s32 h) {
 
 Graphics::~Graphics() {}
 
-Graphics::Graphics() {
+Graphics::Graphics()
+{
     RECT area;
 
     D_800C7630 = this;

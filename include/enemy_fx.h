@@ -5,12 +5,8 @@
 
 #include "game.h"
 
-extern "C" {
-s16 func_800787B8(HitInfo* target, s32 weapon, Vec3 pos, s32 area, s32, s32, s32);
-Vec3 func_80078B7C(HitInfo* hit, s32 area, Vec3 pos, s32 owner);
-}
-
-inline void FireAt(HitInfo* target, s32 weapon, const Vec3& pos, s32 area, s32 b, s32 miss) {
+inline void FireAt(HitInfo* target, s32 weapon, const Vec3& pos, s32 area, s32 b, s32 miss)
+{
     func_800787B8(target, weapon, pos, area, b, miss, 0x100);
 }
 

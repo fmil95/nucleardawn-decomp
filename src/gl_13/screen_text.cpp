@@ -1,4 +1,4 @@
-#include "screen_text.h"
+#include "gl_13/screen_text.h"
 
 const char* D_800E3810[] = { "These must be photos of", "the ambassador's family.", "They seem to be in ", "Moscow's \"Red Square\". ", NULL };
 const char* D_800E3854[] = { "The number 5...?", "Whatever does this mean?", NULL };

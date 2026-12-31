@@ -1,6 +1,7 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_Dog::Ezako_Dog(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_Dog::Ezako_Dog(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     ((EnemyModel*)unk184)->offset.Set(0, 0, -70);
     state = eZDog_Default;
     wait = 10;

@@ -1,4 +1,4 @@
-#include "enemies.h"
+#include "gl_10/enemy.h"
 
 s16 D_800DE188[] = { 0x7FFF, 23, 14, 0x7FFF, 23, 2, 14, 2, 0x7FFF, 0x7FFF };
 s16 D_800DE19C[] = { 29, 28, 0x7FFF, 29, 7, 0x7FFF, 29, 2, 7, 2, 0x7FFF, 0x7FFF };
@@ -57,9 +57,11 @@ BoneBox D_800DE38C[2] = {
     { 0x201, -12, -56, 72 },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
+s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b)
+{
     EnemyInfo* info = &D_800DE1EC[param->no];
     EnemyHead head;
     EnemyWork** work;
@@ -68,7 +70,8 @@ s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
     param->stat = head.stat;
     work = func_80058D04(param);
     (*work)->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 1:
         new Ezako_A(&info->unk10, work, param, a, b);
         break;
@@ -78,7 +81,8 @@ s32 func_800D8BCC(EnemyParam* param, s32 a, s32 b) {
     case 5:
         new Ezako_D(&info->unk10, work, param, a, b);
         break;
-    case 23: {
+    case 23:
+    {
         Enemy* enemy = new Ezako_D(&info->unk10, work, param, a, b);
         enemy->func_80058AF4(&D_800DE38C[0]);
         enemy->func_80058AF4(&D_800DE38C[1]);

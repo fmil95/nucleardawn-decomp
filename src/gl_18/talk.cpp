@@ -1,4 +1,4 @@
-#include "talk.h"
+#include "gl_18/talk.h"
 
 const char* D_800E6574[] = { "Align the freight train", "with Car 4.", NULL };
 const char* D_800E65A8[] = { "They are aligned now.", "You can escape.", NULL };

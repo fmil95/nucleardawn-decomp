@@ -53,7 +53,8 @@ for _n, _file in (("gl_04", "message"), ("gl_04", "place"), ("gl_28", "text"),
                  ("gl_12", "timer_text"), ("gl_12", "message"), ("gl_12", "place")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings"]
 # The same, but linked among the read-only data
-for _n, _file in (("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
+for _n, _file in (("main", "card_messages"), ("main", "place_messages"),
+                 ("gl_05", "talk"), ("gl_05", "message"), ("gl_05", "place"),
                  ("gl_13", "talk"), ("gl_13", "screen_text"), ("gl_13", "message"), ("gl_13", "place"),
                  ("gl_07", "talk"), ("gl_07", "screen_text"), ("gl_07", "message"), ("gl_07", "place"),
                  ("gl_19", "talk"), ("gl_19", "message"), ("gl_19", "place"),
@@ -202,7 +203,7 @@ rule configure
             # INCLUDE_ASM pulls in .s files that the C preprocessor never sees
             inc = sorted(str(p.relative_to(ROOT)) for d in ("nonmatchings", "matchings")
                          for p in (ROOT / "asm" / t.name / d / rel).glob("*.s"))
-            w(f"build {obj}: cc {src} | tools/cc.sh tools/dmpsx.py tools/nonmatching.py tools/order.py config/inline_order.txt tools/vtables.py tools/maspsx/maspsx.py {MACROS} {' '.join(inc)}\n"
+            w(f"build {obj}: cc {src} | tools/cc.sh tools/dmpsx.py tools/nonmatching.py tools/order.py config/inline_order.txt tools/vtables.py tools/commons.py tools/maspsx/maspsx.py {MACROS} {' '.join(inc)}\n"
               f"  gccdir = tools/gcc-{t.gcc}\n  aspsx = {t.aspsx}\n  g = {t.g}\n"
               f"  cflags = {' '.join(t.cflags + (t.cxxflags if src.endswith('.cpp') else []) + t.file_cflags.get(str(rel), []))}\n"
               + ("  maspsx_flags = --expand-div\n" if str(rel) in t.expand_div else "")

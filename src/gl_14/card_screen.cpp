@@ -1,6 +1,7 @@
-#include "card_screen.h"
+#include "gl_14/card_screen.h"
 
-struct Point {
+struct Point
+{
     s16 x;
     s16 y;
     s16 z;
@@ -10,41 +11,54 @@ Point D_800E8F38 = { 40, -19, 1460 };
 Point D_800E8F40 = { 1024, 0, 0 };
 s8 D_800E8F46 = 0; /* the card is visible */
 
-void CardScreen::Step() {
+void CardScreen::Step()
+{
     s32 oldState = state;
 
-    switch (state) {
+    switch (state)
+    {
     case 0:
         func_800BE364(15);
         picture->func_800BE764(pictureAddr);
-        if (type == 0) {
+        if (type == 0)
+        {
             D_800E8F46 = 1;
-        } else {
+        }
+        else
+        {
             D_800E8F46 = 0;
         }
         state++;
         /* fallthrough */
-    case 1: {
+    case 1:
+    {
         s16 brightness = 255 - count * 16;
-        if (brightness < 0) {
+        if (brightness < 0)
+        {
             brightness = 0;
         }
         func_800BE164(brightness);
-        if (count >= 16) {
+        if (count >= 16)
+        {
             state++;
         }
         break;
     }
     case 2:
-        if (type == 0) {
+        if (type == 0)
+        {
             state = 100;
-        } else if (type == 1) {
+        }
+        else if (type == 1)
+        {
             MessageBox* box = messageBox;
             text = D_800E7E58;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
             result = 0;
             state = 200;
-        } else {
+        }
+        else
+        {
             MessageBox* box = messageBox;
             text = D_800E7E28;
             box->func_800BEC2C(-128, 64, 2, 14, text, 0);
@@ -53,16 +67,20 @@ void CardScreen::Step() {
         }
         break;
     case 100:
-        if (cardPos.x >= -10) {
+        if (cardPos.x >= -10)
+        {
             cardPos.x -= 2;
-        } else {
+        }
+        else
+        {
             cardPos.z += 15;
             D_800C8000->func_80035C20(349);
             state++;
         }
         break;
     case 101:
-        if (count >= 15) {
+        if (count >= 15)
+        {
             D_800C8000->func_80035D24(347, (Voice*)D_800C8000->func_80036E4C(0));
             MessageBox* box = messageBox;
             text = D_800E7E94;
@@ -72,27 +90,34 @@ void CardScreen::Step() {
         }
         break;
     case 200:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 500;
-        } else if (count > 90) {
+        }
+        else if (count > 90)
+        {
             messageBox->func_800BF9D4();
             state = 500;
         }
         break;
     case 210:
-        if (messageBox->answer != -1) {
+        if (messageBox->answer != -1)
+        {
             messageBox->func_800BF9D4();
             state = 500;
         }
         break;
-    case 500: {
+    case 500:
+    {
         s16 brightness = count * 16;
-        if (brightness >= 256) {
+        if (brightness >= 256)
+        {
             brightness = 255;
         }
         func_800BE164(brightness);
-        if (count >= 17) {
+        if (count >= 17)
+        {
             picture->data = 0;
             SetScreenResult(this, result);
             state++;
@@ -102,13 +127,16 @@ void CardScreen::Step() {
     }
     DrawCard(&cardPos, D_800E8F46);
     count++;
-    if (state != oldState) {
+    if (state != oldState)
+    {
         count = 0;
     }
 }
 
-void CardScreen::DrawCard(Vec3* pos, s8 visible) {
-    if (visible) {
+void CardScreen::DrawCard(Vec3* pos, s8 visible)
+{
+    if (visible)
+    {
         Resource model;
         Matrix base;
         base.Identity();
@@ -127,10 +155,12 @@ void CardScreen::DrawCard(Vec3* pos, s8 visible) {
     }
 }
 
-CardScreen::~CardScreen() {
+CardScreen::~CardScreen()
+{
 }
 
-CardScreen::CardScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr) {
+CardScreen::CardScreen(s32 type, s32* resultPtr) : EventScreen(type, resultPtr)
+{
     this->type = type;
     this->resultPtr = resultPtr;
     cardPos.x = D_800E8F38.x;

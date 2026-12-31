@@ -1,20 +1,24 @@
 #pragma implementation "game_menu.h"
-#include "game_menu.h"
-#include "button_hint.h"
-#include "draw_screen.h"
-#include "file_loader.h"
+#include "main/game_menu.h"
+#include "main/button_hint.h"
+#include "main/draw_screen.h"
+#include "main/file_loader.h"
 #include <inline_c.h>
-#include "flag_table.h"
-#include "map_input.h"
-#include "map_view.h"
-#include "sound.h"
-#include "stage_map.h"
-#include "status_panel.h"
-#include "../gl_00/contact_screen.h"
-#include "../gl_00/file_screen.h"
-#include "../gl_00/item_screen.h"
+#include "main/flag_table.h"
+#include "main/map_input.h"
+#include "main/map_view.h"
+#include "main/sound_player.h"
+#include "main/stage_map.h"
+#include "main/status_panel.h"
+#include "gl_00/contact_screen.h"
+#include "gl_00/file_screen.h"
+#include "gl_00/item_screen.h"
+#include "gl_00/print_camera.h"
 
-MenuWork::MenuWork(Task* newScreen) : ot(D_800C7654->priority - 2, 16, 62, 30, 62) {
+MenuWork* D_800CDEA0 = NULL;
+
+MenuWork::MenuWork(Task* newScreen) : ot(D_800C7654->priority - 2, 16, 62, 30, 62)
+{
     ot.func_80046990(0x800, 0x800F7000);
     page = D_800C5640->func_8001CD64(0x39);
     unk82 = 0;
@@ -44,34 +48,41 @@ MenuWork::MenuWork(Task* newScreen) : ot(D_800C7654->priority - 2, 16, 62, 30, 6
     unk96 = 0;
     unk97 = 0;
     unk98 = -1;
-    for (s16 i = 0; i < 5; i++) {
+    for (s16 i = 0; i < 5; i++)
+    {
         icons[i] = NULL;
     }
 }
 
-struct SVec3 {
+struct SVec3
+{
     s16 x, y, z;
-    void Set(s16 nx, s16 ny, s16 nz) {
+    void Set(s16 nx, s16 ny, s16 nz)
+    {
         x = nx;
         y = ny;
         z = nz;
     }
 };
 
-struct Colors {
+struct Colors
+{
     SVec3 rows[3];
 };
 
-GameMenu::GameMenu() : Screen(1) {
+GameMenu::GameMenu() : Screen(1)
+{
     void* data;
     u32* pictures;
 
     unk30 = 0;
     data = (void*)D_800C74D8->func_8003B5A4(1, 1);
     pictures = (u32*)D_800C74D8->func_8003B3C8(2, 1, 0x800EB000);
-    while (D_800C74D8->func_8003B760(1) != 7) {
+    while (D_800C74D8->func_8003B760(1) != 7)
+    {
     }
-    while (D_800C74D8->func_8003B760(2) != 7) {
+    while (D_800C74D8->func_8003B760(2) != 7)
+    {
     }
     textures = D_800C765C->func_8002F1A4(data, pictures);
     DrawSync(0);
@@ -87,7 +98,8 @@ GameMenu::GameMenu() : Screen(1) {
     item = 0;
     time = D_800C5640->func_8001CD04(0x20) * 2;
     D_800CDEA0 = new MenuWork(this);
-    if (D_800CDEA0 == NULL) {
+    if (D_800CDEA0 == NULL)
+    {
         func_8008D34C(0x200, "ALOCATE ERROR! MENU_UNION_DATA!\n");
     }
     D_800CDEA0->unk8C = 0;
@@ -97,23 +109,28 @@ GameMenu::GameMenu() : Screen(1) {
 
     s32 mode = 0;
 
-    if (D_800CDEA0->page == 5 || D_800CDEA0->page == 6 || D_800CDEA0->page == 1 || D_800CDEA0->page == 3 || D_800CDEA0->page == 4) {
+    if (D_800CDEA0->page == 5 || D_800CDEA0->page == 6 || D_800CDEA0->page == 1 || D_800CDEA0->page == 3 || D_800CDEA0->page == 4)
+    {
         mode = 1;
     }
     D_800CDEA0->map = map = new MapView(D_800C7654->priority - 1, mode);
     D_800CDEA0->state = new StatusPanel(this, 2, 0x32, 0);
     D_800C5640->func_8001CE18(0x856, 2);
 
-    for (s16 i = 0; i < ICONS; i++) {
+    for (s16 i = 0; i < ICONS; i++)
+    {
         icons[i] = NULL;
     }
-    if (D_800CDEA0->page == 5) {
+    if (D_800CDEA0->page == 5)
+    {
         icons[0] = new Icon(this, 10, 0x20000048, 4);
         icons[1] = new Icon(this, 10, 0x20000047, 5);
         icons[2] = new Icon(this, 10, 0x20000046, 6);
         icons[1]->SetClut(1);
         icons[2]->SetClut(1);
-    } else {
+    }
+    else
+    {
         icons[0] = new Icon(this, 10, 0x20000042, 4);
         icons[1] = new Icon(this, 10, 0x20000043, 5);
         icons[2] = new Icon(this, 10, 0x20000044, 6);
@@ -124,26 +141,32 @@ GameMenu::GameMenu() : Screen(1) {
         icons[3]->SetClut(1);
         icons[4]->SetClut(1);
     }
-    for (s16 j = 0; j < ICONS; j++) {
+    for (s16 j = 0; j < ICONS; j++)
+    {
         D_800CDEA0->icons[j] = icons[j];
     }
     D_800C8000->func_80035C20(7);
 }
 
-GameMenu::~GameMenu() {
-    if (D_800CDEA0->state != NULL) {
+GameMenu::~GameMenu()
+{
+    if (D_800CDEA0->state != NULL)
+    {
         delete D_800CDEA0->state;
         D_800CDEA0->state = NULL;
     }
 
     s32 count = 5;
 
-    if (D_800C5640->func_8001CD64(0x39) == count) {
+    if (D_800C5640->func_8001CD64(0x39) == count)
+    {
         count = 3;
     }
 
-    for (s32 i = 0; i < count; i++) {
-        if (icons[i] != NULL) {
+    for (s32 i = 0; i < count; i++)
+    {
+        if (icons[i] != NULL)
+        {
             icons[i] = NULL;
         }
     }
@@ -153,9 +176,12 @@ GameMenu::~GameMenu() {
     D_800C74D8->func_8003B848(1);
 }
 
-s32 GameMenu::Update() {
-    if (D_800CDEA0->unk80 == 0) {
-        switch (D_800CDEA0->page) {
+s32 GameMenu::Update()
+{
+    if (D_800CDEA0->unk80 == 0)
+    {
+        switch (D_800CDEA0->page)
+        {
         case 0:
             D_800CDEA0->unk98 = 6;
             new MapInput(this);
@@ -193,7 +219,8 @@ s32 GameMenu::Update() {
     D_800CDEA0->unk68++;
     func_8008D2E4();
     time++;
-    if (time > MAX_TIME) {
+    if (time > MAX_TIME)
+    {
         time = MAX_TIME;
     }
     func_80040630(D_800CDEA0->unk98, &D_800CDEA0->ot, 10);
@@ -201,45 +228,60 @@ s32 GameMenu::Update() {
     return D_800CDEA0->page == 8 ? 2 : 0;
 }
 
-void GameMenu::func_8008D208(s16 isVisible) {
+void GameMenu::func_8008D208(s16 isVisible)
+{
     s16 i = 0;
     s32 count = ICONS;
 
-    while (1) {
-        if (i >= count) {
+    while (1)
+    {
+        if (i >= count)
+        {
             break;
         }
-        if (isVisible) {
+        if (isVisible)
+        {
             icons[i]->isVisible = 1;
-        } else {
+        }
+        else
+        {
             icons[i]->isVisible = 0;
         }
         i++;
     }
 }
 
-void GameMenu::func_8008D268(s16 isVisible) {
+void GameMenu::func_8008D268(s16 isVisible)
+{
     s16 count = 5;
-    if (D_800CDEA0->page != 5) {
+    if (D_800CDEA0->page != 5)
+    {
         count = 3;
     }
     s16 i = 0;
 
-    while (1) {
-        if (i >= count) {
+    while (1)
+    {
+        if (i >= count)
+        {
             break;
         }
-        if (isVisible) {
+        if (isVisible)
+        {
             icons[i]->isVisible = 1;
-        } else {
+        }
+        else
+        {
             icons[i]->isVisible = 0;
         }
         i++;
     }
 }
 
-void GameMenu::func_8008D2E4() {
-    if (D_800CDEA0->unk82 != item) {
+void GameMenu::func_8008D2E4()
+{
+    if (D_800CDEA0->unk82 != item)
+    {
         icons[D_800CDEA0->unk82]->SetClut(0);
         icons[item]->SetClut(1);
         item = D_800CDEA0->unk82;

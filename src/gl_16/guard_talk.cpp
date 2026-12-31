@@ -1,4 +1,4 @@
-#include "guard_talk.h"
+#include "gl_16/guard_talk.h"
 char D_800E4130[] = "Don't shoot! Listen!";
 char D_800E4148[] = "Reinforcements will be";
 char D_800E4160[] = "here any minute. You'd";

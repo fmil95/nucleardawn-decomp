@@ -1,4 +1,4 @@
-#include "place.h"
+#include "gl_15/place.h"
 
 const char* D_800E90E0[] = { "Car 12, 1F", "Front deck", NULL };
 const char* D_800E9108[] = { "Car 12, 1F", "Front stairs", NULL };

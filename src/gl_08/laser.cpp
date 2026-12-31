@@ -1,4 +1,4 @@
-#include "laser.h"
+#include "gl_08/laser.h"
 #include "gte_ext.h"
 #include <inline_c.h>
 #include <stdlib.h>
@@ -127,25 +127,30 @@ inline s32 Pack(s32 x, s32 y) { return (x & 0xFFFF) | y << 16; }
 
 inline void Turn(Vec3* v, Matrix33* m) { func_80070270((VECTOR*)v, (MATRIX*)m, (VECTOR*)v); }
 
-inline s32 IsViewLost(const s32& view) {
+inline s32 IsViewLost(const s32& view)
+{
     return (D_800CA2E4->unk74 != 0 || view == -1) && D_800CA2E4->func_80067B58() == 0;
 }
 
 inline s32 Tan(s32 angle) { return (Sin(angle) << 12) / Cos(angle); }
 
 template <class T>
-inline void AddPrim(OrderTable* table, T* prim, s32 z, s32 offset) {
+inline void AddPrim(OrderTable* table, T* prim, s32 z, s32 offset)
+{
     s32 pri = table->func_80046ACC(z);
 
-    if (pri >= 0) {
+    if (pri >= 0)
+    {
         pri += offset;
-        if (pri >= 0 && pri < table->unk24) {
+        if (pri >= 0 && pri < table->unk24)
+        {
             prim->Add(table->GetTag(pri));
         }
     }
 }
 
-void Laser::DrawBeam() {
+void Laser::DrawBeam()
+{
     Matrix m;
     PrimXY xy[4];
     SVec angles;
@@ -158,14 +163,16 @@ void Laser::DrawBeam() {
     s32 i;
     s32 j;
 
-    if (IsViewLost(view)) {
+    if (IsViewLost(view))
+    {
         view = 0;
     }
     func_80045694(&m, 0, 0, 0);
     m.SetTrans(&pos);
     offset = D_800CA2E4->func_80059BC0(0, view, &m, 0, 0, 1);
     isOpen = 1;
-    if (D_800E7D48[index].isSide) {
+    if (D_800E7D48[index].isSide)
+    {
         s32 x = -1600;
 
         corners[0].x = 0;
@@ -173,7 +180,8 @@ void Laser::DrawBeam() {
         corners[1].x = 0;
         corners[1].y = 0;
         i = 0;
-        while (i < 60) {
+        while (i < 60)
+        {
             corners[2].Set(x, 0);
             corners[3].Set(x, 0);
             LoadVertex2(Pack(corners[3].x, corners[3].y), 0);
@@ -184,30 +192,44 @@ void Laser::DrawBeam() {
             LoadVertex2(Pack(corners[2].x, corners[2].y), 0);
             gte_rtpt();
             gte_stflg(&flag);
-            if (flag < 0) {
+            if (flag < 0)
+            {
                 x += 25;
-            } else {
+            }
+            else
+            {
                 gte_stsxy3c(&xy[0]);
-                for (j = 0; j < 4; j += 2) {
-                    if (xy[j].x > 400) {
+                for (j = 0; j < 4; j += 2)
+                {
+                    if (xy[j].x > 400)
+                    {
                         break;
                     }
-                    if (xy[j].x < -400) {
+                    if (xy[j].x < -400)
+                    {
                         break;
                     }
-                    if (xy[j].y > 300) {
+                    if (xy[j].y > 300)
+                    {
                         break;
                     }
-                    if (xy[j].y < -300) {
+                    if (xy[j].y < -300)
+                    {
                         break;
                     }
                 }
-                if (j < 4) {
+                if (j < 4)
+                {
                     x += 25;
-                } else {
-                    if (xy[0].x > -160 && xy[0].x < 160) {
+                }
+                else
+                {
+                    if (xy[0].x > -160 && xy[0].x < 160)
+                    {
                         isOpen = 0;
-                    } else if (xy[1].x > -160 && xy[1].x < 160) {
+                    }
+                    else if (xy[1].x > -160 && xy[1].x < 160)
+                    {
                         isOpen = 0;
                     }
                     break;
@@ -215,13 +237,15 @@ void Laser::DrawBeam() {
             }
             i++;
         }
-        if (isOpen) {
+        if (isOpen)
+        {
             pos.x = -800;
             m.SetTrans(&pos);
             offset = D_800CA2E4->func_80059BC0(0, view, &m, 0, 0, 1);
             x = 1600;
             i = 0;
-            while (i < 60) {
+            while (i < 60)
+            {
                 corners[2].Set(x, 0);
                 corners[3].Set(x, 0);
                 LoadVertex2(Pack(corners[3].x, corners[3].y), 0);
@@ -232,27 +256,34 @@ void Laser::DrawBeam() {
                 LoadVertex2(Pack(corners[2].x, corners[2].y), 0);
                 gte_rtpt();
                 gte_stflg(&flag);
-                if (flag < 0) {
+                if (flag < 0)
+                {
                     x -= 25;
                     i++;
                     continue;
                 }
                 gte_stsxy3c(&xy[0]);
-                for (j = 0; j < 4; j += 2) {
-                    if (xy[j].x > 400) {
+                for (j = 0; j < 4; j += 2)
+                {
+                    if (xy[j].x > 400)
+                    {
                         break;
                     }
-                    if (xy[j].x < -400) {
+                    if (xy[j].x < -400)
+                    {
                         break;
                     }
-                    if (xy[j].y > 300) {
+                    if (xy[j].y > 300)
+                    {
                         break;
                     }
-                    if (xy[j].y < -300) {
+                    if (xy[j].y < -300)
+                    {
                         break;
                     }
                 }
-                if (j >= 4) {
+                if (j >= 4)
+                {
                     break;
                 }
                 x -= 25;
@@ -261,27 +292,37 @@ void Laser::DrawBeam() {
         }
         GetCameraAngles(&angles);
         angles.vy &= 0xFFF;
-        if ((angles.vy > 0x300 && angles.vy < 0x500) || (angles.vy > 0xB00 && angles.vy < 0xD00)) {
+        if ((angles.vy > 0x300 && angles.vy < 0x500) || (angles.vy > 0xB00 && angles.vy < 0xD00))
+        {
             gte_avsz3();
-        } else {
+        }
+        else
+        {
             s16 tan;
             s16 end;
             s32 xy;
 
-            if ((s16)Cos(angles.vy) == 0) {
+            if ((s16)Cos(angles.vy) == 0)
+            {
                 tan = angles.vy < 0x800 ? 0x1000 : -0x1000;
-            } else {
+            }
+            else
+            {
                 s32 value = Tan(angles.vy);
                 tan = (angles.vy & 0xFFF) > 0x800 ? -value : value;
             }
 
-            if (abs(tan) > 0x800) {
+            if (abs(tan) > 0x800)
+            {
                 tan >>= 1;
             }
             end = (pos.z - D_800CC5FC->pos.z) * tan >> 12;
-            if (end < -800) {
+            if (end < -800)
+            {
                 end = -800;
-            } else if (end > 800) {
+            }
+            else if (end > 800)
+            {
                 end = 800;
             }
             end -= pos.x;
@@ -292,7 +333,9 @@ void Laser::DrawBeam() {
             gte_rtpt();
             gte_avsz3();
         }
-    } else {
+    }
+    else
+    {
         s32 y = 1360;
 
         corners[0].x = 0;
@@ -300,7 +343,8 @@ void Laser::DrawBeam() {
         corners[1].x = 0;
         corners[1].y = 0;
         i = 0;
-        while (i < 60) {
+        while (i < 60)
+        {
             corners[2].Set(0, y);
             corners[3].Set(0, y);
             LoadVertex2(Pack(corners[3].x, corners[3].y), 0);
@@ -311,30 +355,44 @@ void Laser::DrawBeam() {
             LoadVertex2(Pack(corners[2].x, corners[2].y), 0);
             gte_rtpt();
             gte_stflg(&flag);
-            if (flag < 0) {
+            if (flag < 0)
+            {
                 y -= 22;
-            } else {
+            }
+            else
+            {
                 gte_stsxy3c(&xy[0]);
-                for (j = 0; j < 4; j += 2) {
-                    if (xy[j].x > 400) {
+                for (j = 0; j < 4; j += 2)
+                {
+                    if (xy[j].x > 400)
+                    {
                         break;
                     }
-                    if (xy[j].x < -400) {
+                    if (xy[j].x < -400)
+                    {
                         break;
                     }
-                    if (xy[j].y > 300) {
+                    if (xy[j].y > 300)
+                    {
                         break;
                     }
-                    if (xy[j].y < -300) {
+                    if (xy[j].y < -300)
+                    {
                         break;
                     }
                 }
-                if (j < 4) {
+                if (j < 4)
+                {
                     y -= 22;
-                } else {
-                    if (xy[0].y > -120 && xy[0].y < 120) {
+                }
+                else
+                {
+                    if (xy[0].y > -120 && xy[0].y < 120)
+                    {
                         isOpen = 0;
-                    } else if (xy[1].y > -120 && xy[1].y < 120) {
+                    }
+                    else if (xy[1].y > -120 && xy[1].y < 120)
+                    {
                         isOpen = 0;
                     }
                     break;
@@ -342,13 +400,15 @@ void Laser::DrawBeam() {
             }
             i++;
         }
-        if (isOpen) {
+        if (isOpen)
+        {
             pos.y = 0;
             m.SetTrans(&pos);
             offset = D_800CA2E4->func_80059BC0(0, view, &m, 0, 0, 1);
             y = -1360;
             i = 0;
-            while (i < 60) {
+            while (i < 60)
+            {
                 corners[2].Set(0, y);
                 corners[3].Set(0, y);
                 LoadVertex2(Pack(corners[3].x, corners[3].y), 0);
@@ -359,27 +419,34 @@ void Laser::DrawBeam() {
                 LoadVertex2(Pack(corners[2].x, corners[2].y), 0);
                 gte_rtpt();
                 gte_stflg(&flag);
-                if (flag < 0) {
+                if (flag < 0)
+                {
                     y += 22;
                     i++;
                     continue;
                 }
                 gte_stsxy3c(&xy[0]);
-                for (j = 0; j < 4; j += 2) {
-                    if (xy[j].x > 400) {
+                for (j = 0; j < 4; j += 2)
+                {
+                    if (xy[j].x > 400)
+                    {
                         break;
                     }
-                    if (xy[j].x < -400) {
+                    if (xy[j].x < -400)
+                    {
                         break;
                     }
-                    if (xy[j].y > 300) {
+                    if (xy[j].y > 300)
+                    {
                         break;
                     }
-                    if (xy[j].y < -300) {
+                    if (xy[j].y < -300)
+                    {
                         break;
                     }
                 }
-                if (j >= 4) {
+                if (j >= 4)
+                {
                     break;
                 }
                 y += 22;
@@ -408,51 +475,64 @@ void Laser::DrawBeam() {
     AddPrim(GetPrimTable(), &modes[GetPrimTable()->buffer & 1], z << 2, offset);
 }
 
-Laser::Laser(Task* parent, s32 id, u8* found) : Task(parent, id, 2) {
+Laser::Laser(Task* parent, s32 id, u8* found) : Task(parent, id, 2)
+{
     this->found = found;
     polys[0].SetSemiTrans();
     polys[0].SetRGB(8, 128, 8);
     polys[1] = polys[0];
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         setDrawTPage(&modes[i], 0, 1, getTPage(0, 1, 512, 0));
     }
     view = -1;
-    if (D_800CA2E4->func_80067B58() == 0) {
+    if (D_800CA2E4->func_80067B58() == 0)
+    {
         view = 0;
     }
     index = -1;
     wait = 0;
 }
 
-void Laser::Check() {
+void Laser::Check()
+{
     Vec3 player = D_800CA2E4->unk260->pos;
 
-    if (D_800E7D48[index].isSide) {
+    if (D_800E7D48[index].isSide)
+    {
         if (D_800E7D48[index].y > -800 &&
             (player.z - D_800E7D48[index].z >= 0 ? player.z - D_800E7D48[index].z
-                                                 : D_800E7D48[index].z - player.z) < 50) {
+                                                 : D_800E7D48[index].z - player.z) < 50)
+        {
             *found = 1;
         }
-    } else {
+    }
+    else
+    {
         s16 distance = (player.x - D_800E7D48[index].x >= 0 ? player.x - D_800E7D48[index].x
                                                             : D_800E7D48[index].x - player.x) +
                        (player.z - D_800E7D48[index].z >= 0 ? player.z - D_800E7D48[index].z
                                                             : D_800E7D48[index].z - player.z);
 
-        if (distance * distance < 10000) {
+        if (distance * distance < 10000)
+        {
             *found = 1;
         }
     }
 }
 
-s32 Laser::Update() {
-    if (*found) {
+s32 Laser::Update()
+{
+    if (*found)
+    {
         return 2;
     }
-    if (--wait < 0) {
+    if (--wait < 0)
+    {
         wait = 3;
         index++;
-        if (D_800E7D48[index].isSide < 0) {
+        if (D_800E7D48[index].isSide < 0)
+        {
             index = 0;
         }
     }
@@ -464,17 +544,20 @@ s32 Laser::Update() {
     return 0;
 }
 
-inline void LoadVertex2(s32 xy, s32 z) {
+inline void LoadVertex2(s32 xy, s32 z)
+{
     gte_ldVXY2(xy);
     gte_ldVZ2(z);
 }
 
-inline void LoadVertex1(s32 xy, s32 z) {
+inline void LoadVertex1(s32 xy, s32 z)
+{
     gte_ldVXY1(xy);
     gte_ldVZ1(z);
 }
 
-inline void LoadVertex0(s32 xy, s32 z) {
+inline void LoadVertex0(s32 xy, s32 z)
+{
     gte_ldVXY0(xy);
     gte_ldVZ0(z);
 }

@@ -5,7 +5,8 @@
 #include "game.h"
 
 /* What hangs from a model */
-class NodeBase : public RefObj {
+class NodeBase : public RefObj
+{
 public:
     Ref<Model> model;
     s32 flags; /* 1: visible */
@@ -14,15 +15,18 @@ public:
 };
 
 /* Color or direction */
-struct ShortVec {
+struct ShortVec
+{
     s16 x, y, z;
 
-    ShortVec() {
+    ShortVec()
+    {
         x = 0;
         y = 0;
         z = 0;
     }
-    void Set(s32 nx, s32 ny, s32 nz) {
+    void Set(s32 nx, s32 ny, s32 nz)
+    {
         x = nx;
         y = ny;
         z = nz;
@@ -30,10 +34,12 @@ struct ShortVec {
 };
 
 /* Colors of three lights */
-struct ColorMatrix {
+struct ColorMatrix
+{
     ShortVec red, green, blue;
 
-    void Set(s32 i, s32 r, s32 g, s32 b) {
+    void Set(s32 i, s32 r, s32 g, s32 b)
+    {
         s16* p = &red.x + i;
 
         p[0] = r;
@@ -44,13 +50,15 @@ struct ColorMatrix {
 };
 
 /* Light on a model */
-struct LightEntry {
+struct LightEntry
+{
     u32 brightness;
     SVec color;
     SVec direction;
 };
 
-class Light : public NodeBase {
+class Light : public NodeBase
+{
 public:
     Link link;
     ShortVec color;
@@ -60,7 +68,8 @@ public:
 };
 
 /* Lights that a model gets */
-class ModelNode : public NodeBase {
+class ModelNode : public NodeBase
+{
 public:
     Link link;
     LightMatrix directions;

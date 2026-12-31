@@ -7,7 +7,8 @@
 #include <sys/types.h>
 #include <libgte.h>
 
-struct ModelData {
+struct ModelData
+{
     const SVECTOR* points;
     const SVECTOR* normals;
     Material* color; /* the materials */

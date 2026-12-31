@@ -1,10 +1,11 @@
 #pragma implementation
-#include "option_screen.h"
-#include "main_program.h"
-#include "draw_screen.h"
+#include "main/option_screen.h"
+#include "main/main_program.h"
+#include "main/draw_screen.h"
 
 /* First page of the options, gl_01 */
-class OptionMenu {
+class OptionMenu
+{
 public:
     u8 unk00[0x6C];
 
@@ -12,15 +13,17 @@ public:
     void* operator new(size_t size) { return malloc3(size); }
 };
 
-struct AreaFiles {
+struct AreaFiles
+{
     s32 unk00[2];
     FileLoader* loader;
 };
 
 extern AreaFiles* D_800CA2E8;
-extern u32 D_80012FDC;
+extern const u32 D_80012FDC;
 
-OptionScreen::OptionScreen(FileLoader* newLoader) : Screen(1) {
+OptionScreen::OptionScreen(FileLoader* newLoader) : Screen(1)
+{
     loader = newLoader;
     table = new OrderTable(0x7E, 0x10, 0x10);
     table->func_80046990(0x1000, 0x80123000);
@@ -34,16 +37,25 @@ OptionScreen::OptionScreen(FileLoader* newLoader) : Screen(1) {
     page = new WaitPage(this, 0);
 }
 
-s32 OptionScreen::Update() {
+inline s32 LoadPart(FileLoader* loader, const char* name, u32 to, s32 start) { return D_800C74D4->func_8002B110(loader, 2, name, to, start); }
+
+s32 OptionScreen::Update()
+{
     s32 level;
 
-    if (state < 5) {
-        if (frame < 32) {
+    if (state < 5)
+    {
+        if (frame < 32)
+        {
             level = frame * 2;
-        } else {
+        }
+        else
+        {
             level = 64;
         }
-    } else {
+    }
+    else
+    {
         level = 64;
     }
     func_8009084C(level);
@@ -51,18 +63,16 @@ s32 OptionScreen::Update() {
     s32 oldState = state;
     s32 result = 0;
 
-    switch (oldState) {
+    switch (oldState)
+    {
     case eLoad:
         textureData = loader->func_8003B5A4(0xF4, 1);
         pictureData = loader->func_8003B3C8(0xF5, 1, 0x800EB000);
         state++;
-    case eWaitFiles: {
-            s32 isLoaded = 0;
-
-            if (loader->func_8003B760(0xF4) == 7) {
-                isLoaded = loader->func_8003B760(0xF5) == 7;
-            }
-            if (isLoaded) {
+    case eWaitFiles:
+        {
+            if (loader->func_8003B760(0xF4) == 7 && loader->func_8003B760(0xF5) == 7)
+            {
                 textures = D_800C765C->func_8002F1A4((void*)textureData, (u32*)pictureData);
                 loader->func_8003B848(0xF5);
                 state++;
@@ -70,16 +80,18 @@ s32 OptionScreen::Update() {
             break;
         }
     case eLoadCode:
-        D_800C74D4->func_8002B110(D_800CA2E8->loader, 2, "OPT", D_80012FDC, 1);
+        LoadPart(D_800CA2E8->loader, "OPT", D_80012FDC, 1);
         state++;
         break;
     case eWaitCode:
-        if (D_800C74D4->func_8002B110(D_800CA2E8->loader, 2, "OPT", D_80012FDC, 0)) {
+        if (LoadPart(D_800CA2E8->loader, "OPT", D_80012FDC, 0))
+        {
             state++;
         }
         break;
     case eFade:
-        if (frame >= 32) {
+        if (frame >= 32)
+        {
             state++;
         }
         break;
@@ -88,12 +100,14 @@ s32 OptionScreen::Update() {
         state++;
         break;
     case eRun:
-        if (page->IsEnabled()) {
+        if (page->IsEnabled())
+        {
             state++;
         }
         break;
     case eClose:
-        if (time >= 2) {
+        if (time >= 2)
+        {
             D_800C765C->func_8002F184(0x20440000);
             result = 2;
             loader->func_8003B848(0xF4);
@@ -101,35 +115,36 @@ s32 OptionScreen::Update() {
         break;
     }
     printer->func_800397BC();
-    if (state != oldState) {
+    if (state != oldState)
+    {
         time = 0;
-    } else {
+    }
+    else
+    {
         time++;
     }
     frame++;
     return result;
 }
 
-/* Not matching yet (tools/nonmatching.py) */
-extern "C" {
-INCLUDE_ASM("../asm/main/nonmatchings/main/option_screen", Update__12OptionScreen);
-}
-
-void OptionScreen::func_8009076C() {
+void OptionScreen::func_8009076C()
+{
     PrimXY xy[4];
 
     xy[0].Set(-160, -120);
     xy[1].Set(-160, 120);
     xy[2].Set(160, -120);
     xy[3].Set(160, 120);
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         fade[i].SetXY(xy[0], xy[1], xy[2], xy[3]);
         fade[i].SetSemiTrans();
         SetDrawTPage(&fadeMode[i], 0, 1, 0x40);
     }
 }
 
-void OptionScreen::func_8009084C(s16 level) {
+void OptionScreen::func_8009084C(s16 level)
+{
     s32 n = D_800C7654->flags & 1;
 
     fade[n].SetColor0(level, level, level);
@@ -140,7 +155,8 @@ void OptionScreen::func_8009084C(s16 level) {
     fadeMode[n].Add(table->GetTag(15));
 }
 
-OptionScreen::~OptionScreen() {
+OptionScreen::~OptionScreen()
+{
     delete printer;
     delete table;
     page->Close(2);

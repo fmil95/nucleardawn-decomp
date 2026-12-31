@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_18/message.h"
 
 const char* D_800E672C[] = { "These are all turned off. ", "Maybe they're broken.", NULL };
 const char* D_800E6770[] = { "I guess it won't open while ", "the train is moving.", NULL };

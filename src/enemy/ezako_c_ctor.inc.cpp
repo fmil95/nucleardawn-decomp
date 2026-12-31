@@ -1,13 +1,15 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-Ezako_C::Ezako_C(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b) {
+Ezako_C::Ezako_C(s32* info, EnemyWork** work, EnemyParam* param, s32 a, s32 b) : Enemy(info, work, param, a, b)
+{
     state = eZC_Default;
     wait = 10;
     unk2B0 = GetWeaponRange(GetWeapon0() * 2) / 3;
     unk2B2 = GetWeaponRange(GetWeapon1());
     unk2B6 = 3;
     unk2BC = 0;
-    switch (GetLevel()) {
+    switch (GetLevel())
+    {
     case 0:
         unk2BE = 10;
         unk2C0 = 8;

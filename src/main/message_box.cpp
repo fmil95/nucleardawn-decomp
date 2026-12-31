@@ -1,9 +1,8 @@
 #pragma implementation "message_box.h"
-#include "message_box.h"
+#include "main/message_box.h"
 #include "text_tools.h"
 #include <strings.h>
 
-extern s32 D_800D03B0;         /* number of boxes */
 extern const char* D_800D039C; /* yes */
 extern const char* D_800D03A0; /* no */
 
@@ -12,13 +11,18 @@ static const SVec2 textPlace = { 576, 256 }; /* in the video memory */
 static const SVec2 boxMargin = { 8, 8 };
 static const SVec2 textClut = { 576, 391 };
 
-inline void operator delete(void* ptr) {
-    if (ptr != NULL) {
+s32 D_800D03B0 = 0; /* number of boxes */
+
+inline void operator delete(void* ptr)
+{
+    if (ptr != NULL)
+    {
         free3(ptr);
     }
 }
 
-MessageBox::MessageBox(s32 newType, OrderTable* newOt, Task* parent, s32 id) : Task(parent, id, 2) {
+MessageBox::MessageBox(s32 newType, OrderTable* newOt, Task* parent, s32 id) : Task(parent, id, 2)
+{
     ot = newOt;
     isClosed = 0;
     type = newType;
@@ -42,15 +46,18 @@ MessageBox::MessageBox(s32 newType, OrderTable* newOt, Task* parent, s32 id) : T
     no = ++D_800D03B0;
 }
 
-void MessageBox::func_800BEAAC() {
+void MessageBox::func_800BEAAC()
+{
     SVec2 clut;
 
     clut.Set(textClut.x, textClut.y);
     lines = (TextLine**)malloc3(lineCount * 4);
 
     s32 n = 0;
-    while (1) {
-        if (n >= lineCount) {
+    while (1)
+    {
+        if (n >= lineCount)
+        {
             break;
         }
 
@@ -70,14 +77,18 @@ void MessageBox::func_800BEAAC() {
     }
 }
 
-inline MessageBox::~MessageBox() {
+inline MessageBox::~MessageBox()
+{
     func_800BF9E4();
     D_800D03B0--;
 }
 
-inline void MessageBox::func_800BF9E4() {
-    if (lines != NULL) {
-        for (s32 i = 0; i < lineCount; i++) {
+inline void MessageBox::func_800BF9E4()
+{
+    if (lines != NULL)
+    {
+        for (s32 i = 0; i < lineCount; i++)
+        {
             delete lines[i];
         }
         delete lines;
@@ -86,12 +97,14 @@ inline void MessageBox::func_800BF9E4() {
     }
 }
 
-inline void MessageBox::func_800BF9D4() {
+inline void MessageBox::func_800BF9D4()
+{
     state = eClose;
     time = 0;
 }
 
-void MessageBox::func_800BEC2C(s32 x, s32 y, s32 newCount, s32 newLength, const char* const* newText, s32 newFlags) {
+void MessageBox::func_800BEC2C(s32 x, s32 y, s32 newCount, s32 newLength, const char* const* newText, s32 newFlags)
+{
     choice = 0;
     answer = -1;
     line = 0;
@@ -103,7 +116,8 @@ void MessageBox::func_800BEC2C(s32 x, s32 y, s32 newCount, s32 newLength, const 
     boxPos.y = y - boxMargin.y;
     boxSize.x = -boxPos.x * 2;
     boxSize.y = newCount * charSize.y + boxMargin.y * 2;
-    if (newCount != lineCount || newLength != lineLength) {
+    if (newCount != lineCount || newLength != lineLength)
+    {
         func_800BF9E4();
         lineLength = newLength;
         lineCount = newCount;
@@ -120,7 +134,8 @@ void MessageBox::func_800BEC2C(s32 x, s32 y, s32 newCount, s32 newLength, const 
     xy[1].Set(left, bottom);
     xy[2].Set(right, top);
     xy[3].Set(right, bottom);
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         box[i].SetColor0(0, 0, 0);
         box[i].SetColor1(32, 64, 32);
         box[i].SetColor2(0, 0, 0);
@@ -155,11 +170,14 @@ void MessageBox::func_800BEC2C(s32 x, s32 y, s32 newCount, s32 newLength, const 
     time = 0;
 }
 
-void MessageBox::func_800BF0C4() {
+void MessageBox::func_800BF0C4()
+{
     PadManager* pad = D_800C7634;
 
-    if (no == D_800D03B0) {
-        for (s32 i = 0; i < lineCount; i++) {
+    if (no == D_800D03B0)
+    {
+        for (s32 i = 0; i < lineCount; i++)
+        {
             lines[i]->func_8003FDDC();
         }
 
@@ -171,40 +189,52 @@ void MessageBox::func_800BF0C4() {
         s32 isLast = 0;
         s32 last = line;
 
-        while (1) {
-            if (n >= lineCount) {
+        while (1)
+        {
+            if (n >= lineCount)
+            {
                 break;
             }
 
             const char* string = text[line + n];
 
-            if (string != NULL) {
+            if (string != NULL)
+            {
                 last = line + n;
-                if (strcmp(string, "/n") == 0) {
+                if (strcmp(string, "/n") == 0)
+                {
                     isPage = 1;
                     break;
                 }
-                if (strcmp(string, "/yesno") == 0) {
+                if (strcmp(string, "/yesno") == 0)
+                {
                     s32 yesColor;
                     s32 noColor;
 
                     isQuestion = 1;
-                    if (pad->pads->trigger & 0x8000) {
+                    if (pad->pads->trigger & 0x8000)
+                    {
                         choice = 0;
                     }
-                    if (pad->pads->trigger & 0x2000) {
+                    if (pad->pads->trigger & 0x2000)
+                    {
                         choice = 1;
                     }
-                    if (pad->pads->trigger & 0x40) {
+                    if (pad->pads->trigger & 0x40)
+                    {
                         line = last + 1;
-                        if (text[line] == NULL) {
+                        if (text[line] == NULL)
+                        {
                             isEnd = 1;
                         }
                     }
-                    if (choice == 0) {
+                    if (choice == 0)
+                    {
                         yesColor = 7;
                         noColor = 5;
-                    } else {
+                    }
+                    else
+                    {
                         yesColor = 5;
                         noColor = 7;
                     }
@@ -216,14 +246,20 @@ void MessageBox::func_800BF0C4() {
                     lines[n]->func_8003FDFC(D_800D03A0, -1);
                     rows++;
                     break;
-                } else {
+                }
+                else
+                {
                     SetTextColor(lines[n], 7);
                     lines[n]->func_8003FDFC(string, -1);
                     rows++;
                 }
-            } else {
-                while (1) {
-                    if (n >= lineCount) {
+            }
+            else
+            {
+                while (1)
+                {
+                    if (n >= lineCount)
+                    {
                         break;
                     }
                     lines[n]->func_8003FDFC(" ", -1);
@@ -234,43 +270,58 @@ void MessageBox::func_800BF0C4() {
             }
             n++;
         }
-        if (!isPage && !isLast && !isEnd && !isQuestion && rows == lineCount) {
-            if (text[last + 1] != NULL) {
+        if (!isPage && !isLast && !isEnd && !isQuestion && rows == lineCount)
+        {
+            if (text[last + 1] != NULL)
+            {
                 isPage = 1;
-            } else {
+            }
+            else
+            {
                 isLast = 1;
             }
         }
-        if (isPage) {
+        if (isPage)
+        {
             func_800BF700(pos.x + charSize.x * (lineLength >> 1), pos.y + charSize.y * rows + (charSize.y >> 1) - 4, 16, 8);
-            if (pad->pads->trigger & 0x40) {
+            if (pad->pads->trigger & 0x40)
+            {
                 line = last + 1;
             }
         }
-        if (isLast) {
-            if (pad->pads->trigger & 0x40) {
+        if (isLast)
+        {
+            if (pad->pads->trigger & 0x40)
+            {
                 isEnd = 1;
             }
         }
-        if (pad->pads->trigger & 0x20) {
+        if (pad->pads->trigger & 0x20)
+        {
             choice = 1;
             isEnd = 1;
         }
-        if (isEnd) {
+        if (isEnd)
+        {
             answer = choice;
         }
-        if (answer != -1) {
+        if (answer != -1)
+        {
             time = 0;
             state++;
-        } else {
+        }
+        else
+        {
             time++;
         }
     }
 
     s32 i = 0;
 
-    while (1) {
-        if (i >= lineCount) {
+    while (1)
+    {
+        if (i >= lineCount)
+        {
             break;
         }
         lines[i]->func_8003F898(ot, 0);
@@ -279,7 +330,8 @@ void MessageBox::func_800BF0C4() {
     func_800BF5EC(192);
 }
 
-void MessageBox::func_800BF5EC(s16 color) {
+void MessageBox::func_800BF5EC(s16 color)
+{
     s32 buffer = frame & 1;
 
     box[buffer].SetColor0(color, color, color);
@@ -290,15 +342,19 @@ void MessageBox::func_800BF5EC(s16 color) {
     blend[buffer].Add(ot->GetTag(0));
 }
 
-void MessageBox::func_800BF700(s16 x, s16 y, s16 w, s16 h) {
+void MessageBox::func_800BF700(s16 x, s16 y, s16 w, s16 h)
+{
     PrimXY xy[4];
     s32 buffer = frame & 1;
     s32 down = 0;
     s32 n;
 
-    if (frame % 12 < 8) {
+    if (frame % 12 < 8)
+    {
         n = 0;
-    } else {
+    }
+    else
+    {
         down = 2;
         n = 1;
     }
@@ -312,26 +368,33 @@ void MessageBox::func_800BF700(s16 x, s16 y, s16 w, s16 h) {
     cursor[buffer].Add(ot->GetTag(0));
 }
 
-void MessageBox::func_800BF868(s32 isClosing) {
+void MessageBox::func_800BF868(s32 isClosing)
+{
     s32 times[2] = { 15, 5 };
     s16 part = (time << 12) / times[isClosing];
     s32 color = part * 224 >> 12;
     s16 shade = color;
 
-    if (isClosing == 1) {
+    if (isClosing == 1)
+    {
         shade = 224 - color;
     }
     func_800BF5EC(shade);
-    if (time >= times[isClosing]) {
+    if (time >= times[isClosing])
+    {
         time = 0;
         state++;
-    } else {
+    }
+    else
+    {
         time++;
     }
 }
 
-inline s32 MessageBox::Update() {
-    switch (state) {
+inline s32 MessageBox::Update()
+{
+    switch (state)
+    {
     case eHidden:
         break;
     case eOpen:

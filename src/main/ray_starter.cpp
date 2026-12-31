@@ -1,16 +1,18 @@
 #pragma implementation
-#include "ray_starter.h"
-#include "ray.h"
+#include "main/ray_starter.h"
+#include "main/ray.h"
 #include <libgte.h>
 
-extern "C" {
+extern "C"
+{
 int rand(void);
 void func_800701BC(Vec3* v);                     /* normalize */
 s32 func_8008F9E8(const Vec3* a, const Vec3* b); /* distance */
 }
 
 RayStarter::RayStarter(Task* parent, u32 id, s32 area, Vec3* start, s32 goalArea, Vec3* goal, s32) :
-    Task(parent, id, eEnabled) {
+    Task(parent, id, eEnabled)
+{
     Matrix m;
     SVec rot;
     s32 scene = D_800CA2E4->func_80067B58();
@@ -19,7 +21,8 @@ RayStarter::RayStarter(Task* parent, u32 id, s32 area, Vec3* start, s32 goalArea
     Vec3 pos;
     Vec3 dir;
 
-    if (area != goalArea) {
+    if (area != goalArea)
+    {
         Matrix place;
 
         *(Vec3*)place.t = to;
@@ -31,9 +34,12 @@ RayStarter::RayStarter(Task* parent, u32 id, s32 area, Vec3* start, s32 goalArea
     s32 distance = func_8008F9E8(&to, &from);
     s16 side = (rand() & 0x3F) - 32;
 
-    if (side >= 0) {
+    if (side >= 0)
+    {
         side += 16;
-    } else {
+    }
+    else
+    {
         side -= 16;
     }
     angle += side;

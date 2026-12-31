@@ -1,4 +1,4 @@
-#include "message.h"
+#include "gl_04/message.h"
 
 const char* D_800DBA84[] = { "It's the emergency", "car separation lever.", "Turn the lever?", "/yesno", NULL };
 const char* D_800DBAB0[] = { "Car already separated.", NULL };

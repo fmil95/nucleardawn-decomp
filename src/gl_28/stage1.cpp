@@ -1,4 +1,4 @@
-#include "stage1.h"
+#include "gl_28/stage1.h"
 
 static const u32 D_800E3D48[] = { 0x800004, 0x800006, 0x800008, 0 };
 static const u32 D_800E3D58[] = { 0x3, 0x5, 0x7, 0x2, 0 };

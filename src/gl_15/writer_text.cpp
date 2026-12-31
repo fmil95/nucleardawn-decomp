@@ -1,4 +1,4 @@
-#include "writer_text.h"
+#include "gl_15/writer_text.h"
 
 const char* D_800E895C[] = { "It's a card writer.", "Looks like I can", "rewrite cards with this.", NULL };
 const char* D_800E8984[] = { "Rewrite card?", "/yesno", NULL };

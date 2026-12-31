@@ -1,4 +1,4 @@
-#include "area_table.h"
+#include "gl_15/area_table.h"
 
 const ModelPlace D_800E8830[2] = {
     { 0x10190000, -800, 0, 1672, 0, { 1, 5, 2, 0 }, 354 },

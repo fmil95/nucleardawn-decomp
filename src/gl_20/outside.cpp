@@ -1,7 +1,8 @@
-#include "outside.h"
-#include "event_screen.h"
+#include "gl_20/outside.h"
+#include "main/event_screen.h"
 
-Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
+Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2)
+{
     s32 sceneryId = 0;
     s32 height = 0;
     s32 width = 0;
@@ -18,7 +19,8 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     s32 backG;
     s32 backB;
 
-    switch (kind) {
+    switch (kind)
+    {
     case 0:
     default:
         sceneryId = 0x14010000;
@@ -225,7 +227,8 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         break;
     }
     D_800C7654->SetBack(backR, backG, backB);
-    if (sceneryId != 0) {
+    if (sceneryId != 0)
+    {
         scenery.Load(sceneryId, 0x2AA, height, width, depth, range, speed);
     }
     palettes[0] = new FogPalette(0xA700, 0x4000, 0x3E0, 0x110, 0x20, GetDepthTable());
@@ -237,7 +240,8 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     palettes[2]->MakeFades(fogR, fogG, fogB, 0x1000);
     palettes[3]->MakeFades(fogR, fogG, fogB, 0x1000);
     gte_SetFarColor(fogR, fogG, fogB);
-    if (skyId != 0) {
+    if (skyId != 0)
+    {
         ground.func_800356E0(D_800C7FF8, skyId);
     }
 
@@ -245,18 +249,28 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     s32 firstArea = 0;
     s32 bank = 0x08060000;
 
-    if (kind == 0) {
+    if (kind == 0)
+    {
         cars = D_800E82E8;
         bank = 0x08090000;
-    } else if (D_800CA2E4->func_80064480() == 50) {
+    }
+    else if (D_800CA2E4->func_80064480() == 50)
+    {
         cars = D_800E0E08;
-    } else if (D_800C5640->func_8001CD64(0x850)) {
+    }
+    else if (D_800C5640->func_8001CD64(0x850))
+    {
         cars = D_800E0E54;
         firstArea = 9;
-    } else if (D_800C5640->func_8001CD64(0x851)) {
+    }
+    else if (D_800C5640->func_8001CD64(0x851))
+    {
         cars = D_800E0E74;
-    } else {
-        switch (D_800C5640->func_8001CD64(0x6AC)) {
+    }
+    else
+    {
+        switch (D_800C5640->func_8001CD64(0x6AC))
+        {
         case 1:
             cars = D_800E0E4C;
             break;
@@ -273,7 +287,8 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
         }
     }
     train = new PlayerTrain(parent, 4, cars, trainId, trainKind, D_800C8004, &ground, firstArea, bank);
-    switch (kind) {
+    switch (kind)
+    {
     case 6:
         D_800C800C = 0;
         train->flags |= 8;
@@ -281,7 +296,8 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     case 3:
     case 10:
         D_800C800C = -0x100;
-        if (D_800CA2E4->func_80063C58() != 13) {
+        if (D_800CA2E4->func_80063C58() != 13)
+        {
             train->flags |= 8;
         }
         break;
@@ -289,48 +305,59 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2) {
     D_800C7654->Enable();
 }
 
-s32 Outside::Update() {
-    if (ground.IsLoaded()) {
+s32 Outside::Update()
+{
+    if (ground.IsLoaded())
+    {
         Vec3 pos;
 
         GetCameraPos(&pos);
         SetView((MATRIX*)&D_800C8004->unkC4[8]);
         ground.func_80034888(&D_800C74D4->world->objects, &pos);
     }
-    if (scenery.IsLoaded()) {
+    if (scenery.IsLoaded())
+    {
         SetView((MATRIX*)&D_800C8004->unkC4[8]);
         scenery.Draw(GetPrimTable(), (SceneryView*)&D_800C8004->unkC4[8]);
     }
-    if (palettes[0] != NULL) {
+    if (palettes[0] != NULL)
+    {
         palettes[0]->Add();
     }
-    if (palettes[1] != NULL) {
+    if (palettes[1] != NULL)
+    {
         palettes[1]->Add();
     }
-    if (palettes[2] != NULL) {
+    if (palettes[2] != NULL)
+    {
         palettes[2]->Add();
     }
-    if (palettes[3] != NULL) {
+    if (palettes[3] != NULL)
+    {
         palettes[3]->Add();
     }
     return 0;
 }
 
-void Outside::AddLastCars() {
+void Outside::AddLastCars()
+{
     train->ride.func_80038614(0);
     new LastCars(GetParent(), 4, D_800E9398, 0x14050000, D_800C8004, &ground, 0x11);
 }
 
-void Outside::AddOtherTrain() {
+void Outside::AddOtherTrain()
+{
     train->ride.func_80038614(0);
     s32 id = 0x140B0001;
-    if (D_800CA2E4->func_8006AD3C() == 2) {
+    if (D_800CA2E4->func_8006AD3C() == 2)
+    {
         id = 0x14030001;
     }
     new OtherTrain(GetParent(), 4, D_800E9F08, id, D_800C8004, &ground, 0x10);
 }
 
-Outside::~Outside() {
+Outside::~Outside()
+{
     delete palettes[0];
     delete palettes[1];
     delete palettes[2];

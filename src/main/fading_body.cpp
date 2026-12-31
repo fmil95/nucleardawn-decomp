@@ -1,6 +1,6 @@
 #pragma implementation
-#include "fading_body.h"
-#include "main_program.h"
+#include "main/fading_body.h"
+#include "main/main_program.h"
 #include "gte_ext.h"
 
 #include <inline_c.h>
@@ -13,11 +13,13 @@ inline void LoadV0(u32 xy, s32 z);
 inline void LoadV1(u32 xy, s32 z);
 inline void LoadV2(u32 xy, s32 z);
 
-FadingBody::FadingBody(World* world, s32 id, s32 newCount) : Task((Task*)world, id, eEnabled) {
+FadingBody::FadingBody(World* world, s32 id, s32 newCount) : Task((Task*)world, id, eEnabled)
+{
     unk8E = 1;
     models = new Ref<Model>[newCount];
     count = newCount;
-    for (s32 i = 0; i < eCount; i++) {
+    for (s32 i = 0; i < eCount; i++)
+    {
         anims[i] = D_800D07E4[11];
         time[i] = 1;
         frame[i] = rand() % 6 - 1;
@@ -28,18 +30,24 @@ FadingBody::FadingBody(World* world, s32 id, s32 newCount) : Task((Task*)world, 
     brightness = 0;
 }
 
-void FadingBody::func_800A88F8() {
+void FadingBody::func_800A88F8()
+{
     Texture texture;
 
-    for (s32 i = 0; i < count && i < eCount; i++) {
+    for (s32 i = 0; i < count && i < eCount; i++)
+    {
         time[i]--;
-        if (time[i] == 0) {
+        if (time[i] == 0)
+        {
             frame[i]++;
             time[i] = anims[i][frame[i]].time;
-            if (time[i] == 0 || time[i] == -1) {
+            if (time[i] == 0 || time[i] == -1)
+            {
                 time[i] = 1;
                 frame[i] = -1;
-            } else {
+            }
+            else
+            {
                 time[i] += rand() & 1;
                 texture.func_8002F074(D_800C765C, anims[i][frame[i]].texture);
                 size[i] = anims[i][frame[i]].width;
@@ -50,12 +58,14 @@ void FadingBody::func_800A88F8() {
 
                 s32 last = GetWidth(texture.info) * 4 - 1;
                 s16 x = left[i] + last;
-                if (x >= 256) {
+                if (x >= 256)
+                {
                     x--;
                 }
                 last = GetHeight(texture.info) - 1;
                 s16 y = top[i] + last;
-                if (y >= 256) {
+                if (y >= 256)
+                {
                     y--;
                 }
                 right[i] = x;
@@ -65,15 +75,18 @@ void FadingBody::func_800A88F8() {
     }
 }
 
-s32 FadingBody::Update() {
+s32 FadingBody::Update()
+{
     PrimXY xy[4];
     long otz;
 
-    if (brightness == 0) {
+    if (brightness == 0)
+    {
         return 0;
     }
     func_800A88F8();
-    for (s32 i = 0; i < count && i < eCount; i++) {
+    for (s32 i = 0; i < count && i < eCount; i++)
+    {
         s16 scale = brightness * size[i] >> 8;
         Matrix* m = &models[i]->unk0C;
 
@@ -105,9 +118,11 @@ s32 FadingBody::Update() {
         s32 offset = pri;
         OrderTable* table = (OrderTable*)&D_800C74D4->world->objects;
         s32 n = table->func_80046ACC(otz << 2);
-        if (n >= 0) {
+        if (n >= 0)
+        {
             n += offset;
-            if (n >= 0 && n < table->unk24) {
+            if (n >= 0 && n < table->unk24)
+            {
                 u32* tag = table->GetTag(n);
 
                 addPrim(tag, poly);

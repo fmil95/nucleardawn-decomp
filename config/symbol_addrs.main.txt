@@ -415,3 +415,4 @@ D_80015D74 = 0x80015D74; // force_not_migration:True
 func_8005A364__8ScenarioiP4Vec3iPsT4ii = 0x8005A364; // type:func
 func_8005ABE4__8Scenarioi = 0x8005ABE4; // type:func
 func_8005CE44__8Scenario = 0x8005CE44; // type:func
+func_80088924__8PanoramaP4SVec = 0x80088924; // type:func

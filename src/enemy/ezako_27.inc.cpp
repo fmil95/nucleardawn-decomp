@@ -4,40 +4,54 @@
 inline s32 IsPlayerAway(Ezako_27* e) { return e->param->unk0A != 0 && e->homeArea != D_800CA2E4->unk260->collider.unk1A; }
 inline s32 IsJump(Ezako_27* e) { return !(e->unk2B4 & 1) && D_800CA2E4->func_80063BD0(&e->collider) > 0 && rand() < 0x2000; }
 
-s32 Ezako_27::Think(s32 no, Command* cmd) {
+s32 Ezako_27::Think(s32 no, Command* cmd)
+{
     s32 result = no;
 
     wait = CountDown(wait);
-    if (result == 0x100 || result == 1) {
+    if (result == 0x100 || result == 1)
+    {
         wait = 0;
         state = 3;
-    } else if (result == 5 && unk246 >= 2 && unk230 < unk2A4) {
-        wait = 0;
-    } else if (result == 9 && unk246 == 3 && unk230 < unk2A4) {
+    }
+    else if (result == 5 && unk246 >= 2 && unk230 < unk2A4)
+    {
         wait = 0;
     }
-    if (wait < 0 || (cmd->state == 0 && wait != 0)) {
+    else if (result == 9 && unk246 == 3 && unk230 < unk2A4)
+    {
+        wait = 0;
+    }
+    if (wait < 0 || (cmd->state == 0 && wait != 0))
+    {
         return result;
     }
 
     s32 action = 0;
     s32 next = state;
-    switch (next) {
+    switch (next)
+    {
     case 0:
-        if (GetAwareness() >= 2) {
+        if (GetAwareness() >= 2)
+        {
             next = 2;
             action = 2;
-        } else {
+        }
+        else
+        {
             next = 1;
             action = 1;
             wait = 900;
         }
         break;
     case 1:
-        if (GetAwareness() >= 2) {
+        if (GetAwareness() >= 2)
+        {
             next = 2;
             action = 2;
-        } else {
+        }
+        else
+        {
             next = 0;
             action = 3;
             wait = 600;
@@ -45,32 +59,43 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         break;
     case 2:
         wait = 900;
-        switch (GetAwareness()) {
+        switch (GetAwareness())
+        {
         case 0:
         case 1:
             lostTime++;
-            if (lostTime > lostLimit && lostLimit >= 0) {
-                if (IsPlayerAway(this)) {
-                    if (no != 9) {
+            if (lostTime > lostLimit && lostLimit >= 0)
+            {
+                if (IsPlayerAway(this))
+                {
+                    if (no != 9)
+                    {
                         next = 6;
                         wait = 900;
                         lostTime = 0;
                         action = 10;
-                    } else {
+                    }
+                    else
+                    {
                         result = 0;
                         wait = 900;
                         action = 0;
                     }
-                } else {
+                }
+                else
+                {
                     next = 5;
                     action = 9;
                     wait = 900;
                     lostTime = 0;
                 }
-            } else {
+            }
+            else
+            {
                 action = 2;
                 wait = 900;
-                if (unk2B4 & 1) {
+                if (unk2B4 & 1)
+                {
                     unk2B4 &= ~1;
                 }
             }
@@ -82,28 +107,43 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
             break;
         case 3:
             lostTime = 0;
-            if (abs(unk234) >= 35) {
+            if (abs(unk234) >= 35)
+            {
                 action = 2;
-            } else if (unk232 < unk2A0) {
+            }
+            else if (unk232 < unk2A0)
+            {
                 next = 4;
                 action = 5;
-            } else if (IsJump(this)) {
+            }
+            else if (IsJump(this))
+            {
                 next = 4;
                 action = 8;
-            } else if (unk232 < unk2A4) {
+            }
+            else if (unk232 < unk2A4)
+            {
                 next = 4;
                 action = 6;
-                if (func_800A8500() & 1) {
+                if (func_800A8500() & 1)
+                {
                     unk2B4 |= 1;
-                } else if (unk2B4 & 1) {
+                }
+                else if (unk2B4 & 1)
+                {
                     unk2B4 &= ~1;
                 }
-            } else if (unk232 < unk2A8) {
+            }
+            else if (unk232 < unk2A8)
+            {
                 next = 4;
                 action = 7;
-                if (func_800A8500() & 1) {
+                if (func_800A8500() & 1)
+                {
                     unk2B4 |= 1;
-                } else if (unk2B4 & 1) {
+                }
+                else if (unk2B4 & 1)
+                {
                     unk2B4 &= ~1;
                 }
             }
@@ -118,9 +158,12 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         unk2B4 |= 2;
         break;
     case 4:
-        if (unk2B4 & 1) {
+        if (unk2B4 & 1)
+        {
             func_8005423C(0x32, -1);
-        } else {
+        }
+        else
+        {
             func_8005423C(0x30, -1);
         }
         next = 2;
@@ -129,9 +172,11 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         action = 0;
         break;
     case 5:
-        switch (cmd->state) {
+        switch (cmd->state)
+        {
         case 0:
-            if (unk246 == 3) {
+            if (unk246 == 3)
+            {
                 next = 2;
                 action = 1;
             }
@@ -142,11 +187,14 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
             action = 1;
             break;
         default:
-            if (no != 9) {
+            if (no != 9)
+            {
                 next = 6;
                 action = 10;
                 wait = 900;
-            } else {
+            }
+            else
+            {
                 result = 0;
                 wait = 900;
                 action = 0;
@@ -155,17 +203,22 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         }
         break;
     case 6:
-        switch (cmd->state) {
+        switch (cmd->state)
+        {
         case 0:
             next = 2;
             action = 1;
             break;
-        case 1: {
+        case 1:
+        {
             next = 0;
             s32 diff = param->stat.unk00[2] - rot.vy;
-            if (diff > 0x800) {
+            if (diff > 0x800)
+            {
                 diff -= 0x800;
-            } else if (diff < -0x800) {
+            }
+            else if (diff < -0x800)
+            {
                 diff += 0x800;
             }
             result = 12;
@@ -185,7 +238,8 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         break;
     }
 
-    switch (action) {
+    switch (action)
+    {
     case 0:
         break;
     case 1:
@@ -194,9 +248,12 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         unk2B4 &= ~1;
         break;
     case 2:
-        if (unk2B4 & 1) {
+        if (unk2B4 & 1)
+        {
             func_8005423C(0x32, -1);
-        } else {
+        }
+        else
+        {
             func_8005423C(0x30, -1);
         }
         result = 12;
@@ -212,39 +269,52 @@ s32 Ezako_27::Think(s32 no, Command* cmd) {
         unk2B4 &= ~3;
         break;
     case 5:
-        if (unk2B4 & 2) {
+        if (unk2B4 & 2)
+        {
             SetCommand(0xB041, 8, 1, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(0xB041, 16, 1, NULL);
         }
         result = 13;
         unk2B4 &= ~3;
         break;
-    case 6: {
+    case 6:
+    {
         s32 count = unk2AC;
         u16 flags = unk2B4;
-        if (flags & 2) {
+        if (flags & 2)
+        {
             count /= 2;
         }
-        if (flags & 1) {
+        if (flags & 1)
+        {
             SetCommand(0xB244, count, 3, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(0xB040, count, 3, NULL);
         }
         result = 13;
         unk2B4 &= ~2;
         break;
     }
-    case 7: {
+    case 7:
+    {
         s32 n = unk2AC;
         u16 flags = unk2B4;
         s32 count = n * 2;
-        if (flags & 2) {
+        if (flags & 2)
+        {
             count = n;
         }
-        if (flags & 1) {
+        if (flags & 1)
+        {
             SetCommand(0xB244, count, 3, NULL);
-        } else {
+        }
+        else
+        {
             SetCommand(0xB040, count, 3, NULL);
         }
         result = 13;

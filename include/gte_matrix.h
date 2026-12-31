@@ -8,7 +8,8 @@
 #include <inline_c.h>
 
 /* The rotation of the GTE is multiplied by the rotation of a matrix */
-inline void MultRotation(const MATRIX* m) {
+inline void MultRotation(const MATRIX* m)
+{
     const u32* w = (const u32*)m;
     u32 a = w[0];
     u32 b = w[1];
@@ -49,7 +50,8 @@ inline void MultRotation(const MATRIX* m) {
 }
 
 /* The translation of the GTE is moved by a vector in the space of its matrix */
-inline void MultTranslation(const void* v) {
+inline void MultTranslation(const void* v)
+{
     gte_ldlvl(v);
     gte_rtirtr();
     gte_SetGteTrans();

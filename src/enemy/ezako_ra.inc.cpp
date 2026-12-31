@@ -1,15 +1,19 @@
 /* Compiled as a part of the enemy source of each overlay */
 
-s32 Ezako_RA::func_800A7314(s32 no, Command* cmd) {
-    if (no != unk1EC) {
+s32 Ezako_RA::func_800A7314(s32 no, Command* cmd)
+{
+    if (no != unk1EC)
+    {
         unk26C = 0;
         cmd->state = 0;
     }
-    switch (unk26C) {
+    switch (unk26C)
+    {
     case 0:
         func_8005423C(cmd->unk02, -1);
         unk3C = 0;
-        switch (cmd->unk02) {
+        switch (cmd->unk02)
+        {
         case 88:
         case 89:
         case 90:
@@ -27,17 +31,22 @@ s32 Ezako_RA::func_800A7314(s32 no, Command* cmd) {
             rot.vy = unk23E;
             break;
         }
-        if (unk1E8 != NULL) {
+        if (unk1E8 != NULL)
+        {
             D_800CA2E4->func_80065AD4(unk1E8, 120);
         }
         unk26C++;
         break;
     case 1:
-        if (IsDamageEnd()) {
-            if (cmd->unk02 == 87) {
+        if (IsDamageEnd())
+        {
+            if (cmd->unk02 == 87)
+            {
                 collider.Disable();
                 unk26C = -1;
-            } else {
+            }
+            else
+            {
                 unk26C++;
             }
         }
@@ -50,19 +59,26 @@ s32 Ezako_RA::func_800A7314(s32 no, Command* cmd) {
         unk26C++;
         break;
     case 3:
-        if (unk250 > 0) {
+        if (unk250 > 0)
+        {
             unk254--;
-            if (unk254 == 0) {
+            if (unk254 == 0)
+            {
                 unk254 = unk258;
                 unk258 -= unk258 >= 2;
                 unk250--;
-                if (unk250 & 1) {
+                if (unk250 & 1)
+                {
                     func_80056FA8(unk184, 1);
-                } else {
+                }
+                else
+                {
                     func_80056FA8(unk184, 0);
                 }
             }
-        } else {
+        }
+        else
+        {
             func_800566C4(0x236, 0);
             D_800CC5FC->func_8007AED4(2, 4, 0x1000, 0x40);
             {
@@ -92,17 +108,21 @@ s32 Ezako_RA::func_800A7314(s32 no, Command* cmd) {
     return no;
 }
 
-inline s32 IsTurning(s16 angle) {
+inline s32 IsTurning(s16 angle)
+{
     s32 result = 0;
 
-    if (angle < 0xF6A) {
+    if (angle < 0xF6A)
+    {
         result = angle > 150;
     }
     return result;
 }
 
-s32 Ezako_RA::Think(s32 no, Command* cmd) {
-    switch (state) {
+s32 Ezako_RA::Think(s32 no, Command* cmd)
+{
+    switch (state)
+    {
     case eZRA_Default:
         DebugPrintColor(0x40, 0xFFFF, "eZRA_Default \n");
         break;
@@ -125,8 +145,10 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
         DebugPrintColor(0x40, 0xFFFF, "eZRA_Fall \n");
         break;
     }
-    if (no == 1 && cmd->state == 1) {
-        switch (state) {
+    if (no == 1 && cmd->state == 1)
+    {
+        switch (state)
+        {
         case eZRA_Default:
             wait = 10;
             break;
@@ -144,35 +166,47 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
         cmd->state = 0;
     }
     Vec3 p;
-    do {
+    do
+    {
         p = pos;
     } while (0);
-    if (no == 9) {
-        if (moving != 0) {
+    if (no == 9)
+    {
+        if (moving != 0)
+        {
             s16 left, right;
             D_800CA2E4->func_8005A364(0, &p, 0x1000, &left, &right, 0, 0);
             func_80039FC0(voice->no, left, right);
         }
-        if (moving == 0) {
+        if (moving == 0)
+        {
             D_800CA2E4->func_80063FF8(0x235, voice);
             moving = 1;
         }
-    } else if (moving != 0) {
+    }
+    else if (moving != 0)
+    {
         D_800CA2E4->func_80063E08(voice);
         moving = 0;
     }
-    if (state != eZRA_Default) {
+    if (state != eZRA_Default)
+    {
         D_800CA2E4->func_80069BB4();
     }
 
-    switch (state) {
+    switch (state)
+    {
     case eZRA_Default:
-        if (unk230 < 1500 && unk230 != -1) {
+        if (unk230 < 1500 && unk230 != -1)
+        {
             cmd->state = 0;
             no = 0;
-            if (ceilingY == 0) {
+            if (ceilingY == 0)
+            {
                 state = eZRA_Search;
-            } else {
+            }
+            else
+            {
                 state = eZRA_Fall;
             }
             wait = 10;
@@ -180,32 +214,42 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
             unk200 = -1;
             break;
         }
-        switch (no) {
+        switch (no)
+        {
         case 5:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 wait = 100;
                 cmd->state = 0;
                 no = 0;
-                if (looksBack != 0) {
+                if (looksBack != 0)
+                {
                     looksBack = 0;
-                } else {
+                }
+                else
+                {
                     looksBack = 1;
                 }
             }
             break;
         case 7:
-            if (wait == 0) {
+            if (wait == 0)
+            {
                 no = 0;
                 wait = 100;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 s32 motion = 0;
-                switch (looksBack) {
+                switch (looksBack)
+                {
                 case 0:
                     motion = 96;
                     break;
@@ -216,17 +260,22 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
                 no = 5;
                 SetCommand(0, motion, 1, NULL);
                 func_800566C4(0x237, 0);
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         }
         break;
     case eZRA_Jump:
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
-                switch (aimed) {
+            if (wait < 0)
+            {
+                switch (aimed)
+                {
                 case 0:
                     no = 11;
                     aimed = 1;
@@ -238,12 +287,15 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
                     aimed = 0;
                     break;
                 }
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 12:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 cmd->no = 0x3040;
                 cmd->unk02 = shots;
                 no = 13;
@@ -252,7 +304,8 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
             break;
         case 11:
         case 13:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 wait = 10;
                 cmd->state = 0;
@@ -261,24 +314,30 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
         }
         break;
     case eZRA_Fall:
-        switch (no) {
+        switch (no)
+        {
         case 0:
             {
                 s32 turning = 0;
 
-                if (rot.vx < 0xF6A) {
+                if (rot.vx < 0xF6A)
+                {
                     turning = rot.vx > 150;
                 }
-                if (turning) {
+                if (turning)
+                {
                     rot.vx -= 120;
                     rot.vx %= 4096;
                 }
             }
-            if (GetPos()->y < 150) {
+            if (GetPos()->y < 150)
+            {
                 GetPos()->y += fallSpeed;
                 fallSpeed += 20;
                 GetPos()->y %= 4096;
-            } else {
+            }
+            else
+            {
                 GetPos()->y = floorY;
                 rot.vx = floorAngle;
                 no = 0;
@@ -292,26 +351,32 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
         }
         break;
     case eZRA_Search:
-        if (unk232 < 350 && unk232 != -1) {
+        if (unk232 < 350 && unk232 != -1)
+        {
             ResetMotion(0);
             wait = 25;
             state = eZRA_Explode;
             break;
         }
-        switch (no) {
+        switch (no)
+        {
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 cmd->no = 10;
                 cmd->unk02 = unk1DC;
                 no = 9;
                 cmd->state = 0;
                 unk244 = 0x300;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
         case 9:
-            if (cmd->state != 0) {
+            if (cmd->state != 0)
+            {
                 ResetMotion(0);
                 no = 12;
                 cmd->no = 2;
@@ -319,7 +384,8 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
             }
             break;
         case 12:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 0;
                 cmd->state = 0;
                 wait = 5;
@@ -328,7 +394,8 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
         }
         break;
     case eZRA_Explode:
-        if (wait == 1) {
+        if (wait == 1)
+        {
             D_800CC5FC->func_8007AED4(2, 4, 0x1000, 0x40);
             {
                 MATRIX m;
@@ -341,21 +408,26 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
             }
             D_800CA2E4->func_80063500(param->unk00);
         }
-        if (wait < 0) {
+        if (wait < 0)
+        {
             func_800566C4(0x236, 0);
             no = 0x600;
             p = pos;
             D_800C8978->func_80040210(5);
             new Effect(D_800CA374, 0x10, unk40, 0, 0, 1, p);
             cmd->state = 1;
-        } else {
+        }
+        else
+        {
             wait--;
         }
         break;
     case eZRA_Dead:
-        switch (no) {
+        switch (no)
+        {
         case 3:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 func_800566C4(0x236, 0);
                 p = pos;
                 D_800C8978->func_80040210(5);
@@ -364,16 +436,20 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
             }
             break;
         case 4:
-            if (cmd->state == 1) {
+            if (cmd->state == 1)
+            {
                 no = 6;
             }
             break;
         case 0:
-            if (wait < 0) {
+            if (wait < 0)
+            {
                 no = 3;
                 cmd->no = 1;
                 cmd->state = 0;
-            } else {
+            }
+            else
+            {
                 wait--;
             }
             break;
@@ -383,11 +459,14 @@ s32 Ezako_RA::Think(s32 no, Command* cmd) {
     return no;
 }
 
-s32 Ezako_RA::func_800A7EC0(s32 count) {
+s32 Ezako_RA::func_800A7EC0(s32 count)
+{
     s32 i = 0;
 
-    if (i < count) {
-        do {
+    if (i < count)
+    {
+        do
+        {
             Vec3 v;
             Vec3 p;
             i++;
@@ -403,15 +482,18 @@ s32 Ezako_RA::func_800A7EC0(s32 count) {
     }
 }
 
-s32 Ezako_RA::func_800A4F30(s32 no) {
+s32 Ezako_RA::func_800A4F30(s32 no)
+{
     HitInfo* info = &collider.unk30;
     s32 result = no;
 
-    if (info->damage != 0) {
+    if (info->damage != 0)
+    {
         unk23A = info->damage;
         unk23C = info->weapon;
         unk23E = info->angle;
-        switch (GetWeaponInfo(unk23C)->unk20) {
+        switch (GetWeaponInfo(unk23C)->unk20)
+        {
         case 9:
             unk1B4 = 0;
             break;
@@ -422,14 +504,18 @@ s32 Ezako_RA::func_800A4F30(s32 no) {
             unk200 = 0;
             break;
         }
-        if (unk23A > 0) {
+        if (unk23A > 0)
+        {
             func_800A8264(unk23C);
             unk1B4 -= unk23A;
-            if (unk1B4 <= 0) {
+            if (unk1B4 <= 0)
+            {
                 result = 0x300;
                 command.unk02 = func_800A493C(info);
                 unk200 = -1;
-            } else {
+            }
+            else
+            {
                 result = 0x100;
                 unk264 = 0;
             }

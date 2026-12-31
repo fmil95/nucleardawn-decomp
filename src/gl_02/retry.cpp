@@ -1,4 +1,4 @@
-#include "retry.h"
+#include "gl_02/retry.h"
 
 void func_800DCCB0(s32 level, const char* format, ...) {}
 
@@ -25,15 +25,18 @@ const SpriteDef RETRY_SPRITES[] = {
     {0},
 };
 
-inline void WaitFile(s32 file) {
-    while (D_800C74D8->func_8003B760(file) != 7) {
+inline void WaitFile(s32 file)
+{
+    while (D_800C74D8->func_8003B760(file) != 7)
+    {
     }
 }
 
 inline void SetSemiTrans(SpritePoly* poly) { ((PrimColor*)&poly->r)->SetSemiTrans(); }
 inline void SetAdd(SpritePoly* poly) { poly->tpage |= 0x20; }
 
-RetryScreen::RetryScreen(Task* parent, s32 id, s32* newResult) : Task(parent, id, 2) {
+RetryScreen::RetryScreen(Task* parent, s32 id, s32* newResult) : Task(parent, id, 2)
+{
     result = newResult;
     frames = 0;
     unk2A = 0;
@@ -60,26 +63,30 @@ RetryScreen::RetryScreen(Task* parent, s32 id, s32* newResult) : Task(parent, id
 /* The next palette is the one of the buttons that are not selected */
 inline s32 IsOff(s32 other) { return other != 0; }
 
-s32 RetryScreen::Update() {
+s32 RetryScreen::Update()
+{
     PadManager* pads = D_800C7634;
     s32 shown = -1; /* pair of sprites to draw; also used for the color */
     s32 buttons = -1;
     u32 old = step;
 
-    switch (step) {
+    switch (step)
+    {
     case eFirst:
         func_8004EAB4(&D_800C8004->fade);
         shown = frames * 4;
         sprites->polys[0].SetRGB(shown, shown, shown);
         sprites->polys[1].SetRGB(shown, shown, shown);
         shown = 0;
-        if (frames >= 32) {
+        if (frames >= 32)
+        {
             step++;
         }
         break;
     case eFirstWait:
         shown = 0;
-        if (frames >= 16) {
+        if (frames >= 16)
+        {
             step++;
         }
         break;
@@ -93,13 +100,15 @@ s32 RetryScreen::Update() {
         sprites->polys[0].SetRGB(shown, shown, shown);
         sprites->polys[1].SetRGB(shown, shown, shown);
         shown = 0;
-        if (frames >= 32) {
+        if (frames >= 32)
+        {
             step++;
         }
         break;
     case eSecondWait:
         shown = 2;
-        if (frames >= 2) {
+        if (frames >= 2)
+        {
             step++;
         }
         break;
@@ -109,14 +118,18 @@ s32 RetryScreen::Update() {
         sprites->polys[3].SetRGB(shown, shown, shown);
         shown = 2;
         buttons = QUESTION;
-        if (pads->pads->IsTriggered(0x1000)) {
-            choice ^= 1;
-            D_800C8000->func_80035C20(9);
-        } else if (pads->pads->IsTriggered(0x4000)) {
+        if (pads->pads->IsTriggered(0x1000))
+        {
             choice ^= 1;
             D_800C8000->func_80035C20(9);
         }
-        if (pads->pads->IsTriggered(0x40)) {
+        else if (pads->pads->IsTriggered(0x4000))
+        {
+            choice ^= 1;
+            D_800C8000->func_80035C20(9);
+        }
+        if (pads->pads->IsTriggered(0x40))
+        {
             step++;
             D_800C8000->func_80035C20(10);
         }
@@ -127,29 +140,36 @@ s32 RetryScreen::Update() {
     case eAnswer:
         buttons = QUESTION;
         shown = (frames >> 2) * 2 + 4;
-        if (frames >= 19) {
+        if (frames >= 19)
+        {
             step++;
         }
         break;
     case eEnd:
         step++;
     case eClose:
-        if (choice == 0) {
+        if (choice == 0)
+        {
             *result += 2;
-        } else {
+        }
+        else
+        {
             *result += 1;
         }
         return 2;
     }
 
-    if (step >= eFirstWait && step < eAsk && pads->pads->IsTriggered(0x840)) {
+    if (step >= eFirstWait && step < eAsk && pads->pads->IsTriggered(0x840))
+    {
         step = eAsk;
     }
-    if (shown >= 0) {
+    if (shown >= 0)
+    {
         sprites->func_800A0AF8(GetPrimTable(), shown);
         sprites->func_800A0AF8(GetPrimTable(), shown + 1);
     }
-    if (buttons >= 0) {
+    if (buttons >= 0)
+    {
         Texture image;
         s32 next;
 
@@ -164,15 +184,19 @@ s32 RetryScreen::Update() {
         sprites->func_800A0AF8(GetPrimTable(), buttons + 1);
         sprites->func_800A0AF8(GetPrimTable(), buttons + 2);
     }
-    if (step != old) {
+    if (step != old)
+    {
         frames = 0;
-    } else {
+    }
+    else
+    {
         frames++;
     }
     return 0;
 }
 
-RetryScreen::~RetryScreen() {
+RetryScreen::~RetryScreen()
+{
     func_8003ADC4(0);
     delete sprites;
     D_800C765C->func_8002F164((TextureFile*)texture);

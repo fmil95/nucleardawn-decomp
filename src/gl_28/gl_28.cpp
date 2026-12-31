@@ -1,4 +1,4 @@
-#include "gl_28.h"
+#include "gl_28/gl_28.h"
 
 s16 D_800E5130[2] = { 0x7FFF, 0x7FFF };
 
@@ -10,16 +10,19 @@ EnemyInfo D_800E5134[] = {
     },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800E1804(EnemyParam* param) {
+s32 func_800E1804(EnemyParam* param)
+{
     EnemyInfo* info = &D_800E5134[param->no];
     EnemyHead head;
 
     head.stat = info->stat;
     param->stat = head.stat;
     (*func_80058D04(param))->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 0: case 1: case 3: case 4: case 5: case 6: case 7: case 8:
     case 10: case 11: case 12: case 13: case 14: case 15:
     case 16: case 17: case 18: case 19: case 20:
@@ -33,7 +36,8 @@ s32 func_800E1804(EnemyParam* param) {
     return 0;
 }
 
-void func_800E1914(s32 level, const char* format, ...) {
+void func_800E1914(s32 level, const char* format, ...)
+{
 }
 
 } // extern "C"

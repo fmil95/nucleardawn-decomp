@@ -6,7 +6,8 @@
 #define GAME_STATE_MAGIC 0x44464732 /* "2GFD" */
 
 /* Start of the memory. It stays when the game starts the program of the other disc */
-struct GameState {
+struct GameState
+{
     enum { eStart, eOtherDisc, eLoaded };
 
     u32 magic;

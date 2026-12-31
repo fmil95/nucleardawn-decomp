@@ -1,12 +1,16 @@
-#include "pan_screen.h"
+#include "gl_05/pan_screen.h"
 
 extern PanScreen* D_800E3D40;
 
-PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2) {
+PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2)
+{
     this->type = type;
-    if (resultPtr == NULL) {
+    if (resultPtr == NULL)
+    {
         this->resultPtr = &ownResult;
-    } else {
+    }
+    else
+    {
         this->resultPtr = resultPtr;
     }
     *this->resultPtr = -1;
@@ -34,37 +38,43 @@ PanScreen::PanScreen(s32 type, s32* resultPtr, FileLoader* loader) : Screen(2) {
     frame = 0;
 }
 
-PanScreen::~PanScreen() {
+PanScreen::~PanScreen()
+{
     delete background;
     delete panorama;
     delete messageBox;
     delete ot;
 }
 
-s32 PanScreen::Update() {
+s32 PanScreen::Update()
+{
     Step();
     view.SetZoom(zoom);
-    if (panorama->loaded) {
+    if (panorama->loaded)
+    {
         panorama->func_80088924(&viewPos);
     }
     func_8004ECC4(camera, &view);
     lights.func_8004F6EC();
     ot->func_80046B84();
-    if (++frame == 2) {
+    if (++frame == 2)
+    {
         ot->buffer |= 2;
     }
     background->func_800397BC();
     return *resultPtr != -1 ? 4 : 0;
 }
 
-void PanScreen::MakeFade() {
+void PanScreen::MakeFade()
+{
     ScreenXY corners[4];
 
     corners[0].Set(-160, -120);
     corners[1].Set(-160, 120);
     corners[2].Set(160, -120);
     corners[3].Set(160, 120);
-    for (s32 i = 0; i < 2; i++) {
+    for (s32 i = 0; i < 2; i++)
+    {
         fadePoly[i].SetColor0(255, 255, 255);
         fadePoly[i].SetColor1(255, 255, 255);
         fadePoly[i].SetColor2(255, 255, 255);
@@ -75,7 +85,8 @@ void PanScreen::MakeFade() {
     }
 }
 
-void PanScreen::DrawFade(s16 brightness) {
+void PanScreen::DrawFade(s16 brightness)
+{
     s32 n = D_800C7654->flags & 1;
 
     fadePoly[n].SetColor0(brightness, brightness, brightness);
@@ -86,19 +97,23 @@ void PanScreen::DrawFade(s16 brightness) {
     fadeMode[n].Add(ot->GetTag(0));
 }
 
-void PanScreen::Step() {
+void PanScreen::Step()
+{
 }
 
-void PanScreen::Load(s32 first, s32 second) {
+void PanScreen::Load(s32 first, s32 second)
+{
     const char* error; /* never shown */
 
     error = "PanMGTask File Open fault\n";
     loader->func_8003B3C8(first, 1, (u32)buffers[0]);
     loader->func_8003B3C8(second, 1, (u32)buffers[1]);
-    while (loader->func_8003B760(first) != 7) {
+    while (loader->func_8003B760(first) != 7)
+    {
     }
     loader->func_8003B848(first);
-    while (loader->func_8003B760(second) != 7) {
+    while (loader->func_8003B760(second) != 7)
+    {
     }
     loader->func_8003B848(second);
     panorama->func_80089C5C(buffers[0], buffers[1]);

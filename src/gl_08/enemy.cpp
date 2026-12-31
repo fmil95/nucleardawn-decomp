@@ -1,5 +1,5 @@
-#include "talk.h"
-#include "enemy.h"
+#include "gl_08/talk.h"
+#include "gl_08/enemy.h"
 
 s16 D_800E7900[] = { 0x7FFF, 0x7FFF };
 
@@ -89,9 +89,11 @@ BoneBox D_800E7BBC[2] = {
     { 0x201, -12, -56, 72 },
 };
 
-extern "C" {
+extern "C"
+{
 
-s32 func_800D8E10(EnemyParam* param, s32 a, s32 b) {
+s32 func_800D8E10(EnemyParam* param, s32 a, s32 b)
+{
     EnemyInfo* info = &D_800E7980[param->no];
     EnemyHead head;
     EnemyWork** work;
@@ -101,7 +103,8 @@ s32 func_800D8E10(EnemyParam* param, s32 a, s32 b) {
     param->stat = head.stat;
     work = func_80058D04(param);
     (*work)->unk16 = info->unk00;
-    switch (param->stat.type) {
+    switch (param->stat.type)
+    {
     case 22:
         enemy = new Ezako(&info->unk10, work, param, a, b);
         enemy->func_80058AF4(&D_800E7BBC[0]);

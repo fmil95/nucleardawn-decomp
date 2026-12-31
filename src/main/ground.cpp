@@ -1,31 +1,36 @@
 #pragma implementation "ground.h"
 
-#include "ground.h"
-#include "gte_turn.h"
+#include "main/ground.h"
+#include "main/gte_turn.h"
 #include "gte_ext.h"
 #include "scratch_stack.h"
-#include "z_table.h"
+#include "main/z_table.h"
 #include <inline_c.h>
 #include "resource_list_code.h"
 
 extern "C" void func_80046D5C(ModelData* model, ZTable* ot, s32 pri, const Material* materials);
 
 /* Corner of a square */
-struct GroundVertex {
+struct GroundVertex
+{
     u16 cell; /* number of the tile and how it is mirrored */
     u8 column; /* inside of the tile */
     u8 row;
-    union {
+    union
+    {
         s32 xy;
-        struct {
+        struct
+        {
             s16 x;
             s16 y;
         } screen;
     };
     CVECTOR color;
-    union {
+    union
+    {
         u32 depth;
-        struct {
+        struct
+        {
             u16 z;
             u16 detail; /* the squares can't be bigger than this */
         } near;
@@ -36,13 +41,15 @@ struct GroundVertex {
     void AddFog();
 };
 
-struct GroundPos {
+struct GroundPos
+{
     s16 x;
     s16 z;
 };
 
 /* Square of the ground; it is divided into 4 until it is small enough */
-struct GroundQuad {
+struct GroundQuad
+{
     enum { eTop, eLeft, eCenter, eRight, eBottom };
 
     GroundVertex* corners[4];
@@ -55,13 +62,15 @@ struct GroundQuad {
 };
 
 /* Tile that was drawn: its objects come later */
-struct SeenTile {
+struct SeenTile
+{
     s32 cell;
     GroundPos pos;
 };
 
 /* Object of a tile */
-struct GroundPart {
+struct GroundPart
+{
     u16 model;
     u16 unk02;
     s16 x, y, z;
@@ -70,21 +79,22 @@ struct GroundPart {
     u16 unk0E;
 };
 
-extern SeenTile* D_800D5E68; /* the end of the list */
-extern SeenTile D_800D5668[0x100];
 
 /* In the scratchpad */
-struct GroundStart {
+struct GroundStart
+{
     s32 x;
     s32 z;
 
-    void Set(s32 newX, s32 newZ) {
+    void Set(s32 newX, s32 newZ)
+    {
         x = newX;
         z = newZ;
     }
 };
 
-struct GroundWork {
+struct GroundWork
+{
     Ground* ground;
     ZTable* table;
     GroundStart start; /* corner of what is drawn */
@@ -108,7 +118,14 @@ struct GroundWork {
 #define POINT ((SVECTOR*)0x1F8000C0)
 #define PART_TURN ((MATRIX*)0x1F8003DC)
 
-extern "C" {
+static SeenTile D_800D5668[0x100];
+static SeenTile* D_800D5E68; /* the end of the list */
+static s32 unused_800D5E6C;
+
+GroundTable* D_800C7FF8 = NULL;
+
+extern "C"
+{
 void func_80033808(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri);
 void func_80033938(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri);
 void func_80033A6C(GroundQuad* quad);
@@ -120,7 +137,8 @@ void func_8003466C(GroundQuad* quad, u32 size);
 void func_80034778(GroundQuad* quad, u32 size);
 }
 
-static inline POLY_GT3* NewTriangle(ZTable* table) {
+static inline POLY_GT3* NewTriangle(ZTable* table)
+{
     POLY_GT3* poly = (POLY_GT3*)table->packet;
 
     table->packet = (u32*)(poly + 1);
@@ -130,7 +148,8 @@ static inline POLY_GT3* NewTriangle(ZTable* table) {
 }
 
 /* Triangle that fills the space under a square with more detail */
-void func_80033808(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri) {
+void func_80033808(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri)
+{
     POLY_GT3* poly = NewTriangle(WORK->table);
     *(s32*)&poly->x0 = a->xy;
     *(s32*)&poly->x1 = b->xy;
@@ -162,7 +181,8 @@ void func_80033808(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* 
 }
 
 /* The same at the right */
-void func_80033938(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri) {
+void func_80033938(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* quad, s32 size, s32 pri)
+{
     POLY_GT3* poly = NewTriangle(WORK->table);
     *(s32*)&poly->x0 = a->xy;
     *(s32*)&poly->x1 = b->xy;
@@ -194,14 +214,16 @@ void func_80033938(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* 
 }
 
 /* Begins a tile */
-void func_80033A6C(GroundQuad* quad) {
+void func_80033A6C(GroundQuad* quad)
+{
     u32 cell = quad->corners[0]->cell;
 
     WORK->cell = cell;
 
     GroundTile* tile = &WORK->ground->file->tiles[cell & 0x3FF];
 
-    switch (tile->texture) {
+    switch (tile->texture)
+    {
     case 0:
         TILE_U = 0;
         TILE_V = 0;
@@ -219,16 +241,22 @@ void func_80033A6C(GroundQuad* quad) {
         TILE_V = 0x80;
         break;
     }
-    if (cell & 0x8000) {
+    if (cell & 0x8000)
+    {
         WORK->stepU = -0x10;
         WORK->u += 0x7F;
-    } else {
+    }
+    else
+    {
         WORK->stepU = 0x10;
     }
-    if (cell & 0x4000) {
+    if (cell & 0x4000)
+    {
         WORK->stepV = -0x10;
         WORK->v += 0x7F;
-    } else {
+    }
+    else
+    {
         WORK->stepV = 0x10;
     }
 
@@ -237,7 +265,8 @@ void func_80033A6C(GroundQuad* quad) {
     D_800D5E68++;
 }
 
-static inline POLY_GT4* NewSquare(ZTable* table) {
+static inline POLY_GT4* NewSquare(ZTable* table)
+{
     POLY_GT4* poly = (POLY_GT4*)table->packet;
 
     table->packet = (u32*)(poly + 1);
@@ -247,15 +276,20 @@ static inline POLY_GT4* NewSquare(ZTable* table) {
 }
 
 /* Draws a square */
-void func_80033BD0(GroundQuad* quad, u32 size) {
+void func_80033BD0(GroundQuad* quad, u32 size)
+{
     s32 pri = WORK->table->GetPri(quad->corners[WORK->nearest]->near.z);
 
-    if (pri < 0) {
+    if (pri < 0)
+    {
         return;
     }
-    if (pri < WORK->table->count - 8) {
+    if (pri < WORK->table->count - 8)
+    {
         pri += 8;
-    } else {
+    }
+    else
+    {
         pri = WORK->table->count - 1;
     }
 
@@ -268,14 +302,20 @@ void func_80033BD0(GroundQuad* quad, u32 size) {
     u32 u2 = u + (WORK->stepU * size >> 10);
     u32 v2 = v + (WORK->stepV * size >> 10);
 
-    if (WORK->stepU < 0) {
+    if (WORK->stepU < 0)
+    {
         u2++;
-    } else {
+    }
+    else
+    {
         u2--;
     }
-    if (WORK->stepV < 0) {
+    if (WORK->stepV < 0)
+    {
         v2++;
-    } else {
+    }
+    else
+    {
         v2--;
     }
     v <<= 8;
@@ -290,16 +330,21 @@ void func_80033BD0(GroundQuad* quad, u32 size) {
     GroundVertex* c;
     GroundVertex* d;
 
-    if (quad->corners[2]->near.detail < size) {
+    if (quad->corners[2]->near.detail < size)
+    {
         func_80034778(quad, size);
         a = &quad->middles[GroundQuad::eBottom];
         b = quad->corners[3];
         func_80033808(a, quad->corners[2], quad->corners[0], poly, size, pri);
-    } else {
+    }
+    else
+    {
         a = quad->corners[2];
         b = quad->corners[3];
-        if (quad[-1].corners[2]->near.detail > size) {
-            switch (quad[-1].done) {
+        if (quad[-1].corners[2]->near.detail > size)
+        {
+            switch (quad[-1].done)
+            {
             case 3:
                 b = quad[-1].corners[3];
                 *(u16*)&poly->u1 += (u32)(WORK->stepU * size) >> 10;
@@ -311,22 +356,28 @@ void func_80033BD0(GroundQuad* quad, u32 size) {
             }
         }
     }
-    if (quad->corners[1]->near.detail < size) {
+    if (quad->corners[1]->near.detail < size)
+    {
         func_8003466C(quad, size);
         d = &quad->middles[GroundQuad::eRight];
         c = quad->corners[0];
         func_80033938(d, c, quad->corners[1], poly, size, pri);
-    } else {
+    }
+    else
+    {
         d = quad->corners[1];
         c = quad->corners[0];
-        if (quad[-1].corners[1]->near.detail > size) {
-            switch (quad[-1].done) {
+        if (quad[-1].corners[1]->near.detail > size)
+        {
+            switch (quad[-1].done)
+            {
             case 2:
                 b = quad[-1].corners[3];
                 *(u16*)&poly->u1 += ((u32)(WORK->stepV * size) >> 10) << 8;
                 break;
             case 4:
-                if (a == b) {
+                if (a == b)
+                {
                     return;
                 }
                 d = b;
@@ -348,11 +399,13 @@ void func_80033BD0(GroundQuad* quad, u32 size) {
     s32* last = &d->xy;
 
     gte_getOPZ(side);
-    if (side < 0) {
+    if (side < 0)
+    {
         gte_ldsxy0_mem(last);
         gte_nclip();
         gte_getOPZ(side);
-        if (side > 0) {
+        if (side > 0)
+        {
             return;
         }
     }
@@ -366,33 +419,45 @@ void func_80033BD0(GroundQuad* quad, u32 size) {
     addPrim(tag, poly);
 }
 
-inline s32 GroundQuad::IsVisible() {
+inline s32 GroundQuad::IsVisible()
+{
     s32 outside = -1;
     GroundVertex** corner = &corners[3];
 
-    while (1) {
+    while (1)
+    {
         GroundVertex* vertex = *corner;
         s32 sides = ((*(s32*)&vertex->near.z & 0xFFFF) < 0x45) << 4;
         s32 x = vertex->screen.x;
 
-        if (x < -160) {
+        if (x < -160)
+        {
             sides |= 1;
-        } else if (x > 160) {
+        }
+        else if (x > 160)
+        {
             sides |= 2;
         }
 
         s32 y = vertex->screen.y;
 
-        if (y < -120) {
+        if (y < -120)
+        {
             sides |= 4;
-        } else if (y > 120) {
+        }
+        else if (y > 120)
+        {
             sides |= 8;
-        } else if (sides == 0) {
+        }
+        else if (sides == 0)
+        {
             break;
         }
         outside &= sides;
-        if (corner <= corners) {
-            if (outside != 0) {
+        if (corner <= corners)
+        {
+            if (outside != 0)
+            {
                 return 0;
             }
             break;
@@ -403,35 +468,46 @@ inline s32 GroundQuad::IsVisible() {
 }
 
 /* Draws everything */
-void func_80034068(GroundQuad* quad) {
+void func_80034068(GroundQuad* quad)
+{
     u32 size = 0x10000;
 
     quad->done = 0;
-    while (1) {
-        if (quad->corners[0]->near.detail >= size) {
-            if (size == 0x2000) {
+    while (1)
+    {
+        if (quad->corners[0]->near.detail >= size)
+        {
+            if (size == 0x2000)
+            {
                 func_80033A6C(quad);
             }
             func_80033BD0(quad, size);
-        } else if (quad->done == 0 && (size >= 0x4000 || quad->IsVisible())) {
-            if (size == 0x2000) {
+        }
+        else if (quad->done == 0 && (size >= 0x4000 || quad->IsVisible()))
+        {
+            if (size == 0x2000)
+            {
                 func_80033A6C(quad);
             }
             func_80034334(quad, size);
             size >>= 1;
             quad++;
         }
-        while (1) {
-            if (size > 0xFFFF) {
+        while (1)
+        {
+            if (size > 0xFFFF)
+            {
                 return;
             }
             quad--;
-            if (quad->done < 4) {
+            if (quad->done < 4)
+            {
                 break;
             }
             size <<= 1;
         }
-        switch (quad->done) {
+        switch (quad->done)
+        {
         case 0:
             quad[1].corners[0] = quad->corners[0];
             quad[1].corners[1] = &quad->middles[GroundQuad::eTop];
@@ -471,7 +547,8 @@ void func_80034068(GroundQuad* quad) {
 }
 
 /* Finds the middles of a square */
-void func_80034334(GroundQuad* quad, u32 size) {
+void func_80034334(GroundQuad* quad, u32 size)
+{
     SVECTOR* point = (SVECTOR*)(quad + 1);
     s32 x = quad->pos.x;
     s32 z = quad->pos.z;
@@ -510,18 +587,22 @@ void func_80034334(GroundQuad* quad, u32 size) {
 }
 
 /* The nearer, the smaller squares */
-inline void GroundVertex::SetDetail() {
+inline void GroundVertex::SetDetail()
+{
     u32 old = depth;
 
     depth = old | (old < 0x2000 ? 0x4000000 : old < 0x6000 ? 0x8000000 : old < 0xC000 ? 0x10000000 : 0x20000000);
 }
 
-inline void GroundVertex::AddFog() {
+inline void GroundVertex::AddFog()
+{
     s32 far = near.z - 0xA700;
 
-    if (far > 0) {
+    if (far > 0)
+    {
         far = (far << 12) / 0x4000;
-        if (far > 0x1000) {
+        if (far > 0x1000)
+        {
             far = 0x1000;
         }
         gte_lddp(far);
@@ -532,7 +613,8 @@ inline void GroundVertex::AddFog() {
 }
 
 /* Position and color of a corner of the map */
-void func_80034520(GroundVertex* vertex, s32 x, s32 z, SVECTOR* point) {
+void func_80034520(GroundVertex* vertex, s32 x, s32 z, SVECTOR* point)
+{
     Ground* ground = WORK->ground;
     u32 mapX = WORK->start.x + x;
     u32 mapZ = WORK->start.z + z;
@@ -542,18 +624,23 @@ void func_80034520(GroundVertex* vertex, s32 x, s32 z, SVECTOR* point) {
 
     vertex->column = column & 7;
     vertex->row = row & 7;
-    if (vertex->column == 0 || vertex->row == 0) {
+    if (vertex->column == 0 || vertex->row == 0)
+    {
         cell = ground->map.info->GetCell(mapX, mapZ);
-    } else {
+    }
+    else
+    {
         cell = WORK->cell;
     }
     column &= 7;
     row &= 7;
     vertex->cell = cell;
-    if (cell & 0x8000) {
+    if (cell & 0x8000)
+    {
         column = 7 - column;
     }
-    if (cell & 0x4000) {
+    if (cell & 0x4000)
+    {
         row = 7 - row;
     }
 
@@ -565,10 +652,12 @@ void func_80034520(GroundVertex* vertex, s32 x, s32 z, SVECTOR* point) {
 
     *(u32*)&vertex->color = color;
 
-    if (x > 0x7FFF) {
+    if (x > 0x7FFF)
+    {
         x = 0x7FFF;
     }
-    if (z > 0x7FFF) {
+    if (z > 0x7FFF)
+    {
         z = 0x7FFF;
     }
     point->vx = x;
@@ -577,7 +666,8 @@ void func_80034520(GroundVertex* vertex, s32 x, s32 z, SVECTOR* point) {
 }
 
 /* Middle of the right side */
-void func_8003466C(GroundQuad* quad, u32 size) {
+void func_8003466C(GroundQuad* quad, u32 size)
+{
     SVECTOR* point = (SVECTOR*)(quad + 1);
     GroundVertex* vertex = &quad->middles[GroundQuad::eRight];
 
@@ -591,7 +681,8 @@ void func_8003466C(GroundQuad* quad, u32 size) {
 }
 
 /* Middle of the lower side */
-void func_80034778(GroundQuad* quad, u32 size) {
+void func_80034778(GroundQuad* quad, u32 size)
+{
     SVECTOR* point = (SVECTOR*)(quad + 1);
     GroundVertex* vertex = &quad->middles[GroundQuad::eBottom];
 
@@ -604,22 +695,27 @@ void func_80034778(GroundQuad* quad, u32 size) {
     quad->middles[GroundQuad::eBottom].AddFog();
 }
 
-static inline s32 Abs(s32 n) {
-    if (n >= 0) {
+static inline s32 Abs(s32 n)
+{
+    if (n >= 0)
+    {
         return n;
     }
     return -n;
 }
 
-static inline void Turn(const Vec3* v, Vec3* out) {
+static inline void Turn(const Vec3* v, Vec3* out)
+{
     func_80030C58(v->x, v->y, v->z, &out->x);
 }
 
-static inline void Turn(const Vec3& v, Vec3* out) {
+static inline void Turn(const Vec3& v, Vec3* out)
+{
     func_80030C58(v.x, v.y, v.z, &out->x);
 }
 
-void Ground::func_80034888(ObjList* objects, Vec3* pos) {
+void Ground::func_80034888(ObjList* objects, Vec3* pos)
+{
     gte_ReadRot(VIEW_TURN);
     TransposeMatrix(VIEW_TURN, VIEW_INVERSE);
 
@@ -640,37 +736,51 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos) {
     s32 y = -pos->y;
 
     gte_SetRotMatrix(VIEW_INVERSE);
-    do {
+    do
+    {
         func_80030C58(dir->x, dir->y, dir->z, &dir->x);
         x = dir->x;
 
         s32 dirY = dir->y;
 
         z = dir->z;
-        if (y < dirY) {
+        if (y < dirY)
+        {
             x = x * y / dirY;
             z = z * y / dirY;
         }
-        if (x < minX) {
+        if (x < minX)
+        {
             minX = x;
-        } else if (x > maxX) {
+        }
+        else if (x > maxX)
+        {
             maxX = x;
         }
-        if (z < minZ) {
+        if (z < minZ)
+        {
             minZ = z;
-        } else if (z > maxZ) {
+        }
+        else if (z > maxZ)
+        {
             maxZ = z;
         }
         dir--;
     } while (dir >= VIEW_DIRS);
-    if (minX < -0xFFFF) {
+    if (minX < -0xFFFF)
+    {
         minX = -0xFFFF;
-    } else if (maxX > 0xFFFF) {
+    }
+    else if (maxX > 0xFFFF)
+    {
         maxX = 0xFFFF;
     }
-    if (minZ < -0xFFFF) {
+    if (minZ < -0xFFFF)
+    {
         minZ = -0xFFFF;
-    } else if (maxZ > 0xFFFF) {
+    }
+    else if (maxZ > 0xFFFF)
+    {
         maxZ = 0xFFFF;
     }
 
@@ -684,21 +794,31 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos) {
     minZ = ((minZ + z) & ~0x1FFF) - z + 0x8000;
     maxX = ((maxX + x) & ~0x1FFF) - x - 0x6000;
     maxZ = ((maxZ + z) & ~0x1FFF) - z - 0x6000;
-    if (Abs(minX) < Abs(maxX)) {
-        if (Abs(minX) < Abs(middleX)) {
+    if (Abs(minX) < Abs(maxX))
+    {
+        if (Abs(minX) < Abs(middleX))
+        {
             middleX = minX;
         }
-    } else {
-        if (Abs(maxX) < Abs(middleX)) {
+    }
+    else
+    {
+        if (Abs(maxX) < Abs(middleX))
+        {
             middleX = maxX;
         }
     }
-    if (Abs(minZ) < Abs(maxZ)) {
-        if (Abs(minZ) < Abs(middleZ)) {
+    if (Abs(minZ) < Abs(maxZ))
+    {
+        if (Abs(minZ) < Abs(middleZ))
+        {
             middleZ = minZ;
         }
-    } else {
-        if (Abs(maxZ) < Abs(middleZ)) {
+    }
+    else
+    {
+        if (Abs(maxZ) < Abs(middleZ))
+        {
             middleZ = maxZ;
         }
     }
@@ -742,15 +862,20 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos) {
     vertices[1].AddFog();
     vertices[2].AddFog();
     vertices[3].AddFog();
-    if (vertices[0].GetZ() < vertices[1].GetZ()) {
+    if (vertices[0].GetZ() < vertices[1].GetZ())
+    {
         WORK->nearest = 1;
-    } else {
+    }
+    else
+    {
         WORK->nearest = 0;
     }
-    if (vertices[WORK->nearest].GetZ() < vertices[2].GetZ()) {
+    if (vertices[WORK->nearest].GetZ() < vertices[2].GetZ())
+    {
         WORK->nearest = 2;
     }
-    if (vertices[WORK->nearest].GetZ() < vertices[3].GetZ()) {
+    if (vertices[WORK->nearest].GetZ() < vertices[3].GetZ())
+    {
         WORK->nearest = 3;
     }
     D_800D5E68 = D_800D5668;
@@ -762,22 +887,27 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos) {
 
     gte_ReadRot(&view);
     gte_ReadTrans(&view);
-    while (D_800D5668 < D_800D5E68) {
+    while (D_800D5668 < D_800D5E68)
+    {
         D_800D5E68--;
 
         s32 no = D_800D5E68->cell & 0x3FF;
         GroundTile* tile;
 
-        if (no == 0x348) {
+        if (no == 0x348)
+        {
             tile = &file->tiles[0x348];
-        } else {
+        }
+        else
+        {
             tile = &file->tiles[no];
         }
 
         u32 count = tile->partCount;
         MATRIX* turn = &view;
 
-        while (count != 0) {
+        while (count != 0)
+        {
             count--;
             gte_SetRotMatrix(turn);
             gte_SetTransMatrix(turn);
@@ -786,10 +916,12 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos) {
             s32 partX = part->x;
             s32 partZ = part->z;
 
-            if (D_800D5E68->cell & 0x8000) {
+            if (D_800D5E68->cell & 0x8000)
+            {
                 partX = 0x2000 - partX;
             }
-            if (D_800D5E68->cell & 0x4000) {
+            if (D_800D5E68->cell & 0x4000)
+            {
                 partZ = 0x2000 - partZ;
             }
             gte_ldIR(partX + D_800D5E68->pos.x, (s32)part->y, partZ + D_800D5E68->pos.z);
@@ -806,8 +938,10 @@ inline Ground::Ground() { file = NULL; }
 
 inline Ground::~Ground() { func_800356A0(); }
 
-inline GroundFile* Ground::func_800356E0(GroundTable* table, u32 id) {
-    if (map.info != NULL && map.Release(D_800C7FF8) == NULL) {
+inline GroundFile* Ground::func_800356E0(GroundTable* table, u32 id)
+{
+    if (map.info != NULL && map.Release(D_800C7FF8) == NULL)
+    {
         return NULL;
     }
     file = (GroundFile*)map.Set(table, id);
@@ -815,17 +949,20 @@ inline GroundFile* Ground::func_800356E0(GroundTable* table, u32 id) {
     return file;
 }
 
-inline GroundFile* Ground::func_800356A0() {
+inline GroundFile* Ground::func_800356A0()
+{
     GroundFile* result = (GroundFile*)map.Release(file);
 
-    if (result != NULL) {
+    if (result != NULL)
+    {
         file = NULL;
         models = NULL;
     }
     return result;
 }
 
-inline s32 Ground::func_800355A0(s32 x, s32 z) {
+inline s32 Ground::func_800355A0(s32 x, s32 z)
+{
     s32 a = func_800354E0(x, z);
     s32 b = func_800354E0(x + 0x400, z);
     s32 c = func_800354E0(x, z + 0x400);
@@ -838,7 +975,8 @@ inline s32 Ground::func_800355A0(s32 x, s32 z) {
     return a + (b - a) * x / 0x400;
 }
 
-inline s32 Ground::func_800354E0(u32 x, u32 z) {
+inline s32 Ground::func_800354E0(u32 x, u32 z)
+{
     u32 column = x >> 10;
     u32 row = z >> 10;
 
@@ -847,10 +985,12 @@ inline s32 Ground::func_800354E0(u32 x, u32 z) {
     u32 cell = map.info->GetCell(x, z);
 
     row &= 7;
-    if (cell & 0x4000) {
+    if (cell & 0x4000)
+    {
         row = 7 - row;
     }
-    if (cell & 0x8000) {
+    if (cell & 0x8000)
+    {
         column = 7 - column;
     }
     GroundTile* tile = &file->tiles[cell & 0x3FF];
@@ -860,8 +1000,10 @@ inline s32 Ground::func_800354E0(u32 x, u32 z) {
 
 inline GroundTable::GroundTable() { D_800C7FF8 = this; }
 
-inline GroundFile* GroundTable::func_8003537C(GroundFile* file) {
-    if (Add(file) == NULL) {
+inline GroundFile* GroundTable::func_8003537C(GroundFile* file)
+{
+    if (Add(file) == NULL)
+    {
         return NULL;
     }
     file->tiles = (GroundTile*)((u32*)file + (s32)file->tiles);
@@ -869,18 +1011,22 @@ inline GroundFile* GroundTable::func_8003537C(GroundFile* file) {
     file->unk1C = (u32*)file + (s32)file->unk1C;
     CVECTOR* color = &file->colors[256];
 
-    while (color > file->colors) {
+    while (color > file->colors)
+    {
         color--;
         color->cd = 0x3C;
     }
-    for (GroundTile* tile = file->tiles; tile < (GroundTile*)file->parts; tile++) {
-        if (tile->partCount != 0) {
+    for (GroundTile* tile = file->tiles; tile < (GroundTile*)file->parts; tile++)
+    {
+        if (tile->partCount != 0)
+        {
             tile->parts = (GroundPart*)((u32*)file->parts + (s32)tile->parts);
         }
     }
     GroundMap* map = file->items + file->itemCount;
 
-    while (map > file->items) {
+    while (map > file->items)
+    {
         map--;
         map->cells = (u16*)((u32*)(file->items + file->itemCount) + (s32)map->cells);
     }

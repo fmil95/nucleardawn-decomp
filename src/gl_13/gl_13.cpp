@@ -1,4 +1,4 @@
-#include "gl_13.h"
+#include "gl_13/gl_13.h"
 
 MessageInfo D_800E4860[] = {
     { 0xD00, D_800E3BC8 },
@@ -83,14 +83,16 @@ inline s32 IsAtTable() { return IsAction(29) && D_800CA2E4->unk75 == 3; }
 inline s32 IsItemHidden() { return GET_FLAG(2) == 0 && GET_FLAG(1) == 0; }
 inline s32 IsEarly() { return D_800CA2E4->func_8006ADEC() < 4 && D_800CA2E4->func_800643C8() < 43; }
 
-inline void Fade(s32 from, s32 to, s32 frames, s32 n) {
+inline void Fade(s32 from, s32 to, s32 frames, s32 n)
+{
     World* world = D_800C8004;
 
     func_8004EBD0(&world->fade, from, to, frames, n, func_80037130(world), 8, 2);
 }
 
 
-s32 func_800DD5EC(void) {
+s32 func_800DD5EC(void)
+{
     static const ScriptArea areas[10] = {
         { 0, 0, 0, 33, 0 },
         { 1, 1, 1, 30, 0 },
@@ -106,8 +108,10 @@ s32 func_800DD5EC(void) {
     s32 result = -1;
     s32 i;
 
-    if (D_800CA2E4->event == 100) {
-        switch (D_800CA2E4->func_80064424()) {
+    if (D_800CA2E4->event == 100)
+    {
+        switch (D_800CA2E4->func_80064424())
+        {
         case 0:
         case 2:
         case 3:
@@ -123,18 +127,24 @@ s32 func_800DD5EC(void) {
         D_800CA2E4->func_8006B230(-1, -1, -1, -1);
         D_800CA2E4->func_8006B27C(-1);
         D_800CA2E4->func_8006B274(0);
-        if (D_800CA2E4->func_80064424() == 0) {
+        if (D_800CA2E4->func_80064424() == 0)
+        {
             D_800CA2E4->func_8006B23C(3, 6, 13, 23, 26, -1, -1, -1);
-        } else if (D_800CA2E4->func_80064424() == 1) {
+        }
+        else if (D_800CA2E4->func_80064424() == 1)
+        {
             D_800CA2E4->func_8006B23C(1, 6, 13, 23, 26, -1, -1, -1);
-        } else {
+        }
+        else
+        {
             D_800CA2E4->func_8006B23C(13, 23, 26, -1, -1, -1, -1, -1);
         }
         return 0;
     }
 
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800CA2E4->unk17C = 0x5000004;
         D_800CA2E4->unk180 = 0x4000004;
         D_800CA2E4->func_80067208(0x140000, 0);
@@ -154,8 +164,10 @@ s32 func_800DD5EC(void) {
         D_800CA2E4->func_800672E8(D_800CA2E4->func_80064424() == 6, 0, 0);
     }
     SetStep(-1);
-    if (IsStepStart()) {
-        if (D_800C5640->func_8001CD64(D_800CA2E4->func_800647BC(7)) != 2) {
+    if (IsStepStart())
+    {
+        if (D_800C5640->func_8001CD64(D_800CA2E4->func_800647BC(7)) != 2)
+        {
             D_800C5640->func_8001CB1C(FLAG(18), 0);
             D_800C5640->func_8001CC90(FLAG(18), 1);
             D_800CA2E4->func_80065F18(0xFF2A3400, 0, FLAG(18));
@@ -169,14 +181,17 @@ s32 func_800DD5EC(void) {
         D_800CA2E4->func_80065F18(0xFF2A3100, 0, FLAG(6));
     }
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         SET_FLAG(5, 0);
         D_800CA2E4->func_80065C70(23, 0, FLAG(9));
         D_800CA2E4->func_80065C70(24, 0, FLAG(0));
-        for (i = 0; i < 6; i++) {
+        for (i = 0; i < 6; i++)
+        {
             D_800CA2E4->func_80065CD4(i, 0, 0);
         }
-        for (i = 0; i < 5; i++) {
+        for (i = 0; i < 5; i++)
+        {
             D_800CA2E4->func_80065C70(i + 25, 0, 0);
         }
     }
@@ -184,76 +199,109 @@ s32 func_800DD5EC(void) {
     func_800E2050();
 
     SetStep(0);
-    if (IsStep()) {
+    if (IsStep())
+    {
         s32 bookFlag = FLAG(0);
 
-        if (IsStepMain()) {
+        if (IsStepMain())
+        {
             func_8009E758(1, 2, bookFlag);
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_80065E14(FLAG(0))) {
-                if (D_800CA2E4->func_8006515C(3, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_80065E14(FLAG(0)))
+            {
+                if (D_800CA2E4->func_8006515C(3, 0))
+                {
                     D_800CA2E4->func_80064050(192);
                     D_800CA2E4->func_800617B8(D_800E48F8, -1);
                 }
             }
         }
-        if (IsStepStart()) {
+        if (IsStepStart())
+        {
             D_800E4C48 = 0;
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_800650BC(5, 0, 1)) {
-                if (GET_FLAG(8) == 0) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_800650BC(5, 0, 1))
+            {
+                if (GET_FLAG(8) == 0)
+                {
                     s32 answer = D_800CA2E4->func_80061F14(1, 1, 0);
 
-                    if (answer == 1) {
+                    if (answer == 1)
+                    {
                         SET_FLAG(8, 1);
                         D_800CA2E4->func_80065ECC(FLAG(9));
-                    } else if (answer == -2) {
+                    }
+                    else if (answer == -2)
+                    {
                         SET_FLAG(8, 2);
                     }
-                } else if (GET_FLAG(8) == 1) {
+                }
+                else if (GET_FLAG(8) == 1)
+                {
                     D_800CA2E4->func_80061F14(1, -1, 0);
-                } else {
+                }
+                else
+                {
                     D_800CA2E4->func_800617B8(D_800E48FC, -1);
                 }
             }
-            if (GET_FLAG(8) == 2) {
+            if (GET_FLAG(8) == 2)
+            {
                 D_800E4C48 = 60;
                 D_800C5640->func_8001CC90(FLAG(18), 0);
-                if (D_800CA2E4->func_8006376C(2) == 0) {
+                if (D_800CA2E4->func_8006376C(2) == 0)
+                {
                     D_800CA2E4->func_80063A48(2, 0);
                 }
-                if (GetLevel() >= 2) {
-                    if (D_800CA2E4->func_8006376C(4) == 0) {
+                if (GetLevel() >= 2)
+                {
+                    if (D_800CA2E4->func_8006376C(4) == 0)
+                    {
                         D_800CA2E4->func_80063A48(4, 0);
                     }
                 }
                 D_800CA2E4->func_800669C0(0, 2, 0, 45, 60);
                 D_800CA2E4->func_80066BD0(4, -1);
                 SET_FLAG(8, 3);
-            } else if (GET_FLAG(8) == 3) {
-                if (GetLevel() < 2) {
-                    if (D_800CA2E4->func_8006376C(2) == 0) {
-                        if (--D_800E4C48 <= 0) {
+            }
+            else if (GET_FLAG(8) == 3)
+            {
+                if (GetLevel() < 2)
+                {
+                    if (D_800CA2E4->func_8006376C(2) == 0)
+                    {
+                        if (--D_800E4C48 <= 0)
+                        {
                             D_800C5640->func_8001CB1C(FLAG(18), 0);
                             SET_FLAG(8, 0);
                         }
                     }
-                } else if (IsAllGone()) {
-                    if (--D_800E4C48 <= 0) {
+                }
+                else if (IsAllGone())
+                {
+                    if (--D_800E4C48 <= 0)
+                    {
                         D_800C5640->func_8001CB1C(FLAG(18), 0);
                         SET_FLAG(8, 0);
                     }
                 }
             }
         }
-        if (IsStepMain()) {
+        if (IsStepMain())
+        {
         }
-        if (IsStepMain()) {
-            if (GET_FLAG(14) == 0) {
-                if (D_800CA2E4->func_80063910(D_800CA2E4->func_800647E4(3)) != 0) {
-                    if (D_800CA2E4->unk75 == 3) {
+        if (IsStepMain())
+        {
+            if (GET_FLAG(14) == 0)
+            {
+                if (D_800CA2E4->func_80063910(D_800CA2E4->func_800647E4(3)) != 0)
+                {
+                    if (D_800CA2E4->unk75 == 3)
+                    {
                         D_800CA2E4->func_80064050(193);
                         Point pos = { 784, -512, 0 };
                         D_800CA2E4->func_80066A9C(pos.x, pos.y, pos.z, 0, 45, 90);
@@ -264,19 +312,26 @@ s32 func_800DD5EC(void) {
                     }
                 }
             }
-            if (IsLocked()) {
+            if (IsLocked())
+            {
                 D_800CA2E4->func_80064050(192);
                 D_800CA2E4->func_800617B8(D_800E4900, -1);
             }
         }
-        if (IsStepStart()) {
+        if (IsStepStart())
+        {
             D_800E4C4C = 0;
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_800643C8() == 3) {
-                if (GET_FLAG(14) == 1) {
-                    if (D_800E4C4C++ >= 90) {
-                        if (D_800CA2E4->func_80064E64(6, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_800643C8() == 3)
+            {
+                if (GET_FLAG(14) == 1)
+                {
+                    if (D_800E4C4C++ >= 90)
+                    {
+                        if (D_800CA2E4->func_80064E64(6, 0))
+                        {
                             D_800CA2E4->func_80065ECC(FLAG(3));
                             D_800CA2E4->func_8006A5A0();
                             D_800CA2E4->func_8006A108(0, 0);
@@ -293,13 +348,18 @@ s32 func_800DD5EC(void) {
             s32 flag = FLAG(16);
             s32 type = 11;
 
-            if (IsStepStart()) {
+            if (IsStepStart())
+            {
                 D_800E4C4E = 0;
             }
-            if (IsStepMain()) {
-                if (D_800C5640->func_8001CD64(flag) == 0) {
-                    if (D_800CA2E4->func_800643C8() >= 4) {
-                        if (D_800E4C4E == 0) {
+            if (IsStepMain())
+            {
+                if (D_800C5640->func_8001CD64(flag) == 0)
+                {
+                    if (D_800CA2E4->func_800643C8() >= 4)
+                    {
+                        if (D_800E4C4E == 0)
+                        {
                             D_800CA2E4->func_80065F7C(type, 1, 20, 0, flag, 0);
                             D_800E4C4E = 1;
                         }
@@ -307,58 +367,82 @@ s32 func_800DD5EC(void) {
                 }
             }
         }
-        if (IsStepStart()) {
+        if (IsStepStart())
+        {
             D_800E4C4F = 0;
         }
-        if (IsStepMain()) {
-            if (D_800E4C4F == 0) {
-                if (IsCommandIn(4, 11)) {
+        if (IsStepMain())
+        {
+            if (D_800E4C4F == 0)
+            {
+                if (IsCommandIn(4, 11))
+                {
                     D_800CA2E4->func_8006622C(0, D_800E4904, 0, 0, 0);
                     D_800CA2E4->func_8006622C(1, D_800E4908, 0, 0, 0);
                     D_800E4C4F = 1;
                 }
             }
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_800643C8() == 4) {
-                if (IsAction(30)) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_800643C8() == 4)
+            {
+                if (IsAction(30))
+                {
                     D_800CA2E4->func_800643F4(5);
                     D_800CA2E4->func_800673E8(-1);
                 }
             }
         }
-        if (IsStepStart()) {
+        if (IsStepStart())
+        {
             D_800E4C50 = 0;
         }
-        if (IsStepMain()) {
+        if (IsStepMain())
+        {
             const ScriptArea* area = areas;
 
-            if (D_800CA2E4->func_80065E14(FLAG(9))) {
+            if (D_800CA2E4->func_80065E14(FLAG(9)))
+            {
                 s32 near = D_800CA2E4->func_80064F28(4, 0);
 
-                if (D_800CA2E4->unk260->unk1D0 == 5) {
-                    if (D_800E4C50 == 0) {
-                        if (D_800CA2E4->func_80064F28(4, 0)) {
+                if (D_800CA2E4->unk260->unk1D0 == 5)
+                {
+                    if (D_800E4C50 == 0)
+                    {
+                        if (D_800CA2E4->func_80064F28(4, 0))
+                        {
                             D_800E4C50 = 1;
                             D_800CA2E4->func_80065DC8(FLAG(9));
                             D_800CA2E4->func_8005EB9C(&area[3], &area[9], 27);
                         }
-                    } else {
+                    }
+                    else
+                    {
                         D_800CA2E4->unk390 = 6;
                     }
-                } else if (D_800E4C50 == 1) {
+                }
+                else if (D_800E4C50 == 1)
+                {
                     D_800E4C50 = 2;
                     D_800CA2E4->func_80065D78(FLAG(9));
                     D_800CA2E4->func_8005EDE8();
-                } else if (D_800E4C50 == 2) {
-                    if (D_800CA2E4->func_800658A8()) {
+                }
+                else if (D_800E4C50 == 2)
+                {
+                    if (D_800CA2E4->func_800658A8())
+                    {
                         D_800E4C50 = 0;
                     }
-                } else {
-                    if (near) {
+                }
+                else
+                {
+                    if (near)
+                    {
                         D_800CA2E4->unk390 = 2;
                     }
-                    if (D_800CA2E4->func_8006515C(4, 0)) {
+                    if (D_800CA2E4->func_8006515C(4, 0))
+                    {
                         D_800CA2E4->func_80064050(192);
                         D_800CA2E4->func_800617B8(D_800E490C, -1);
                     }
@@ -368,16 +452,22 @@ s32 func_800DD5EC(void) {
     }
 
     SetStep(1);
-    if (IsStep()) {
-        if (IsStepStart()) {
-            if (IsCommandIn(11, 18)) {
+    if (IsStep())
+    {
+        if (IsStepStart())
+        {
+            if (IsCommandIn(11, 18))
+            {
                 D_800CA2E4->func_8006622C(3, D_800E4910, 0, 0, 0);
                 D_800CA2E4->func_8006622C(4, D_800E4914, 0, 0, 0);
             }
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_800643C8() == 11) {
-                if (IsAtTable()) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_800643C8() == 11)
+            {
+                if (IsAtTable())
+                {
                     D_800C5640->func_8001CC90(FLAG(9), 5);
                     D_800CA2E4->func_80065334(26, 0);
                     D_800CA2E4->func_80062E08(0, 94, 0x400);
@@ -385,9 +475,12 @@ s32 func_800DD5EC(void) {
                 }
             }
         }
-        if (IsStepMain()) {
-            if (D_800CA2E4->func_800643C8() == 12) {
-                if (D_800CA2E4->unk75 == 6) {
+        if (IsStepMain())
+        {
+            if (D_800CA2E4->func_800643C8() == 12)
+            {
+                if (D_800CA2E4->unk75 == 6)
+                {
                     D_800CA2E4->func_80062E08(0, 56, 0x800);
                     D_800CA2E4->func_8006A574();
                     D_800C5640->func_8001CC90(FLAG(9), 5);
@@ -404,15 +497,21 @@ s32 func_800DD5EC(void) {
         Vec3 pos = { 512, -156, -2100 };
         s32 flag = FLAG(4);
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
                 PLACE_ITEM(85, pos, flag);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(22, 0)) {
-                    if (D_800CA2E4->func_800653E8(85, 1, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(22, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(85, 1, 0))
+                    {
                         D_800C5640->func_8001CE18(flag, 1);
                     }
                 }
@@ -423,29 +522,43 @@ s32 func_800DD5EC(void) {
         Vec3 pos = { -368, -400, -5720 };
         s32 flag = FLAG(15);
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
                 PLACE_ITEM(83, pos, flag);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(23, 0)) {
-                    if (D_800CA2E4->func_800653E8(83, 1, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(23, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(83, 1, 0))
+                    {
                         D_800C5640->func_8001CE18(flag, 1);
                     }
                 }
             }
         }
     }
-    if (IsStepMain()) {
-        if (D_800CA2E4->func_800650BC(7, 0, 1)) {
-            if (D_800CA2E4->func_800617B8(D_800E4918, -1) == 0) {
-                if (D_800CA2E4->func_800643C8() < 11) {
+    if (IsStepMain())
+    {
+        if (D_800CA2E4->func_800650BC(7, 0, 1))
+        {
+            if (D_800CA2E4->func_800617B8(D_800E4918, -1) == 0)
+            {
+                if (D_800CA2E4->func_800643C8() < 11)
+                {
                     D_800CA2E4->func_80061F14(7, 2, 0);
-                } else if (D_800CA2E4->func_800643C8() >= 35) {
+                }
+                else if (D_800CA2E4->func_800643C8() >= 35)
+                {
                     D_800CA2E4->func_80061F14(7, 3, 0);
-                } else {
+                }
+                else
+                {
                     D_800CA2E4->func_80061F14(7, 1, 0);
                 }
                 SET_FLAG(5, 1);
@@ -457,8 +570,10 @@ s32 func_800DD5EC(void) {
     {
         Vec3 pos = { 1180, -500, 3579 };
 
-        if (IsStepStart()) {
-            if (GET_FLAG(10) == 1) {
+        if (IsStepStart())
+        {
+            if (GET_FLAG(10) == 1)
+            {
                 Vec3 p;
                 p.x = pos.x;
                 p.y = pos.y;
@@ -470,11 +585,15 @@ s32 func_800DD5EC(void) {
                 D_800CA2E4->func_800660DC(26, 1, &p, &rot, 0, FLAG(17), 5);
             }
         }
-        if (IsStepMain()) {
-            if (GET_FLAG(10) == 0) {
-                if (D_800CA2E4->func_80064EF0(10, 0, 1)) {
+        if (IsStepMain())
+        {
+            if (GET_FLAG(10) == 0)
+            {
+                if (D_800CA2E4->func_80064EF0(10, 0, 1))
+                {
                     D_800CA2E4->func_80067688(26, -1, -1, -1);
-                    if (D_800CA2E4->func_80064AE0() == 26) {
+                    if (D_800CA2E4->func_80064AE0() == 26)
+                    {
                         func_8008C564();
                         D_800CA2E4->func_80061F14(5, 0, 1);
                         SET_FLAG(11, 1);
@@ -495,23 +614,30 @@ s32 func_800DD5EC(void) {
                         door.Set(864, -400, 4174);
                         D_800CA2E4->func_80066A9C(door.x, door.y, door.z, 0, 90, 160);
                         D_800CA2E4->func_80066BD0(4, -1);
-                    } else if (D_800CA2E4->func_80062204()) {
+                    }
+                    else if (D_800CA2E4->func_80062204())
+                    {
                         D_800CA2E4->func_80061F14(5, 1, 0);
                     }
                 }
             }
         }
     }
-    if (IsStepStart()) {
-        if (GET_FLAG(1) == 0) {
+    if (IsStepStart())
+    {
+        if (GET_FLAG(1) == 0)
+        {
             Vec3 pos;
             pos.Set(304, -320, 5648);
             D_800CA2E4->func_80066038(5, 1, &pos, 0, FLAG(1), 4);
         }
     }
-    if (IsStepMain()) {
-        if (IsItemHidden() && D_800CA2E4->unk75 == 0) {
-            if (D_800CA2E4->func_8006676C(7, 2, -1, -1)) {
+    if (IsStepMain())
+    {
+        if (IsItemHidden() && D_800CA2E4->unk75 == 0)
+        {
+            if (D_800CA2E4->func_8006676C(7, 2, -1, -1))
+            {
                 SET_FLAG(2, 1);
                 Vec3 pos;
                 pos.Set(304, -320, 5648);
@@ -520,31 +646,42 @@ s32 func_800DD5EC(void) {
                 D_800CA2E4->func_80063B0C(60, 0, 3);
             }
         }
-        if (GET_FLAG(1) == 0) {
-            if (D_800CA2E4->func_8006515C(8, 0)) {
-                if (D_800CA2E4->func_800653E8(5, 1, 0)) {
+        if (GET_FLAG(1) == 0)
+        {
+            if (D_800CA2E4->func_8006515C(8, 0))
+            {
+                if (D_800CA2E4->func_800653E8(5, 1, 0))
+                {
                     SET_FLAG(1, 1);
                 }
             }
         }
     }
-    if (IsStepMain()) {
-        if (D_800CA2E4->func_800650BC(11, 0, 1)) {
+    if (IsStepMain())
+    {
+        if (D_800CA2E4->func_800650BC(11, 0, 1))
+        {
             D_800CA2E4->func_80061F14(7, 0, 0);
         }
     }
 
     SetStep(-1);
-    if (IsStepMain()) {
-        if (GET_FLAG(11) == 1) {
-            if (D_800CA2E4->func_800650BC(0, 0, 1)) {
+    if (IsStepMain())
+    {
+        if (GET_FLAG(11) == 1)
+        {
+            if (D_800CA2E4->func_800650BC(0, 0, 1))
+            {
                 D_800CA2E4->func_80064D8C(D_800E491C);
                 D_800CA2E4->func_80064CD0(5, 3, 0, 3, 0, 3, 0);
             }
-        } else if (D_800CA2E4->func_8006515C(0, 0)) {
+        }
+        else if (D_800CA2E4->func_8006515C(0, 0))
+        {
             D_800CA2E4->func_800617B8(D_800E4920, -1);
         }
-        if (D_800CA2E4->func_800650BC(1, 0, 1)) {
+        if (D_800CA2E4->func_800650BC(1, 0, 1))
+        {
             D_800CA2E4->func_80064D8C(D_800E4924);
             D_800CA2E4->func_80064CD0(5, 1, 0, 3, 1, 3, 0);
         }
@@ -552,7 +689,8 @@ s32 func_800DD5EC(void) {
     return result;
 }
 
-s32 func_800DF6D8(void) {
+s32 func_800DF6D8(void)
+{
     static const ScriptArea areas[9] = {
         { 0, 0, 0, 24, 0 },
         { 2, 2, 2, 21, 0 },
@@ -567,8 +705,10 @@ s32 func_800DF6D8(void) {
     s32 result = -1;
     s32 i;
 
-    if (D_800CA2E4->event == 100) {
-        switch (D_800CA2E4->func_80064424()) {
+    if (D_800CA2E4->event == 100)
+    {
+        switch (D_800CA2E4->func_80064424())
+        {
         case 0:
             D_800CA2E4->func_8006B218(18, 12, -1, -1);
             break;
@@ -594,16 +734,20 @@ s32 func_800DF6D8(void) {
         D_800CA2E4->func_8006B230(-1, -1, -1, -1);
         D_800CA2E4->func_8006B27C(-1);
         D_800CA2E4->func_8006B274(0);
-        if (D_800CA2E4->func_80064424() < 3) {
+        if (D_800CA2E4->func_80064424() < 3)
+        {
             D_800CA2E4->func_8006B23C(13, 23, 24, 26, -1, -1, -1, -1);
-        } else {
+        }
+        else
+        {
             D_800CA2E4->func_8006B23C(13, 22, 23, 26, -1, -1, -1, -1);
         }
         return 0;
     }
 
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800CA2E4->unk17C = 0x5000004;
         D_800CA2E4->unk180 = 0x50000C4;
         D_800CA2E4->func_80067208(0x150000, 0);
@@ -623,9 +767,11 @@ s32 func_800DF6D8(void) {
         D_800CA2E4->func_800672E8(D_800CA2E4->func_80064424() == 6, 0, 0);
     }
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800CA2E4->func_80065F18(0xFF1A0000, 0, 0);
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < 4; i++)
+        {
             D_800CA2E4->func_80065F18(i + 0xFF1A0002, 0, 0);
         }
         D_800CA2E4->func_80065F18(0xFF1A0400, 0, FLAG(0));
@@ -633,11 +779,14 @@ s32 func_800DF6D8(void) {
         D_800CA2E4->func_80065F18(0xFF1A2F00, 0, 0);
     }
     SetStep(-1);
-    if (IsStepStart()) {
-        for (i = 0; i < 6; i++) {
+    if (IsStepStart())
+    {
+        for (i = 0; i < 6; i++)
+        {
             D_800CA2E4->func_80065C70(i + 16, 0, 0);
         }
-        for (i = 0; i < 9; i++) {
+        for (i = 0; i < 9; i++)
+        {
             D_800CA2E4->func_80065CD4(i, 0, 0);
         }
     }
@@ -645,10 +794,14 @@ s32 func_800DF6D8(void) {
     func_800E15C4();
 
     SetStep(0);
-    if (IsStep()) {
-        if (IsStepMain()) {
-            if (GET_FLAG(7) == 0) {
-                if (D_800CA2E4->unk76 == 3) {
+    if (IsStep())
+    {
+        if (IsStepMain())
+        {
+            if (GET_FLAG(7) == 0)
+            {
+                if (D_800CA2E4->unk76 == 3)
+                {
                     D_800CA2E4->func_8005A920(0, 17, -400, 30, 64);
                     D_800CA2E4->func_8005FAD0(1, 84);
                     D_800CA2E4->func_80063B0C(64, 0, 3);
@@ -663,20 +816,26 @@ s32 func_800DF6D8(void) {
     }
 
     SetStep(-1);
-    if (IsStepMain()) {
-        if (D_800CA2E4->func_80064F7C(16, 0, 1)) {
+    if (IsStepMain())
+    {
+        if (D_800CA2E4->func_80064F7C(16, 0, 1))
+        {
             D_800CA2E4->func_80065280(4);
         }
     }
     SetStep(-1);
-    if (IsStepStart()) {
+    if (IsStepStart())
+    {
         D_800E4C52 = ((rand() & 63) + 120) * 30;
     }
-    if (IsStepMain()) {
-        if (--D_800E4C52 < 0) {
+    if (IsStepMain())
+    {
+        if (--D_800E4C52 < 0)
+        {
             D_800E4C52 = ((rand() & 63) + 120) * 30;
             s32 n = rand() % 3;
-            if (n < 2) {
+            if (n < 2)
+            {
                 D_800CA2E4->func_8006697C(0, 120, 0x1000, 64);
             }
         }
@@ -685,17 +844,23 @@ s32 func_800DF6D8(void) {
         s32 flag = FLAG(2);
         s32 type = 24;
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
                 Vec3 pos;
                 pos.Set(800, -480, -1424);
                 D_800CA2E4->func_80066038(type, 1, &pos, 0, flag, 4);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(7, 0)) {
-                    if (D_800CA2E4->func_800653E8(type, 1, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(7, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(type, 1, 0))
+                    {
                         D_800C5640->func_8001CE18(flag, 1);
                     }
                 }
@@ -706,17 +871,23 @@ s32 func_800DF6D8(void) {
         s32 flag = FLAG(8);
         s32 type = 84;
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
                 Vec3 pos;
                 pos.Set(976, -320, -3040);
                 D_800CA2E4->func_80066038(type, 1, &pos, 0, flag, 4);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(8, 0)) {
-                    if (D_800CA2E4->func_800653E8(type, 1, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(8, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(type, 1, 0))
+                    {
                         D_800C5640->func_8001CE18(flag, 1);
                     }
                 }
@@ -727,19 +898,27 @@ s32 func_800DF6D8(void) {
         s32 flag = FLAG(6);
         s32 place = 6;
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800C5640->func_8001CB9C(0x698, 0)) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800C5640->func_8001CB9C(0x698, 0))
+                {
                     D_800E4988 = 88;
                 }
                 D_800CA2E4->func_80065F7C(D_800E4988, 1, 64, 0, flag, 5);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(place, 0)) {
-                    if (D_800CA2E4->func_800653E8(D_800E4988, 1, 0)) {
-                        if (D_800CA2E4->func_800643C8() < 43) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(place, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(D_800E4988, 1, 0))
+                    {
+                        if (D_800CA2E4->func_800643C8() < 43)
+                        {
                             D_800C5640->func_8001CC54(0x698, 2);
                         }
                         D_800C5640->func_8001CE18(flag, 1);
@@ -748,20 +927,27 @@ s32 func_800DF6D8(void) {
             }
         }
     }
-    if (IsEarly()) {
+    if (IsEarly())
+    {
         s32 flag = FLAG(5);
         s32 type = 37;
         s32 place = 6;
 
-        if (IsStepStart()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
+        if (IsStepStart())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
                 D_800CA2E4->func_80065F7C(type, 1, 64, 0, flag, 5);
             }
         }
-        if (IsStepMain()) {
-            if (D_800C5640->func_8001CD64(flag) == 0) {
-                if (D_800CA2E4->func_8006515C(place, 0)) {
-                    if (D_800CA2E4->func_800653E8(type, 1, 0)) {
+        if (IsStepMain())
+        {
+            if (D_800C5640->func_8001CD64(flag) == 0)
+            {
+                if (D_800CA2E4->func_8006515C(place, 0))
+                {
+                    if (D_800CA2E4->func_800653E8(type, 1, 0))
+                    {
                         D_800C5640->func_8001CE18(flag, 1);
                     }
                 }
@@ -770,25 +956,33 @@ s32 func_800DF6D8(void) {
     }
 
     SetStep(-1);
-    if (IsStepMain()) {
-        if (D_800CA2E4->func_80065E14(FLAG(0))) {
-            if (D_800CA2E4->func_8006515C(4, 0)) {
+    if (IsStepMain())
+    {
+        if (D_800CA2E4->func_80065E14(FLAG(0)))
+        {
+            if (D_800CA2E4->func_8006515C(4, 0))
+            {
                 D_800CA2E4->func_80064050(192);
                 D_800CA2E4->func_800617B8(D_800E498C, -1);
             }
-        } else if (D_800CA2E4->func_80064F28(0, 0)) {
+        }
+        else if (D_800CA2E4->func_80064F28(0, 0))
+        {
             D_800CA2E4->func_80064D8C(D_800E4990);
             D_800CA2E4->func_80064CD0(23, 1, 0, 0, 0, 3, 0);
         }
-        if (D_800CA2E4->func_80064F28(2, 0)) {
+        if (D_800CA2E4->func_80064F28(2, 0))
+        {
             D_800CA2E4->func_80064D8C(D_800E4994);
             D_800CA2E4->func_80064CD0(6, 0, 0, 0, 2, 3, 0);
         }
-        if (D_800CA2E4->func_800650BC(1, 0, 1)) {
+        if (D_800CA2E4->func_800650BC(1, 0, 1))
+        {
             D_800CA2E4->func_80064D8C(D_800E4998);
             D_800CA2E4->func_80064CD0(4, 1, 0, 2, 1, 3, 0);
         }
-        if (D_800CA2E4->func_800650BC(3, 0, 1)) {
+        if (D_800CA2E4->func_800650BC(3, 0, 1))
+        {
             D_800CA2E4->func_80064D8C(D_800E499C);
             D_800CA2E4->func_80064CD0(4, 0, 0, 2, 3, 3, 0);
         }
