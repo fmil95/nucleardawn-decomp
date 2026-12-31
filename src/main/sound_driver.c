@@ -2531,11 +2531,11 @@ void func_8002778C()
     D_800D3584 = (u32*)0x1F8010F0;
     D_800D3588 = (u32*)0x1F801014;
     D_800D35AC->transferControl = 4;
-    ExitCriticalSection();
+    EnterCriticalSection();
     func_80026C5C(func_80026C80);
     state->dmaEvent = OpenEvent(0xF0000009, 0x20, 0x2000, NULL);
     EnableEvent(state->dmaEvent);
-    EnterCriticalSection();
+    ExitCriticalSection();
     *D_800D3584 |= 0xB0000;
     state->effectVoices = 8;
     state->usedVoices = 0;
@@ -2582,11 +2582,11 @@ void func_80027A40()
     D_800D35AC->mainVolume[1] = 0;
     D_800D35AC->control = 0;
     D_800D35AC->transferControl = 0;
-    ExitCriticalSection();
+    EnterCriticalSection();
     func_80026C5C(NULL);
     CloseEvent(state->dmaEvent);
     DisableEvent(state->dmaEvent);
-    EnterCriticalSection();
+    ExitCriticalSection();
     memset(D_800D24C8, 0, sizeof(D_800D24C8));
     memset(D_800D2EB8, 0, sizeof(D_800D2EB8));
 }

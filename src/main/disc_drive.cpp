@@ -99,9 +99,9 @@ s32 DiscDrive::func_8004FFE4()
     D_800C9434.address = running->address;
     D_800C9434.state = DiscRequest::eWaiting;
     ReadTime();
-    ExitCriticalSection();
-    DsFlush();
     EnterCriticalSection();
+    DsFlush();
+    ExitCriticalSection();
     PrintDebug(4, " Que %d\n", DsQueueLen());
     StartReading();
     return 0;

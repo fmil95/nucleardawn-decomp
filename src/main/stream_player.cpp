@@ -607,9 +607,9 @@ s32 func_8004CCA8(u8 mode, DslLOC* pos, u8 command, DslCB callback, s32 count, s
         while ((result = DsPacket(mode, pos, command, callback, count)) == 0)
         {
             D_800C9428.packets++;
-            ExitCriticalSection();
-            DsFlush();
             EnterCriticalSection();
+            DsFlush();
+            ExitCriticalSection();
             VSync(10);
         }
     }
@@ -634,9 +634,9 @@ s32 func_8004CDB4(u8 command, u8* param, DslCB callback, s32 count, s32 once)
         while ((result = DsCommand(command, param, callback, count)) == 0)
         {
             D_800C9428.commands++;
-            ExitCriticalSection();
-            DsFlush();
             EnterCriticalSection();
+            DsFlush();
+            ExitCriticalSection();
             VSync(10);
         }
     }

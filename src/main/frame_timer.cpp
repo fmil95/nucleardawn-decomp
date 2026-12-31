@@ -72,8 +72,8 @@ s32 EventTimer::Update()
 
 EventTimer::~EventTimer()
 {
-    ExitCriticalSection();
+    EnterCriticalSection();
     CloseEvent(event);
     event = -1;
-    EnterCriticalSection();
+    ExitCriticalSection();
 }

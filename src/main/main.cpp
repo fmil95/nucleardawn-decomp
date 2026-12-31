@@ -38,9 +38,9 @@ int main()
     D_800C5638 = 0;
     D_800C563C = 0;
     bzero((u8*)HEAP_START, HEAP_SIZE);
-    ExitCriticalSection();
-    InitHeap3((unsigned long*)HEAP_START, HEAP_SIZE);
     EnterCriticalSection();
+    InitHeap3((unsigned long*)HEAP_START, HEAP_SIZE);
+    ExitCriticalSection();
     D_800C5634 = (GameState*)0x80010000;
     if (!func_8001C5E4())
     {
