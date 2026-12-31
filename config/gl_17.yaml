@@ -68,8 +68,8 @@ segments:
       - [0x50d8, .rodata, gl_17/spark]
       - [0x50f8, .rodata, gl_17/hatch]
       - [0x5118, .rodata, gl_17/container]
-      - [0x5138, .rodata, gl_17/object_table]
-      - [0x5218, .rodata, gl_17/area_table]
+      - [0x5138, .rodata, gl_17/box_table]
+      - [0x5218, .rodata, gl_17/door_table]
       - [0x5248, .rodata, gl_17/block]
       - [0x5268, .data, gl_17/item_message]
       - [0x52b8, .data, gl_17/message]
@@ -79,6 +79,7 @@ segments:
       - [0x5518, .data, gl_17/case_screen]
       - [0x5548, .data, gl_17/container_screen]
       - [0x5558, .data, gl_17/enemies]
+      - [0x56e8, .data, gl_17/ambience]
       - { start: 0x5708, type: .bss, vram: 0x800DE2D0, name: gl_17/gl_17 }
 
   - [0x5718]

@@ -1,4 +1,5 @@
 #include "gl_19/gl_19.h"
+#include "gl_20/place.h"
 
 MessageInfo D_800E52B0[] = {
     { 0, D_800E4768 },
@@ -46,7 +47,7 @@ const char** D_800E53A4 = D_800E4D34;
 const char** D_800E53A8 = D_800E4D54;
 const char** D_800E53AC = D_800E4D98;
 const char** D_800E53B0 = D_800E4C44;
-const char** D_800E53B4 = (const char**)0x800E0D20; /* in another overlay */
+const char** D_800E53B4 = D_800E0D20;
 const char** D_800E53B8 = D_800E4C7C;
 const char** D_800E53BC = D_800E45E8;
 

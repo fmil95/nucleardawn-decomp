@@ -1,10 +1,9 @@
 #include "gl_20/cars.h"
+#include "gl_20/rail_table.h"
 #include "main/event_screen.h"
 #include "gte_ext.h"
 
-RailShape* D_800E0DE8[3] = { &D_800E9FD0, &D_800E9FE0, NULL };
-
-void Car::Init(CarInfo* info, s32 newArea, World* world, s32 bank)
+void Car::Init(const CarInfo* info, s32 newArea, World* world, s32 bank)
 {
     Free();
     area = newArea;
@@ -285,7 +284,7 @@ inline Car::Car()
 
 inline Car::~Car() { Free(); }
 
-inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Ground* ground, s32 firstArea, s32 bank)
+inline Cars::Cars(Task* parent, s32 id, const CarInfo** infos, s32 a, s32 newKind, World* world, Ground* ground, s32 firstArea, s32 bank)
     : Task(parent, id, 2)
 {
     s32 n = 0;
@@ -307,7 +306,7 @@ inline Cars::Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, Wor
     speed = 400;
 }
 
-OtherTrain::OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
+OtherTrain::OtherTrain(Task* parent, s32 id, const CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
     : Cars(parent, id, infos, a, 0, world, ground, firstArea, 0x08070000)
 {
     if (D_800C5640->func_8001CD64(0x6A0))
@@ -492,14 +491,14 @@ inline HitTable* HitShape::Free(HitTable* first)
     return NULL;
 }
 
-inline LastCars::LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
+inline LastCars::LastCars(Task* parent, s32 id, const CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea)
     : Cars(parent, id, infos, a, 0, world, ground, firstArea, 0x08080000)
 {
     ride.func_80038614(0x60E0);
     offset = 0;
 }
 
-inline PlayerTrain::PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Ground* ground, s32 newFirstArea, s32 bank)
+inline PlayerTrain::PlayerTrain(Task* parent, s32 id, const CarInfo** newInfos, s32 a, s32 newKind, World* world, Ground* ground, s32 newFirstArea, s32 bank)
     : Cars(parent, id, newInfos, a, newKind, world, ground, newFirstArea, bank)
 {
     infos = newInfos;

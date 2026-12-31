@@ -1,4 +1,6 @@
 #include "gl_13/gl_13.h"
+#include "gl_12/place.h"
+#include "gl_14/place.h"
 
 MessageInfo D_800E4860[] = {
     { 0xD00, D_800E3BC8 },
@@ -49,8 +51,8 @@ MessageInfo D_800E4928[] = {
 };
 s32 D_800E4988 = 87; /* item in the drawer */
 const char** D_800E498C = D_800E3B8C;
-const char** D_800E4990 = (const char**)0x800E129C; /* in another overlay */
-const char** D_800E4994 = (const char**)0x800E8540; /* in another overlay */
+const char** D_800E4990 = D_800E129C;
+const char** D_800E4994 = D_800E8540;
 const char** D_800E4998 = D_800E40F0;
 const char** D_800E499C = D_800E40C8;
 

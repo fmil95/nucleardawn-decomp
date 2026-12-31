@@ -1,4 +1,5 @@
 #include "gl_17/gl_17.h"
+#include "gl_20/place.h"
 
 MessageInfo D_800DE090[] = {
     { 0x800, D_800DDE98 },
@@ -11,13 +12,13 @@ const char* const* D_800DE0B0 = D_800DDF00;
 const char* const* D_800DE0B4 = D_800DDF00;
 const char* const* D_800DE0B8 = D_800DDC90;
 const char* const* D_800DE0BC = D_800DDFB8;
-void* D_800DE0C0 = (void*)0x800E0D8C;
+const char** D_800DE0C0 = D_800E0D8C;
 const char* const* D_800DE0C4 = D_800DDF64;
 const char* const* D_800DE0C8 = D_800DDF64;
 const char* const* D_800DE0CC = D_800DDFF4;
 const char* const* D_800DE0D0 = D_800DE018;
 const char* const* D_800DE0D4 = D_800DE030;
-void* D_800DE0D8 = (void*)0x800E0D8C;
+const char** D_800DE0D8 = D_800E0D8C;
 
 static s8 D_800DE2D0;
 static s32 D_800DE2D4;

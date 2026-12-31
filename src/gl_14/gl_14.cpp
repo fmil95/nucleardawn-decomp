@@ -1,4 +1,7 @@
 #include "gl_14/gl_14.h"
+#include "gl_20/place.h"
+#include "gl_13/place.h"
+#include "gl_15/place.h"
 
 #define FLAG(n) D_800CA2E4->func_800647CC(n)
 #define GET_FLAG(n) D_800C5640->func_8001CD64(FLAG(n))
@@ -35,7 +38,7 @@ const char** D_800E8E7C = D_800E84A8;
 const char** D_800E8E80 = D_800E8518;
 const char** D_800E8E84 = D_800E85B0;
 const char** D_800E8E88 = D_800E8540;
-const char** D_800E8E8C = (const char**)0x800E0D6C; /* in another overlay */
+const char** D_800E8E8C = D_800E0D6C;
 
 static s32 D_800E91C8; /* time since the lift was broken */
 static s16 D_800E91CC; /* time until the next quake */
@@ -435,8 +438,8 @@ const char** D_800E8F18 = D_800E8210;
 const char** D_800E8F1C = D_800E81F8;
 const char** D_800E8F20 = D_800E8210;
 const char** D_800E8F24 = D_800E8210;
-const char** D_800E8F28 = (const char**)0x800E40A0; /* in another overlay */
-const char** D_800E8F2C = (const char**)0x800E90E0; /* in another overlay */
+const char** D_800E8F28 = D_800E40A0;
+const char** D_800E8F2C = D_800E90E0;
 const char** D_800E8F30 = D_800E8600;
 const char** D_800E8F34 = D_800E85DC;
 

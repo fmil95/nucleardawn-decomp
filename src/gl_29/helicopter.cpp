@@ -1,4 +1,5 @@
 #include "gl_29/helicopter.h"
+#include "gl_29/state.h"
 #include "main/enemy.h"
 #include "gl_20/flash.h"
 #include "main/event_screen.h"

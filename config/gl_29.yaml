@@ -76,11 +76,10 @@ segments:
       - [0x8100, .rodata, gl_29/screen_flash]
       - [0x8120, .data, gl_29/gunner]
       - [0x8200, .data, gl_29/gl_29]
-      - [0x8204, data, data1]
       - [0x8208, .data, gl_29/panel]
       - [0x8228, .data, gl_29/guns]
-      - [0x824c, data, data2]
       - [0x8250, .data, gl_29/helicopter]
-      - [0x82b4, data, data3]
+      - [0x82b8, .data, gl_29/screen_flash]
+      - [0x82c0, .data, gl_29/state]
 
   - [0x82d0]

@@ -1,4 +1,6 @@
 #include "gl_10/gl_10.h"
+#include "gl_09/message.h"
+#include "gl_11/place.h"
 
 /* ---- texts of the two floors ---- */
 
@@ -23,8 +25,8 @@ MessageInfo D_800DE3D4[] = {
     { 0xFF, NULL },
 };
 
-void* D_800DE40C = (void*)0x800E84EC;
-void* D_800DE410 = (void*)0x800E5468;
+const char** D_800DE40C = D_800E84EC;
+const char** D_800DE410 = D_800E5468;
 const char** D_800DE414 = D_800DE16C;
 
 /* Frames until the train shakes again */

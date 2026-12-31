@@ -10,7 +10,6 @@ void func_800DEC24(void);
 void func_800DF910(void);
 void func_800DFBF4(void);
 
-extern const s16* D_800E9520; /* path of the camera */
 extern s32 D_800E9FF8;        /* music was playing */
 extern s16 D_800E9FFC;        /* time until the next step */
 extern s32 D_800EA000;        /* times of the camera */

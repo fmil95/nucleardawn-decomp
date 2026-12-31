@@ -35,7 +35,6 @@ public:
 
 };
 
-extern EnemyInfo D_800E9E84[];
 
 extern "C"
 {

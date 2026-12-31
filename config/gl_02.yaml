@@ -70,7 +70,7 @@ segments:
       - [0x92c0, .rodata, gl_02/rank]
       - [0x9320, .rodata, gl_02/title]
       - [0x94c8, .rodata, gl_02/load_menu]
-      - [0x9650, rodata, picture_data]
+      - [0x9650, .data, gl_02/picture_show]
       - [0x96a0, .data, gl_02/rank]
       - [0x98b8, .data, gl_02/title]
 

@@ -8,7 +8,6 @@
 #include "enemy/ezako_a_out.h"
 #include "gl_23/boss.h"
 
-extern EnemyInfo D_800E9C50[];
 
 extern "C" s32 func_800E1804(EnemyParam* param, s32 a, s32 b); /* create an enemy */
 

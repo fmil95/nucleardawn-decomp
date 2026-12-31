@@ -3,8 +3,6 @@
 
 #include "game.h"
 
-extern const s16* D_800E99D0[2]; /* camera paths */
-
 extern "C"
 {
 void func_800DEC24(void);

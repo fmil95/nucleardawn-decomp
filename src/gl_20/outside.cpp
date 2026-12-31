@@ -245,7 +245,7 @@ Outside::Outside(Task* parent, u32 kind) : Task(parent, 0x84, 2)
         ground.func_800356E0(D_800C7FF8, skyId);
     }
 
-    CarInfo** cars;
+    const CarInfo** cars;
     s32 firstArea = 0;
     s32 bank = 0x08060000;
 

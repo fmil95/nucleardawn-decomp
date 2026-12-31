@@ -1,8 +1,9 @@
 #ifndef GL_28_STAGE1_H
 #define GL_28_STAGE1_H
 
-#include "gl_28/module.h"
+#include "train_car.h"
 
-extern const StageDef* D_800E51A0[];
+/* Cars of the trains */
+extern const CarInfo* D_800E51A0[];
 
 #endif /* GL_28_STAGE1_H */

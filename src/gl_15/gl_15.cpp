@@ -1,4 +1,6 @@
 #include "gl_15/gl_15.h"
+#include "gl_14/place.h"
+#include "gl_16/place.h"
 
 #define FLAG(n) D_800CA2E4->func_800647CC(n)
 #define FLAG2(n) D_800CA2E4->func_800647BC(n)
@@ -694,8 +696,8 @@ MessageInfo D_800E98C4[] = {
 };
 const char** D_800E9954 = D_800E8D5C;
 const char** D_800E9958 = D_800E8D74;
-const char** D_800E995C = (const char**)0x800E85B0; /* in another overlay */
-const char** D_800E9960 = (const char**)0x800E4C1C; /* in another overlay */
+const char** D_800E995C = D_800E85B0;
+const char** D_800E9960 = D_800E4C1C;
 const char** D_800E9964 = D_800E9154;
 
 inline s32 IsReturn() { return D_800CA2E4->func_800643C8() == 38 && GET_FLAG(10) == 0; }

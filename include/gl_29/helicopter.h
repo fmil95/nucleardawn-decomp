@@ -87,8 +87,6 @@ public:
     void Reset();
 };
 
-extern u8 D_800E9AC8; /* shots of the helicopters */
-
 /* Boxes of the parts that can be hit */
 extern PrimXY D_800E9A70[Target::PARTS][4];
 extern s16 D_800E9AA0[Target::PARTS][3];

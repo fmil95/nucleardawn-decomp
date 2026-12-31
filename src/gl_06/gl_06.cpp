@@ -1,4 +1,6 @@
 #include "gl_06/gl_06.h"
+#include "gl_05/place.h"
+#include "gl_07/place.h"
 
 MessageInfo D_800E0498[] = {
     { 0x100, D_800E00E4 },
@@ -22,8 +24,8 @@ MessageInfo D_800E04C0[] = {
 
 const char** D_800E04F0 = D_800DFED8;
 const char** D_800E04F4 = D_800E008C;
-void* D_800E04F8 = (void*)0x800E3674;
-void* D_800E04FC = (void*)0x800E4438;
+const char** D_800E04F8 = D_800E3674;
+const char** D_800E04FC = D_800E4438;
 const char** D_800E0500 = D_800E0208;
 const char** D_800E0504 = D_800E0208;
 const char** D_800E0508 = D_800E00AC;

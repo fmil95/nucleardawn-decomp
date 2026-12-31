@@ -1,4 +1,5 @@
 #include "gl_24/gl_24.h"
+#include "gl_24/camera.h"
 
 s32 D_800E9558 = 0; /* music was playing */
 s16 D_800E955C = 0; /* time after the fight */

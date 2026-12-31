@@ -6,20 +6,12 @@
 #include "main/draw_screen.h"
 #include "game.h"
 #include "gl_20/scenery.h"
-
-
-
-
-/* Cars of the trains */
-extern CarInfo* D_800E0E08[];
-extern CarInfo* D_800E0E4C[];
-extern CarInfo* D_800E0E54[];
-extern CarInfo* D_800E0E74[];
-extern CarInfo* D_800E51A0[];
-extern CarInfo* D_800E51B0[];
-extern CarInfo* D_800E82E8[];
-extern CarInfo* D_800E9398[];
-extern CarInfo* D_800E9F08[];
+#include "gl_20/car_table.h"
+#include "gl_21/car_table.h"
+#include "gl_23/car_table.h"
+#include "gl_24/car_table.h"
+#include "gl_28/stage1.h"
+#include "gl_28/stage2.h"
 
 inline DepthTable* GetDepthTable() { return (DepthTable*)&D_800C8004->objects; }
 

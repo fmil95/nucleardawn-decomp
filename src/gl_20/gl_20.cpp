@@ -1,27 +1,35 @@
 #include "gl_20/gl_20.h"
 #include <rand.h>
+#include "gl_14/place.h"
+#include "main/place_messages.h"
+#include "gl_12/place.h"
+#include "gl_09/message.h"
+#include "gl_07/place.h"
+#include "gl_16/place.h"
+#include "gl_17/place.h"
+#include "gl_18/place.h"
 
-void* D_800E0F58 = (void*)0x800E85DC;
-const char** D_800E0F5C = (const char**)0x8001B654;
-const char** D_800E0F60 = (const char**)0x8001B654;
-void* D_800E0F64 = (void*)0x800E12C4;
-const char** D_800E0F68 = (const char**)0x8001B654;
-const char** D_800E0F6C = (const char**)0x8001B66C;
-void* D_800E0F70 = (void*)0x800E8560;
-const char** D_800E0F74 = (const char**)0x8001B654;
-void* D_800E0F78 = (void*)0x800E4464;
-const char** D_800E0F7C = (const char**)0x8001B654;
-void* D_800E0F80 = (void*)0x800E4C40;
-const char** D_800E0F84 = (const char**)0x8001B6AC;
-const char** D_800E0F88 = (const char**)0x8001B654;
-const char** D_800E0F8C = (const char**)0x8001B6AC;
-void* D_800E0F90 = (void*)0x800DE04C;
-const char** D_800E0F94 = (const char**)0x8001B6F0;
-const char** D_800E0F98 = (const char**)0x8001B730;
-const char** D_800E0F9C = (const char**)0x8001B754;
-const char** D_800E0FA0 = (const char**)0x8001B754;
-const char** D_800E0FA4 = (const char**)0x8001B778;
-void* D_800E0FA8 = (void*)0x800E6B54;
+const char** D_800E0F58 = D_800E85DC;
+const char** D_800E0F5C = D_8001B654;
+const char** D_800E0F60 = D_8001B654;
+const char** D_800E0F64 = D_800E12C4;
+const char** D_800E0F68 = D_8001B654;
+const char** D_800E0F6C = D_8001B66C;
+const char** D_800E0F70 = D_800E8560;
+const char** D_800E0F74 = D_8001B654;
+const char** D_800E0F78 = D_800E4464;
+const char** D_800E0F7C = D_8001B654;
+const char** D_800E0F80 = D_800E4C40;
+const char** D_800E0F84 = D_8001B6AC;
+const char** D_800E0F88 = D_8001B654;
+const char** D_800E0F8C = D_8001B6AC;
+const char** D_800E0F90 = D_800DE04C;
+const char** D_800E0F94 = D_8001B6F0;
+const char** D_800E0F98 = D_8001B730;
+const char** D_800E0F9C = D_8001B754;
+const char** D_800E0FA0 = D_8001B754;
+const char** D_800E0FA4 = D_8001B778;
+const char** D_800E0FA8 = D_800E6B54;
 void* D_800E0FAC = NULL;
 
 /* Frames until the next noise */

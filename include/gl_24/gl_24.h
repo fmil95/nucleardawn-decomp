@@ -5,10 +5,6 @@
 #include "main/stage.h"
 #include "gl_24/start.h"
 
-/* Camera paths */
-extern const s16* D_800E8E18;
-extern const s16* D_800E8E1C;
-
 extern "C"
 {
 void func_800DEC24(void);

@@ -28,9 +28,9 @@ struct CarNode
 
 struct CarInfo
 {
-    CarPart* farParts;
-    CarPart* nearParts;
-    CarNode* nodes;
+    const CarPart* farParts;
+    const CarPart* nearParts;
+    const CarNode* nodes;
     s32 shape;
     u16 unk10;
     u16 unk12;
@@ -42,7 +42,7 @@ struct CarPos
     s16 y;
     s16 z;
 
-    void Set(CarNode* node)
+    void Set(const CarNode* node)
     {
         x = node->x;
         y = node->y;
@@ -77,7 +77,7 @@ public:
         }
     }
 
-    void Init(CarInfo* info, s32 area, World* world, s32 bank);
+    void Init(const CarInfo* info, s32 area, World* world, s32 bank);
     s32 GetArea() { return area; }
     Ref<Model>& GetNode(s32 no) { return nodes[no]; }
     void Free();

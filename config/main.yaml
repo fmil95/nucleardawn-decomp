@@ -676,7 +676,8 @@ segments:
       - { start: 0xBF268, type: .bss, vram: 0x800D891C, name: main/player }
       - { start: 0xBF268, type: .bss, vram: 0x800D8938, name: main/script_enemy }
       - { start: 0xBF268, type: .bss, vram: 0x800D89D8, name: main/common_script }
-      - { start: 0xBF268, type: bss, vram: 0x800D89EC, name: map_places }
+      - { start: 0xBF268, type: bss, vram: 0x800D89EC, name: psyq_10 }
+      - { start: 0xBF268, type: .bss, vram: 0x800D8A0C, name: main/map_places }
       - { start: 0xBF268, type: .bss, vram: 0x800D8B80, name: main/map_view }
 
   # The original file stores main's .bss as zeros.

@@ -1,6 +1,14 @@
 #include "gl_02/picture_show.h"
 #include <libetc.h>
 
+PictureInfo D_800E2218[PictureShow::COUNT] =
+{
+    { 0x28470000, -256, -128, 0x6A, 0x6B },
+    { 0x28480000, -256, -128, 0x6C, 0x6D },
+    { 0x284A0000, -256, -128, 0x6E, 0x6F },
+    { 0x28470000, -256, -128, 0x6A, 0x6B },
+};
+
 s32 func_800D8BCC(EndTask* task)
 {
     s32 result = 0;

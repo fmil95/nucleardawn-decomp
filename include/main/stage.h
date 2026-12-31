@@ -28,7 +28,7 @@ struct EnemyInfo
     s32 unk10;
     s32 unk14;
     s32 unk18;
-    s16* unk1C;
+    const s16* unk1C;
     s16 unk20[8];
     s32 unk30;
 };

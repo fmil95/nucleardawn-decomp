@@ -26,8 +26,6 @@ public:
 
 extern "C"
 {
-extern RailShape D_800E9FD0;
-extern RailShape D_800E9FE0;
 s32 func_8004E19C(MATRIX* view, s32 radius); /* on the screen */
 }
 
@@ -40,7 +38,7 @@ public:
     u16 speed;
     u16 kind;
 
-    Cars(Task* parent, s32 id, CarInfo** infos, s32 a, s32 newKind, World* world, Ground* ground, s32 firstArea, s32 bank);
+    Cars(Task* parent, s32 id, const CarInfo** infos, s32 a, s32 newKind, World* world, Ground* ground, s32 firstArea, s32 bank);
     virtual s32 Update() = 0;
     virtual ~Cars();
 
@@ -64,11 +62,11 @@ class PlayerTrain : public Cars
 public:
     s32 doorCount;
     CarDoor doors[5];
-    CarInfo** infos;
+    const CarInfo** infos;
     s32 firstArea;
     s32 time; /* until the train is gone */
 
-    PlayerTrain(Task* parent, s32 id, CarInfo** newInfos, s32 a, s32 newKind, World* world, Ground* ground, s32 newFirstArea, s32 bank);
+    PlayerTrain(Task* parent, s32 id, const CarInfo** newInfos, s32 a, s32 newKind, World* world, Ground* ground, s32 newFirstArea, s32 bank);
     virtual s32 Update();
 
     void AddDoors();
@@ -113,7 +111,7 @@ class OtherTrain : public Cars
 public:
     s32 offset;
 
-    OtherTrain(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea);
+    OtherTrain(Task* parent, s32 id, const CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea);
     virtual s32 Update();
 };
 
@@ -122,7 +120,7 @@ class LastCars : public Cars
 public:
     s32 offset;
 
-    LastCars(Task* parent, s32 id, CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea);
+    LastCars(Task* parent, s32 id, const CarInfo** infos, s32 a, World* world, Ground* ground, s32 firstArea);
     virtual s32 Update();
 };
 

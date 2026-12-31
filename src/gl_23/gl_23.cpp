@@ -1,4 +1,5 @@
 #include "gl_23/gl_23.h"
+#include "gl_23/camera.h"
 #include "gl_23/start.h"
 
 s32 D_800E9FE8 = 0; /* music was playing */

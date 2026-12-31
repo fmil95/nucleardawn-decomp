@@ -1,5 +1,7 @@
 #include "gl_29/screen_flash.h"
 
+ScreenFlash* D_800E9AB8 = NULL;
+
 ScreenFlash::ScreenFlash(Task* parent, s32 id) : Task(parent, id, 2)
 {
     s32 i;

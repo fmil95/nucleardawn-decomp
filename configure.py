@@ -61,7 +61,8 @@ for _n, _file in (("main", "card_messages"), ("main", "place_messages"),
                  ("gl_08", "talk"), ("gl_08", "message"), ("gl_16", "guard_talk"), ("gl_16", "mail"), ("gl_16", "message"), ("gl_16", "place"),
                  ("gl_11", "talk"), ("gl_11", "message"), ("gl_11", "place"),
                  ("gl_15", "talk"), ("gl_15", "writer_text"), ("gl_15", "message"), ("gl_15", "place"), ("gl_14", "message"), ("gl_14", "place"), ("gl_09", "talk"), ("gl_09", "message"),
-                 ("gl_18", "talk"), ("gl_18", "message"), ("gl_18", "place")):
+                 ("gl_18", "talk"), ("gl_18", "message"), ("gl_18", "place"),
+                 ("gl_20", "place"), ("gl_00", "map_names"), ("gl_00", "texts"), ("gl_00", "talks"), ("gl_27", "wire_text")):
     TARGETS[_n].file_cflags[f"{_n}/{_file}"] = ["-fwritable-strings", "-mtext-rodata"]
 
 
@@ -115,6 +116,10 @@ def patch_ld(t: Target) -> None:
         path.write_text(patched)
 
 
+# Tables that the original kept right after the code, with its alignment
+CODE_ALIGNED = {"gl_00/text_table"}
+
+
 def align_data(t: Target) -> None:
     """The original linker aligned the data sections of every overlay source to
     8 bytes (code to 4); splat only knows one alignment for a whole segment."""
@@ -126,7 +131,7 @@ def align_data(t: Target) -> None:
     ld = path.read_text()
     align = "        . = ALIGN(8);\n"
     patched = re.sub(r"^ *build/\S+?/src/(\S+)\.o\((\.(?:rodata|data))\);\n",
-                     lambda m: (align if (m[2], m[1]) in owned else "") + m[0],
+                     lambda m: (align if (m[2], m[1]) in owned and m[1] not in CODE_ALIGNED else "") + m[0],
                      ld.replace(align, ""), flags=re.M)
     if re.search(r"^\s*- .*\.bss\b", config, flags=re.M):
         end = f"        {t.name}_DATA_END = .;\n"

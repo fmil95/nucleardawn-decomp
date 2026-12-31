@@ -1,4 +1,6 @@
 #include "gl_04/gl_04.h"
+#include "gl_05/place.h"
+#include "gl_20/place.h"
 
 /* ---- enemies ---- */
 
@@ -24,9 +26,9 @@ MessageInfo D_800DBCD0[] = {
 };
 
 s32 D_800DBD00 = 0x76;
-void* D_800DBD04 = (void*)0x800E3650;
+const char** D_800DBD04 = D_800E3650;
 const char** D_800DBD08 = D_800DBBF8;
-void* D_800DBD0C = (void*)0x800E0D08;
+const char** D_800DBD0C = D_800E0D08;
 const char** D_800DBD10 = D_800DBC30;
 const char** D_800DBD14 = D_800DBC60;
 

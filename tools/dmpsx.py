@@ -31,7 +31,7 @@ def command(m: re.Match) -> str:
         return m[0]
     if code not in COMMANDS:
         sys.exit(f"dmpsx.py: unknown GTE placeholder {code:#x}; add it to COMMANDS")
-    return "\tnop\n\tnop\n\t.word\t0x%08X" % COMMANDS[code]
+    return ("\tnop\n\tnop\n" if m[0].lstrip().startswith("nop") else "") + "\t.word\t0x%08X" % COMMANDS[code]
 
 
 def add_delays(text: str) -> str:
@@ -51,5 +51,6 @@ def add_delays(text: str) -> str:
     return "\n".join(lines)
 
 
-text = re.sub(r"^\s*nop\s*;\s*nop\s*;\s*\.word\s+(0x[0-9a-f]+)", command, sys.stdin.read(), flags=re.M)
+# the _b macros, such as gte_rtpt_b, do not wait first
+text = re.sub(r"^[ \t]*(?:nop\s*;\s*nop\s*;\s*)?\.word\s+(0x[0-9a-f]{8})\b", command, sys.stdin.read(), flags=re.M)
 sys.stdout.write(add_delays(text))

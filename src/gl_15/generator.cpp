@@ -1,5 +1,7 @@
 #include "gl_15/generator.h"
 
+s32 D_800E9F30[2] = { 0x1000, 0 }; /* not used */
+
 Generator::Generator(SpawnParam* p, Task* parent, s32 id) : Task(parent, id, 2)
 {
     param = *p;

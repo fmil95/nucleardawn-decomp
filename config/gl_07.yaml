@@ -72,16 +72,16 @@ segments:
       - [0xb000, .rodata, gl_07/safe]
       - [0xb020, .rodata, gl_07/console]
       - [0xb040, .rodata, gl_07/shutter]
-      - [0xb060, .rodata, gl_07/area_table]
+      - [0xb060, .rodata, gl_07/door_table]
       - [0xb130, .rodata, gl_07/screen_text]
       - [0xb3a0, .rodata, gl_07/message]
       - [0xb858, .rodata, gl_07/place]
       - [0xb918, .data, gl_07/enemy]
-      - [0xbc34, data, data2]
       - [0xbc38, .data, gl_07/gl_07]
       - [0xbd30, .data, gl_07/safe_screen]
       - [0xbd40, .data, gl_07/system_screen]
-      - [0xbdac, data, data3]
+      - [0xbdb0, .data, gl_07/enemies]
+      - [0xc140, .data, gl_07/ambience]
       - { start: 0xc1c0, type: .bss, vram: 0x800E4D88, name: gl_07/gl_07 }
       - { start: 0xc1d0, type: .bss, vram: 0x800E4D98, name: gl_07/start }
 

@@ -69,8 +69,8 @@ segments:
       - [0xd130, .rodata, gl_18/cockpit]
       - [0xd3e0, .rodata, gl_18/boss]
       - [0xd868, .rodata, gl_18/rails]
-      - [0xd888, .rodata, gl_18/object_table]
-      - [0xd918, .rodata, gl_18/area_table]
+      - [0xd888, .rodata, gl_18/box_table]
+      - [0xd918, .rodata, gl_18/door_table]
       - [0xd988, .rodata, gl_18/talk]
       - [0xdb30, .rodata, gl_18/message]
       - [0xded0, .rodata, gl_18/place]
@@ -80,9 +80,8 @@ segments:
       - [0xe160, .data, gl_18/enemy4]
       - [0xe258, .data, gl_18/gl_18]
       - [0xe308, .data, gl_18/cockpit]
-      - [0xe338, data, data4]
-      - [0xe350, .data, gl_18/boss]
-      - [0xe480, data, data3]
+      - [0xe338, .data, gl_18/boss]
+      - [0xe480, .data, gl_18/ambience]
       - { start: 0xe4c8, type: .bss, vram: 0x800E7090, name: gl_18/gl_18 }
       - { start: 0xe4d0, type: .bss, vram: 0x800E7098, name: gl_18/rails }
 

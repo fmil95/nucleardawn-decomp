@@ -1,6 +1,7 @@
 #ifndef GL_27_WIRE_H
 #define GL_27_WIRE_H
 
+#include "gl_27/wire_text.h"
 #include "main/event_screen.h"
 #include "menu.h"
 #include "poly.h"
@@ -52,9 +53,6 @@ extern s16 D_800E9FB0[3][2];  /* x of the digits of the clock */
 extern s16 D_800E9FBC[3][2];  /* x of the cutter at each wire */
 extern const char* const* D_800E9FC8[3]; /* questions of the wires */
 extern s32 D_800E9FD4;        /* added to the time every frame */
-extern const char* const D_800E9448[]; /* explanation */
-extern const char* const D_800E94BC[]; /* question of the middle wire */
-extern const char* const D_800E9510[]; /* explain again? */
 }
 
 #endif /* GL_27_WIRE_H */

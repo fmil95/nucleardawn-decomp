@@ -1,21 +1,17 @@
 #ifndef GL_17_ENEMIES_H
 #define GL_17_ENEMIES_H
 
-#include "game.h"
-#include "main/stage.h"
+#include "main/script_enemy.h"
 
-/* Nothing in the overlay refers to this data, so the layout is a guess */
-struct EnemyPlan
-{
-    EnemyInfo info;
-    s16 unk34[4];
-    void* unk3C[4];
-};
-
+/* Paths, motions, skins and models of the enemies */
 extern s16 D_800DE120[];
-extern u8 D_800DE128[];
+extern s8 D_800DE128[];
 extern s16 D_800DE12C[];
-extern EnemyPlan D_800DE130[];
-extern u16 D_800DE2AC[];
+extern StageEnemy D_800DE134[];
+
+/* In the main executable */
+extern SkinData D_800CEDB0;
+extern SkinData D_800CEDBC[3];
+extern s16 D_800CDC28[12];
 
 #endif /* GL_17_ENEMIES_H */

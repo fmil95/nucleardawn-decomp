@@ -1,5 +1,7 @@
 #include "gl_27/stage.h"
 
+s32 D_800EA018 = 0;
+
 inline s32 IsWaiting()
 {
     return GetLevel() <= 0 && D_800CA2E4->func_800643C8() == 63 && D_800C5640->func_8001CD64(D_800CA2E4->func_800647CC(2)) == 1 && D_800CA2E4->func_80064A68(62) < 1;

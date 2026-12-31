@@ -708,7 +708,7 @@ RailVertex* func_80038110(RailShape* shape, ZTable* table, u32 length, RailVerte
 
         for (; i < shape->count; i += 3)
         {
-            s32* points = shape->points;
+            const s32* points = shape->points;
 
             gte_ldV0(points[i], far0);
             gte_ldV1(points[i + 1], far0);

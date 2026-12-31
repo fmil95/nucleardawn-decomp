@@ -1,4 +1,7 @@
 #include "gl_09/gl_09.h"
+#include "gl_20/place.h"
+#include "gl_08/message.h"
+#include "gl_10/place.h"
 
 #define FLAG(n) D_800CA2E4->func_800647CC(n)
 #define GET_FLAG(n) D_800C5640->func_8001CD64(FLAG(n))
@@ -71,7 +74,7 @@ const char** D_800E8B70 = D_800E7EA0;
 const char** D_800E8B74 = D_800E7EA0;
 const char** D_800E8B78 = D_800E84C8;
 const char** D_800E8B7C = D_800E84EC;
-const char** D_800E8B80 = (const char**)0x800E0D38; /* in another overlay */;
+const char** D_800E8B80 = D_800E0D38;
 const char** D_800E8B84 = D_800E84A4;
 MessageInfo D_800E8B88[] = {
     { 0xE00, D_800E7C40 },
@@ -98,8 +101,8 @@ const char** D_800E8C0C = D_800E7EDC;
 const char** D_800E8C10 = D_800E7F30;
 const char** D_800E8C14 = D_800E7EBC;
 const char** D_800E8C18 = D_800E7EBC;
-const char** D_800E8C1C = (const char**)0x800E784C; /* in another overlay */;
-const char** D_800E8C20 = (const char**)0x800DE120; /* in another overlay */;
+const char** D_800E8C1C = D_800E784C;
+const char** D_800E8C20 = D_800DE120;
 const char** D_800E8C24 = D_800E8584;
 const char** D_800E8C28 = D_800E85A8;
 const char** D_800E8C2C = D_800E7F7C;

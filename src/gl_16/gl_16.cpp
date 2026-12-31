@@ -1,4 +1,6 @@
 #include "gl_16/gl_16.h"
+#include "gl_15/place.h"
+#include "gl_20/place.h"
 
 MessageInfo D_800E5580[] = {
     { 0x900, D_800E48AC },
@@ -926,7 +928,7 @@ s32 func_800DFD9C(void)
         {
             if (D_800CA2E4->func_80064F28(0, 0))
             {
-                static const char** place = (const char**)0x800E912C; /* in another overlay */
+                static const char** place = D_800E912C;
                 D_800CA2E4->func_80064D8C(place);
                 D_800CA2E4->func_80064CD0(9, 2, 0, 0, 0, 3, 0);
             }
@@ -942,7 +944,7 @@ s32 func_800DFD9C(void)
             {
                 if (D_800CA2E4->func_80064F28(3, 0) == 1)
                 {
-                    static const char** place = (const char**)0x800E0D8C; /* in another overlay */
+                    static const char** place = D_800E0D8C;
                     D_800CA2E4->func_80064D8C(place);
                     if (GET_FLAG(9) == 1)
                     {

@@ -11,8 +11,8 @@
 extern MessageInfo D_800DE3A0[];
 extern const char** D_800DE3D0;
 extern MessageInfo D_800DE3D4[];
-extern void* D_800DE40C;
-extern void* D_800DE410;
+extern const char** D_800DE40C;
+extern const char** D_800DE410;
 extern const char** D_800DE414;
 
 extern "C"

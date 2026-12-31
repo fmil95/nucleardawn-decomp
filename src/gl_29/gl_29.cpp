@@ -1,8 +1,7 @@
 #include "gl_29/gl_29.h"
+#include "gl_29/state.h"
 
 s32 D_800E9A00 = 0;
-extern s32 D_800E9AC0; /* music was playing */
-extern s32 D_800E9AC4; /* time until the next stage */
 
 extern "C"
 {

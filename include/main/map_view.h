@@ -3,6 +3,7 @@
 
 #pragma interface
 
+#include "main/map_places.h"
 #include "main/draw_node.h"
 #include "menu_work.h"
 #include "prim.h"
@@ -14,15 +15,6 @@ struct MapPoint
     s16 x : 14;
     s16 y : 14;
     s8 size : 4;
-};
-
-/* Picture and name of a place */
-struct MapPlace
-{
-    s16 image; /* files */
-    s16 pack;
-    u32 texture;
-    const char* name;
 };
 
 /* World map of the menu: the places that were visited, joined with lines */
@@ -89,7 +81,6 @@ public:
     virtual s32 Update();  /* func_800B139C */
 };
 
-extern const MapPlace D_800D8A0C[31]; /* filled when the program starts, so it is in the .bss */
 extern s16 D_800CEDE0;
 extern u32 D_800CEDE4[]; /* pictures of the parts */
 

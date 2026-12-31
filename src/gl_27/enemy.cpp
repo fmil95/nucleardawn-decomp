@@ -1,11 +1,12 @@
 #include "gl_27/enemy.h"
+#include "gl_27/enemy_table.h"
 
 extern "C"
 {
 
 s32 func_800E1804(EnemyParam* param, s32 a, s32 b)
 {
-    EnemyInfo* info = &D_800E9E84[param->no];
+    EnemyInfo* info = (EnemyInfo*)&D_800E9E84[param->no];
     EnemyHead head;
     EnemyWork** work;
 

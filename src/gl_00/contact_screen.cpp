@@ -1,6 +1,8 @@
 #include "gl_00/contact_screen.h"
 #include "gl_00/print_camera.h"
 
+s32 D_8011F110[4] = { -19, -19, -27, -27 };
+
 /* Nothing is left of it in the game */
 inline void PrintContact(s32 level, const char* format, ...) {}
 

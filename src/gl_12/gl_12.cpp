@@ -1,4 +1,9 @@
 #include "gl_12/gl_12.h"
+#include "gl_11/place.h"
+#include "gl_13/place.h"
+
+/* In gl_20/place.cpp; its header has names that this overlay uses too */
+extern const char* D_800E0D50[];
 
 MessageInfo D_800E16C8[] = {
     { 0x200, D_800E1130 },
@@ -10,9 +15,9 @@ MessageInfo D_800E16C8[] = {
 
 /* Names of the places behind the doors; three of them are in other overlays */
 const char** D_800E16F0 = D_800E129C;
-const char** D_800E16F4 = (const char**)0x800E0D50;
-const char** D_800E16F8 = (const char**)0x800E0D50;
-const char** D_800E16FC = (const char**)0x800E0D50;
+const char** D_800E16F4 = D_800E0D50;
+const char** D_800E16F8 = D_800E0D50;
+const char** D_800E16FC = D_800E0D50;
 const char* const* D_800E1700 = D_800E1250;
 
 MessageInfo D_800E1704[] = {
@@ -33,8 +38,8 @@ const char* const* D_800E1744 = D_800E0DB4;
 const char* const* D_800E1748 = D_800E0D80;
 const char* const* D_800E174C = D_800E1070;
 const char* const* D_800E1750 = D_800E10B0;
-const char** D_800E1754 = (const char**)0x800E548C; /* in another overlay */
-const char** D_800E1758 = (const char**)0x800E407C; /* in another overlay */
+const char** D_800E1754 = D_800E548C;
+const char** D_800E1758 = D_800E407C;
 const char* const* D_800E175C = D_800E10E0;
 const char** D_800E1760 = D_800E12C4;
 

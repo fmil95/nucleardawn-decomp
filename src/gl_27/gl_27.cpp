@@ -1,4 +1,14 @@
 #include "gl_27/gl_27.h"
+#include "gl_27/camera.h"
+
+s32 D_800E9FF8 = 0;
+s16 D_800E9FFC = 0;
+s32 D_800EA000 = 0;
+s32 D_800EA004 = 0;
+s32 D_800EA008 = 0;
+s32 D_800EA00C = 0;
+s8 D_800EA010 = 0;
+s16 D_800EA012 = 0;
 
 /* The main script of the mission: the fight, then the bomb */
 

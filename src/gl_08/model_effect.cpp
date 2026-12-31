@@ -1,5 +1,9 @@
 #include "gl_08/model_effect.h"
 
+EffectFrame D_800E7D28[4] = { { 0, 1 }, { 1, 1 }, { 2, 1 }, { 0, -1 } };
+EffectFrame D_800E7D30[4] = { { 3, 1 }, { 4, 1 }, { 5, 1 }, { 0, -1 } };
+EffectInfo D_800E7D38[2] = { { D_800E7D28, 10 }, { D_800E7D30, 30 } };
+
 s32 ModelEffect::Update()
 {
     life--;

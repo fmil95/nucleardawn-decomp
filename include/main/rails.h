@@ -46,10 +46,10 @@ struct RailUV
 struct RailShape
 {
     s32 count;
-    s32* points; /* x, y */
-    RailUV* uvs;
-    u16* tpages;
-    u16* cluts;
+    const s32* points; /* x, y */
+    const RailUV* uvs;
+    const u16* tpages;
+    const u16* cluts;
 };
 
 /* Result of the GTE */

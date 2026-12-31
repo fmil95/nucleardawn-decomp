@@ -1,4 +1,7 @@
 #include "gl_07/gl_07.h"
+#include "gl_20/place.h"
+#include "gl_06/place_name.h"
+#include "gl_08/message.h"
 
 MessageInfo D_800E4800[] = {
     { 0x800, D_800E4158 },
@@ -18,7 +21,7 @@ const char** D_800E484C = D_800E43CC;
 const char** D_800E4850 = D_800E43E8;
 const char** D_800E4854 = D_800E4488;
 const char** D_800E4858 = D_800E4438;
-const char** D_800E485C = (const char**)0x800E0D20; /* in another overlay */
+const char** D_800E485C = D_800E0D20;
 const char** D_800E4860 = D_800E4414;
 MessageInfo D_800E4864[] = {
     { 0xA00, D_800E3F80 },
@@ -42,12 +45,12 @@ const char** D_800E48CC = D_800E4108;
 const char** D_800E48D0 = D_800E4120;
 const char** D_800E48D4 = D_800E4120;
 const char** D_800E48D8 = NULL;
-const char** D_800E48DC = (const char**)0x800E018C; /* in another overlay */
-const char** D_800E48E0 = (const char**)0x800E7828; /* in another overlay */
+const char** D_800E48DC = D_800E018C;
+const char** D_800E48E0 = D_800E7828;
 const char** D_800E48E4 = D_800E44D0;
 const char** D_800E48E8 = D_800E4464;
 const char** D_800E48EC = D_800E4120;
-const char** D_800E48F0 = (const char**)0x800E784C; /* in another overlay */
+const char** D_800E48F0 = D_800E784C;
 
 static s16 D_800E4D88; /* time until the train talks */
 static s16 D_800E4D8A; /* time until the train shakes */

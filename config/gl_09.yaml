@@ -76,7 +76,7 @@ segments:
       - [0xea50, .rodata, gl_09/lamp]
       - [0xea70, .rodata, gl_09/shade]
       - [0xea90, .rodata, gl_09/crate]
-      - [0xeab0, rodata, rodata2]
+      - [0xeab0, .rodata, gl_09/door_table]
       - [0xeba0, .rodata, gl_09/message]
       - [0xfa10, .rodata, gl_09/start]
       - [0xfa20, .data, gl_09/enemy]
@@ -85,7 +85,8 @@ segments:
       - [0x10138, .data, gl_09/pack_screen]
       - [0x10140, .data, gl_09/breaker_screen]
       - [0x10150, .data, gl_09/blood_screen]
-      - [0x102d0, data, data3]
+      - [0x102d0, .data, gl_09/enemies]
+      - [0x105c8, .data, gl_09/ambience]
       - [0x10670, .data, gl_09/crate]
       - { start: 0x106a8, type: .bss, vram: 0x800E9270, name: gl_09/gl_09 }
       - { start: 0x106c0, type: .bss, vram: 0x800E9288, name: gl_09/start }

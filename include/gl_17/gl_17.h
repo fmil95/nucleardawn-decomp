@@ -19,8 +19,8 @@ extern const char* const* D_800DE0C8;
 extern const char* const* D_800DE0CC;
 extern const char* const* D_800DE0D0;
 extern const char* const* D_800DE0D4;
-extern void* D_800DE0C0;
-extern void* D_800DE0D8;
+extern const char** D_800DE0C0;
+extern const char** D_800DE0D8;
 
 extern "C"
 {

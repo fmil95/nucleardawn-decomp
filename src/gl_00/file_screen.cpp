@@ -1,6 +1,18 @@
 #include "gl_00/file_screen.h"
 #include "gl_00/print_camera.h"
 
+/* Pictures of the models */
+s32 D_8011F0D8[4] =
+{
+    0x2038000F, 0x2039000F, 0x203A000F, 0,
+};
+/* Their names */
+s32 D_8011F0E8[10] =
+{
+    0x20380000, 0x20380001, 0x20380002, 0x20390000, 0x20390001,
+    0x20390002, 0x203A0000, 0x203A0001, 0x203A0002, 0,
+};
+
 /* Files on the disc of the pictures: colors and data */
 static const u8 MODEL_FILES[][2] = { { 0xD6, 0xD7 }, { 0xD8, 0xD9 }, { 0xDA, 0xDB } };
 

@@ -1856,13 +1856,14 @@ void CollisionManager::func_800758C4(MATRIX* m, s32 area, MATRIX* out, s32 newAr
     {
         world.Copy((Matrix*)m);
     }
-    SetArea(this, &world, (Matrix*)out, newArea);
-}
-
-/* Not matching yet (tools/nonmatching.py) */
-extern "C"
-{
-INCLUDE_ASM("../asm/main/nonmatchings/main/collider", func_800758C4__16CollisionManagerP6MATRIXiT1i);
+    if (newArea >= 0) /* matching trick: the same in both branches */
+    {
+        SetArea(this, &world, (Matrix*)out, newArea);
+    }
+    else
+    {
+        SetArea(this, &world, (Matrix*)out, newArea);
+    }
 }
 
 static inline void Add(Vec3* out, const long* a, const Vec3* b)
