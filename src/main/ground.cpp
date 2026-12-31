@@ -835,10 +835,39 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos)
             middleZ = maxZ;
         }
     }
+#ifdef PLATFORM_PC
+    /* The square is as big as the GTE can take, and a wider view sees past it: those around it are drawn too */
+    MATRIX viewTurn = *VIEW_TURN;
+    s32 firstX = middleX;
+    s32 firstZ = middleZ;
+
+    for (s32 square = 0; square < 9; square++)
+    {
+        static const s8 around[9][2] = {{0, 0}, {1, 0}, {-1, 0}, {0, 1}, {0, -1}, {1, 1}, {1, -1}, {-1, 1}, {-1, -1}};
+
+        middleX = firstX + around[square][0] * 0x10000;
+        middleZ = firstZ + around[square][1] * 0x10000;
+        if (square != 0)
+        {
+            /* how far ahead its nearest corner is, and its farthest */
+            s32 ahead = (viewTurn.m[2][0] * (middleX >> 4) + viewTurn.m[2][1] * (y >> 4) + viewTurn.m[2][2] * (middleZ >> 4)) >> 8;
+            s32 reach = (Abs(viewTurn.m[2][0]) + Abs(viewTurn.m[2][2])) * 8 + 0x1000;
+
+            if (ahead + reach < 0 || ahead - reach > 0xFFFF)
+            {
+                continue;
+            }
+        }
+        *VIEW_TURN = viewTurn;
+#endif
     gte_SetRotMatrix(VIEW_TURN);
     ORIGIN->Set(middleX, y, middleZ);
     func_80030C58(middleX, y, middleZ, &ORIGIN->x);
     gte_SetTransVector(ORIGIN);
+#ifdef PLATFORM_PC
+    nd_exact_place(middleX, y, middleZ);
+    psx_exact_scale(PSX_EXACT_TILES);
+#endif
 
     GroundVertex* vertices = VERTICES;
     GroundQuad* quad = QUADS;
@@ -895,6 +924,9 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos)
     SetScratchStack(SCRATCH_END);
     func_80034068(quad);
     ResetScratchStack();
+#ifdef PLATFORM_PC
+    psx_exact_scale(0);
+#endif
 
     MATRIX view;
 
@@ -940,11 +972,18 @@ void Ground::func_80034888(ObjList* objects, Vec3* pos)
             gte_ldIR(partX + D_800D5E68->pos.x, (s32)part->y, partZ + D_800D5E68->pos.z);
             gte_rtirtr();
             gte_SetGteTrans();
+#ifdef PLATFORM_PC
+            nd_exact_place(middleX, y, middleZ);
+            nd_exact_place(partX + D_800D5E68->pos.x, part->y, partZ + D_800D5E68->pos.z);
+#endif
             func_8002FF50(part->angle, PART_TURN);
             gte_SetRotMatrix(PART_TURN);
             func_80046D5C(&models->items[tile->parts[count].model], (ZTable*)objects, 0, 0);
         }
     }
+#ifdef PLATFORM_PC
+    }
+#endif
 }
 
 inline Ground::Ground() { file = NULL; }

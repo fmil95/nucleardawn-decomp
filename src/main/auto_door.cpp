@@ -498,6 +498,10 @@ void AutoDoor::func_800BD404()
             }
         }
     }
+#ifdef PLATFORM_PC
+    /* The original forgets it while the door moves, and the wall came before the middle part or not by chance */
+    newPris[1] = 0;
+#endif
     if (state == eOpening || state == eClosing)
     {
         s32 motion = info->motion;

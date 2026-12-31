@@ -537,7 +537,11 @@ s32 StageMap::Update()
             if (pads->pads->trigger & 0x40)
             {
             }
+#ifdef PLATFORM_PC
+            else if ((pads->pads->trigger & 0x20) || (D_800C5640->func_8001CD64(0x39) == 2 && psx_map_pressed()))
+#else
             else if (pads->pads->trigger & 0x20)
+#endif
             {
                 if (D_800C5640->func_8001CD64(0x39) == 0)
                 {

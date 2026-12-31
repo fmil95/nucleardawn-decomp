@@ -178,6 +178,10 @@ void LaserTrap::func_800C4E18(Vec3* line, PolyG4* poly, Vec3*, s32)
     *(s32*)&poly->x1 = p[1];
     *(s32*)&poly->x2 = p[2];
     *(s32*)&poly->x3 = p[3];
+    KEEP_XY(poly->x0, p[0]);
+    KEEP_XY(poly->x1, p[1]);
+    KEEP_XY(poly->x2, p[2]);
+    KEEP_XY(poly->x3, p[3]);
     AddToTable(otz, order, poly);
 
     LineF2* l;

@@ -1,4 +1,14 @@
 #include "main/fade.h"
+#ifdef PLATFORM_PC
+#include "main/screen.h"
+
+/* A screen over the game, such as the menu, is up and draws all of its picture every step: what is
+ * left of the slight darkening before it would only make that flicker, and be black for one at the end. */
+static inline s32 IsScreenOver()
+{
+    return D_800C6904 != NULL && D_800C6904->previous != NULL;
+}
+#endif
 
 static DR_ENV D_800D82D0[2];
 static DR_ENV D_800D8350[2];
@@ -45,6 +55,13 @@ s32 Fade::Update()
             func_800447B4();
             break;
         }
+#ifdef PLATFORM_PC
+        if (IsScreenOver())
+        {
+            D_800C8BD8 = -1;
+            break;
+        }
+#endif
         if (!(D_800C8BDC & 1))
         {
             func_80044A30(0, 0, 0);
@@ -70,6 +87,10 @@ void Fade::func_800447B4()
     DRAWENV old;
 
 #ifdef PLATFORM_PC
+    if (IsScreenOver())
+    {
+        return;
+    }
     psx_pictures_over();
 #endif
     GetDispEnv(&disp);

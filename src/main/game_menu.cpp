@@ -192,6 +192,9 @@ s32 GameMenu::Update()
             break;
         case 2:
             D_800CDEA0->unk98 = 5;
+#ifdef PLATFORM_PC
+            D_800CDEA0->unk82 = 1; /* its icon: the key for the map comes here at once */
+#endif
             new StageMap(this);
             break;
         case 3:

@@ -3554,6 +3554,15 @@ void Scenario::func_800607A4()
             {
                 func_80065550();
             }
+#ifdef PLATFORM_PC
+            else if (psx_map_pressed())
+            {
+                /* the menu, at its map: leaving that goes back to the game */
+                D_800C5640->func_8001CE18(0x39, 2);
+                D_800C5640->func_8001CDEC(0x8A, func_800643C8());
+                func_80060F14();
+            }
+#endif
             else if (D_800CA40C->func_800694C0(14))
             {
                 func_8006138C();

@@ -1066,6 +1066,7 @@ u32* PSxModelUnit4nf::RegistPacket(u32* packet, ZTable* ot, const Material* mate
             {
                 new (poly) PacketF4;
                 poly->xy[3] = screen->xy;
+                KEEP_XY(poly->xy[3], screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->color0.word = materials[face->material].color | 0x28000000;
                 gte_stsxy3_f3(poly);
@@ -1290,6 +1291,7 @@ u32* PSxModelUnit4cf::RegistPacket(u32* packet, ZTable* ot, const Material* mate
                 new (poly) PacketF4;
                 addPrim(&tags[pri], poly);
                 poly->xy[3] = screen->xy;
+                KEEP_XY(poly->xy[3], screen->xy);
                 gte_stsxy3_f3(poly);
                 gte_strgb_0(poly);
                 poly++;
