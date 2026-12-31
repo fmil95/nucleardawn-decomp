@@ -186,6 +186,9 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z)
     x -= view->middle.x;
     y -= view->middle.y;
     z -= view->middle.z;
+#ifdef PLATFORM_PC
+    s32 fromX = x, fromY = y, fromZ = z;
+#endif
     if (x < -0x8000 || x > 0x7FFF || y < -0x8000 || y > 0x7FFF || z < -0x8000 || z > 0x7FFF)
     {
         s32 highX, highY, highZ;
@@ -218,6 +221,9 @@ void func_8004DF6C(ViewPoint* view, s32 x, s32 y, s32 z)
         gte_rtirtr();
         gte_SetGteTrans();
     }
+#ifdef PLATFORM_PC
+    nd_exact_place(fromX, fromY, fromZ);
+#endif
 }
 
 /* Sides of the view that a ball crosses */

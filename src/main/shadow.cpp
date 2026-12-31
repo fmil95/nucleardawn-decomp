@@ -83,9 +83,13 @@ void Shadow::func_800790E0(Vec3* pos, s32 pri, s32 area, s32 size, s32 color)
 
     poly->SetRGB(colors[color][0], colors[color][1], colors[color][2]);
     *(s32*)&poly->xy0 = xy[0];
+    KEEP_XY(poly->xy0, xy[0]);
     *(s32*)&poly->xy1 = xy[1];
+    KEEP_XY(poly->xy1, xy[1]);
     *(s32*)&poly->xy2 = xy[2];
+    KEEP_XY(poly->xy2, xy[2]);
     *(s32*)&poly->xy3 = xy[3];
+    KEEP_XY(poly->xy3, xy[3]);
     AddPrim((OrderTable*)&D_800C74D4->world->objects, poly, z, pri);
 }
 

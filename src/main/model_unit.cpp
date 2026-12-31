@@ -262,6 +262,7 @@ u32* PSxModelUnit4nt::RegistPacket(u32* packet, ZTable* ot, const Material* mate
             {
                 new (poly) PacketFT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 const Material* material = &materials[face->material];
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
@@ -367,6 +368,7 @@ u32* PSxModelUnit4nft::RegistPacket(u32* packet, ZTable* ot, const Material* mat
             {
                 new (poly) PacketFT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 const Material* material = &materials[face->material];
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
@@ -472,6 +474,7 @@ u32* PSxModelUnit4ngt::RegistPacket(u32* packet, ZTable* ot, const Material* mat
             {
                 new (poly) PacketGT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 const Material* material = &materials[face->material];
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
@@ -587,6 +590,7 @@ u32* PSxModelUnit4ct::RegistPacket(u32* packet, ZTable* ot, const Material* mate
                 gte_ncs_now();
                 new (poly) PacketFT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
                 gte_stsxy3_ft3(poly);
@@ -713,6 +717,7 @@ u32* PSxModelUnit4st::RegistPacket(u32* packet, ZTable* ot, const Material* mate
                 gte_nct();
                 new (poly) PacketGT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
                 gte_stsxy3_gt3(poly);
@@ -827,6 +832,7 @@ u32* PSxModelUnit4cft::RegistPacket(u32* packet, ZTable* ot, const Material* mat
                 gte_nccs_now();
                 new (poly) PacketFT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
                 gte_stsxy3_ft3(poly);
@@ -950,6 +956,7 @@ u32* PSxModelUnit4sft::RegistPacket(u32* packet, ZTable* ot, const Material* mat
                 gte_ncct_now();
                 new (poly) PacketGT4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->SetTexture(face->uv[0], face->uv[1], face->uv[2], face->uv[3], material->tpage, material->clut);
                 const SVECTOR* normal = &state->normals[points >> 24];
@@ -1163,6 +1170,7 @@ u32* PSxModelUnit4ng::RegistPacket(u32* packet, ZTable* ot, const Material* mate
             {
                 new (poly) PacketG4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 poly->SetColors(materials[face->colors[0]].color, materials[face->colors[1]].color, materials[face->colors[2]].color, materials[face->colors[3]].color);
                 gte_stsxy3_g3(poly);
@@ -1408,6 +1416,7 @@ u32* PSxModelUnit4cg::RegistPacket(u32* packet, ZTable* ot, const Material* mate
                 new (poly) PacketG4;
                 addPrim(&tags[pri], poly);
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 gte_stsxy3_g3(poly);
                 gte_strgb3_g3(poly);
                 gte_ldRGB(materials[face->colors[2]].color); /* sic, not 3 */
@@ -1541,6 +1550,7 @@ u32* PSxModelUnit4sf::RegistPacket(u32* packet, ZTable* ot, const Material* mate
                 gte_ncct_now();
                 new (poly) PacketG4;
                 poly->xy3 = screen->xy;
+                KEEP_XY(poly->xy3, screen->xy);
                 addPrim(&tags[pri], poly);
                 const SVECTOR* normal = &state->normals[points >> 24];
                 gte_stsxy3_g3(poly);

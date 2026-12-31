@@ -24,6 +24,8 @@ typedef unsigned int u32;
 #define WIDE_W(w) w
 #define SIDE_X(x) x
 #define YAW_EDGE(min, max) 0x240
+/* A corner that the GTE made was copied: its exact place goes along */
+#define KEEP_XY(to, from)
 /* A pointer that is still a place in its file */
 #define IS_OFFSET(value) (!((u32)(value) & 0x80000000))
 #endif

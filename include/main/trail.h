@@ -55,15 +55,19 @@ struct TrailPoly
     void Copy(const TrailPoly* p)
     {
         xy0 = p->xy0;
+        KEEP_XY(xy0, p->xy0);
         uv0 = p->uv0;
         clut = p->clut;
         xy1 = p->xy1;
+        KEEP_XY(xy1, p->xy1);
         uv1 = p->uv1;
         tpage = p->tpage;
         xy2 = p->xy2;
+        KEEP_XY(xy2, p->xy2);
         uv2 = p->uv2;
         unk1E = p->unk1E;
         xy3 = p->xy3;
+        KEEP_XY(xy3, p->xy3);
         uv3 = p->uv3;
         unk26 = p->unk26;
     }
@@ -73,9 +77,13 @@ struct TrailPoly
     void SetXY(const s32* xy)
     {
         *(s32*)&xy0 = xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(s32*)&xy1 = xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(s32*)&xy2 = xy[2];
+        KEEP_XY(xy2, xy[2]);
         *(s32*)&xy3 = xy[3];
+        KEEP_XY(xy3, xy[3]);
     }
     void SetRGB(s32 r, s32 g, s32 b)
     {

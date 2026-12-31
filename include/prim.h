@@ -90,15 +90,19 @@ public:
     {
         color.Copy(p.color);
         xy0 = p.xy0;
+        KEEP_XY(xy0, p.xy0);
         uv0 = p.uv0;
         clut = p.clut;
         xy1 = p.xy1;
+        KEEP_XY(xy1, p.xy1);
         uv1 = p.uv1;
         tpage = p.tpage;
         xy2 = p.xy2;
+        KEEP_XY(xy2, p.xy2);
         uv2 = p.uv2;
         pad2 = p.pad2;
         xy3 = p.xy3;
+        KEEP_XY(xy3, p.xy3);
         uv3 = p.uv3;
         pad3 = p.pad3;
     }
@@ -142,9 +146,13 @@ public:
     void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d)
     {
         *(u32*)&xy0 = *(u32*)&a;
+        KEEP_XY(xy0, a);
         *(u32*)&xy1 = *(u32*)&b;
+        KEEP_XY(xy1, b);
         *(u32*)&xy2 = *(u32*)&c;
+        KEEP_XY(xy2, c);
         *(u32*)&xy3 = *(u32*)&d;
+        KEEP_XY(xy3, d);
     }
     void SetColor(s32 r, s32 g, s32 b)
     {
@@ -156,17 +164,25 @@ public:
     void SetPicture(PrimXY* xy, s32 newClut)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(s16*)&clut = newClut;
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(u32*)&xy2 = *(u32*)&xy[2];
+        KEEP_XY(xy2, xy[2]);
         *(u32*)&xy3 = *(u32*)&xy[3];
+        KEEP_XY(xy3, xy[3]);
     }
     void SetXY(PrimXY* xy)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(u32*)&xy2 = *(u32*)&xy[2];
+        KEEP_XY(xy2, xy[2]);
         *(u32*)&xy3 = *(u32*)&xy[3];
+        KEEP_XY(xy3, xy[3]);
     }
 };
 
@@ -197,8 +213,11 @@ public:
     {
         color.Copy(p.color);
         xy0 = p.xy0;
+        KEEP_XY(xy0, p.xy0);
         xy1 = p.xy1;
+        KEEP_XY(xy1, p.xy1);
         xy2 = p.xy2;
+        KEEP_XY(xy2, p.xy2);
     }
     void SetRGB(s32 r, s32 g, s32 b)
     {
@@ -209,8 +228,11 @@ public:
     void SetXY(PrimXY* xy)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(u32*)&xy2 = *(u32*)&xy[2];
+        KEEP_XY(xy2, xy[2]);
     }
     void SetSemiTrans() { color.SetSemiTrans(); }
     void Add(u32* ot) { addPrim(ot, this); }
@@ -248,7 +270,9 @@ public:
     {
         color.Copy(p.color);
         xy0 = p.xy0;
+        KEEP_XY(xy0, p.xy0);
         xy1 = p.xy1;
+        KEEP_XY(xy1, p.xy1);
     }
     void SetRGB(s32 r, s32 g, s32 b)
     {
@@ -264,12 +288,16 @@ public:
     void SetXY(const PrimXY& a, const PrimXY& b)
     {
         *(u32*)&xy0 = *(u32*)&a;
+        KEEP_XY(xy0, a);
         *(u32*)&xy1 = *(u32*)&b;
+        KEEP_XY(xy1, b);
     }
     void SetXY(PrimXY* xy)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
     }
     void SetSemiTrans() { color.SetSemiTrans(); }
     void Add(u32* ot) { addPrim(ot, this); }
@@ -306,9 +334,13 @@ public:
     void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d)
     {
         *(u32*)&xy0 = *(u32*)&a;
+        KEEP_XY(xy0, a);
         *(u32*)&xy1 = *(u32*)&b;
+        KEEP_XY(xy1, b);
         *(u32*)&xy2 = *(u32*)&c;
+        KEEP_XY(xy2, c);
         *(u32*)&xy3 = *(u32*)&d;
+        KEEP_XY(xy3, d);
     }
     void Add(u32* ot) { addPrim(ot, this); }
 };
@@ -338,12 +370,16 @@ public:
     {
         color0.Copy(p.color0);
         xy0 = p.xy0;
+        KEEP_XY(xy0, p.xy0);
         color1.Copy(p.color1);
         xy1 = p.xy1;
+        KEEP_XY(xy1, p.xy1);
         color2.Copy(p.color2);
         xy2 = p.xy2;
+        KEEP_XY(xy2, p.xy2);
         color3.Copy(p.color3);
         xy3 = p.xy3;
+        KEEP_XY(xy3, p.xy3);
     }
     void SetXY(s32 x0, s32 y0, s32 x1, s32 y1, s32 x2, s32 y2, s32 x3, s32 y3)
     {
@@ -359,16 +395,24 @@ public:
     void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d)
     {
         *(u32*)&xy0 = *(u32*)&a;
+        KEEP_XY(xy0, a);
         *(u32*)&xy1 = *(u32*)&b;
+        KEEP_XY(xy1, b);
         *(u32*)&xy2 = *(u32*)&c;
+        KEEP_XY(xy2, c);
         *(u32*)&xy3 = *(u32*)&d;
+        KEEP_XY(xy3, d);
     }
     void SetXY(PrimXY* xy)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(u32*)&xy2 = *(u32*)&xy[2];
+        KEEP_XY(xy2, xy[2]);
         *(u32*)&xy3 = *(u32*)&xy[3];
+        KEEP_XY(xy3, xy[3]);
     }
     void SetXY0(s32 x, s32 y) { xy0.Set(x, y); }
     void SetXY1(s32 x, s32 y) { xy1.Set(x, y); }

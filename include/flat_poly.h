@@ -43,7 +43,11 @@ struct PrimXY
         x = nx;
         y = ny;
     }
-    void Copy(const void* p) { *(u32*)this = *(const u32*)p; }
+    void Copy(const void* p)
+    {
+        *(u32*)this = *(const u32*)p;
+        KEEP_XY(*this, *(const u32*)p);
+    }
 };
 
 /* Quad of one color */
@@ -66,18 +70,26 @@ public:
     void SetXY(const PrimXY& a, const PrimXY& b, const PrimXY& c, const PrimXY& d)
     {
         *(u32*)&xy0 = *(u32*)&a;
+        KEEP_XY(xy0, a);
         *(u32*)&xy1 = *(u32*)&b;
+        KEEP_XY(xy1, b);
         *(u32*)&xy2 = *(u32*)&c;
+        KEEP_XY(xy2, c);
         *(u32*)&xy3 = *(u32*)&d;
+        KEEP_XY(xy3, d);
     }
     /* Everything but the tag */
     void operator=(const FlatPoly& p)
     {
         color.Copy(p.color);
         xy0 = p.xy0;
+        KEEP_XY(xy0, p.xy0);
         xy1 = p.xy1;
+        KEEP_XY(xy1, p.xy1);
         xy2 = p.xy2;
+        KEEP_XY(xy2, p.xy2);
         xy3 = p.xy3;
+        KEEP_XY(xy3, p.xy3);
     }
     void SetRGB(s32 r, s32 g, s32 b)
     {
@@ -96,9 +108,13 @@ public:
     void SetXY(PrimXY* xy)
     {
         *(u32*)&xy0 = *(u32*)&xy[0];
+        KEEP_XY(xy0, xy[0]);
         *(u32*)&xy1 = *(u32*)&xy[1];
+        KEEP_XY(xy1, xy[1]);
         *(u32*)&xy2 = *(u32*)&xy[2];
+        KEEP_XY(xy2, xy[2]);
         *(u32*)&xy3 = *(u32*)&xy[3];
+        KEEP_XY(xy3, xy[3]);
     }
 };
 

@@ -42,9 +42,13 @@ public:
     void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3)
     {
         *(s32*)&x0 = *(s32*)&v0;
+        KEEP_XY(x0, v0);
         *(s32*)&x1 = *(s32*)&v1;
+        KEEP_XY(x1, v1);
         *(s32*)&x2 = *(s32*)&v2;
+        KEEP_XY(x2, v2);
         *(s32*)&x3 = *(s32*)&v3;
+        KEEP_XY(x3, v3);
     }
     void Add(u32* ot) { addPrim(ot, this); }
 };
@@ -97,9 +101,13 @@ public:
     void SetXY(const ScreenXY& v0, const ScreenXY& v1, const ScreenXY& v2, const ScreenXY& v3)
     {
         *(s32*)&x0 = *(s32*)&v0;
+        KEEP_XY(x0, v0);
         *(s32*)&x1 = *(s32*)&v1;
+        KEEP_XY(x1, v1);
         *(s32*)&x2 = *(s32*)&v2;
+        KEEP_XY(x2, v2);
         *(s32*)&x3 = *(s32*)&v3;
+        KEEP_XY(x3, v3);
     }
     void Add(u32* ot) { addPrim(ot, this); }
 };

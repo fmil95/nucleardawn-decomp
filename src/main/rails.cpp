@@ -770,9 +770,13 @@ RailVertex* func_80038110(RailShape* shape, ZTable* table, u32 length, RailVerte
 
                         addPrim(tag, poly);
                         *(s32*)&poly->x0 = a[0].xy;
+                        KEEP_XY(poly->x0, a[0].xy);
                         *(s32*)&poly->x1 = a[1].xy;
+                        KEEP_XY(poly->x1, a[1].xy);
                         *(s32*)&poly->x2 = b[0].xy;
+                        KEEP_XY(poly->x2, b[0].xy);
                         *(s32*)&poly->x3 = b[1].xy;
+                        KEEP_XY(poly->x3, b[1].xy);
                         SetColor2(poly, 0x7F7F7F);
 
                         s32 no;

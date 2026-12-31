@@ -152,8 +152,11 @@ void func_80033808(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* 
 {
     POLY_GT3* poly = NewTriangle(WORK->table);
     *(s32*)&poly->x0 = a->xy;
+    KEEP_XY(poly->x0, a->xy);
     *(s32*)&poly->x1 = b->xy;
+    KEEP_XY(poly->x1, b->xy);
     *(s32*)&poly->x2 = c->xy;
+    KEEP_XY(poly->x2, c->xy);
 
     CVECTOR* color = &a->color;
 
@@ -185,8 +188,11 @@ void func_80033938(GroundVertex* a, GroundVertex* b, GroundVertex* c, POLY_GT4* 
 {
     POLY_GT3* poly = NewTriangle(WORK->table);
     *(s32*)&poly->x0 = a->xy;
+    KEEP_XY(poly->x0, a->xy);
     *(s32*)&poly->x1 = b->xy;
+    KEEP_XY(poly->x1, b->xy);
     *(s32*)&poly->x2 = c->xy;
+    KEEP_XY(poly->x2, c->xy);
 
     CVECTOR* color = &a->color;
 
@@ -392,9 +398,13 @@ void func_80033BD0(GroundQuad* quad, u32 size)
     gte_ldSXY(&a->xy, &b->xy, &c->xy);
     gte_nclip();
     *(s32*)&poly->x0 = a->xy;
+    KEEP_XY(poly->x0, a->xy);
     *(s32*)&poly->x1 = b->xy;
+    KEEP_XY(poly->x1, b->xy);
     *(s32*)&poly->x2 = c->xy;
+    KEEP_XY(poly->x2, c->xy);
     *(s32*)&poly->x3 = d->xy;
+    KEEP_XY(poly->x3, d->xy);
 
     s32* last = &d->xy;
 

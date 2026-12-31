@@ -133,6 +133,9 @@ s32 Skin::Update()
 
                 addPrim(tag, poly);
                 poly->SetPoints(c0->xy, c1->xy, c2->xy);
+                KEEP_XY(poly->xy0, c0->xy);
+                KEEP_XY(poly->xy1, c1->xy);
+                KEEP_XY(poly->xy2, c2->xy);
                 poly->SetColors(c0->color | 0x34 << 24, c1->color, c2->color);
                 SetTexture(poly, face->uv[0], face->uv[1], face->uv[2], face->tpage, face->clut);
             }
