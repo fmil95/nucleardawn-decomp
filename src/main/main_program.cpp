@@ -482,6 +482,9 @@ inline s32 MainProgram::func_8002B110(FileLoader* loader, s32 slot, const char* 
     }
 
     s32 result = 0;
+#ifdef PLATFORM_PC
+    static void* program;
+#endif
 
     switch (D_800D5122)
     {
@@ -493,6 +496,14 @@ inline s32 MainProgram::func_8002B110(FileLoader* loader, s32 slot, const char* 
         {
 #ifdef PLATFORM_PC
             nd_overlay_load(slot); /* the programs are in the executable */
+            if (psx_full_load())
+            {
+                /* read all the same, for the time that it takes */
+                program = malloc(loader->func_8003BB30(slot) + 0x800);
+                loader->func_8003B3C8(slot, 1, (u32)program);
+                D_800D5122 = 2;
+                break;
+            }
             D_800D5122 = 0;
             result = 1;
 #else
@@ -510,6 +521,10 @@ inline s32 MainProgram::func_8002B110(FileLoader* loader, s32 slot, const char* 
         if (loader->func_8003B760(slot) == 7)
         {
             loader->func_8003B848(slot);
+#ifdef PLATFORM_PC
+            free(program);
+            program = NULL;
+#endif
             result = 1;
             D_800D5122 = 0;
         }

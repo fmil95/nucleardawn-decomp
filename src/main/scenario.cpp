@@ -1688,17 +1688,30 @@ INCLUDE_ASM("../asm/main/nonmatchings/main/scenario", func_8005ABE4__8Scenarioi)
 
 /* The player looks around: at the things that were found, or freely. While the area is loaded the head only turns a bit */
 #ifdef PLATFORM_PC
-/* The mouse turns the view through an opening. Returns whether it moved. */
-static s32 LookWithMouse(const Player* player, s32 isApplied)
+/* The mouse turns the view while the player looks around. */
+enum
 {
-    static int restX, restY;
+    eMouseStart, /* what it moved before is no matter */
+    eMouseWait,  /* returns whether it moved far enough to look freely, which a click alone does not */
+    eMouseTurn
+};
+
+static s32 LookWithMouse(s32 what)
+{
+    static int restX, restY, far;
     int dx, dy;
 
-    if (!psx_mouse_moved(&dx, &dy) || !(player->unk1D4 & 0x40000))
+    if (!psx_mouse_moved(&dx, &dy))
     {
-        return 0;
+        dx = dy = 0;
     }
-    if (isApplied)
+    if (what == eMouseWait)
+    {
+        far += abs(dx) + abs(dy);
+        return far >= 12;
+    }
+    far = 0;
+    if (what == eMouseTurn)
     {
         restX += dx;
         restY += dy;
@@ -1707,7 +1720,7 @@ static s32 LookWithMouse(const Player* player, s32 isApplied)
         restX %= 2;
         restY %= 2;
     }
-    return 1;
+    return 0;
 }
 #endif
 
@@ -1737,7 +1750,7 @@ void Scenario::func_8005B9D0(s32 isStart)
         D_800D848C = 0;
         func_8005AA1C(4, 0);
 #ifdef PLATFORM_PC
-        LookWithMouse(unk260, 0); /* what it moved before is no matter */
+        LookWithMouse(eMouseStart);
 #endif
     }
     pos.x = D_800CC5FC->pos.x;
@@ -1830,7 +1843,7 @@ void Scenario::func_8005B9D0(s32 isStart)
                 D_800D8488 = 20;
             }
 #ifdef PLATFORM_PC
-            if (LookWithMouse(unk260, 0))
+            if (LookWithMouse(eMouseWait))
             {
                 D_800D8488 = 20;
             }
@@ -1863,7 +1876,7 @@ void Scenario::func_8005B9D0(s32 isStart)
                 D_800CC604.vx += D_800D848A >> 4;
             }
 #ifdef PLATFORM_PC
-            LookWithMouse(unk260, 1);
+            LookWithMouse(eMouseTurn);
 #endif
             if (D_800CC604.vx < D_800CC5FC->xMin + 0x1C0)
             {
@@ -2022,7 +2035,7 @@ void Scenario::func_8005B9D0(s32 isStart)
                 D_800CC604.vx += 40;
             }
 #ifdef PLATFORM_PC
-            LookWithMouse(unk260, 1);
+            LookWithMouse(eMouseTurn);
 #endif
             if (D_800CC604.vx >= 0)
             {
