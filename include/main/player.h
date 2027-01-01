@@ -85,6 +85,9 @@ public:
 
     MainPlayer(EnemyParam* newParam, Task* parent, u32 id); /* func_80080008 */
     void func_800803AC(struct PlayerClothes* clothes);      /* change the clothes */
+#ifdef PLATFORM_PC
+    void TurnToEnemy();
+#endif
     void func_80080630(Vec3* out);                          /* where it aims from */
     s32 func_8008691C(s32 area, Vec3* from, s16 angle, ColliderBase** target, s16* found); /* look for a target */
     s32 func_80084A14(s32 area, Vec3* from, s16 angle, s16 distance, s16 width, ColliderBase** target, s16* found);

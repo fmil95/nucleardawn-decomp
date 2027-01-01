@@ -557,12 +557,83 @@ no:
     return result;
 }
 
+#ifdef PLATFORM_PC
+/* The key that targets: while it is held, the player turns to the nearest enemy in sight, where the weapon
+ * then aims as it always does. Pressed again, to the next one. */
+void MainPlayer::TurnToEnemy()
+{
+    enum { eRange = 20000, eTurn = 0x140 };
+    static ColliderBase* last;
+    s32 key = psx_target_held();
+    FoundList list;
+    Vec3 from;
+
+    if (key == 0 || unk1D0 != 3 || (state & 2) || action == 10 || action == 11 || action == 13 || action == 0x43 ||
+        D_800CA2E4->unk74 != 0 || D_800CA2E4->unk34 != 1)
+    {
+        return;
+    }
+    func_80080630(&from);
+
+    BoxCollider* body = &collider;
+    FoundCollider* chosen = NULL;
+    FoundCollider* nearest = NULL;
+    s32 isAfter = 0;
+
+    func_80076228(D_800CB61C, body->unk1A, &from, rot.vy, eRange, 0x1000, body, &list, 0x401C, -1, 0);
+    for (FoundCollider* item = list.first; item != NULL; item = item->next)
+    {
+        LineHit hit;
+        Vec3 to = item->pos;
+
+        if (!IsVisibleBody(item->collider) || (item->collider->flags & 0x10)) /* dead */
+        {
+            continue;
+        }
+        if (!(item->collider->flags & 0x20))
+        {
+            to.y = from.y;
+        }
+        if (!D_800CB61C->func_8007669C(body->unk1A, &from, &to, &hit, body, 1) || hit.unk24 != item->collider)
+        {
+            continue;
+        }
+        if (nearest == NULL)
+        {
+            nearest = item;
+        }
+        if (key == 2 ? isAfter && chosen == NULL : item->collider == last)
+        {
+            chosen = item;
+        }
+        /* pressed while it looks at this one: the next */
+        isAfter |= item->collider == last && abs(item->angle) < 0x80;
+    }
+    if (chosen == NULL)
+    {
+        chosen = nearest;
+    }
+    last = NULL;
+    if (chosen != NULL)
+    {
+        s32 turn = chosen->angle;
+
+        last = chosen->collider;
+        turn = turn > eTurn ? eTurn : turn < -eTurn ? -eTurn : turn;
+        rot.vy = (rot.vy + turn) & 0xFFF;
+    }
+}
+#endif
+
 s32 MainPlayer::func_80056814()
 {
     Vec3 from;
     ColliderBase* target;
     s16 found;
 
+#ifdef PLATFORM_PC
+    TurnToEnemy();
+#endif
     func_80080630(&from);
 
     s16 angle = rot.vy;

@@ -281,6 +281,12 @@ s32 StreamPlayer::Update()
             {
                 lockedFrames--;
             }
+#ifdef PLATFORM_PC
+            if (nd_logo && psx_skip_pressed())
+            {
+                D_800D842C = 1;
+            }
+#endif
             if (D_800D842C == 1 || (state == eMovieEnds && D_800D8440->func_8004CEA4()))
             {
                 func_8004C304();

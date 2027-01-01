@@ -317,6 +317,9 @@ public:
     Ref<ModelNode> node;
     s32 unk1C;
     u32 flags; /* 1: visible */
+#ifdef PLATFORM_PC
+    enum { eBody = 0x40000000 }; /* part of somebody */
+#endif
 
     DrawObj();
     void* operator new[](size_t size) { return malloc3(size); }

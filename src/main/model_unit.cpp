@@ -96,6 +96,7 @@ void PanTable::func_80046B84()
         {
 #ifdef PLATFORM_PC
             psx_tween_task(obj);
+            psx_exact_scale((obj->flags & DrawObj::eBody) ? PSX_EXACT_BODY : 0);
 #endif
             if (obj->node != NULL)
             {
@@ -119,6 +120,9 @@ void PanTable::func_80046B84()
                 gte_SetTransMatrix(matrix);
             }
             obj->resource.Draw(this, obj->unk1C);
+#ifdef PLATFORM_PC
+            psx_exact_scale(0);
+#endif
         }
     }
 }

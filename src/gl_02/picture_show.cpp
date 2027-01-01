@@ -269,6 +269,13 @@ s32 PictureShow::Update()
         break;
     }
 
+#ifdef PLATFORM_PC
+    /* out with this one: it fades as at its end */
+    if (timer > 32 && psx_skip_pressed())
+    {
+        timer = 32;
+    }
+#endif
     frames++;
     timer--;
     if (polys != NULL)

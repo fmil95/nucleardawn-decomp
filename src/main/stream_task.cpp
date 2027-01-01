@@ -121,6 +121,7 @@ inline MovieTask::MovieTask(s32 newNo, s32 newOptions) : Screen(2)
     D_800C81AE++;
 #ifdef PLATFORM_PC
     nd_movie++;
+    nd_logo = newNo == 0;
 #endif
     file = D_800C8024[D_800C8034[newNo].file];
     start = D_800C8034[newNo].start;

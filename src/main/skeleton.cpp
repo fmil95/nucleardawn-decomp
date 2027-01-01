@@ -353,6 +353,9 @@ void BoneList::func_80052420(s32* data)
         bone->model->func_8004F2E0(D_800C8004->camera);
         bone->DrawObj::model = bone->model;
         bone->node = node;
+#ifdef PLATFORM_PC
+        bone->flags |= DrawObj::eBody;
+#endif
         bone->AddTo(&D_800C8004->objects);
     }
     node->model = At(0)->model;

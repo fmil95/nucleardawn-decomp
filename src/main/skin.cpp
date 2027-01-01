@@ -50,6 +50,9 @@ s32 Skin::Update()
 
     MATRIX* m = (MATRIX*)&light;
 
+#ifdef PLATFORM_PC
+    psx_exact_scale(PSX_EXACT_BODY);
+#endif
     while (group > data->groups)
     {
         group--;
@@ -91,6 +94,9 @@ s32 Skin::Update()
         }
     }
 
+#ifdef PLATFORM_PC
+    psx_exact_scale(0);
+#endif
     ZTable* table = (ZTable*)&((World*)parent)->objects;
     const SkinFace* face = data->faces + data->faceCount;
 
